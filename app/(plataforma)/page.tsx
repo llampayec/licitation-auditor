@@ -60,7 +60,13 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   ].sort((a, b) => a.fecha.localeCompare(b.fecha));
   const urgentes = c.acciones.filter((a) => a.urgencia !== 'LUEGO');
   const seguimiento = c.acciones.filter((a) => a.tipo === 'BUENA_PRO');
-  const proxima = c.planes.filter((p) => p.presentacion && p.presentacion >= hoy).sort((a, b) => a.presentacion!.localeCompare(b.presentacion!))[0];
+  // La próxima presentación es la primera de todo lo que está en pantalla: propuestas en curso y convocatorias sin decidir.
+  const proximaFecha = [
+    ...c.planes.map((p) => p.presentacion),
+    ...c.proximos.map((x) => x.fechas.find((f) => f.tipo === 'PRESENTACION')?.fecha ?? null),
+  ]
+    .filter((f): f is string => !!f && f >= hoy)
+    .sort()[0];
   const atrasadas = c.acciones.filter((a) => a.urgencia === 'ATRASADA').length;
   const sinRespuesta = c.planes.filter((p) => p.vencida).length;
 
@@ -69,10 +75,25 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
     urgentes.length ? `${urgentes.length} ${urgentes.length === 1 ? 'cosa por hacer' : 'cosas por hacer'}${atrasadas ? `, ${atrasadas} ${atrasadas === 1 ? 'atrasada' : 'atrasadas'}` : ''}` : 'nada urgente por hacer',
     sinRespuesta ? `${sinRespuesta} ${sinRespuesta === 1 ? 'presentación' : 'presentaciones'} por confirmar` : null,
     oportunidades.length ? `${oportunidades.length} ${oportunidades.length === 1 ? "oportunidad detectada" : "oportunidades detectadas"}` : null,
-    proxima ? `la próxima presentación es ${cuandoDe(proxima.presentacion, hoy, (f) => `el ${diaLargo(f)}`)}` : null,
+    proximaFecha ? `la próxima presentación es ${cuandoDe(proximaFecha, hoy, (f) => `el ${diaLargo(f)}`)}` : null,
   ]
     .filter(Boolean)
     .join(' · ');
+
+  // Revisión del día en el SEACE: una sola nota arriba en lugar de un chip rojo en cada tarjeta.
+  const porRevisar = lista.filter(({ clave, plan: pl, proximo }) => {
+    void clave;
+    const proceso = pl ? pl.proceso : proximo!.proceso;
+    return estadoRevision(base, proceso, hoy, cfg.feriadosSet).tono !== 'AZUL';
+  }).length;
+
+  // La lista se parte en tres para que lo de hoy no se pierda entre lo de dentro de dos semanas.
+  const finDeSemana = sumarDias(hoy, 7);
+  const grupos = [
+    { titulo: 'Hoy', items: lista.filter((x) => x.fecha <= hoy) },
+    { titulo: 'Esta semana', items: lista.filter((x) => x.fecha > hoy && x.fecha <= finDeSemana) },
+    { titulo: 'Más adelante', items: lista.filter((x) => x.fecha > finDeSemana) },
+  ].filter((g) => g.items.length > 0);
 
   const responsables = responsablesActivos(base);
   const empresas = listarEmpresas(base).map((e) => ({ id: e.id, nombre: e.nombre }));
@@ -89,15 +110,34 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-[var(--borde)] pb-4">
-        <h1 className="text-2xl font-bold text-[var(--marino)]">{semanaTexto(hoy)}</h1>
-        <p className="min-w-0 flex-1 text-sm text-[var(--suave)]">
-          <span className="font-semibold text-[var(--marino)] first-letter:uppercase">Hoy {diaLargo(hoy)}:</span> {frase}.
-        </p>
-        {c.hechos.length > 0 && (
-          <p className="text-sm font-semibold text-[var(--verde)]">
-            {c.hechos.length} {c.hechos.length === 1 ? 'hecha hoy' : 'hechas hoy'}
+      <header className="border-b border-[var(--borde)] pb-4">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h1 className="text-2xl font-bold text-[var(--marino)]">{semanaTexto(hoy)}</h1>
+          <p className="min-w-0 flex-1 text-sm text-[var(--suave)]">
+            <span className="font-semibold text-[var(--marino)] first-letter:uppercase">Hoy {diaLargo(hoy)}:</span> {frase}.
           </p>
+          {c.hechos.length > 0 && (
+            <p className="text-sm font-semibold text-[var(--verde)]">
+              {c.hechos.length} {c.hechos.length === 1 ? 'hecha hoy' : 'hechas hoy'}
+            </p>
+          )}
+        </div>
+        {(atrasadas > 0 || porRevisar > 0) && (
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+            {atrasadas > 0 && (
+              <span className="rounded-md bg-[var(--rojo-suave)] px-2 py-0.5 text-xs font-semibold text-[var(--rojo)]">
+                {atrasadas} {atrasadas === 1 ? 'tarea atrasada' : 'tareas atrasadas'}
+              </span>
+            )}
+            {porRevisar > 0 && (
+              <span className="text-xs text-[var(--ambar)]">
+                {porRevisar === lista.length
+                  ? `Ninguna de las ${lista.length} convocatorias de abajo se revisó hoy en el SEACE.`
+                  : `${porRevisar} de ${lista.length} convocatorias de abajo todavía no se revisan hoy en el SEACE.`}{' '}
+                El botón para revisarlas está dentro de cada una.
+              </span>
+            )}
+          </div>
         )}
       </header>
 
@@ -128,26 +168,33 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
               <p className="mt-1 text-sm text-[var(--suave)]">Cuando una convocatoria de la cartera tenga fechas cerca, aparece aquí.</p>
             </div>
           )}
-          {lista.map(({ clave, plan: pl, proximo }, i) =>
-            proximo ? (
-              <TarjetaProxima key={clave} x={proximo} hoy={hoy} abierta={i === 0} revisar={revisarHoy.has(proximo.proceso)} hrefFicha={href({ ficha: proximo.proceso })} empresas={empresas} />
-            ) : (
-            <TarjetaPropuesta
-              key={clave}
-              abierta={i === 0}
-              revisar={revisarHoy.has(pl!.proceso)}
-              plan={pl!}
-              acciones={c.acciones.filter((a) => a.postulacion === pl!.postulacion)}
-              hoy={hoy}
-              hrefFicha={href({ ficha: pl!.proceso })}
-              tareaAbierta={sp.tarea}
-              href={href}
-              postor={postores.get(pl!.proceso)!}
-              empresas={empresas}
-              responsables={responsables}
-            />
-            ),
-          )}
+          {grupos.map(({ titulo, items }, g) => (
+              <div key={titulo} className="space-y-4">
+                <h3 className="flex items-baseline gap-2 pt-1 text-xs font-semibold uppercase tracking-wide text-[var(--suave)]">
+                  {titulo} <span className="font-normal normal-case tracking-normal">{items.length}</span>
+                </h3>
+                {items.map(({ clave, plan: pl, proximo }, i) =>
+                  proximo ? (
+                    <TarjetaProxima key={clave} x={proximo} hoy={hoy} abierta={g === 0 && i === 0} revisar={revisarHoy.has(proximo.proceso)} hrefFicha={href({ ficha: proximo.proceso })} empresas={empresas} />
+                  ) : (
+                    <TarjetaPropuesta
+                      key={clave}
+                      abierta={g === 0 && i === 0}
+                      revisar={revisarHoy.has(pl!.proceso)}
+                      plan={pl!}
+                      acciones={c.acciones.filter((a) => a.postulacion === pl!.postulacion)}
+                      hoy={hoy}
+                      hrefFicha={href({ ficha: pl!.proceso })}
+                      tareaAbierta={sp.tarea}
+                      href={href}
+                      postor={postores.get(pl!.proceso)!}
+                      empresas={empresas}
+                      responsables={responsables}
+                    />
+                  ),
+                )}
+              </div>
+            ))}
           {sinRespuesta > 0 && (
             <div>
               <h3 className="mb-2 text-sm font-semibold text-[var(--ambar)]">¿Se presentaron? <span className="font-normal text-[var(--suave)]">{sinRespuesta}</span></h3>
@@ -504,23 +551,23 @@ function TarjetaPropuesta({
     <details open={abierta} className="panel group/tarjeta overflow-hidden">
       <summary className="flex cursor-pointer list-none items-start gap-x-4 px-5 py-4 marker:hidden hover:bg-[var(--fondo)]/50">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${tono}`}>{etiqueta}</span>
-            {plan.faltan !== null && plan.faltan > 1 && <span className="text-xs text-[var(--suave)]">faltan {plan.faltan} días hábiles</span>}
-            {lista && <span className="rounded-full bg-[var(--verde-suave)] px-2.5 py-0.5 text-xs font-bold text-[var(--verde)]">Lista para presentar</span>}
-            <ChipSeace proceso={plan.proceso} />
-            <span className="group-open/tarjeta:hidden">
-              <ChipRevision estado={estadoRevision(db(), plan.proceso, hoy, leerConfiguracion(db()).feriadosSet)} hoy={hoy} href={enlaceSeace(plan.nomenclatura)} />
-            </span>
-          </div>
-          <p className="mt-1.5 text-base font-bold leading-snug text-[var(--marino)]">{plan.convocatoria}</p>
+          <p className="text-base font-bold leading-snug text-[var(--marino)]">{plan.convocatoria}</p>
           <p className="mt-0.5 text-xs text-[var(--suave)]">
             {plan.nomenclatura}
+            {plan.faltan !== null && plan.faltan > 1 && ` · faltan ${plan.faltan} días hábiles`}
             <span className="group-open/tarjeta:hidden">
               {pendientes > 0 ? ` · ${pendientes} ${pendientes === 1 ? 'pendiente' : 'pendientes'}` : ' · nada pendiente'}
               {atrasadas > 0 && <span className="font-semibold text-[var(--rojo)]"> · {atrasadas} {atrasadas === 1 ? 'atrasada' : 'atrasadas'}</span>}
             </span>
           </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${tono}`}>{etiqueta}</span>
+            {lista ? (
+              <span className="rounded-full bg-[var(--verde-suave)] px-2.5 py-0.5 text-xs font-bold text-[var(--verde)]">Lista para presentar</span>
+            ) : (
+              <ChipSeace proceso={plan.proceso} />
+            )}
+          </div>
         </div>
         <span aria-hidden className="mt-1 text-[var(--suave)] transition-transform group-open/tarjeta:rotate-180">⌄</span>
       </summary>
@@ -577,17 +624,14 @@ function TarjetaProxima({
     <details open={abierta} className="panel group/tarjeta overflow-hidden border-dashed">
       <summary className="flex cursor-pointer list-none items-start gap-x-4 px-5 py-4 marker:hidden hover:bg-[var(--fondo)]/50">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
+          <p className="text-base font-bold leading-snug text-[var(--marino)]">{x.convocatoria}</p>
+          <p className="mt-0.5 text-xs text-[var(--suave)]">
+            {[x.nomenclatura, x.presentada ? 'Presentada' : (DECISION_CORTA[x.decision] ?? 'Sin decidir'), luego].filter(Boolean).join(' · ')}
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
             <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${tono}`}>{etiqueta}</span>
-            {luego && <span className="text-xs text-[var(--suave)]">{luego}</span>}
-            <span className="rounded-md border border-[var(--borde)] px-2 py-0.5 text-xs text-[var(--suave)]">{x.presentada ? 'Presentada' : (DECISION_CORTA[x.decision] ?? 'Sin decidir')}</span>
             <ChipSeace proceso={x.proceso} />
-            <span className="group-open/tarjeta:hidden">
-              <ChipRevision estado={estadoRevision(db(), x.proceso, hoy, leerConfiguracion(db()).feriadosSet)} hoy={hoy} href={enlaceSeace(x.nomenclatura)} />
-            </span>
           </div>
-          <p className="mt-1.5 text-base font-bold leading-snug text-[var(--marino)]">{x.convocatoria}</p>
-          {x.nomenclatura && <p className="mt-0.5 text-xs text-[var(--suave)]">{x.nomenclatura}</p>}
         </div>
         <span aria-hidden className="mt-1 text-[var(--suave)] transition-transform group-open/tarjeta:rotate-180">⌄</span>
       </summary>
@@ -663,16 +707,17 @@ function ChipRevision({ estado, hoy, href, className = '' }: { estado: EstadoRev
     estado.tono === 'AZUL'
       ? `Revisada ${cuandoFue}${estado.quien ? ` · ${estado.quien}` : ''}`
       : `Revisar en el SEACE · ${cuandoFue ? `última ${cuandoFue}` : 'nunca revisada'}`;
+  // Es un botón, no una alarma: el color dice cuánto hace que no se revisa, la forma dice que se puede pulsar.
   const color =
     estado.tono === 'AZUL'
-      ? 'bg-[var(--acento-suave)] text-[var(--acento)]'
+      ? 'border-[var(--acento)]/40 bg-[var(--acento-suave)] text-[var(--acento)]'
       : estado.tono === 'AMARILLO'
-        ? 'bg-[var(--ambar-suave)] text-[var(--ambar)]'
-        : 'bg-[var(--rojo-suave)] text-[var(--rojo)]';
-  const clase = `rounded-md px-2 py-0.5 text-xs font-semibold ${color} ${className}`;
+        ? 'border-[var(--ambar)]/40 bg-[var(--ambar-suave)] text-[var(--ambar)]'
+        : 'border-[var(--rojo)]/40 bg-[var(--rojo-suave)] text-[var(--rojo)]';
+  const clase = `inline-flex items-center rounded-lg border px-3 py-1.5 text-xs font-semibold ${color} ${className}`;
   // Con enlace, abre la ficha en el SEACE: la extensión lee las fechas y deja la revisión registrada.
   return href ? (
-    <a href={href} target="_blank" rel="noreferrer" className={`${clase} hover:underline`}>
+    <a href={href} target="_blank" rel="noreferrer" className={`${clase} transition-colors hover:brightness-95`}>
       {texto}
     </a>
   ) : (
