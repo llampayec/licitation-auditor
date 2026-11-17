@@ -224,7 +224,7 @@ export function FichaLateral({ id, cerrarHref }: { id: string; cerrarHref: strin
               <span className="text-xs text-[var(--suave)]">Observaciones</span>
               <textarea name="observaciones" defaultValue={p.observaciones ?? ''} rows={3} className="mt-1 w-full rounded-lg border border-[var(--borde)] px-3 py-2" />
             </label>
-            <button className="rounded-lg bg-[var(--acento)] px-5 py-2 font-medium text-white hover:bg-[var(--marino)]">Guardar</button>
+            <button className="rounded-lg bg-[var(--marino)] px-5 py-2 font-medium text-white hover:bg-[var(--marino-2)]">Guardar</button>
           </form>
         </section>
 

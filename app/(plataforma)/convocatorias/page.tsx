@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { db } from '@/lib/db';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { hoyLima, sumarDias } from '@/core/cartera/engine/deadlines';
+import { dia } from '@/core/formato/fecha';
 import { ACTIVOS, NOMBRE_ESTADO, filasCartera, filtrarCartera, type EstadoCartera, type FilaCartera } from '@/core/cartera/vista';
 import { PestanasConvocatorias } from '@/components/centro/PestanasConvocatorias';
 import { FichaOportunidad } from '@/components/oportunidades/FichaOportunidad';
@@ -13,12 +14,6 @@ import { subirExcelCartera } from './acciones';
 
 export const dynamic = 'force-dynamic';
 
-const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
-const dia = (f: string) => {
-  const [a, m, d] = f.split('-').map(Number) as [number, number, number];
-  return `${DIAS[new Date(Date.UTC(a, m - 1, d)).getUTCDay()]} ${d} ${MESES[m - 1]}`;
-};
 
 const TONO: Record<EstadoCartera, string> = {
   POR_REVISAR: 'bg-[var(--acento-suave)] text-[var(--acento)]',

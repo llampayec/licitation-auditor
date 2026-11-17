@@ -11,6 +11,7 @@ import { BotonConfirmar } from '@/components/BotonConfirmar';
 import { Insignia } from '@/components/qc/Insignia';
 import { Anillo, type Tramo } from '@/components/qc/Anillo';
 import { Ruta } from '@/components/qc/Ruta';
+import { dia } from '@/core/formato/fecha';
 import { aprobar, eliminarRevisionAccion, fijarTraduccion, guardarRequisito, nuevoRequisito, quitarRequisito } from '../acciones';
 
 export const dynamic = 'force-dynamic';
@@ -66,7 +67,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
             <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-white/70">
               <span className="rounded-full border border-white/20 px-2.5 py-1">{rev.id}</span>
               <span className="rounded-full border border-white/20 px-2.5 py-1">{NOMBRE_OBJETO[rev.objeto]}</span>
-              {rev.fecha_presentacion && <span className="rounded-full border border-[var(--cian)]/50 px-2.5 py-1 text-[var(--cian)]">Presenta el {rev.fecha_presentacion}</span>}
+              {rev.fecha_presentacion && <span className="rounded-full border border-[var(--cian)]/50 px-2.5 py-1 text-[var(--cian)]">Presenta el {dia(rev.fecha_presentacion)}</span>}
               <span className="rounded-full bg-white/10 px-2.5 py-1">{cfg.proveedor === 'simulado' ? 'Modo simulado, sin IA' : `IA: ${cfg.proveedor} · ${cfg.modelo}`}</span>
             </div>
             <h1 className="max-w-2xl text-4xl leading-[1.05] sm:text-5xl">{rev.nombre}</h1>

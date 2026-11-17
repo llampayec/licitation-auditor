@@ -1,3 +1,4 @@
+import { dia, fechaHora } from '@/core/formato/fecha';
 import Link from 'next/link';
 import type { Proceso } from '@/core/cartera/db/schema';
 
@@ -64,28 +65,14 @@ export function Semaforo({ valor, sinPlazo }: { valor: Proceso['semaforo']; sinP
   return <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ${s.clase}`}>{s.texto}</span>;
 }
 
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
-const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-
-/** '2026-11-09' → 'lun 9 nov' */
-export function fechaCorta(f: string | null | undefined): string {
-  if (!f) return '—';
-  const [a, m, d] = f.slice(0, 10).split('-').map(Number) as [number, number, number];
-  const dow = new Date(Date.UTC(a, m - 1, d)).getUTCDay();
-  return `${DIAS[dow]} ${d} ${MESES[m - 1]}`;
-}
-
-/** '2026-11-09' → '09/11/2026' */
-export function fechaPeru(f: string | null | undefined): string {
+/** Los nombres de los días y los meses viven en core/formato/fecha. Aquí quedan los alias que usa la cartera. */
+export const fechaCorta = dia;
+export const fechaPeru = (f: string | null | undefined): string => {
   if (!f) return '—';
   const [a, m, d] = f.slice(0, 10).split('-');
   return `${d}/${m}/${a}`;
-}
-
-export function fechaHora(iso: string): string {
-  const d = new Date(iso);
-  return new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d);
-}
+};
+export { fechaHora };
 
 export function soles(v: number | null, moneda?: string | null): string {
   if (v === null || v === undefined) return '—';
@@ -119,7 +106,7 @@ export function BotonSeace({ nomenclatura, compacto }: { nomenclatura: string | 
       href={enlaceSeace(nomenclatura)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex shrink-0 items-center gap-1 rounded-lg bg-[var(--acento)] font-medium text-white shadow-sm transition hover:bg-[var(--marino)] ${compacto ? 'px-3 py-1 text-xs' : 'px-4 py-2 text-sm'}`}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-lg bg-[var(--marino)] font-medium text-white shadow-sm transition hover:bg-[var(--marino-2)] ${compacto ? 'px-3 py-1 text-xs' : 'px-4 py-2 text-sm'}`}
     >
       Revisar en el SEACE ↗
     </a>

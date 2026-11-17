@@ -2,11 +2,7 @@ import Link from 'next/link';
 
 /** Piezas compartidas del repositorio: formato de montos, enlace al PDF en su página y campos de formulario. */
 
-export const soles = (n: number | null | undefined, moneda = 'PEN') =>
-  n == null ? '—' : `${moneda === 'PEN' ? 'S/' : moneda === 'USD' ? 'US$' : moneda === 'CNY' ? '¥' : moneda} ${n.toLocaleString('es-PE', { maximumFractionDigits: 0 })}`;
-
-export const millones = (n: number | null | undefined) =>
-  n == null ? '—' : n >= 1e6 ? `S/ ${(n / 1e6).toLocaleString('es-PE', { maximumFractionDigits: 2 })} M` : soles(n);
+export { monto as soles, millones } from '@/core/formato/dinero';
 
 export function paginas(desde: number | null, hasta: number | null) {
   if (!desde) return null;

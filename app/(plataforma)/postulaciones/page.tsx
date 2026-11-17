@@ -28,7 +28,7 @@ const ANILLO_EN_CURSO: Record<string, string> = {
   VERDE: 'bg-[var(--verde)] ring-[var(--verde-suave)]',
   AMBAR: 'bg-[var(--ambar)] ring-[var(--ambar-suave)]',
   ROJO: 'bg-[var(--rojo)] ring-[var(--rojo-suave)]',
-  NEUTRO: 'bg-[var(--acento)] ring-[var(--acento-suave)]',
+  NEUTRO: 'bg-[var(--marino)] ring-[var(--acento-suave)]',
 };
 
 /** Los pasos 1 y 2 están hechos cuando se empieza a preparar la propuesta. */
@@ -125,7 +125,7 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
             ))}
           </select>
         )}
-        <button className="rounded-lg bg-[var(--acento)] px-5 py-2 text-sm font-medium text-white transition hover:bg-[var(--marino)]">Filtrar</button>
+        <button className="rounded-lg bg-[var(--marino)] px-5 py-2 text-sm font-medium text-white transition hover:bg-[var(--marino-2)]">Filtrar</button>
         {qsSinVista && (
           <Link href={historial ? '/postulaciones?vista=historial' : '/postulaciones'} className="text-sm text-[var(--suave)] underline">
             Limpiar

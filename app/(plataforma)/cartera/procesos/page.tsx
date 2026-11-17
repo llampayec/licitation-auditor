@@ -57,7 +57,7 @@ export default async function Cartera({ searchParams }: { searchParams: Promise<
           <nav className="flex rounded-xl border border-[var(--borde)] bg-white p-1">
             {VISTAS.map(([v, t]) => (
               <Link key={v} href={`/cartera/procesos?${new URLSearchParams(Object.entries({ vista: v === 'abiertos' ? undefined : v, orden: orden === 'valor' ? 'valor' : undefined }).filter(([, x]) => x) as [string, string][]).toString()}`}
-                className={`rounded-lg px-3 py-1 ${vista === v ? 'bg-[var(--acento)] text-white' : 'text-[var(--suave)] hover:bg-[var(--acento-suave)]'}`}>{t}</Link>
+                className={`rounded-lg px-3 py-1 ${vista === v ? 'bg-[var(--marino)] text-white' : 'text-[var(--suave)] hover:bg-[var(--acento-suave)]'}`}>{t}</Link>
             ))}
           </nav>
           <Link href="/cartera/nueva" className="rounded-lg border border-[var(--borde)] bg-white px-4 py-2 hover:bg-[var(--acento-suave)]">
@@ -90,7 +90,7 @@ export default async function Cartera({ searchParams }: { searchParams: Promise<
         <label className="flex items-center gap-1 text-sm">
           <input type="checkbox" name="revision" value="si" defaultChecked={sp.revision === 'si'} /> Solo por revisar
         </label>
-        <button className="rounded-lg bg-[var(--acento)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--marino)]">Filtrar</button>
+        <button className="rounded-lg bg-[var(--marino)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--marino-2)]">Filtrar</button>
         {hayFiltros && <Link href={vista === 'abiertos' ? '/cartera/procesos' : `/cartera/procesos?vista=${vista}`} className="text-sm text-[var(--suave)] underline">Limpiar</Link>}
       </form>
 

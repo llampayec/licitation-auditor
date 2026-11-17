@@ -12,6 +12,7 @@ import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { postulacionDe } from '@/core/postulaciones/db/repo';
 import { listarEmpresas, resumenPostor } from '@/core/repositorio/repo';
 import { BotonEnvio } from '@/components/BotonEnvio';
+import { BotonEnlace, Chip } from '@/components/ui/Boton';
 import { PasosPostulacion } from '@/components/postulaciones/FichaPostulacion';
 import { decidir, guardarDatos } from '@/app/(plataforma)/convocatorias/acciones';
 import { BloquePostor } from './BloquePostor';
@@ -115,19 +116,20 @@ export async function FichaProceso({ id, cerrarHref, pestanaHref, pestana }: { i
                 )}
               </p>
             </div>
-            <div className="text-right">
-              <a
-                href={enlaceSeace(p.nomenclatura)}
-                target="_blank"
-                rel="noreferrer"
-                className={`inline-block rounded-lg px-3.5 py-1.5 text-sm font-medium text-white hover:opacity-90 ${
-                  revision.tono === 'AZUL' ? 'bg-[var(--acento)]' : revision.tono === 'AMARILLO' ? 'bg-[var(--ambar)]' : 'bg-[var(--rojo)]'
-                }`}
-              >
+            <div className="shrink-0 text-right">
+              {/* El botón es la acción, siempre con el mismo peso; el estado de la revisión va al lado, no en el color del botón. */}
+              <BotonEnlace href={enlaceSeace(p.nomenclatura)} externo tono="primario" tamano="compacto">
                 Revisar en el SEACE
-              </a>
-              <p className="mt-1 text-xs text-[var(--suave)]">
-                {revision.ultima ? `Última revisión ${fechaHora(revision.ultima)}${revision.quien ? ` · ${revision.quien}` : ''}` : 'Nunca revisada'}
+              </BotonEnlace>
+              <p className="mt-1.5 text-xs">
+                {revision.ultima ? (
+                  <span className="text-[var(--suave)]">
+                    Revisada {fechaHora(revision.ultima)}
+                    {revision.quien ? ` · ${revision.quien}` : ''}
+                  </span>
+                ) : (
+                  <Chip tono="ambar">Nunca revisada</Chip>
+                )}
               </p>
             </div>
             <Link href={cerrarHref} scroll={false} className="rounded-lg px-3 py-1.5 text-sm text-[var(--suave)] hover:bg-stone-100" aria-label="Cerrar">

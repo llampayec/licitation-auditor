@@ -38,7 +38,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
             Contraseña
             <input name="password" type="password" required autoComplete="current-password" className="mt-1 w-full rounded-lg border border-[var(--borde)] px-3 py-2.5 font-normal outline-none focus:border-[var(--acento)] focus:ring-2 focus:ring-[var(--acento)]/20" />
           </label>
-          <button className="w-full rounded-lg bg-[var(--acento)] px-3 py-2.5 font-medium text-white transition hover:bg-[var(--marino)]">Ingresar</button>
+          <button className="w-full rounded-lg bg-[var(--marino)] px-3 py-2.5 font-medium text-white transition hover:bg-[var(--marino-2)]">Ingresar</button>
         </form>
       </div>
     </main>

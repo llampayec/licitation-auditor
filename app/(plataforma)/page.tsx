@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { db } from '@/lib/db';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { esHabil, hoyLima, sumarDias } from '@/core/cartera/engine/deadlines';
+import { cuando as cuandoDe, diaLargo, diaSinMes as diaCorto, mesLargo, mismoMes, numeroDia } from '@/core/formato/fecha';
 import { CORTO, centroDeControl, type AccionHoy, type EventoCalendario, type PlanPropuesta, type ProximoSinPropuesta } from '@/core/centro/plan';
 import { Avatar } from '@/components/postulaciones/Avatar';
 import { BotonEnvio } from '@/components/BotonEnvio';
@@ -22,37 +23,18 @@ import { buscarAhora, deshacer, fechaPaso, hecho, nuevaTarea, respuestaPresentac
 
 export const dynamic = 'force-dynamic';
 
-const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const DIAS_CORTOS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-
-const partes = (f: string) => {
-  const [a, m, d] = f.split('-').map(Number) as [number, number, number];
-  return { a, m, d, dow: new Date(Date.UTC(a, m - 1, d)).getUTCDay() };
-};
-const diaLargo = (f: string) => {
-  const p = partes(f);
-  return `${DIAS[p.dow]} ${p.d} de ${MESES[p.m - 1]}`;
-};
-const diaCorto = (f: string) => {
-  const p = partes(f);
-  return `${DIAS_CORTOS[p.dow]} ${p.d}`;
-};
 
 /** «Semana del 16 al 20 de noviembre» (o «del 30 de noviembre al 4 de diciembre»). */
 const semanaTexto = (hoy: string) => {
-  const l = partes(lunesDe(hoy));
-  const v = partes(sumarDias(lunesDe(hoy), 4));
-  return l.m === v.m ? `Semana del ${l.d} al ${v.d} de ${MESES[v.m - 1]}` : `Semana del ${l.d} de ${MESES[l.m - 1]} al ${v.d} de ${MESES[v.m - 1]}`;
+  const l = lunesDe(hoy);
+  const v = sumarDias(l, 4);
+  return mismoMes(l, v)
+    ? `Semana del ${numeroDia(l)} al ${numeroDia(v)} de ${mesLargo(v)}`
+    : `Semana del ${numeroDia(l)} de ${mesLargo(l)} al ${numeroDia(v)} de ${mesLargo(v)}`;
 };
 
 /** Cómo se dice cuándo vence una acción, desde el punto de vista de hoy. */
-function cuando(vence: string, hoy: string): string {
-  if (vence < hoy) return `venció el ${diaCorto(vence)}`;
-  if (vence === hoy) return 'hoy';
-  if (vence === sumarDias(hoy, 1)) return 'mañana';
-  return diaCorto(vence);
-}
+const cuando = (vence: string, hoy: string) => (vence < hoy ? `venció el ${diaCorto(vence)}` : cuandoDe(vence, hoy, diaCorto));
 
 
 export default async function CentroDeControl({ searchParams }: { searchParams: Promise<{ ficha?: string; op?: string; tarea?: string; falta?: string; s?: string; t?: string }> }) {
@@ -87,7 +69,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
     urgentes.length ? `${urgentes.length} ${urgentes.length === 1 ? 'cosa por hacer' : 'cosas por hacer'}${atrasadas ? `, ${atrasadas} ${atrasadas === 1 ? 'atrasada' : 'atrasadas'}` : ''}` : 'nada urgente por hacer',
     sinRespuesta ? `${sinRespuesta} ${sinRespuesta === 1 ? 'presentación' : 'presentaciones'} por confirmar` : null,
     oportunidades.length ? `${oportunidades.length} ${oportunidades.length === 1 ? "oportunidad detectada" : "oportunidades detectadas"}` : null,
-    proxima ? `la próxima presentación es ${proxima.presentacion === hoy ? 'hoy' : proxima.presentacion === sumarDias(hoy, 1) ? 'mañana' : `el ${diaLargo(proxima.presentacion!)}`}` : null,
+    proxima ? `la próxima presentación es ${cuandoDe(proxima.presentacion, hoy, (f) => `el ${diaLargo(f)}`)}` : null,
   ]
     .filter(Boolean)
     .join(' · ');

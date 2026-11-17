@@ -9,7 +9,7 @@ import { agregarResponsable, guardarCriterio, guardarPalabrasAcciones, quitarRes
 export const dynamic = 'force-dynamic';
 
 const campo = 'w-full rounded-lg border border-[var(--borde)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--acento)]';
-const boton = 'rounded-lg bg-[var(--acento)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--marino)]';
+const boton = 'rounded-lg bg-[var(--marino)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--marino-2)]';
 const texto = (json: string) => (JSON.parse(json) as string[]).join('\n');
 
 export default async function Configuracion() {

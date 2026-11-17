@@ -8,10 +8,10 @@ import { diasHabiles, hoyLima, semaforoPorDias, sumarDias } from '@/core/cartera
 import { FichaLateral } from '@/components/cartera/FichaLateral';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { HITO_CORTO, fechaCorta } from '@/components/cartera/ui';
+import { diaLargo, mesTitulo } from '@/core/formato/fecha';
 
 export const dynamic = 'force-dynamic';
 
-const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 const COLOR: Record<string, string> = {
   ROJO: 'bg-[var(--rojo-suave)] text-[var(--rojo)] border-[var(--rojo)]/30',
   AMBAR: 'bg-[var(--ambar-suave)] text-[var(--ambar)] border-[var(--ambar)]/30',
@@ -102,8 +102,7 @@ export default async function Plazos({ searchParams }: { searchParams: Promise<{
   };
   const ORDEN_TIPO = ['PRESENTACION', 'BUENA_PRO', 'CONSULTAS', 'INTEGRACION'];
   const delDiaElegido = dia ? (porDia.get(dia) ?? []) : [];
-  const NOMBRE_DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-  const textoDia = (f: string) => `${NOMBRE_DIA[new Date(`${f}T12:00:00Z`).getUTCDay()]} ${Number(f.slice(8))} de ${MESES[Number(f.slice(5, 7)) - 1]!.toLowerCase()}`;
+  const textoDia = (f: string) => diaLargo(f);
 
   return (
     <div className="space-y-6">
@@ -202,7 +201,7 @@ export default async function Plazos({ searchParams }: { searchParams: Promise<{
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--borde)] px-5 py-4">
           <div className="flex items-center gap-1">
             <Link href={href({ mes: moverMes(mes, -1) })} scroll={false} aria-label="Mes anterior" title="Mes anterior" className="flex h-9 w-9 items-center justify-center rounded-lg text-2xl leading-none text-[var(--marino)] hover:bg-[var(--acento-suave)] hover:text-[var(--marino)]">‹</Link>
-            <h2 className="min-w-44 text-center text-lg font-semibold text-[var(--marino)]">{MESES[Number(mes.slice(5, 7)) - 1]} {mes.slice(0, 4)}</h2>
+            <h2 className="min-w-44 text-center text-lg font-semibold text-[var(--marino)]">{mesTitulo(mes)}</h2>
             <Link href={href({ mes: moverMes(mes, 1) })} scroll={false} aria-label="Mes siguiente" title="Mes siguiente" className="flex h-9 w-9 items-center justify-center rounded-lg text-2xl leading-none text-[var(--marino)] hover:bg-[var(--acento-suave)] hover:text-[var(--marino)]">›</Link>
             {mes !== hoy.slice(0, 7) && (
               <Link href={href({ mes: hoy.slice(0, 7) })} scroll={false} className="ml-2 rounded-lg border border-[var(--borde)] px-3 py-1.5 text-sm hover:bg-[var(--acento-suave)]">Volver a este mes</Link>

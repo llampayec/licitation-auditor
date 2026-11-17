@@ -94,7 +94,7 @@ export async function FichaPostulacion({ procesoId, cerrarHref }: { procesoId: s
                 key={p.paso.numero}
                 title={`${p.paso.numero}. ${p.catalogo.nombre}`}
                 className={`h-1.5 flex-1 rounded-full ${
-                  p.paso.estado === 'TERMINADO' ? 'bg-[var(--acento)]' : p.paso.estado === 'EN_CURSO' ? 'bg-[var(--acento)]/45' : p.paso.estado === 'NO_APLICA' ? 'bg-stone-100' : 'bg-stone-200'
+                  p.paso.estado === 'TERMINADO' ? 'bg-[var(--marino)]' : p.paso.estado === 'EN_CURSO' ? 'bg-[var(--marino)]/45' : p.paso.estado === 'NO_APLICA' ? 'bg-stone-100' : 'bg-stone-200'
                 }`}
               />
             ))}
@@ -164,7 +164,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
-                        p.paso.estado === 'TERMINADO' ? 'bg-[var(--acento)] text-white' : 'bg-[var(--acento-suave)] text-[var(--acento)]'
+                        p.paso.estado === 'TERMINADO' ? 'bg-[var(--marino)] text-white' : 'bg-[var(--acento-suave)] text-[var(--acento)]'
                       }`}
                     >
                       {p.paso.estado === 'TERMINADO' ? '✓' : p.paso.numero}
@@ -231,7 +231,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                               <input type="hidden" name="postulacion" value={d.postulacion.id} />
                               <input type="hidden" name="numero" value={p.paso.numero} />
                               <input type="hidden" name="accion" value="INICIAR" />
-                              <button className="rounded-lg bg-[var(--acento)] px-4 py-1.5 text-xs font-medium text-white hover:bg-[var(--marino)]">Iniciar paso</button>
+                              <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-xs font-medium text-white hover:bg-[var(--marino-2)]">Iniciar paso</button>
                             </form>
                           )}
                           {p.paso.estado === 'EN_CURSO' && (
@@ -260,7 +260,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                                   <input type="hidden" name="id" value={a.id} />
                                   <input type="hidden" name="accion" value={a.hecha_en ? 'PENDIENTE' : 'HECHA'} />
                                   <button
-                                    className={`flex h-5 w-5 items-center justify-center rounded-md border text-[11px] ${a.hecha_en ? 'border-[var(--acento)] bg-[var(--acento)] text-white' : 'border-[var(--borde)] hover:border-[var(--acento)]'}`}
+                                    className={`flex h-5 w-5 items-center justify-center rounded-md border text-[11px] ${a.hecha_en ? 'border-[var(--acento)] bg-[var(--marino)] text-white' : 'border-[var(--borde)] hover:border-[var(--acento)]'}`}
                                     aria-label={a.hecha_en ? 'Desmarcar' : 'Marcar como hecha'}
                                   >
                                     {a.hecha_en ? '✓' : ''}
@@ -320,7 +320,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                                 className="rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-sm text-[var(--texto)] outline-none focus:border-[var(--acento)]"
                               />
                             </label>
-                            <button className="rounded-lg bg-[var(--acento)] px-4 py-1.5 text-sm font-medium text-white hover:bg-[var(--marino)]">Agregar</button>
+                            <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-sm font-medium text-white hover:bg-[var(--marino-2)]">Agregar</button>
                           </form>
                         </div>
 
@@ -394,7 +394,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                   Decisión en la cartera: {NOMBRE_DECISION[proceso?.decision ?? ''] ?? proceso?.decision}
                   {d.postulacion.monto_adjudicado ? ` · ${soles(d.postulacion.monto_adjudicado, 'PEN')}` : ''}
                 </span>
-                <button className="rounded-lg bg-[var(--acento)] px-5 py-2 text-sm font-medium text-white hover:bg-[var(--marino)]">Guardar</button>
+                <button className="rounded-lg bg-[var(--marino)] px-5 py-2 text-sm font-medium text-white hover:bg-[var(--marino-2)]">Guardar</button>
               </div>
             </form>
           </details>
