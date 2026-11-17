@@ -23,6 +23,8 @@ describe('respaldo de la base', () => {
     expect(r.procesos).toBe(1);
     expect(r.archivo.endsWith(`${diaLima()}.db.gz`)).toBe(true);
     expect(r.bytes).toBeGreaterThan(0);
+    // No quedan restos de la copia temporal ni sus archivos hermanos del modo WAL.
+    expect(readdirSync(carpeta).filter((f) => f.includes('parcial'))).toEqual([]);
 
     // La copia descomprimida abre y trae el proceso: un respaldo que no se puede restaurar no es un respaldo.
     const restaurada = path.join(carpeta, 'restaurada.db');

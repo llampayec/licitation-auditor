@@ -58,13 +58,18 @@ export async function respaldar(db: DB, opciones: { carpeta?: string; ahora?: Da
   const nombre = path.basename(process.env.DATABASE_PATH ?? 'licitation-auditor.db').replace(/\.db$/, '');
   const temporal = path.join(carpeta, `.${nombre}-${diaLima(ahora)}.parcial`);
   const destino = path.join(carpeta, `${nombre}-${diaLima(ahora)}.db.gz`);
-  if (existsSync(temporal)) rmSync(temporal);
+  // La copia hereda el modo WAL, así que al abrirla para verificarla aparecen sus archivos hermanos.
+  const sueltos = [temporal, `${temporal}-wal`, `${temporal}-shm`];
+  const limpiar = () => {
+    for (const f of sueltos) if (existsSync(f)) rmSync(f);
+  };
+  limpiar();
   await db.backup(temporal);
   try {
     const procesos = verificar(temporal);
     await pipeline(createReadStream(temporal), createGzip({ level: 6 }), createWriteStream(destino));
     return { archivo: destino, bytes: statSync(destino).size, procesos, borrados: limpiarAntiguos(carpeta, undefined, ahora) };
   } finally {
-    if (existsSync(temporal)) rmSync(temporal);
+    limpiar();
   }
 }
