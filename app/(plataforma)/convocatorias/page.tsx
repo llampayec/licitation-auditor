@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { db } from '@/lib/db';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { hoyLima, sumarDias } from '@/core/cartera/engine/deadlines';
-import { ACTIVOS, ESTADOS, NOMBRE_ESTADO, filasCartera, filtrarCartera, type EstadoCartera, type FilaCartera } from '@/core/cartera/vista';
+import { ACTIVOS, NOMBRE_ESTADO, filasCartera, filtrarCartera, type EstadoCartera, type FilaCartera } from '@/core/cartera/vista';
 import { PestanasConvocatorias } from '@/components/centro/PestanasConvocatorias';
 import { FichaOportunidad } from '@/components/oportunidades/FichaOportunidad';
 import { FichaProceso } from '@/components/cartera/FichaProceso';
@@ -62,6 +62,8 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     orden: sp.o === 'monto' ? ('monto' as const) : ('fecha' as const),
   };
   const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q);
+  // Los filtros finos se abren solos cuando hay alguno puesto: si no, el operador no sabría por qué ve menos filas.
+  const avanzado = !!(sp.l || sp.mmin || sp.mmax || filtro.orden === 'monto');
   const filas = filtrarCartera(
     todas.filter(
       (f) => vista.incluye(f.estado, f) && (!sp.l || f.linea === sp.l) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q))),
@@ -69,7 +71,6 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     filtro,
   );
   const lineas = [...new Set(todas.map((f) => f.linea).filter(Boolean) as string[])].sort();
-  const cuenta = (e: EstadoCartera) => todas.filter((f) => f.estado === e).length;
 
   const href = (extra: Record<string, string | undefined>) => {
     const p = new URLSearchParams();
@@ -88,14 +89,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     <div className="space-y-4">
       <PestanasConvocatorias />
       <header className="flex flex-wrap items-baseline justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-[var(--marino)]">Cartera de convocatorias</h1>
-          <p className="text-sm text-[var(--suave)]">
-            {ESTADOS.filter((e) => cuenta(e) > 0)
-              .map((e) => `${cuenta(e)} ${NOMBRE_ESTADO[e].toLowerCase()}`)
-              .join(' · ')}
-          </p>
-        </div>
+        <h1 className="text-2xl font-bold text-[var(--marino)]">Cartera de convocatorias</h1>
         <div className="flex flex-wrap items-center gap-2">
         <details className="relative">
           <summary className="cursor-pointer list-none rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-sm text-[var(--marino)] marker:hidden hover:bg-[var(--fondo)]">
@@ -154,166 +148,182 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
         })}
       </nav>
 
-      <form action="/convocatorias" className="flex flex-wrap items-end gap-x-5 gap-y-3 text-sm">
-        {sp.v && <input type="hidden" name="v" value={sp.v} />}
-        <fieldset className="flex flex-wrap items-end gap-2">
-          <legend className="mb-1 text-xs text-[var(--suave)]">Presentación</legend>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="flex rounded-lg border border-[var(--borde)] bg-white p-0.5 text-sm" role="group" aria-label="Presentación">
           {[
+            ['Todas', 0],
             ['Esta semana', 7],
             ['2 semanas', 14],
             ['30 días', 30],
           ].map(([t, n]) => {
-            const fh = sumarDias(hoy, n as number);
-            const activo = filtro.desde === hoy && filtro.hasta === fh;
+            const dias = n as number;
+            const fh = dias ? sumarDias(hoy, dias) : '';
+            const activo = dias ? filtro.desde === hoy && filtro.hasta === fh : !filtro.desde && !filtro.hasta;
             return (
               <Link
                 key={t}
-                href={activo ? href({ fd: '', fh: '' }) : href({ fd: hoy, fh })}
+                href={dias ? href({ fd: hoy, fh }) : href({ fd: '', fh: '' })}
                 aria-current={activo ? 'true' : undefined}
-                className={`rounded-full border px-3 py-1.5 ${activo ? 'border-[var(--marino)] bg-[var(--marino)] text-white' : 'border-[var(--borde)] bg-white text-[var(--marino)] hover:bg-[var(--fondo)]'}`}
+                className={`rounded-md px-3 py-1.5 ${activo ? 'bg-[var(--marino)] font-semibold text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
               >
                 {t}
               </Link>
             );
           })}
-          <label className="flex items-center gap-1.5 text-xs text-[var(--suave)]">
-            del
-            <input type="date" name="fd" defaultValue={filtro.desde ?? ''} className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-sm text-[var(--texto)]" />
-          </label>
-          <label className="flex items-center gap-1.5 text-xs text-[var(--suave)]">
-            al
-            <input type="date" name="fh" defaultValue={filtro.hasta ?? ''} className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-sm text-[var(--texto)]" />
-          </label>
-        </fieldset>
-        <fieldset className="flex flex-wrap items-end gap-2">
-          <legend className="mb-1 text-xs text-[var(--suave)]">Valor referencial (millones de soles)</legend>
-          <input name="mmin" inputMode="decimal" defaultValue={sp.mmin ?? ''} placeholder="desde" aria-label="Valor referencial desde, en millones" className="w-20 rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-right tabular-nums" />
-          <span className="pb-1.5 text-[var(--suave)]">a</span>
-          <input name="mmax" inputMode="decimal" defaultValue={sp.mmax ?? ''} placeholder="hasta" aria-label="Valor referencial hasta, en millones" className="w-20 rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-right tabular-nums" />
-        </fieldset>
-        <label className="block">
-          <span className="mb-1 block text-xs text-[var(--suave)]">Ordenar</span>
-          <SelectAuto name="o" defaultValue={filtro.orden} label="Ordenar convocatorias" className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
-            <option value="fecha">Por fecha</option>
-            <option value="monto">Por monto</option>
-          </SelectAuto>
-        </label>
-        <label className="block">
-          <span className="mb-1 block text-xs text-[var(--suave)]">Línea</span>
-          <SelectAuto name="l" defaultValue={sp.l ?? ''} label="Línea de negocio" className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
-            <option value="">Todas</option>
-            {lineas.map((l) => (
-              <option key={l}>{l}</option>
-            ))}
-          </SelectAuto>
-        </label>
-        <input
-          name="q"
-          defaultValue={sp.q}
-          placeholder="Buscar entidad, obra o empresa…"
-          aria-label="Buscar convocatorias"
-          className="min-w-56 flex-1 rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 focus:border-[var(--acento)] focus:outline-none"
-        />
-        <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 font-medium text-white hover:bg-[var(--marino-2)]">Filtrar</button>
-        {conFiltro && (
-          <Link href={sp.v ? `/convocatorias?v=${sp.v}` : '/convocatorias'} className="pb-1.5 text-[var(--acento)] hover:underline">
-            Quitar filtros
-          </Link>
-        )}
-      </form>
-      {conFiltro && (
-        <p className="text-xs text-[var(--suave)]">
+        </div>
+
+        <form action="/convocatorias" className="flex min-w-56 flex-1 items-center gap-2 text-sm">
+          {sp.v && <input type="hidden" name="v" value={sp.v} />}
+          {filtro.desde && <input type="hidden" name="fd" value={filtro.desde} />}
+          {filtro.hasta && <input type="hidden" name="fh" value={filtro.hasta} />}
+          <input
+            name="q"
+            defaultValue={sp.q}
+            placeholder="Buscar entidad, obra o empresa…"
+            aria-label="Buscar convocatorias"
+            className="min-w-40 flex-1 rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 focus:border-[var(--acento)] focus:outline-none"
+          />
+          <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 font-medium text-white hover:bg-[var(--marino-2)]">Buscar</button>
+        </form>
+
+        <details className="relative">
+          <summary className="cursor-pointer list-none rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-sm text-[var(--marino)] marker:hidden hover:bg-[var(--fondo)]">
+            Más filtros{avanzado && <span className="ml-1.5 rounded-full bg-[var(--marino)] px-1.5 text-xs font-semibold text-white">{[sp.l, sp.mmin || sp.mmax, filtro.orden === 'monto'].filter(Boolean).length}</span>}
+          </summary>
+          <form action="/convocatorias" className="absolute right-0 z-20 mt-2 w-80 space-y-3 rounded-xl border border-[var(--borde)] bg-white p-4 text-sm shadow-lg">
+            {sp.v && <input type="hidden" name="v" value={sp.v} />}
+            {sp.q && <input type="hidden" name="q" value={sp.q} />}
+            <fieldset>
+              <legend className="mb-1 text-xs text-[var(--suave)]">Presentación entre</legend>
+              <div className="flex items-center gap-2">
+                <input type="date" name="fd" defaultValue={filtro.desde ?? ''} aria-label="Desde" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-[var(--texto)]" />
+                <span className="text-xs text-[var(--suave)]">y</span>
+                <input type="date" name="fh" defaultValue={filtro.hasta ?? ''} aria-label="Hasta" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-[var(--texto)]" />
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend className="mb-1 text-xs text-[var(--suave)]">Valor referencial, en millones</legend>
+              <div className="flex items-center gap-2">
+                <input name="mmin" inputMode="decimal" defaultValue={sp.mmin ?? ''} placeholder="desde" aria-label="Desde, en millones" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-right tabular-nums" />
+                <span className="text-xs text-[var(--suave)]">a</span>
+                <input name="mmax" inputMode="decimal" defaultValue={sp.mmax ?? ''} placeholder="hasta" aria-label="Hasta, en millones" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-right tabular-nums" />
+              </div>
+            </fieldset>
+            <label className="block">
+              <span className="mb-1 block text-xs text-[var(--suave)]">Línea</span>
+              <SelectAuto name="l" defaultValue={sp.l ?? ''} label="Línea de negocio" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
+                <option value="">Todas</option>
+                {lineas.map((l) => (
+                  <option key={l}>{l}</option>
+                ))}
+              </SelectAuto>
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs text-[var(--suave)]">Ordenar</span>
+              <SelectAuto name="o" defaultValue={filtro.orden} label="Ordenar convocatorias" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
+                <option value="fecha">Lo que vence antes</option>
+                <option value="monto">Lo que más puede generar</option>
+              </SelectAuto>
+            </label>
+            <div className="flex items-center justify-between">
+              <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 font-medium text-white hover:bg-[var(--marino-2)]">Aplicar</button>
+              {conFiltro && (
+                <Link href={sp.v ? `/convocatorias?v=${sp.v}` : '/convocatorias'} className="text-[var(--acento)] hover:underline">
+                  Quitar filtros
+                </Link>
+              )}
+            </div>
+          </form>
+        </details>
+
+        <p className="ml-auto shrink-0 text-xs text-[var(--suave)]">
           {filas.length} {filas.length === 1 ? 'convocatoria' : 'convocatorias'}
-          {filas.length > 0 && `, suman ${millones(filas.reduce((t, f) => t + (f.valorReferencial ?? 0), 0))} en valor referencial`}
+          {filas.length > 0 && ` · ${millones(filas.reduce((t, f) => t + (f.valorReferencial ?? 0), 0))}`}
         </p>
-      )}
+      </div>
 
       <div className="panel overflow-x-auto">
-        <table className="w-full min-w-[62rem] text-sm">
+        <table className="w-full min-w-[52rem] text-sm">
           <thead className="whitespace-nowrap text-left text-xs text-[var(--suave)]">
             <tr className="border-b border-[var(--borde)]">
-              <th className="px-4 py-2.5 font-medium">Convocatoria</th>
+              <th className="py-2.5 pl-5 pr-3 font-medium">Convocatoria</th>
               <th className="px-3 py-2.5 font-medium">Presenta</th>
-              <th className="px-3 py-2.5 text-right font-medium">Valor ref.</th>
-              <th className="px-3 py-2.5 text-right font-medium">Mín. 90 %</th>
-              <th className="px-3 py-2.5 text-right font-medium">Exp. exigida</th>
+              <th className="px-3 py-2.5 text-right font-medium">Valor referencial</th>
               <th className="px-3 py-2.5 font-medium">Postor</th>
-              <th className="px-3 py-2.5 font-medium">Experiencia</th>
-              <th className="px-3 py-2.5 font-medium">Estado</th>
-              <th className="px-4 py-2.5 font-medium">Incidencia</th>
+              <th className="px-4 py-2.5 font-medium">Estado</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--borde)]">
             {filas.length === 0 && (
               <tr>
-                <td colSpan={9} className="px-5 py-8 text-center text-[var(--suave)]">
+                <td colSpan={5} className="px-5 py-8 text-center text-[var(--suave)]">
                   {conFiltro ? 'Ninguna convocatoria cumple estos filtros.' : 'No hay convocatorias en esta vista.'}
                 </td>
               </tr>
             )}
             {filas.map((f) => {
               const p = f.postor;
-              const sinVr = !p?.valorReferencial;
+              const activa = ACTIVOS.has(f.estado) && f.estado !== 'PRESENTADA';
+              // La urgencia se ve antes de leer: una franja al borde de la fila.
+              const urgencia = !activa || f.faltan === null ? '' : f.faltan <= 2 ? 'border-[var(--rojo)]' : f.faltan <= 5 ? 'border-[var(--ambar)]' : '';
+              // La experiencia exigida solo se muestra cuando alguien registró una distinta del valor referencial.
+              const exigidaPropia = p && !p.exigidaPorDefecto && p.exigida !== p.valorReferencial;
               return (
                 <tr key={f.clave} className={`align-top hover:bg-[var(--acento-suave)]/30 ${ACTIVOS.has(f.estado) ? '' : 'text-[var(--suave)]'}`}>
-                  <td className="max-w-[20rem] px-4 py-3">
-                    <Link href={abrir(f)} scroll={false} className="line-clamp-2 font-semibold leading-snug text-[var(--marino)] hover:underline">
-                      {f.titulo}
+                  <td className={`max-w-[26rem] border-l-[3px] py-3 pl-5 pr-3 ${urgencia || 'border-transparent'}`}>
+                    <Link href={abrir(f)} scroll={false} className="group block">
+                      <span className="line-clamp-2 font-semibold leading-snug text-[var(--marino)] group-hover:underline">{f.titulo}</span>
+                      <span className="mt-0.5 block truncate text-xs text-[var(--suave)]">
+                        {[f.linea, f.entidad, f.nomenclatura].filter(Boolean).join(' · ')}
+                      </span>
                     </Link>
-                    <span className="mt-0.5 block truncate text-xs text-[var(--suave)]">
-                      {[f.linea, f.entidad, f.nomenclatura].filter(Boolean).join(' · ')}
-                    </span>
+                    {f.incidenciaTono === 'AVISO' && f.incidencia && (
+                      <span className="mt-1.5 inline-block rounded-md bg-[var(--ambar-suave)] px-2 py-0.5 text-xs font-medium text-[var(--ambar)]">{f.incidencia}</span>
+                    )}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-3 text-xs">
+                  <td className="whitespace-nowrap px-3 py-3 text-sm">
                     {f.presentacion ? (
                       <>
-                        <span className={`block font-medium ${f.faltan !== null && f.faltan <= 2 && ACTIVOS.has(f.estado) && f.estado !== 'PRESENTADA' ? 'text-[var(--rojo)]' : 'text-[var(--texto)]'}`}>
+                        <span className={`block font-medium ${urgencia === 'border-[var(--rojo)]' ? 'text-[var(--rojo)]' : 'text-[var(--texto)]'}`}>
                           {f.presentacion === hoy ? 'hoy' : dia(f.presentacion)}
                         </span>
-                        {f.faltan !== null && f.faltan > 0 && f.estado !== 'PRESENTADA' && <span className="text-[var(--suave)]">{f.faltan} {f.faltan === 1 ? 'día háb.' : 'días háb.'}</span>}
-                        {f.buenaPro && f.estado === 'PRESENTADA' && <span className="text-[var(--suave)]">buena pro {dia(f.buenaPro)}</span>}
+                        {activa && f.faltan !== null && f.faltan > 0 && (
+                          <span className="text-xs text-[var(--suave)]">faltan {f.faltan} {f.faltan === 1 ? 'día' : 'días'}</span>
+                        )}
+                        {f.estado === 'PRESENTADA' && f.buenaPro && <span className="text-xs text-[var(--suave)]">buena pro {dia(f.buenaPro)}</span>}
                       </>
                     ) : (
                       <span className="text-[var(--suave)]">—</span>
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums">{millones(p?.valorReferencial)}</td>
-                  <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums">{millones(p?.piso)}</td>
-                  <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums">{millones(p?.exigida)}</td>
-                  <td className="max-w-[11rem] px-3 py-3 text-xs">
+                  <td className="whitespace-nowrap px-3 py-3 text-right">
+                    <span className="block font-medium tabular-nums text-[var(--texto)]">{millones(f.valorReferencial ?? p?.valorReferencial)}</span>
+                    {exigidaPropia && <span className="text-xs tabular-nums text-[var(--suave)]">exige {millones(p.exigida)}</span>}
+                  </td>
+                  <td className="max-w-[13rem] px-3 py-3 text-xs">
                     {p && p.candidatos.length > 0 ? (
-                      <ul className="space-y-0.5">
-                        {p.candidatos.map((c) => (
-                          <li key={c.empresa_id} className={`truncate ${c.estado === 'DESCARTADO' ? 'line-through opacity-50' : ''}`}>
-                            <Link href={`/repositorio/empresas/${c.empresa_id}`} className="hover:underline">
-                              {nombreCorto(c.empresa)}
-                            </Link>
-                            {c.participacion_pct != null && <span className="text-[var(--suave)]"> {c.participacion_pct} %</span>}
-                          </li>
-                        ))}
-                      </ul>
+                      <>
+                        <ul className="space-y-0.5">
+                          {p.candidatos.map((c) => (
+                            <li key={c.empresa_id} className={`truncate ${c.estado === 'DESCARTADO' ? 'line-through opacity-50' : ''}`}>
+                              <Link href={`/repositorio/empresas/${c.empresa_id}`} className="hover:underline">
+                                {nombreCorto(c.empresa)}
+                              </Link>
+                              {c.participacion_pct != null && <span className="text-[var(--suave)]"> {c.participacion_pct} %</span>}
+                            </li>
+                          ))}
+                        </ul>
+                        {p.alcanza === true && <span className="mt-1 block font-semibold text-[var(--verde)]">Experiencia alcanza</span>}
+                        {p.alcanza === false && <span className="mt-1 block font-semibold text-[var(--rojo)]">Faltan {millones(p.falta)}</span>}
+                      </>
                     ) : f.clientePostor ? (
                       <span>{f.clientePostor}</span>
                     ) : (
                       <span className="text-[var(--suave)]">Sin definir</span>
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-3 text-xs">
-                    {!p || p.candidatos.length === 0 ? (
-                      <span className="text-[var(--suave)]">—</span>
-                    ) : p.alcanza === true ? (
-                      <span className="font-semibold text-[var(--verde)]">Alcanza</span>
-                    ) : p.alcanza === false ? (
-                      <span className="font-semibold text-[var(--rojo)]">Faltan {millones(p.falta)}</span>
-                    ) : (
-                      <span className="text-[var(--suave)]">{sinVr ? 'Falta el VR' : millones(p.suma)}</span>
-                    )}
-                  </td>
-                  <td className="px-3 py-3">
+                  <td className="px-4 py-3">
                     <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${TONO[f.estado]}`}>{NOMBRE_ESTADO[f.estado]}</span>
-                  </td>
-                  <td className="max-w-[11rem] px-4 py-3 text-xs">
-                    {f.incidencia && <span className={`line-clamp-2 ${f.incidenciaTono === 'AVISO' ? 'font-medium text-[var(--ambar)]' : 'text-[var(--suave)]'}`}>{f.incidencia}</span>}
                   </td>
                 </tr>
               );
@@ -321,9 +331,6 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-[var(--suave)]">
-        La oferta mínima es el 90 % del valor referencial. La experiencia exigida es, mientras no se registre otra, una vez el valor referencial; la del postor suma la facturación de sus empresas en el repositorio.
-      </p>
 
 
       {sp.op && <FichaOportunidad id={sp.op} cerrarHref={href({})} />}

@@ -3,6 +3,7 @@ import { abrirBase, type DB } from '@/lib/db';
 import { crearProceso, obtenerProceso, hitosDe } from '@/core/cartera/db/repo';
 import { ejecutarCarteraDiario } from '@/core/cartera/engine/run';
 import { ClienteOcds } from '@/core/cartera/ocds/client';
+import { hoyLima, limitesDiaLima } from '@/core/cartera/engine/deadlines';
 import { generarAsuntoCorreo, generarHtmlCorreo, type DatosResumenCorreo } from '@/core/cartera/notify/email';
 
 let db: DB;
@@ -27,8 +28,8 @@ describe('ejecución diaria (ejecutarCarteraDiario)', () => {
   });
 
   it('modo RESPALDO se omite si ya existe una ejecución OK hoy', async () => {
-    // Ejecución OK de hace 10 minutos, guardada en UTC como lo hace run.ts
-    const inicio = new Date(Date.now() - 10 * 60_000).toISOString();
+    // Ejecución OK de hoy, anclada al día de Lima: «hace 10 minutos» cae en el día anterior entre las 00:00 y las 00:10.
+    const inicio = limitesDiaLima(hoyLima()).desde;
     db.prepare(
       `INSERT INTO ejecuciones (id, inicio, fin, resultado, modo, usuario, consultados, actualizados, sin_cambios, no_verificados, no_encontrados, diferencias, cobertura)
        VALUES ('EJEC-PREVIA-OK', ?, ?, 'OK', 'PROGRAMADA', 'sistema', 80, 2, 78, 0, 0, 0, 1.0)`,

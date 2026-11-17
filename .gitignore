@@ -1,7 +1,6 @@
 *.tsbuildinfo
 .env
 .next/
-_to_delete/
 data/
 next-env.d.ts
 node_modules/
