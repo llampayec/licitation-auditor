@@ -64,7 +64,7 @@ export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
                 {e.texto}
                 <span
                   className={`absolute inset-x-3 bottom-0 h-0.5 rounded-lg transition-all duration-200 ${
-                    activa ? (oscura ? 'bg-[var(--cian)]' : 'bg-[var(--acento)]') : 'bg-transparent'
+                    activa ? (oscura ? 'bg-white' : 'bg-[var(--acento)]') : 'bg-transparent'
                   }`}
                 />
               </Link>

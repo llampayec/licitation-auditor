@@ -9,9 +9,12 @@ import { BotonAccion, Proceso, SubirArchivos } from '@/components/qc/Proceso';
 import { trabajoDe } from '@/core/qc/trabajos';
 import { BotonConfirmar } from '@/components/BotonConfirmar';
 import { Insignia } from '@/components/qc/Insignia';
-import { Anillo, type Tramo } from '@/components/qc/Anillo';
+import type { Tramo } from '@/components/qc/Anillo';
+import { BotonEnlace, Chip } from '@/components/ui/Boton';
+import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
+import { hoyLima } from '@/core/cartera/engine/deadlines';
 import { Ruta } from '@/components/qc/Ruta';
-import { dia } from '@/core/formato/fecha';
+import { cuando, dia } from '@/core/formato/fecha';
 import { aprobar, eliminarRevisionAccion, fijarTraduccion, guardarRequisito, nuevoRequisito, quitarRequisito } from '../acciones';
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +25,6 @@ const PESTANAS = [
   ['resultados', 'Resultados'],
 ] as const;
 
-const COLOR_VEREDICTO: Record<string, string> = { CUMPLE: 'var(--vivo-verde)', 'NO CUMPLE': 'var(--vivo-rojo)', 'PENDIENTE DE REVISIÓN': 'var(--vivo-ambar)' };
 const NOMBRE_LEGIBILIDAD: Record<string, string> = { legible: 'Legible', parcial: 'Parcial', ilegible: 'Ilegible' };
 const NOMBRE_IDIOMA: Record<string, string> = { es: 'Español', en: 'Inglés', zh: 'Chino', otro: 'Otro' };
 
@@ -54,6 +56,9 @@ export default async function Revision({ params, searchParams }: { params: Promi
     });
   const hayBases = docs.some((d) => d.rol === 'bases' && !d.duplicado_de);
   const hayPendientes = reqs.some((r) => r.estado_revision === 'borrador') || !rev.requisitos_aprobados_en;
+  const hoy = hoyLima();
+  const faltan = rev.fecha_presentacion ? Math.round((Date.parse(`${rev.fecha_presentacion}T12:00:00Z`) - Date.parse(`${hoy}T12:00:00Z`)) / 86_400_000) : null;
+  const tonoPlazo = faltan === null ? 'neutro' : faltan < 0 ? 'neutro' : faltan <= 2 ? 'rojo' : faltan <= 5 ? 'ambar' : 'neutro';
 
   return (
     <div>
@@ -61,18 +66,46 @@ export default async function Revision({ params, searchParams }: { params: Promi
         ← Control de calidad
       </Link>
 
-      <section className={`tablero mb-5 mt-3 grid gap-8 p-8 lg:grid-cols-[1fr_auto] lg:p-10 ${enMarcha ? 'barrido' : ''}`}>
-        <div className="flex min-w-0 flex-col justify-between gap-8">
-          <div>
-            <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-white/70">
-              <span className="rounded-full border border-white/20 px-2.5 py-1">{rev.id}</span>
-              <span className="rounded-full border border-white/20 px-2.5 py-1">{NOMBRE_OBJETO[rev.objeto]}</span>
-              {rev.fecha_presentacion && <span className="rounded-full border border-[var(--cian)]/50 px-2.5 py-1 text-[var(--cian)]">Presenta el {dia(rev.fecha_presentacion)}</span>}
-              <span className="rounded-full bg-white/10 px-2.5 py-1">{cfg.proveedor === 'simulado' ? 'Modo simulado, sin IA' : `IA: ${cfg.proveedor} · ${cfg.modelo}`}</span>
-            </div>
-            <h1 className="max-w-2xl text-4xl leading-[1.05] sm:text-5xl">{rev.nombre}</h1>
-            <p className="mt-3 text-sm text-white/65">{[rev.entidad, rev.cliente ? `Cliente: ${rev.cliente}` : null].filter(Boolean).join('  ·  ')}</p>
+      {cfg.proveedor === 'simulado' && (
+        <p className="mb-4 mt-3 rounded-lg border border-[var(--ambar)]/35 bg-[var(--ambar-suave)] px-4 py-2.5 text-sm text-[var(--ambar)]">
+          <strong className="font-semibold">Modo simulado, sin IA.</strong> Los resultados de esta pantalla son de prueba y no sirven para decidir una presentación. Se cambia en Configuración.
+        </p>
+      )}
+
+      <section className="panel mb-5 mt-3 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+          <div className="min-w-0 flex-1">
+            <h1 className="line-clamp-2 text-2xl font-semibold leading-snug text-[var(--marino)]" title={rev.nombre}>
+              {tituloConvocatoria(rev.nombre) ?? rev.nombre}
+            </h1>
+            <p className="mt-1.5 text-sm text-[var(--suave)]">
+              {[rev.entidad, rev.cliente ? `Cliente: ${rev.cliente}` : null, NOMBRE_OBJETO[rev.objeto], rev.id].filter(Boolean).join(' · ')}
+            </p>
           </div>
+          <div className="flex shrink-0 items-center gap-2">
+            {rev.fecha_presentacion && <Chip tono={tonoPlazo}>Presenta {cuando(rev.fecha_presentacion, hoy)}</Chip>}
+            {cfg.proveedor !== 'simulado' && <span className="text-xs text-[var(--suave)]">{cfg.proveedor} · {cfg.modelo}</span>}
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-5 border-t border-[var(--borde)] pt-5">
+          {veredicto ? (
+            <>
+              <Chip tono={veredicto.veredicto === 'CUMPLE' ? 'verde' : veredicto.veredicto === 'NO CUMPLE' ? 'rojo' : 'ambar'}>
+                {veredicto.veredicto === 'PENDIENTE DE REVISIÓN' ? 'Por revisar' : veredicto.veredicto === 'CUMPLE' ? 'Cumple' : 'No cumple'}
+              </Chip>
+              <Cifra n={veredicto.conteos.cumple} de={veredicto.conteos.total} texto="cumplen" color="var(--verde)" />
+              <Cifra n={veredicto.conteos.no_cumple} de={veredicto.conteos.total} texto="no cumplen" color="var(--rojo)" />
+              <Cifra n={veredicto.conteos.no_determinable} de={veredicto.conteos.total} texto="por revisar a mano" color="var(--ambar)" />
+            </>
+          ) : (
+            <p className="text-sm text-[var(--suave)]">
+              {tramos.length ? `${tramos.length} ${tramos.length === 1 ? 'requisito identificado, sin evaluar' : 'requisitos identificados, sin evaluar'}` : 'Todavía no hay requisitos identificados.'}
+            </p>
+          )}
+        </div>
+
+        <div className="mt-5 border-t border-[var(--borde)] pt-5">
           <Ruta
             pasos={[
               { texto: 'Lectura', detalle: docs.length ? `${docs.length} documentos` : 'Sin documentos', hecho: docs.length > 0 && sinProcesar === 0, href: `/control-calidad/${id}?t=documentos` },
@@ -80,38 +113,6 @@ export default async function Revision({ params, searchParams }: { params: Promi
               { texto: 'Análisis', detalle: ultima ? 'Terminado' : 'Sin ejecutar', hecho: !!ultima, href: `/control-calidad/${id}?t=resultados` },
             ]}
           />
-        </div>
-        <div className="flex flex-col items-center gap-4 justify-self-center">
-          <Anillo tramos={tramos} tamano={300} grosor={22}>
-            {veredicto ? (
-              <>
-                <span className="rounded-full px-4 py-1.5 text-lg font-extrabold tracking-tight" style={{ background: COLOR_VEREDICTO[veredicto.veredicto], color: 'var(--marino-3)' }}>
-                  {veredicto.veredicto === 'PENDIENTE DE REVISIÓN' ? 'Por revisar' : veredicto.veredicto === 'CUMPLE' ? 'Cumple' : 'No cumple'}
-                </span>
-                <span className="mt-3 text-2xl font-bold leading-none">
-                  {veredicto.conteos.cumple} de {veredicto.conteos.total}
-                </span>
-                <span className="mt-1 text-xs text-white/70">requisitos cumplen</span>
-                {veredicto.conteos.no_determinable > 0 && (
-                  <span className="mt-2 text-xs font-semibold text-[var(--vivo-ambar)]">
-                    {veredicto.conteos.no_determinable} por revisar a mano
-                  </span>
-                )}
-              </>
-            ) : (
-              <>
-                <span className="text-5xl font-extrabold leading-none">{tramos.length}</span>
-                <span className="mt-1 text-sm text-white/60">{tramos.length === 1 ? 'requisito por evaluar' : 'requisitos por evaluar'}</span>
-              </>
-            )}
-          </Anillo>
-          {veredicto && (
-            <div className="flex gap-4 text-xs text-white/75">
-              <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[var(--vivo-verde)]" />{veredicto.conteos.cumple} cumplen</span>
-              <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[var(--vivo-rojo)]" />{veredicto.conteos.no_cumple} no cumplen</span>
-              <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[var(--vivo-ambar)]" />{veredicto.conteos.no_determinable} sin determinar</span>
-            </div>
-          )}
         </div>
       </section>
 
@@ -340,15 +341,15 @@ function Resultados({ id, filtro, enMarcha }: { id: string; filtro?: string; enM
               ? `Falta revisar ${v.conteos.no_determinable} ${v.conteos.no_determinable === 1 ? 'requisito' : 'requisitos'} para dar el veredicto`
               : `Cumplimiento ponderado ${pct(v.cumplimiento_pct)}`}
           </span>
-          <a href={`/api/qc/revisiones/${id}/excel?corrida=${c.id}`} className="ml-auto rounded-lg bg-[var(--marino)] px-4 py-2 font-medium text-white hover:bg-[var(--marino-2)]">
+          <BotonEnlace href={`/api/qc/revisiones/${id}/excel?corrida=${c.id}`} tono="primario" className="ml-auto">
             Descargar Excel
-          </a>
+          </BotonEnlace>
         </div>
       )}
       <div className="hidden grid-cols-[1fr_72px_1fr] items-end gap-0 px-1 md:grid">
         <div className="flex items-center gap-2 text-sm font-semibold text-[var(--marino)]"><i className="h-2.5 w-2.5 rounded-sm bg-[var(--marino)]" />Lo que exige el concurso</div>
         <div />
-        <div className="flex items-center gap-2 text-sm font-semibold text-[var(--marino)]"><i className="h-2.5 w-2.5 rounded-sm bg-[var(--cian)]" />Lo que ofrece nuestra propuesta</div>
+        <div className="flex items-center gap-2 text-sm font-semibold text-[var(--marino)]"><i className="h-2.5 w-2.5 rounded-sm bg-[var(--acento)]" />Lo que ofrece nuestra propuesta</div>
       </div>
       <div className="space-y-3">
         {filas.length === 0 && <div className="panel p-8 text-center text-[var(--suave)]">Ningún requisito coincide con el filtro.</div>}
@@ -356,6 +357,7 @@ function Resultados({ id, filtro, enMarcha }: { id: string; filtro?: string; enM
           const e = evs.get(r.codigo);
           const est = e ? estadoEfectivo(e) : null;
           const color = est === 'CUMPLE' ? 'var(--verde)' : est === 'NO CUMPLE' ? 'var(--rojo)' : 'var(--ambar)';
+          const fondo = est === 'CUMPLE' ? 'var(--verde-suave)' : est === 'NO CUMPLE' ? 'var(--rojo-suave)' : 'var(--ambar-suave)';
           const citas = e ? json<{ document_id: string; page: number; excerpt: string }[]>(e.evidencia, []) : [];
           const refs = json<{ documento: string; pagina: number; numeral: string | null }[]>(r.referencias, []);
           const faltante = e ? json<string[]>(e.faltante, []) : [];
@@ -378,7 +380,7 @@ function Resultados({ id, filtro, enMarcha }: { id: string; filtro?: string; enM
                 </span>
               </div>
               {citas.length > 0 ? (
-                <div className="panel p-4 transition-shadow group-hover:shadow-[0_14px_30px_-14px_rgba(0,31,61,0.45)]" style={{ borderLeft: `4px solid var(--cian)` }}>
+                <div className="panel p-4 transition-shadow group-hover:shadow-[0_14px_30px_-14px_rgba(0,31,61,0.45)]" style={{ borderLeft: '4px solid var(--acento)' }}>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--suave)]">
                     <span className="font-semibold text-[var(--marino)]">{nombreDoc(citas[0]!.document_id)}</span>
                     <span>p. {citas[0]!.page}</span>
@@ -390,11 +392,12 @@ function Resultados({ id, filtro, enMarcha }: { id: string; filtro?: string; enM
                   {e?.razon && <p className="mt-2 text-xs text-[var(--suave)]">{e.razon}</p>}
                 </div>
               ) : (
-                <div className="flex flex-col justify-center rounded-[14px] border-2 border-dashed border-[var(--ambar)]/50 bg-[var(--ambar-suave)]/50 p-4">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ambar)]">
-                    Sin evidencia en la propuesta {est && <Insignia valor={est} />}
+                <div className="flex flex-col justify-center rounded-[14px] border border-dashed p-4" style={{ borderColor: color, background: fondo }}>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--suave)]">
+                    {est && <Insignia valor={est} />}
+                    <span>Sin cita de la propuesta</span>
                   </div>
-                  <p className="mt-1 text-xs text-[var(--suave)]">{faltante[0] ?? e?.razon ?? 'No se evaluó.'}</p>
+                  <p className="mt-1.5 text-sm text-[var(--texto)]">{faltante[0] ?? e?.razon ?? 'No se evaluó.'}</p>
                 </div>
               )}
             </Link>
@@ -412,6 +415,19 @@ function _Dato({ t, v }: { t: string; v: string }) {
     <div>
       <div className="text-xs uppercase text-[var(--suave)]">{t}</div>
       <div className="tabular mt-1 text-xl font-semibold text-[var(--marino)]">{v}</div>
+    </div>
+  );
+}
+
+/** Una cifra del veredicto: el número grande y, debajo, de qué es. */
+function Cifra({ n, de, texto, color }: { n: number; de: number; texto: string; color: string }) {
+  return (
+    <div>
+      <p className="text-3xl font-semibold leading-none tabular-nums" style={{ color: n === 0 ? 'var(--suave)' : color }}>
+        {n}
+        <span className="ml-1 text-sm font-normal text-[var(--suave)]">de {de}</span>
+      </p>
+      <p className="mt-1 text-xs text-[var(--suave)]">{texto}</p>
     </div>
   );
 }

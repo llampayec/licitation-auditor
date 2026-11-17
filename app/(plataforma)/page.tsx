@@ -823,7 +823,7 @@ function Calendario({ c, hoy, feriados, hrefFicha }: { c: ReturnType<typeof cent
               return (
                 <div
                   key={d}
-                  className={`min-h-[7.5rem] border-[var(--borde)] p-2 ${si === 0 ? 'border-b' : ''} [&:not(:nth-child(5n))]:border-r ${pasado ? 'bg-[var(--fondo)]/60' : ''} ${d === hoy ? 'bg-[var(--cian)]/10' : ''}`}
+                  className={`min-h-[7.5rem] border-[var(--borde)] p-2 ${si === 0 ? 'border-b' : ''} [&:not(:nth-child(5n))]:border-r ${pasado ? 'bg-[var(--fondo)]/60' : ''} ${d === hoy ? 'bg-[var(--acento-suave)]' : ''}`}
                 >
                   <p className={`mb-1.5 text-xs ${d === hoy ? 'font-bold text-[var(--marino)]' : pasado ? 'text-[var(--gris)]' : 'text-[var(--suave)]'}`}>
                     {d === hoy ? 'Hoy' : diaCorto(d)}

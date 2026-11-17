@@ -6,10 +6,6 @@
   --marino-2: #0B2E52;
   --fondo: #EEF2F7;
   --marino-3: #00142A;
-  --cian: #3FD0F0;
-  --vivo-verde: #3DDC97;
-  --vivo-rojo: #FF6B5E;
-  --vivo-ambar: #FFB547;
   --superficie: #FFFFFF;
   --texto: #0F1B2D;
   --suave: #5B6B80;
@@ -72,43 +68,11 @@ select, input[type='text'], input[type='date'], input[type='datetime-local'], in
 }
 input[type='date'], input[type='datetime-local'] { padding-right: 0.5rem; }
 
-/* ------------------------------------------------------------------ Tablero: la hoja de revisión */
-/* Fondo de plano: rejilla fina sobre azul marino, con un foco de luz en la esquina del veredicto. */
-.tablero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 24px;
-  color: #fff;
-  background:
-    radial-gradient(900px 420px at 88% 8%, rgba(63, 208, 240, 0.20), transparent 60%),
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(160deg, var(--marino-2), var(--marino-3));
-  box-shadow: 0 30px 60px -30px rgba(0, 20, 42, 0.7);
-}
-.tablero h1 { font-weight: 800; letter-spacing: -0.035em; }
-
-/* Anillo de requisitos: cada tramo es un requisito. Se dibujan uno tras otro al abrir la página. */
-.tramo { stroke-dasharray: 1; stroke-dashoffset: 1; animation: traza 0.5s cubic-bezier(0.3, 0.7, 0.2, 1) forwards; transition: stroke-width 0.15s ease, opacity 0.15s ease; cursor: pointer; }
-.tramo:hover { stroke-width: 26; }
-.anillo:has(.tramo:hover) .tramo:not(:hover) { opacity: 0.45; }
-@keyframes traza { to { stroke-dashoffset: 0; } }
-
-/* Barrido: línea de luz que cruza el tablero mientras se procesa. */
-.barrido::after {
-  content: '';
-  position: absolute; inset: 0 auto 0 -30%; width: 30%;
-  background: linear-gradient(90deg, transparent, rgba(63, 208, 240, 0.22), transparent);
-  animation: barre 1.8s ease-in-out infinite;
-}
-@keyframes barre { to { transform: translateX(450%); } }
-
 /* Filas de resultado con barra de estado a la izquierda */
 .fila-estado { position: relative; transition: background 0.12s ease; }
 .fila-estado:hover { background: #F6F9FD; }
 .fila-estado > td:first-child { box-shadow: inset 4px 0 0 var(--barra, transparent); }
 
 @media (prefers-reduced-motion: reduce) {
-  .tramo { animation: none; stroke-dashoffset: 0; }
   .barrido::after { animation: none; display: none; }
 }

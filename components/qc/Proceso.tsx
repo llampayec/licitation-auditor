@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ZonaArchivos } from './ZonaArchivos';
+import { Boton } from '@/components/ui/Boton';
 
 interface Estado {
   trabajo: { tipo: string; detalle: string; terminado: boolean; error: string | null } | null;
@@ -59,10 +60,9 @@ export function BotonAccion({ revision, accion, texto, reanudar, deshabilitado }
   const [enviando, setEnviando] = useState(false);
   return (
     <span>
-      <button
+      <Boton
         type="button"
         disabled={deshabilitado || enviando}
-        className="rounded-lg bg-[var(--marino)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         onClick={async () => {
           setEnviando(true);
           setError('');
@@ -73,7 +73,7 @@ export function BotonAccion({ revision, accion, texto, reanudar, deshabilitado }
         }}
       >
         {texto}
-      </button>
+      </Boton>
       {error && <span className="ml-3 text-sm text-[var(--rojo)]">{error}</span>}
     </span>
   );
@@ -112,9 +112,7 @@ export function SubirArchivos({ revision }: { revision: string }) {
         <ZonaArchivos compacta nombre="bases" titulo="Documentos del concurso" ayuda="Bases, absolución de consultas, anexos." />
         <ZonaArchivos compacta nombre="expediente" titulo="Nuestra propuesta" ayuda="Propuesta técnica y económica." />
       </div>
-      <button disabled={enviando} className="rounded-lg border border-[var(--borde)] bg-white px-4 py-2 text-sm font-medium disabled:opacity-50">
-        {enviando ? 'Cargando…' : 'Cargar y analizar'}
-      </button>
+      <Boton disabled={enviando}>{enviando ? 'Cargando…' : 'Cargar y analizar'}</Boton>
       {msg && <span className="text-sm text-[var(--suave)]">{msg}</span>}
     </form>
   );
@@ -179,23 +177,21 @@ export function FormularioNueva({ postulaciones, inicial }: { postulaciones: { i
       <div className="grid items-stretch gap-4 sm:col-span-2 md:grid-cols-[minmax(0,1fr)_7rem_minmax(0,1fr)]">
         <ZonaArchivos lado="concurso" nombre="bases" titulo="Documentos del concurso" subtitulo="Contra lo que se compara" ayuda="Bases integradas, absolución de consultas, anexos y formatos." alCambiar={setNBases} />
         <div className="flex flex-row items-center justify-center gap-2 md:flex-col" aria-hidden>
-          <span className={`hidden h-full min-h-6 w-px flex-1 md:block ${listo ? 'bg-[var(--cian)]' : 'bg-[var(--borde)]'}`} />
+          <span className={`hidden h-full min-h-6 w-px flex-1 md:block ${listo ? 'bg-[var(--acento)]' : 'bg-[var(--borde)]'}`} />
           <span
             className={`flex h-12 w-12 items-center justify-center rounded-full border-2 text-lg transition-all duration-300 ${
-              listo ? 'border-[var(--cian)] bg-[var(--marino)] text-[var(--cian)] shadow-[0_0_0_6px_rgba(63,208,240,0.18)]' : 'border-[var(--borde)] bg-white text-[var(--gris)]'
+              listo ? 'border-[var(--acento)] bg-[var(--acento)] text-white' : 'border-[var(--borde)] bg-white text-[var(--gris)]'
             }`}
           >
             ⇄
           </span>
           <span className={`text-center text-xs ${listo ? 'font-semibold text-[var(--marino)]' : 'text-[var(--suave)]'}`}>{listo ? 'Listo para comparar' : 'Se comparan'}</span>
-          <span className={`hidden h-full min-h-6 w-px flex-1 md:block ${listo ? 'bg-[var(--cian)]' : 'bg-[var(--borde)]'}`} />
+          <span className={`hidden h-full min-h-6 w-px flex-1 md:block ${listo ? 'bg-[var(--acento)]' : 'bg-[var(--borde)]'}`} />
         </div>
         <ZonaArchivos lado="propuesta" nombre="expediente" titulo="Nuestra propuesta" subtitulo="Técnica y económica juntas" ayuda="Con todos sus documentos de sustento." alCambiar={setNProp} />
       </div>
       <div className="sm:col-span-2 flex items-center gap-3">
-        <button disabled={enviando} className="rounded-lg bg-[var(--marino)] px-5 py-2 text-sm font-medium text-white disabled:opacity-50">
-          {enviando ? 'Cargando…' : 'Cargar y analizar'}
-        </button>
+        <Boton disabled={enviando}>{enviando ? 'Cargando…' : 'Cargar y analizar'}</Boton>
         {msg && <span className="text-sm text-[var(--rojo)]">{msg}</span>}
       </div>
     </form>

@@ -32,7 +32,7 @@ export function ZonaArchivos({ nombre, titulo, ayuda, compacta, lado, subtitulo,
   return (
     <div className="min-w-0 text-sm">
       <div className="mb-2 flex flex-wrap items-center gap-x-2">
-        {lado && <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: lado === 'concurso' ? 'var(--marino)' : 'var(--cian)' }} />}
+        {lado && <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: lado === 'concurso' ? 'var(--marino)' : 'var(--acento)' }} />}
         <span className="text-base font-semibold text-[var(--marino)]">{titulo}</span>
         {subtitulo && <span className="basis-full pl-[18px] text-xs text-[var(--suave)]">{subtitulo}</span>}
       </div>
@@ -48,7 +48,7 @@ export function ZonaArchivos({ nombre, titulo, ayuda, compacta, lado, subtitulo,
           agregar([...e.dataTransfer.files]);
         }}
         className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 text-center transition-colors ${compacta ? 'py-4' : 'py-8'} ${
-          encima ? 'border-[var(--acento)] bg-[var(--acento-suave)]' : lado === 'concurso' ? 'border-[var(--marino)]/25 bg-[#EAF0F8]' : lado === 'propuesta' ? 'border-[var(--cian)]/60 bg-[#E9F8FC]' : 'border-[var(--borde)] bg-[var(--fondo)]'
+          encima ? 'border-[var(--acento)] bg-[var(--acento-suave)]' : lado === 'concurso' ? 'border-[var(--marino)]/25 bg-[#EAF0F8]' : lado === 'propuesta' ? 'border-[var(--acento)]/50 bg-[var(--acento-suave)]' : 'border-[var(--borde)] bg-[var(--fondo)]'
         }`}
       >
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--acento)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
