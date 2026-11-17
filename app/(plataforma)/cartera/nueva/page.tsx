@@ -4,6 +4,7 @@ import { usuariosActivos, valoresFiltro } from '@/core/cartera/db/consultas';
 import { DECISIONES } from '@/core/cartera/db/schema';
 import { NOMBRE_DECISION } from '@/components/cartera/ui';
 import { registrarProceso } from './acciones';
+import { CampoMonto } from '@/components/ui/CampoMonto';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +25,7 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
       <div>
-        <h1 className="text-3xl font-bold text-[var(--marino)]">Registrar una licitación</h1>
+        <h1 className="text-2xl font-semibold text-[var(--marino)]">Registrar una licitación</h1>
         <p className="text-sm text-[var(--suave)]">
           Para lo que el equipo encuentra por su cuenta. Lo que trae la búsqueda diaria se decide en{' '}
           <Link href="/oportunidades" className="text-[var(--acento)] underline">
@@ -84,7 +85,7 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
             <div className="grid grid-cols-[1fr_6rem] gap-2">
               <label className={etiqueta}>
                 <span className={titulo}>Valor referencial</span>
-                <input name="valor_referencial" inputMode="decimal" className={campo} />
+                <CampoMonto name="valor_referencial" className={campo} moneda="" />
               </label>
               <label className={etiqueta}>
                 <span className={titulo}>Moneda</span>

@@ -112,7 +112,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
     <div className="space-y-6">
       <header className="border-b border-[var(--borde)] pb-4">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h1 className="text-2xl font-bold text-[var(--marino)]">{semanaTexto(hoy)}</h1>
+          <h1 className="text-2xl font-semibold text-[var(--marino)]">{semanaTexto(hoy)}</h1>
           <p className="min-w-0 flex-1 text-sm text-[var(--suave)]">
             <span className="font-semibold text-[var(--marino)] first-letter:uppercase">Hoy {diaLargo(hoy)}:</span> {frase}.
           </p>
@@ -160,7 +160,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
         <section aria-labelledby="t-hoy" className="space-y-4">
           <h2 id="t-hoy" className="flex items-baseline gap-2 text-sm font-semibold text-[var(--marino)]">
             Próximas a vencer <span className="font-normal text-[var(--suave)]">{lista.length}</span>
-            <span className="ml-auto font-normal text-[var(--suave)]">las próximas dos semanas, por fecha</span>
+            <span className="ml-auto hidden font-normal text-[var(--suave)] sm:inline">las próximas dos semanas, por fecha</span>
           </h2>
           {lista.length === 0 && seguimiento.length === 0 && (
             <div className="panel p-8 text-center">

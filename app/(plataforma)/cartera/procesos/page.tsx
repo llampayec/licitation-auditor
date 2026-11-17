@@ -44,7 +44,7 @@ export default async function Cartera({ searchParams }: { searchParams: Promise<
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--marino)]">{VISTAS.find(([v]) => v === vista)![1]}</h1>
+          <h1 className="text-2xl font-semibold text-[var(--marino)]">{VISTAS.find(([v]) => v === vista)![1]}</h1>
           <p className="text-sm text-[var(--suave)]">{filas.length} procesos{hayFiltros ? ' con los filtros elegidos' : ''}</p>
         </div>
         <div className="flex gap-2 text-sm">

@@ -29,7 +29,7 @@ export default async function FichaEmpresa({ params }: { params: Promise<{ id: s
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs text-[var(--suave)]">{NOMBRE_ROL[e.rol]}{e.ruc ? ` · RUC ${e.ruc}` : ''}{e.pais ? ` · ${e.pais}` : ''}</p>
-          <h1 className="mt-1 text-2xl font-bold leading-tight text-[var(--marino)]">{e.nombre}</h1>
+          <h1 className="mt-1 text-2xl font-semibold leading-tight text-[var(--marino)]">{e.nombre}</h1>
           {e.representante && <p className="mt-1 text-sm text-[var(--suave)]">Representante: {e.representante}</p>}
         </div>
         <div className="text-right">

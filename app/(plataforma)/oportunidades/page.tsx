@@ -43,7 +43,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
     <div className="space-y-6">
       <PestanasConvocatorias />
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-3xl font-bold text-[var(--marino)]">Oportunidades</h1>
+        <h1 className="text-2xl font-semibold text-[var(--marino)]">Oportunidades</h1>
         <div className="flex flex-wrap items-center gap-3">
         <Link href="/cartera/nueva?desde=oportunidades" className="rounded-lg border border-[var(--borde)] bg-white px-4 py-2 text-sm font-medium text-[var(--marino)] shadow-sm transition hover:bg-[var(--acento-suave)]">
           + Registrar oportunidad
@@ -99,41 +99,38 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
           const color = faltan === null ? 'text-[var(--suave)]' : faltan <= 3 ? 'text-[var(--rojo)]' : faltan <= 7 ? 'text-[var(--ambar)]' : 'text-[var(--verde)]';
           return (
             <article key={o.id} className="panel entra relative p-5 hover:shadow-lg" style={{ animationDelay: `${Math.min(i, 8) * 30}ms` }}>
-              <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-                <div className="w-24 shrink-0">
-                  <p className="text-xs text-[var(--suave)]">Faltan</p>
-                  <p className={`tabular text-3xl font-bold leading-tight ${color}`}>
+              <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
+                {/* Primero el nombre, después los metadatos y como mucho dos chips: el mismo orden que en la cartera. */}
+                <div className="min-w-64 flex-1">
+                  <h2 className="line-clamp-2 text-base font-semibold leading-snug text-[var(--marino)]" title={o.objeto ?? undefined}>
+                    <Link href={qs({ id: o.id })} scroll={false} className="after:absolute after:inset-0 after:content-['']">
+                      {tituloConvocatoria(o.objeto) ?? o.nomenclatura ?? o.ocid}
+                    </Link>
+                  </h2>
+                  <p className="mt-1 truncate text-xs text-[var(--suave)]">
+                    {[o.nomenclatura ?? o.ocid, o.entidad, o.tipo, o.decidida_por_nombre ? `Decidió ${o.decidida_por_nombre}` : null].filter(Boolean).join(' · ')}
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
+                    {o.linea_sugerida && <span className="rounded-md bg-[var(--acento-suave)] px-2.5 py-0.5 text-[var(--acento)]">{o.linea_sugerida}</span>}
+                    {o.estado === 'EVALUANDO' && <span className="rounded-md bg-[var(--ambar-suave)] px-2.5 py-0.5 text-[var(--ambar)]">En evaluación</span>}
+                    {o.estado === 'POSTULAR' && <span className="rounded-md bg-[var(--verde-suave)] px-2.5 py-0.5 text-[var(--verde)]">Pasó a Propuestas</span>}
+                    {o.estado === 'DESCARTADA' && <span className="rounded-md bg-stone-100 px-2.5 py-0.5 text-stone-600">Descartada · {o.motivo_descarte}</span>}
+                  </div>
+                </div>
+
+                <div className="w-28 shrink-0">
+                  <p className="text-xs text-[var(--suave)]">Presenta</p>
+                  <p className={`tabular text-2xl font-semibold leading-tight ${color}`}>
                     {faltan === null ? '—' : faltan === 0 ? 'Hoy' : faltan}
                     {faltan !== null && faltan > 0 && <span className="ml-1 text-sm font-medium text-[var(--suave)]">{faltan === 1 ? 'día' : 'días'}</span>}
                   </p>
                   <p className="text-xs text-[var(--suave)]">{o.presentacion ? fechaCorta(o.presentacion) : 'Sin fecha'}</p>
                 </div>
-                <div className="w-44 shrink-0">
+                <div className="w-40 shrink-0">
                   <p className="text-xs text-[var(--suave)]">Valor referencial</p>
-                  <p className="tabular text-xl font-bold leading-tight text-[var(--marino)]">
+                  <p className="tabular text-xl font-semibold leading-tight text-[var(--marino)]">
                     {o.valor_referencial ? soles(o.valor_referencial, o.moneda) : <span className="text-sm font-normal text-[var(--suave)]">Sin valor publicado</span>}
                   </p>
-                </div>
-
-                <div className="min-w-64 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="line-clamp-2 text-base font-semibold leading-snug text-[var(--marino)]" title={o.objeto ?? undefined}>
-                      <Link href={qs({ id: o.id })} scroll={false} className="after:absolute after:inset-0 after:content-['']">
-                        {tituloConvocatoria(o.objeto) ?? o.nomenclatura ?? o.ocid}
-                      </Link>
-                    </h2>
-                  </div>
-                  <p className="mt-1 truncate text-xs text-[var(--suave)]">
-                    <span className="tabular">{o.nomenclatura ?? o.ocid}</span>{o.entidad ? ` · ${o.entidad}` : ''}
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
-                    {o.linea_sugerida && <span className="rounded-md bg-[var(--acento-suave)] px-2.5 py-0.5 text-[var(--acento)]">{o.linea_sugerida}</span>}
-                    {o.tipo && <span className="rounded-md bg-stone-100 px-2.5 py-0.5 text-stone-600">{o.tipo}</span>}
-                    {o.estado === 'EVALUANDO' && <span className="rounded-md bg-[var(--ambar-suave)] px-2.5 py-0.5 text-[var(--ambar)]">En evaluación</span>}
-                    {o.estado === 'POSTULAR' && <span className="rounded-md bg-[var(--verde-suave)] px-2.5 py-0.5 text-[var(--verde)]">Pasó a Propuestas</span>}
-                    {o.estado === 'DESCARTADA' && <span className="rounded-md bg-stone-100 px-2.5 py-0.5 text-stone-600">Descartada · {o.motivo_descarte}</span>}
-                    {o.decidida_por_nombre && <span className="text-[var(--suave)]">Decidió {o.decidida_por_nombre}</span>}
-                  </div>
                 </div>
 
                 {!decididas && (

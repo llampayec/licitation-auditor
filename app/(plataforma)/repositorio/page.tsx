@@ -65,7 +65,7 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
     <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--marino)]">Repositorio</h1>
+          <h1 className="text-2xl font-semibold text-[var(--marino)]">Repositorio</h1>
           <p className="text-sm text-[var(--suave)]">Lo que se reutiliza de una propuesta a otra: empresas y sus papeles, personal clave por cargo y las ofertas ya presentadas.</p>
         </div>
         <form action="/repositorio" className="flex gap-2">

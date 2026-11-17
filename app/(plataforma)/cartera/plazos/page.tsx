@@ -108,7 +108,7 @@ export default async function Plazos({ searchParams }: { searchParams: Promise<{
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--marino)]">Plazos</h1>
+          <h1 className="text-2xl font-semibold text-[var(--marino)]">Plazos</h1>
           <p className="text-sm text-[var(--suave)]">{t.abiertos} procesos abiertos · hoy {fechaCorta(hoy)}</p>
         </div>
         <Link href="/cartera/procesos?revision=si" className="rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-sm text-[var(--suave)] hover:bg-[var(--acento-suave)]">

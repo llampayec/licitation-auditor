@@ -31,8 +31,8 @@ export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
         oscura ? 'bg-[var(--marino-3)]/95 text-white shadow-[0_1px_0_rgba(255,255,255,0.08)] backdrop-blur' : 'border-b border-[var(--borde)] bg-white/85 text-[var(--marino)] backdrop-blur'
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-1 px-4">
-        <Link href="/" className="flex items-center gap-3 py-3">
+      <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 px-4">
+        <Link href="/" className="flex shrink-0 items-center gap-3 py-3">
           <span className="relative block h-8 w-[82px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/maximize-logo-marino.png" alt="Maximize Consultora" className={`absolute inset-0 h-8 w-auto transition-opacity duration-200 ${oscura ? 'opacity-0' : 'opacity-100'}`} />
@@ -43,7 +43,7 @@ export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
             GBO
           </span>
         </Link>
-        <div className="flex items-stretch gap-1 self-stretch">
+        <div className="-mx-4 order-last flex w-[calc(100%+2rem)] items-stretch gap-1 self-stretch overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:order-none sm:w-auto sm:overflow-visible sm:px-0 sm:pb-0">
           {enlaces.map((e) => {
             const activa =
               e.href === '/' ? ruta === '/' : [e.href, ...(e.prefijos ?? [])].some((h) => ruta === h || ruta.startsWith(h + '/'));
@@ -51,7 +51,7 @@ export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
               <Link
                 key={e.href}
                 href={e.href}
-                className={`relative flex items-center px-3 text-sm transition-colors duration-150 ${
+                className={`relative flex shrink-0 items-center whitespace-nowrap px-3 py-2 text-sm transition-colors duration-150 sm:py-0 ${
                   activa
                     ? oscura
                       ? 'font-semibold text-white'
@@ -71,7 +71,7 @@ export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
             );
           })}
         </div>
-        <form action={salir} className="ml-auto flex items-center gap-3 py-2 text-sm">
+        <form action={salir} className="ml-auto flex shrink-0 items-center gap-3 py-2 text-sm">
           {config && (
             <Link
               href={config}

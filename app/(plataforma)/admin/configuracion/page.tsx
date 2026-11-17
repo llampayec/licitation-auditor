@@ -33,11 +33,45 @@ export default async function Configuracion() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-[var(--marino)]">Configuración</h1>
-        <p className="text-sm text-[var(--suave)]">Búsqueda de convocatorias, responsables de los pasos y medición de la consultoría.</p>
+        <h1 className="text-2xl font-semibold text-[var(--marino)]">Configuración</h1>
+        <p className="mt-1 text-sm text-[var(--suave)]">Búsqueda de convocatorias, responsables de los pasos y medición de la consultoría.</p>
       </div>
 
-      <section className="panel p-5">
+      <div className="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start">
+        {/* La página mide cuatro pantallas: el índice evita recorrerla entera para cambiar una cosa. */}
+        <nav aria-label="Secciones" className="hidden text-sm lg:block lg:sticky lg:top-24">
+          <ul className="space-y-0.5">
+              <li>
+                <a href="#medicion" className="block rounded-lg px-3 py-1.5 text-[var(--suave)] hover:bg-white hover:text-[var(--marino)]">
+                  Medición de la consultoría
+                </a>
+              </li>
+              <li>
+                <a href="#criterios" className="block rounded-lg px-3 py-1.5 text-[var(--suave)] hover:bg-white hover:text-[var(--marino)]">
+                  Criterios de la búsqueda diaria
+                </a>
+              </li>
+              <li>
+                <a href="#personas" className="block rounded-lg px-3 py-1.5 text-[var(--suave)] hover:bg-white hover:text-[var(--marino)]">
+                  Personas responsables
+                </a>
+              </li>
+              <li>
+                <a href="#acciones-seace" className="block rounded-lg px-3 py-1.5 text-[var(--suave)] hover:bg-white hover:text-[var(--marino)]">
+                  Acciones del SEACE
+                </a>
+              </li>
+              <li>
+                <a href="#pasos" className="block rounded-lg px-3 py-1.5 text-[var(--suave)] hover:bg-white hover:text-[var(--marino)]">
+                  Responsable de cada paso
+                </a>
+              </li>
+          </ul>
+        </nav>
+
+        <div className="space-y-6">
+
+      <section id="medicion" className="panel scroll-mt-24 p-5">
         <h2 className="font-semibold">Medición de la consultoría</h2>
         <p className="mb-3 text-xs text-[var(--suave)]">
           Una postulación cuenta como «antes» si la decisión de postular es anterior a la fecha de corte.
@@ -60,7 +94,7 @@ export default async function Configuracion() {
         </form>
       </section>
 
-      <section className="panel p-5">
+      <section id="criterios" className="panel scroll-mt-24 p-5">
         <h2 className="font-semibold">Criterios de la búsqueda diaria</h2>
         <p className="mb-3 text-xs text-[var(--suave)]">
           El sistema revisa cada día las convocatorias nuevas del OECE. Entra la que es de uno de los tipos elegidos y
@@ -110,7 +144,7 @@ export default async function Configuracion() {
         </div>
       </section>
 
-      <section className="panel p-5">
+      <section id="personas" className="panel scroll-mt-24 p-5">
         <h2 className="font-semibold">Personas responsables</h2>
         <p className="mb-3 text-xs text-[var(--suave)]">
           Estos nombres aparecen en todos los menús de responsable. No necesitan cuenta en la plataforma.
@@ -132,7 +166,7 @@ export default async function Configuracion() {
         </form>
       </section>
 
-      <section className="panel p-5" id="acciones-seace">
+      <section id="acciones-seace" className="panel scroll-mt-24 p-5">
         <h2 className="font-semibold">Acciones del SEACE: cómo se reconocen</h2>
         <p className="mb-3 max-w-3xl text-xs text-[var(--suave)]">
           La extensión lee «Ver acciones generales al procedimiento». Cada acción se reconoce por estas palabras, primero en el nombre de la acción y, si no
@@ -168,7 +202,7 @@ export default async function Configuracion() {
         </form>
       </section>
 
-      <section className="panel p-5">
+      <section id="pasos" className="panel scroll-mt-24 p-5">
         <h2 className="font-semibold">Responsable propuesto de cada paso</h2>
         <p className="mb-3 text-xs text-[var(--suave)]">
           El responsable propuesto es el que aparece cuando nadie está asignado en esa postulación.
@@ -194,6 +228,8 @@ export default async function Configuracion() {
           ))}
         </ul>
       </section>
+        </div>
+      </div>
     </div>
   );
 }

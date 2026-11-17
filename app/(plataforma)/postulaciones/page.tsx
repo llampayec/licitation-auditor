@@ -75,7 +75,7 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
       <PestanasConvocatorias />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--marino)]">Preparación de propuestas</h1>
+          <h1 className="text-2xl font-semibold text-[var(--marino)]">Preparación de propuestas</h1>
         </div>
         <nav className="flex gap-1 rounded-xl bg-white p-1 text-sm shadow-sm ring-1 ring-[var(--borde)]">
           {(
@@ -147,6 +147,23 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
       )}
 
       {filas.length > 0 && (
+        <>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--suave)]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--verde)] text-[10px] font-bold text-white">✓</span> terminado
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--marino)] ring-4 ring-[var(--acento-suave)]"><span className="h-1.5 w-1.5 rounded-full bg-white" /></span> en curso
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--rojo)] text-[10px] font-bold text-white">!</span> atrasado según el plan
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-4 w-4 rounded-full border-2 border-stone-300" /> pendiente
+          </span>
+          <span className="inline-flex items-center gap-1.5"><span className="text-stone-300">–</span> no aplica</span>
+          <span className="ml-auto">Los pasos que no están en la grilla se ven en la ficha.</span>
+        </div>
         <div className="panel max-h-[calc(100vh-15rem)] overflow-auto">
           <table className="w-full min-w-[900px] table-fixed text-left">
             <colgroup>
@@ -155,7 +172,7 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
               {pasosVista.map((c) => (
                 <col key={c.numero} />
               ))}
-              <col className="w-[160px]" />
+              <col className="w-[190px]" />
             </colgroup>
             <thead className="sticky top-0 z-10 bg-white shadow-[0_1px_0_var(--borde)]">
               <tr className=" border-[var(--borde)] align-top text-[11px] leading-tight text-[var(--suave)]">
@@ -166,7 +183,7 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
                     {c.nombre}
                   </th>
                 ))}
-                <th className="px-3 py-3 text-xs font-medium">Faltan</th>
+                <th className="px-3 py-3 text-xs font-medium">En qué va</th>
               </tr>
             </thead>
             <tbody>
@@ -176,6 +193,9 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
                 const catActual = actual ? nombreCat.get(actual.numero) : undefined;
                 const quien = actual && catActual ? responsableDe(actual, catActual, nombres) : null;
                 const tonoActual = actual ? tonoPaso(actual.dias, f.faltan) : 'NEUTRO';
+                const venceActual = actual ? (planes.get(f.postulacion.id)?.hitos.find((h) => h.paso === actual.numero)?.vence ?? null) : null;
+                const aplican = f.pasos.filter((x) => x.estado !== 'NO_APLICA');
+                const hechos = aplican.filter((x) => x.estado === 'TERMINADO').length;
                 return (
                   <tr
                     key={f.postulacion.id}
@@ -243,21 +263,33 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
                         </>
                       ) : actual && catActual ? (
                         <>
-                          {f.faltan !== null ? (
-                            <span
-                              className={`rounded-md px-2.5 py-0.5 font-medium ${
-                                tonoActual === 'ROJO'
-                                  ? 'bg-[var(--rojo-suave)] text-[var(--rojo)]'
-                                  : tonoActual === 'AMBAR'
-                                    ? 'bg-[var(--ambar-suave)] text-[var(--ambar)]'
-                                    : 'bg-[var(--verde-suave)] text-[var(--verde)]'
-                              }`}
-                            >
-                              {f.faltan === 1 ? '1 día' : `${f.faltan} días`}
-                            </span>
-                          ) : (
-                            <span className="text-[var(--suave)]">—</span>
-                          )}
+                          {/* Lo que distingue una fila de otra no es el nombre del paso (ya está en la cabecera
+                              de la grilla) sino su fecha: cuándo vence y desde cuándo se está en él. */}
+                          <p className="font-medium text-[var(--marino)]">
+                            {hechos} de {aplican.length} pasos
+                          </p>
+                          <p className="mt-0.5 leading-tight">
+                            {f.faltan !== null ? (
+                              <span
+                                className={`rounded-md px-2 py-0.5 font-medium ${
+                                  tonoActual === 'ROJO'
+                                    ? 'bg-[var(--rojo-suave)] text-[var(--rojo)]'
+                                    : tonoActual === 'AMBAR'
+                                      ? 'bg-[var(--ambar-suave)] text-[var(--ambar)]'
+                                      : 'bg-[var(--verde-suave)] text-[var(--verde)]'
+                                }`}
+                              >
+                                {f.faltan === 1 ? 'falta 1 día' : `faltan ${f.faltan} días`}
+                              </span>
+                            ) : venceActual ? (
+                              <span className="font-medium text-[var(--marino)]">para el {fechaCorta(venceActual)}</span>
+                            ) : (
+                              <span className="text-[var(--suave)]">sin fecha prevista</span>
+                            )}
+                            {actual.dias != null && (
+                              <span className="text-[var(--suave)]"> · {actual.dias === 1 ? 'hace 1 día' : `hace ${actual.dias} días`}</span>
+                            )}
+                          </p>
                           <p className="mt-1 flex items-center gap-1.5 truncate text-[var(--suave)]">
                             <Avatar nombre={quien ?? ''} definido={quien !== 'Por definir'} tam="h-5 w-5 text-[9px]" />
                             <span className="truncate">{quien}</span>
@@ -273,12 +305,8 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
             </tbody>
           </table>
         </div>
+        </>
       )}
-
-      <p className="text-xs text-[var(--suave)]">
-        La grilla muestra desde la coordinación con el cliente hasta el seguimiento a la buena pro; el resto de pasos está en la ficha. ✓ terminado · ! atrasado según el plan
-        contrarreloj · círculo con punto: en curso · círculo vacío: pendiente · – no aplica.
-      </p>
 
       {sp.id && <FichaPostulacion procesoId={sp.id} cerrarHref={`/postulaciones${qs ? '?' + qs : ''}`} />}
     </div>

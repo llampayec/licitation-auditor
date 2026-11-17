@@ -6,8 +6,16 @@ import { PDFDocument, StandardFonts } from 'pdf-lib';
 
 /** Documentos ficticios para las pruebas: un concurso con experiencia repartida en varios contratos y periodos traslapados. */
 
+/**
+ * pdf-lib pone la fecha de creación de ahora, así que dos PDF con el mismo contenido salen distintos
+ * si se generan en segundos distintos. Como los duplicados se detectan por sha256, hay que fijarla.
+ */
+const FECHA_FIJA = new Date('2026-01-01T00:00:00Z');
+
 export async function pdfConPaginas(paginas: string[][]): Promise<Buffer> {
   const pdf = await PDFDocument.create();
+  pdf.setCreationDate(FECHA_FIJA);
+  pdf.setModificationDate(FECHA_FIJA);
   const fuente = await pdf.embedFont(StandardFonts.Helvetica);
   for (const lineas of paginas) {
     const p = pdf.addPage([595, 842]);
@@ -29,6 +37,8 @@ export async function pdfEscaneado(lineas: string[]): Promise<Buffer> {
   args.push(png);
   execFileSync('convert', args);
   const pdf = await PDFDocument.create();
+  pdf.setCreationDate(FECHA_FIJA);
+  pdf.setModificationDate(FECHA_FIJA);
   const img = await pdf.embedPng(readFileSync(png));
   const p = pdf.addPage([595, 842]);
   p.drawImage(img, { x: 0, y: 0, width: 595, height: 842 });

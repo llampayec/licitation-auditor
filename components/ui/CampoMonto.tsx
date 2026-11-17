@@ -11,22 +11,24 @@ export function CampoMonto({
   name,
   defaultValue,
   className,
-  moneda = 'S/',
+  moneda = 'S/',  // vacío cuando al lado hay un selector de moneda
   ...props
 }: Omit<React.InputHTMLAttributes<HTMLInputElement>, 'defaultValue' | 'value' | 'onChange'> & { name: string; defaultValue?: number | string | null; moneda?: string }) {
   const [texto, setTexto] = useState(() => conSeparadores(String(defaultValue ?? '')));
   return (
     <span className="relative block">
-      <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[var(--suave)]">
-        {moneda}
-      </span>
+      {moneda && (
+        <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[var(--suave)]">
+          {moneda}
+        </span>
+      )}
       <input
         {...props}
         inputMode="decimal"
         autoComplete="off"
         value={texto}
         onChange={(e) => setTexto(conSeparadores(e.target.value))}
-        className={`w-full pl-10 text-right tabular-nums ${className ?? ''}`}
+        className={`w-full text-right tabular-nums ${moneda ? 'pl-10' : ''} ${className ?? ''}`}
       />
       {/* Lo que viaja al servidor es el número sin separadores. */}
       <input type="hidden" name={name} value={texto.replace(/,/g, '')} />

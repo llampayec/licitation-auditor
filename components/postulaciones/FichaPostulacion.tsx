@@ -14,6 +14,7 @@ import { fechasDelPlan } from '@/core/cartera/ficha';
 import { describirCambio } from '@/components/cartera/FichaLateral';
 import { BotonSeace, NOMBRE_DECISION, fechaCorta, faltanTexto, fechaHora, fechaPeru, soles } from '@/components/cartera/ui';
 import { cambiarActividad, cambiarLimiteActividad, cambiarResponsable, nuevaActividad, corregirPaso, guardarPostulacion, moverPaso } from '@/app/(plataforma)/postulaciones/acciones';
+import { CampoMonto } from '@/components/ui/CampoMonto';
 
 const RESULTADOS: [string, string][] = [
   ['', 'Sin resultado todavía'],
@@ -382,7 +383,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                 </label>
                 <label className="space-y-1">
                   <span className="text-xs text-[var(--suave)]">Monto adjudicado</span>
-                  <input name="monto_adjudicado" defaultValue={d.postulacion.monto_adjudicado ?? ''} className={`${campo} w-full`} inputMode="decimal" />
+                  <CampoMonto name="monto_adjudicado" defaultValue={d.postulacion.monto_adjudicado} className={campo} />
                 </label>
               </div>
               <label className="block space-y-1">

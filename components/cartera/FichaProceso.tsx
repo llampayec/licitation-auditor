@@ -18,6 +18,7 @@ import { decidir, guardarDatos } from '@/app/(plataforma)/convocatorias/acciones
 import { BloquePostor } from './BloquePostor';
 import { describirCambio } from './FichaLateral';
 import { NOMBRE_DECISION, enlaceSeace, faltanTexto, fechaCorta, fechaHora, soles } from './ui';
+import { CampoMonto } from '@/components/ui/CampoMonto';
 
 /**
  * Ficha de una convocatoria, en dos pestañas: sus datos (lo que era la fila del Excel de cartera, editable y con
@@ -231,7 +232,7 @@ function Datos({
             <textarea name="objeto" defaultValue={p.objeto ?? ''} rows={3} className={caja} />
           </Campo>
           <Campo etiqueta="Valor referencial (S/)">
-            <input name="valor_referencial" inputMode="decimal" defaultValue={p.valor_referencial ?? ''} className={`${caja} tabular-nums`} />
+            <CampoMonto name="valor_referencial" defaultValue={p.valor_referencial} className={caja} />
           </Campo>
           <Campo etiqueta="Comité">
             <input name="comite" defaultValue={p.comite ?? ''} className={caja} />
@@ -279,7 +280,8 @@ function Datos({
           <textarea name="observaciones" defaultValue={p.observaciones ?? ''} rows={3} className={caja} />
         </Campo>
 
-        <div className="flex justify-end">
+        {/* Barra fija: la ficha mide más de dos pantallas, así que el botón de guardar acompaña al formulario. */}
+        <div className="sticky bottom-0 -mx-6 flex justify-end border-t border-[var(--borde)] bg-white/95 px-6 py-3 backdrop-blur">
           <BotonEnvio enCurso="Guardando…" className="rounded-lg bg-[var(--marino)] px-5 py-2 font-medium text-white hover:bg-[var(--marino-2)]">
             Guardar cambios
           </BotonEnvio>

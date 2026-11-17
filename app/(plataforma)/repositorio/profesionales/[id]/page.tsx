@@ -26,7 +26,7 @@ export default async function FichaProfesional({ params }: { params: Promise<{ i
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs text-[var(--suave)]">{[p.profesion, p.colegiatura].filter(Boolean).join(' · ') || 'Profesión por registrar'}</p>
-          <h1 className="mt-1 text-2xl font-bold leading-tight text-[var(--marino)]">{p.nombres}</h1>
+          <h1 className="mt-1 text-2xl font-semibold leading-tight text-[var(--marino)]">{p.nombres}</h1>
           {p.especialidad && <p className="mt-1 text-sm text-[var(--suave)]">{p.especialidad}</p>}
         </div>
         <div className="text-right">

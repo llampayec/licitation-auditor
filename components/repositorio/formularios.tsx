@@ -2,6 +2,7 @@ import { BotonEnvio } from '@/components/BotonEnvio';
 import { guardarEmpresa, guardarProfesional, nuevaExperiencia, subirDocumento } from '@/app/(plataforma)/repositorio/acciones';
 import { NOMBRE_ROL, ROLES_EMPRESA, TIPOS_DOCUMENTO, type Empresa, type Fuente, type Profesional } from '@/core/repositorio/repo';
 import { botonPrincipal, campo, etiqueta } from './ui';
+import { CampoMonto } from '@/components/ui/CampoMonto';
 
 export function FormEmpresa({ e }: { e?: Empresa }) {
   return (
@@ -109,7 +110,7 @@ export function FormExperiencia({ empresaId, profesionalId }: { empresaId?: stri
         <>
           <label className={etiqueta}>
             Monto facturado
-            <input name="monto" inputMode="decimal" className={campo} placeholder="5,704,106.39" />
+            <CampoMonto name="monto" className={campo} moneda="" placeholder="5,704,106.39" />
           </label>
           <label className={etiqueta}>
             Moneda

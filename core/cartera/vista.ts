@@ -154,7 +154,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       faltan: o.presentacion && o.presentacion >= hoy ? diasHabiles(hoy, o.presentacion, feriados) : null,
       estado: o.estado === 'EVALUANDO' ? 'EVALUANDO' : 'POR_REVISAR',
       postor: vr
-        ? { valorReferencial: vr, moneda: 'PEN', piso: Math.round(vr * 90) / 100, exigida: vr, exigidaPorDefecto: true, candidatos: [], suma: 0, alcanza: false, falta: vr }
+        ? { valorReferencial: vr, moneda: 'PEN', piso: Math.round(vr * 90) / 100, exigida: vr, exigidaPorDefecto: true, candidatos: [], suma: 0, alcanza: false, falta: vr, cliente: null, sugerida: null }
         : null,
       clientePostor: null,
       valorReferencial: vr,

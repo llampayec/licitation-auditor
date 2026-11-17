@@ -84,7 +84,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     <div className="space-y-4">
       <PestanasConvocatorias />
       <header className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-2xl font-bold text-[var(--marino)]">Cartera de convocatorias</h1>
+        <h1 className="text-2xl font-semibold text-[var(--marino)]">Cartera de convocatorias</h1>
         <div className="flex flex-wrap items-center gap-2">
         <details className="relative">
           <summary className="cursor-pointer list-none rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-sm text-[var(--marino)] marker:hidden hover:bg-[var(--fondo)]">
@@ -126,7 +126,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
           </div>
         );
       })()}
-      <nav aria-label="Filtrar por estado" className="flex flex-wrap gap-1 border-b border-[var(--borde)]">
+      <nav aria-label="Filtrar por estado" className="-mx-4 flex gap-1 overflow-x-auto border-b border-[var(--borde)] px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:px-0">
         {VISTAS.map((v) => {
           const n = todas.filter((f) => v.incluye(f.estado, f)).length;
           const activa = v.id === vista.id;
@@ -135,7 +135,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
               key={v.id}
               href={href({ v: v.id })}
               aria-current={activa ? 'page' : undefined}
-              className={`-mb-px border-b-2 px-3 py-2 text-sm ${activa ? 'border-[var(--marino)] font-semibold text-[var(--marino)]' : 'border-transparent text-[var(--suave)] hover:text-[var(--marino)]'}`}
+              className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm ${activa ? 'border-[var(--marino)] font-semibold text-[var(--marino)]' : 'border-transparent text-[var(--suave)] hover:text-[var(--marino)]'}`}
             >
               {v.texto} <span className="text-xs font-normal">{n}</span>
             </Link>
@@ -144,7 +144,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
       </nav>
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <div className="flex rounded-lg border border-[var(--borde)] bg-white p-0.5 text-sm" role="group" aria-label="Presentación">
+        <div className="flex shrink-0 rounded-lg border border-[var(--borde)] bg-white p-0.5 text-sm" role="group" aria-label="Presentación">
           {[
             ['Todas', 0],
             ['Esta semana', 7],
@@ -159,7 +159,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
                 key={t}
                 href={dias ? href({ fd: hoy, fh }) : href({ fd: '', fh: '' })}
                 aria-current={activo ? 'true' : undefined}
-                className={`rounded-md px-3 py-1.5 ${activo ? 'bg-[var(--marino)] font-semibold text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
+                className={`whitespace-nowrap rounded-md px-2.5 py-1.5 sm:px-3 ${activo ? 'bg-[var(--marino)] font-semibold text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
               >
                 {t}
               </Link>

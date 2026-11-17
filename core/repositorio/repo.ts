@@ -3,6 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import type { DB } from '@/lib/db';
 import { diasUnion } from '@/core/qc/puntaje';
+import { normalizar } from '@/core/postulaciones/engine/busqueda';
 
 /**
  * Repositorio de GBO: empresas, profesionales, experiencia y documentos que se reutilizan entre propuestas.
@@ -415,12 +416,16 @@ export interface ResumenPostor {
   suma: number;
   alcanza: boolean | null;
   falta: number | null;
+  /** El «cliente o socio» que trae la ficha del proceso, tal como lo escribió Mónica en el Excel. */
+  cliente: string | null;
+  /** La empresa del repositorio que coincide con ese texto y todavía no es candidata, si la hay. */
+  sugerida: { id: string; nombre: string } | null;
 }
 
 /** Lo que el Excel de Mónica calculaba por convocatoria: piso de la oferta, experiencia exigida y si los candidatos alcanzan. */
 export function resumenPostor(db: DB, procesoId: string): ResumenPostor {
-  const p = db.prepare('SELECT valor_referencial, moneda, experiencia_exigida FROM procesos WHERE id = ?').get(procesoId) as
-    | { valor_referencial: number | null; moneda: string | null; experiencia_exigida: number | null }
+  const p = db.prepare('SELECT valor_referencial, moneda, experiencia_exigida, cliente FROM procesos WHERE id = ?').get(procesoId) as
+    | { valor_referencial: number | null; moneda: string | null; experiencia_exigida: number | null; cliente: string | null }
     | undefined;
   const vr = p?.valor_referencial && p.valor_referencial > 0 ? p.valor_referencial : null;
   const exigida = p?.experiencia_exigida ?? vr;
@@ -436,7 +441,26 @@ export function resumenPostor(db: DB, procesoId: string): ResumenPostor {
     suma: c.suma,
     alcanza: c.alcanza,
     falta: exigida && !c.alcanza ? exigida - c.suma : null,
+    cliente: p?.cliente?.trim() || null,
+    sugerida: empresaQueCoincide(db, p?.cliente, new Set(candidatos.map((x) => x.empresa_id))),
   };
+}
+
+/**
+ * El Excel traía el socio como texto libre y el repositorio tiene las empresas con su experiencia.
+ * Si ese texto nombra a una empresa del repositorio que todavía no es candidata, se propone añadirla,
+ * para que «cliente o socio» y «candidatos a postor» dejen de ser dos listas distintas de lo mismo.
+ */
+function empresaQueCoincide(db: DB, cliente: string | null | undefined, yaCandidatas: Set<string>) {
+  const texto = normalizar(cliente);
+  if (texto.length < 4) return null;
+  const empresas = db.prepare('SELECT id, nombre FROM rep_empresas').all() as { id: string; nombre: string }[];
+  const coincide = empresas.find((e) => {
+    if (yaCandidatas.has(e.id)) return false;
+    const n = normalizar(e.nombre);
+    return n.length >= 4 && (n.includes(texto) || texto.includes(n));
+  });
+  return coincide ?? null;
 }
 
 export function fijarExperienciaExigida(db: DB, procesoId: string, monto: number | null) {

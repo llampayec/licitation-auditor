@@ -2,6 +2,7 @@ import { BotonEnvio } from '@/components/BotonEnvio';
 import { millones } from '@/components/repositorio/ui';
 import type { ResumenPostor } from '@/core/repositorio/repo';
 import { agregarCandidato, estadoCandidato, experienciaExigida } from '@/app/(plataforma)/acciones-centro';
+import { CampoMonto } from '@/components/ui/CampoMonto';
 
 /** Postor de una convocatoria: valor referencial, experiencia exigida y candidatos del repositorio que la cubren. */
 export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: ResumenPostor; empresas: { id: string; nombre: string }[] }) {
@@ -35,7 +36,7 @@ export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: Res
               </summary>
               <form action={experienciaExigida} className="mt-1 flex gap-1.5">
                 <input type="hidden" name="proceso" value={proceso} />
-                <input name="monto" inputMode="decimal" placeholder="Monto de las bases" defaultValue={p.exigidaPorDefecto ? '' : String(p.exigida ?? '')} className="w-36 rounded-md border border-[var(--borde)] bg-white px-2 py-1 text-sm" />
+                <CampoMonto name="monto" placeholder="Monto de las bases" defaultValue={p.exigidaPorDefecto ? '' : (p.exigida ?? '')} className="w-40 rounded-md border border-[var(--borde)] bg-white py-1 pr-2 text-sm" />
                 <BotonEnvio enCurso="…" className="rounded-md bg-[var(--marino)] px-2.5 py-1 text-xs font-semibold text-white">
                   Guardar
                 </BotonEnvio>
@@ -80,6 +81,29 @@ export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: Res
             </form>
           </span>
         ))}
+        {p.sugerida ? (
+          <form action={agregarCandidato} className="inline-flex items-center gap-1.5">
+            <input type="hidden" name="proceso" value={proceso} />
+            <input type="hidden" name="empresa" value={p.sugerida.id} />
+            <BotonEnvio
+              enCurso="…"
+              className="rounded-full border border-dashed border-[var(--acento)] bg-[var(--acento-suave)] px-3 py-1 text-xs font-semibold text-[var(--acento)] hover:bg-white"
+            >
+              + {p.sugerida.nombre} <span className="font-normal">· cliente o socio de la ficha</span>
+            </BotonEnvio>
+          </form>
+        ) : (
+          p.cliente &&
+          p.candidatos.length === 0 && (
+            <span className="text-xs text-[var(--suave)]">
+              En la ficha figura <span className="font-medium text-[var(--marino)]">{p.cliente}</span> como cliente o socio.{' '}
+              <a href="/repositorio#empresas" className="text-[var(--acento)] hover:underline">
+                Regístrelo en el repositorio
+              </a>{' '}
+              para medir su experiencia.
+            </span>
+          )
+        )}
         {libres.length > 0 ? (
           <form action={agregarCandidato} className="inline-flex items-center gap-1.5">
             <input type="hidden" name="proceso" value={proceso} />
