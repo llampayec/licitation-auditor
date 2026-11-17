@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Asistente Maximize</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 300px; margin: 0; padding: 16px; color: #1d2321; }
+    h2 { font-size: 14px; margin: 0 0 12px; color: #001F3D; display: flex; align-items: center; gap: 8px; }
+    .marca { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; background: #001F3D; color: #fff; font-weight: 700; font-size: 14px; }
+    label { font-size: 12px; font-weight: 600; display: block; margin-bottom: 4px; }
+    input { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #dcdad3; border-radius: 4px; font-size: 12px; margin-bottom: 12px; }
+    button { width: 100%; background: #001F3D; color: #fff; border: 0; padding: 8px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    p { font-size: 11px; color: #5c6662; margin: 0 0 12px; }
+    #msg { font-size: 12px; margin-top: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h2><span class="marca">M</span>Asistente de cartera</h2>
+  <label for="apiUrl">Dirección de la plataforma</label>
+  <input type="url" id="apiUrl" placeholder="https://licitaciones.gbo.pe">
+  <label for="apiKey">Clave personal</label>
+  <input type="password" id="apiKey" placeholder="gbo_…" autocomplete="off">
+  <p>La clave se genera en la plataforma, una por persona. Identifica a quien revisó la ficha en el historial.</p>
+  <button id="guardar">Guardar</button>
+  <div id="msg"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

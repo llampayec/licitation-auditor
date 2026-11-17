@@ -1,0 +1,381 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:55:45.940506-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1260179-2026-11-05T10:22:05.278178-05:00",
+    "date": "2026-11-05T10:22:05.278165-05:00",
+    "ocid": "ocds-dgv273-seacev3-1260179",
+    "publishedDate": "2026-11-05T10:22:05.278184-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-21",
+     "name": "MINISTERIO DE RELACIONES EXTERIORES"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos"
+     }
+    },
+    "tender": {
+     "id": "1260179",
+     "title": "CP CON-SM-2-2026-RE-1",
+     "description": "CONTRATACIÓN DEL SERVICIO DE CONSULTORÍA DE OBRA PARA LA ELABORACIÓN DEL EXPEDIENTE TÉCNICO DE OBRA \"MEJORAMIENTO DEL SERVICIO DE LA SEDE CENTRAL DEL MINISTERIO DE RELACIONES EXTERIORES, CERCADO DE LIMA, PROVINCIA DE LIMA, DEPARTAMENTO DE LIMA ¿ TERCERA ETAPA ¿ EDIFICIO JOSÉ ANTONIO GARCÍA BELAUNDE",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-21",
+      "name": "MINISTERIO DE RELACIONES EXTERIORES"
+     },
+     "datePublished": "2026-10-22T16:11:00-05:00",
+     "procurementMethodDetails": "Concurso Público para Consultoría",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 1215903.71,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 1215903.71
+     },
+     "tenderPeriod": {
+      "startDate": "2026-10-22T00:00:00-05:00",
+      "endDate": "2026-10-22T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-10-23T00:01:00-05:00",
+      "endDate": "2026-11-02T23:59:00-05:00",
+      "durationInDays": 10
+     },
+     "items": [
+      {
+       "id": "21397828",
+       "position": "1",
+       "description": "CONTRATACIÓN DEL SERVICIO DE CONSULTORÍA DE OBRA PARA LA ELABORACIÓN DEL EXPEDIENTE TÉCNICO DE OBRA \"MEJORAMIENTO DEL SERVICIO DE LA SEDE CENTRAL DEL MINISTERIO DE RELACIONES EXTERIORES, CERCADO DE LIMA, PROVINCIA DE LIMA, DEPARTAMENTO DE LIMA ¿ TERC",
+       "statusDetails": "CONVOCADO",
+       "status": "active",
+       "classification": {
+        "id": "8110150800389758",
+        "description": "ELABORACION DE EXPEDIENTE TECNICO DE OBRA PARA RESTAURACION PARCIAL DE EDIFICACIONES DECLARADAS MONUMENTOS HISTORICOS Y PATRIMONIO CULTURAL",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "81101508",
+         "description": "Ingeniería arquitectónica",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 1215903.71,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474986139104",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=1402e738-911e-40ec-8c8e-9f4548a5dc83",
+       "datePublished": "2026-10-22T16:11:00-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": true
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-21",
+      "name": "MINISTERIO DE RELACIONES EXTERIORES",
+      "identifier": {
+       "id": "21",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "MINISTERIO DE RELACIONES EXTERIORES"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20131380101",
+        "scheme": "PE-RUC",
+        "legalName": "MINISTERIO DE RELACIONES EXTERIORES"
+       }
+      ],
+      "address": {
+       "streetAddress": "JR LAMPA Nº 545",
+       "locality": "LIMA",
+       "region": "LIMA",
+       "department": "LIMA",
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "telephone": "2042400",
+       "url": "https://WWW.GOB.PE/RREE"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-10",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    }
+   },
+   "ocid": "ocds-dgv273-seacev3-1260179",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-11-05T10:22:05.278178-05:00",
+     "date": "2026-11-05T10:22:05.278165-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-11-05T10:22:05.278178-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-11-04T10:21:11.787947-05:00",
+     "date": "2026-11-04T10:21:11.787935-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-11-04T10:21:11.787947-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-11-03T10:08:50.117120-05:00",
+     "date": "2026-11-03T10:08:50.117108-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-11-03T10:08:50.117120-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-11-02T10:04:09.223131-05:00",
+     "date": "2026-11-02T10:04:09.223119-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-11-02T10:04:09.223131-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-11-01T10:08:59.703002-05:00",
+     "date": "2026-11-01T10:08:59.702990-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-11-01T10:08:59.703002-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-10-31T11:45:05.251582-05:00",
+     "date": "2026-10-31T11:45:05.251570-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-10-31T11:45:05.251582-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-10-30T11:26:52.519803-05:00",
+     "date": "2026-10-30T11:26:52.519791-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-10-30T11:26:52.519803-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-10-29T10:24:51.639808-05:00",
+     "date": "2026-10-29T10:24:51.639795-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-10-29T10:24:51.639808-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-10-28T10:20:11.885432-05:00",
+     "date": "2026-10-28T10:20:11.885421-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-10-28T10:20:11.885432-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-10-27T10:11:23.371115-05:00",
+     "date": "2026-10-27T10:11:23.371103-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-10-27T10:11:23.371115-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-10-26T10:00:05.661933-05:00",
+     "date": "2026-10-26T10:00:05.661921-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-10-26T10:00:05.661933-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-10-25T10:12:49.840111-05:00",
+     "date": "2026-10-25T10:12:49.840099-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-10-25T10:12:49.840111-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-10-24T10:11:46.555318-05:00",
+     "date": "2026-10-24T10:11:46.555305-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-10-24T10:11:46.555318-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1260179-2026-10-23T10:44:12.902731-05:00",
+     "date": "2026-10-23T10:44:12.902719-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1260179-2026-10-23T10:44:12.902731-05:00",
+      "tender": {
+       "id": "1260179",
+       "title": "CP CON-SM-2-2026-RE-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1260179"
+}

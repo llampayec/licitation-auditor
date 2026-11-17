@@ -1,0 +1,1521 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:56:05.186225-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1232004-2026-10-15T10:18:53.031131-05:00",
+    "date": "2026-10-15T10:18:53.031119-05:00",
+    "ocid": "ocds-dgv273-seacev3-1232004",
+    "publishedDate": "2026-10-15T10:18:53.031137-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-10449",
+     "name": "GOBIERNO REGIONAL DE CUSCO - DIRECCION REGIONAL DE TRANSPORTES Y COMUNICACIONES CUSCO"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos",
+      "project": "MEJORAMIENTO DEL SERVICIO DE TRANSITABILIDAD VIAL INTERURBANA EN LA CARRETERA DEPARTAMENTAL  CU-105 TRAMO: EMP. PE-28 B (DV. QUELLOUNO) - QUELLOUNO - LOROHUACHANA - PTE. SANTIAGO - PTE.QUESQUENTO - TURIJHUAY - YANATILE - COLCA , PTE. PACCHAC - PTE. MANTO - PAUCARPATA - QUELLOPUITO   DISTRITOS DE QUELLOUNO, CALCA DE LAS PROVINCIAS DE LA CONVENCION, CALCA DEL DEPARTAMENTO DE CUSCO",
+      "projectID": "2619587"
+     }
+    },
+    "tender": {
+     "id": "1232004",
+     "title": "CP SER-SM-20-2026-GRTC-1",
+     "description": "SERVICIO DE PERFORACION DE DIAMANTINA PARA MEJORAMIENTO DEL SERVICIO DE TRANSITABILIDAD VIAL INTERURBANA EN LA CARRETERA DEPARTAMENTAL CU-105 TRAMO: EMP. PE-28 B (DV. QUELLOUNO) - QUELLOUNO - LOROHUACHANA - PTE. SANTIAGO - PTE.QUESQUENTO - TURIJHUAY - YANATILE - COLCA , PTE. PACCHAC - PTE. MANTO - P",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-10449",
+      "name": "GOBIERNO REGIONAL DE CUSCO - DIRECCION REGIONAL DE TRANSPORTES Y COMUNICACIONES CUSCO"
+     },
+     "datePublished": "2026-07-07T23:56:00-05:00",
+     "procurementMethodDetails": "Concurso Público de Servicios",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 1571000,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 1571000
+     },
+     "tenderPeriod": {
+      "startDate": "2026-07-07T00:00:00-05:00",
+      "endDate": "2026-07-07T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-07-08T00:01:00-05:00",
+      "endDate": "2026-07-16T23:59:00-05:00",
+      "durationInDays": 8
+     },
+     "items": [
+      {
+       "id": "21324869",
+       "position": "1",
+       "description": "SERVICIO DE PERFORACION DE DIMANATINA PARA MEJORAMIENTO DEL SERVICIO DE TRANSITABILIDAD VIAL INTERURBANA EN LA CARRETERA DEPARTAMENTAL CU-105 TRAMO: EMP. PE-28 B (DV. QUELLOUNO) - QUELLOUNO - LOROHUACHANA - PTE. SANTIAGO - PTE.QUESQUENTO - TURIJHUAY",
+       "statusDetails": "RETROTRAIDO_POR_RESOLUCION",
+       "status": "complete",
+       "classification": {
+        "id": "7110150200345392",
+        "description": "SERVICIO DE EXTRACCION DE TESTIGOS DE DIAMANTINA",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "71101502",
+         "description": "Perforación de prueba o perforación con extracción de testigos",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 1571000,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474986019789",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=012bed5a-02b9-4a77-8b97-41e6e0feffe5",
+       "datePublished": "2026-07-07T23:56:00-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es",
+       "dateModified": "2026-08-04T20:03:12-05:00"
+      },
+      {
+       "id": "24831474986048099",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=57c905b5-0066-4de7-803c-58cdeb6d7225",
+       "datePublished": "2026-08-04T20:03:11-05:00",
+       "dateModified": "2026-08-04T20:03:12-05:00",
+       "format": "pdf",
+       "documentType": "clarifications",
+       "title": "Pliego de absolución de consultas y observaciones",
+       "language": "es"
+      },
+      {
+       "id": "24831474986048100",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=26f76039-8db5-4541-954c-200edeaf60ab",
+       "datePublished": "2026-08-04T20:03:12-05:00",
+       "dateModified": "2026-08-04T20:03:12-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Integradas",
+       "language": "es"
+      },
+      {
+       "id": "24831474986079786",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=85edaf30-8b62-46e7-af00-9f2a73232c8e",
+       "datePublished": "2026-09-01T16:27:28-05:00",
+       "format": "zip",
+       "documentType": "biddingDocuments",
+       "title": "Documentos de Presentación de Propuestas",
+       "language": "es"
+      },
+      {
+       "id": "24831474986079787",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=7890b1b1-bf93-49e4-aaa0-817894cde3a8",
+       "datePublished": "2026-09-01T16:27:29-05:00",
+       "format": "zip",
+       "documentType": "evaluationReports",
+       "title": "Documentos de Calificación y Evaluación",
+       "language": "es"
+      },
+      {
+       "id": "24831474986079788",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=8fb7d639-2ff9-4fb3-8d91-51a9723a2935",
+       "datePublished": "2026-09-01T16:27:29-05:00",
+       "format": "zip",
+       "documentType": "awardNotice",
+       "title": "Documentos de Otorgamiento de Buena Pro",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": false,
+     "tenderers": [
+      {
+       "id": "PE-RUC-1827191",
+       "name": "CONSORCIO GEO INGENIEROS"
+      },
+      {
+       "id": "PE-RUC-1827210",
+       "name": "CONSORCIO DRILLING CORPORATION"
+      },
+      {
+       "id": "PE-RUC-20600968344",
+       "name": "HV E.I.R.L"
+      },
+      {
+       "id": "PE-RUC-20604386111",
+       "name": "SERVICIOS INTEGRALES DE PERFORACION SERVICIOS GENERALES PERU S.A.C."
+      },
+      {
+       "id": "PE-RUC-20600104552",
+       "name": "ROCK & SOIL INGENIERIA SOCIEDAD ANONIMA CERRADA - RS INGENIERIA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20605930931",
+       "name": "CONSTRUCTORA MAQUISUR EMPRESA INDIVIDUAL DE REPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20451501276",
+       "name": "MULTISERVICIOS JC & G E.I.R.L"
+      },
+      {
+       "id": "PE-RUC-20602945635",
+       "name": "H & O JHONCITO SOCIEDAD ANONIMA CERRADA - H & O JHONCITO S.A.C."
+      },
+      {
+       "id": "PE-RUC-20606418401",
+       "name": "PALMA REAL HOLDING E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20600695135",
+       "name": "GRUPO LOGISTICO TORRES SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20602655718",
+       "name": "PROYECTOS & CONSTRUCCIONES AMEL SOCIEDAD ANONIMA CERRADA - PROCAMEL S.A.C."
+      },
+      {
+       "id": "PE-RUC-20564111270",
+       "name": "SHALO EQUIPOS & CONSTRUCCION SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20600935845",
+       "name": "FORVEC PROJECTS EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA - FORVEC E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20452299985",
+       "name": "PRADERA CONTRATISTAS GENERALES SRL"
+      },
+      {
+       "id": "PE-RUC-20604297827",
+       "name": "GRUPO FRANSH F&R S.R.L."
+      },
+      {
+       "id": "PE-RUC-20607512184",
+       "name": "CONSTRUCTORA JHON ALEX SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20609275252",
+       "name": "ARQUITECNOLOGIA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20609292149",
+       "name": "MIRCO INGENIEROS CONSULTORES Y CONTRATISTAS GENERALES SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20610670530",
+       "name": "HOMIX INGENIEROS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20613818066",
+       "name": "INVERSIONES TRES CRUCES DE ORO S.A.C."
+      },
+      {
+       "id": "PE-RUC-20527822107",
+       "name": "CEPEE E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20608792628",
+       "name": "PROJECTSC SOCIEDAD ANONIMA CERRADA - PROJECTSC S.A.C."
+      },
+      {
+       "id": "PE-RUC-20494918910",
+       "name": "INGEOTECON CONTRATISTAS Y EJECUTORES E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20601503671",
+       "name": "CONSTRUCTORES Y CONSULTORES JAS E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20492515052",
+       "name": "GEOPERSIS JWJ S.R.L."
+      },
+      {
+       "id": "PE-RUC-20490872508",
+       "name": "UNIVERSAL TESTING SOCIEDAD ANONIMA CERRADA - UNITEST S.A.C."
+      },
+      {
+       "id": "PE-RUC-10477139341",
+       "name": "PALOMINO URQUIZO MILTON"
+      },
+      {
+       "id": "PE-RUC-20602403271",
+       "name": "GEOESTRUCTURAS INGENIEROS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20603544511",
+       "name": "CODARGEM E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20607659606",
+       "name": "BARHUA INGENIERIA E INVERSIONES S.R.L."
+      },
+      {
+       "id": "PE-RUC-20605155813",
+       "name": "GRUPO JLA EXPERTOS EN OBRAS VIALES SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20490976460",
+       "name": "LUGFLOEN CONSULTING IN ENGINEERING SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20611177438",
+       "name": "GRUPO CONSTRUCTORA MENGSK ARQUITECTOS E INGENIEROS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20608468251",
+       "name": "GBO INGENIEROS CONSULTORES SOCIEDAD ANONIMA CERRADA"
+      }
+     ],
+     "numberOfTenderers": 34
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-10449",
+      "name": "GOBIERNO REGIONAL DE CUSCO - DIRECCION REGIONAL DE TRANSPORTES Y COMUNICACIONES CUSCO",
+      "identifier": {
+       "id": "10449",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "GOBIERNO REGIONAL DE CUSCO - DIRECCION REGIONAL DE TRANSPORTES Y COMUNICACIONES CUSCO"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20189975920",
+        "scheme": "PE-RUC",
+        "legalName": "GOBIERNO REGIONAL DE CUSCO - DIRECCION REGIONAL DE TRANSPORTES Y COMUNICACIONES CUSCO"
+       }
+      ],
+      "address": {
+       "streetAddress": "AV. MICAELA BASTIDAS 480 CUSCO",
+       "locality": "WANCHAQ",
+       "region": "CUSCO",
+       "department": "CUSCO",
+       "countryName": "PERU"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     },
+     {
+      "id": "PE-RUC-1827191",
+      "name": "CONSORCIO GEO INGENIEROS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1827191",
+       "legalName": "CONSORCIO GEO INGENIEROS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-1827210",
+      "name": "CONSORCIO DRILLING CORPORATION",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1827210",
+       "legalName": "CONSORCIO DRILLING CORPORATION"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600968344",
+      "name": "HV E.I.R.L",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600968344",
+       "legalName": "HV E.I.R.L"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20604386111",
+      "name": "SERVICIOS INTEGRALES DE PERFORACION SERVICIOS GENERALES PERU S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20604386111",
+       "legalName": "SERVICIOS INTEGRALES DE PERFORACION SERVICIOS GENERALES PERU S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600104552",
+      "name": "ROCK & SOIL INGENIERIA SOCIEDAD ANONIMA CERRADA - RS INGENIERIA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600104552",
+       "legalName": "ROCK & SOIL INGENIERIA SOCIEDAD ANONIMA CERRADA - RS INGENIERIA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20605930931",
+      "name": "CONSTRUCTORA MAQUISUR EMPRESA INDIVIDUAL DE REPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20605930931",
+       "legalName": "CONSTRUCTORA MAQUISUR EMPRESA INDIVIDUAL DE REPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20451501276",
+      "name": "MULTISERVICIOS JC & G E.I.R.L",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20451501276",
+       "legalName": "MULTISERVICIOS JC & G E.I.R.L"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20602945635",
+      "name": "H & O JHONCITO SOCIEDAD ANONIMA CERRADA - H & O JHONCITO S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20602945635",
+       "legalName": "H & O JHONCITO SOCIEDAD ANONIMA CERRADA - H & O JHONCITO S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20606418401",
+      "name": "PALMA REAL HOLDING E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20606418401",
+       "legalName": "PALMA REAL HOLDING E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600695135",
+      "name": "GRUPO LOGISTICO TORRES SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600695135",
+       "legalName": "GRUPO LOGISTICO TORRES SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20602655718",
+      "name": "PROYECTOS & CONSTRUCCIONES AMEL SOCIEDAD ANONIMA CERRADA - PROCAMEL S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20602655718",
+       "legalName": "PROYECTOS & CONSTRUCCIONES AMEL SOCIEDAD ANONIMA CERRADA - PROCAMEL S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20564111270",
+      "name": "SHALO EQUIPOS & CONSTRUCCION SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20564111270",
+       "legalName": "SHALO EQUIPOS & CONSTRUCCION SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600935845",
+      "name": "FORVEC PROJECTS EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA - FORVEC E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600935845",
+       "legalName": "FORVEC PROJECTS EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA - FORVEC E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20452299985",
+      "name": "PRADERA CONTRATISTAS GENERALES SRL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20452299985",
+       "legalName": "PRADERA CONTRATISTAS GENERALES SRL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20604297827",
+      "name": "GRUPO FRANSH F&R S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20604297827",
+       "legalName": "GRUPO FRANSH F&R S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20607512184",
+      "name": "CONSTRUCTORA JHON ALEX SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20607512184",
+       "legalName": "CONSTRUCTORA JHON ALEX SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20609275252",
+      "name": "ARQUITECNOLOGIA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20609275252",
+       "legalName": "ARQUITECNOLOGIA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20609292149",
+      "name": "MIRCO INGENIEROS CONSULTORES Y CONTRATISTAS GENERALES SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20609292149",
+       "legalName": "MIRCO INGENIEROS CONSULTORES Y CONTRATISTAS GENERALES SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20610670530",
+      "name": "HOMIX INGENIEROS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20610670530",
+       "legalName": "HOMIX INGENIEROS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20613818066",
+      "name": "INVERSIONES TRES CRUCES DE ORO S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20613818066",
+       "legalName": "INVERSIONES TRES CRUCES DE ORO S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20527822107",
+      "name": "CEPEE E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20527822107",
+       "legalName": "CEPEE E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20608792628",
+      "name": "PROJECTSC SOCIEDAD ANONIMA CERRADA - PROJECTSC S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20608792628",
+       "legalName": "PROJECTSC SOCIEDAD ANONIMA CERRADA - PROJECTSC S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20494918910",
+      "name": "INGEOTECON CONTRATISTAS Y EJECUTORES E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20494918910",
+       "legalName": "INGEOTECON CONTRATISTAS Y EJECUTORES E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20601503671",
+      "name": "CONSTRUCTORES Y CONSULTORES JAS E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20601503671",
+       "legalName": "CONSTRUCTORES Y CONSULTORES JAS E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20492515052",
+      "name": "GEOPERSIS JWJ S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20492515052",
+       "legalName": "GEOPERSIS JWJ S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20490872508",
+      "name": "UNIVERSAL TESTING SOCIEDAD ANONIMA CERRADA - UNITEST S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20490872508",
+       "legalName": "UNIVERSAL TESTING SOCIEDAD ANONIMA CERRADA - UNITEST S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10477139341",
+      "name": "PALOMINO URQUIZO MILTON",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10477139341",
+       "legalName": "PALOMINO URQUIZO MILTON"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20602403271",
+      "name": "GEOESTRUCTURAS INGENIEROS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20602403271",
+       "legalName": "GEOESTRUCTURAS INGENIEROS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20603544511",
+      "name": "CODARGEM E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20603544511",
+       "legalName": "CODARGEM E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20607659606",
+      "name": "BARHUA INGENIERIA E INVERSIONES S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20607659606",
+       "legalName": "BARHUA INGENIERIA E INVERSIONES S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20605155813",
+      "name": "GRUPO JLA EXPERTOS EN OBRAS VIALES SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20605155813",
+       "legalName": "GRUPO JLA EXPERTOS EN OBRAS VIALES SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20490976460",
+      "name": "LUGFLOEN CONSULTING IN ENGINEERING SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20490976460",
+       "legalName": "LUGFLOEN CONSULTING IN ENGINEERING SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20611177438",
+      "name": "GRUPO CONSTRUCTORA MENGSK ARQUITECTOS E INGENIEROS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20611177438",
+       "legalName": "GRUPO CONSTRUCTORA MENGSK ARQUITECTOS E INGENIEROS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20608468251",
+      "name": "GBO INGENIEROS CONSULTORES SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20608468251",
+       "legalName": "GBO INGENIEROS CONSULTORES SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-07",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    },
+    "awards": [
+     {
+      "id": "1232004-1827210",
+      "value": {
+       "amount": 1299208,
+       "currency": "PEN",
+       "currencyName": "Soles"
+      },
+      "items": [
+       {
+        "id": "21324869",
+        "position": "1",
+        "description": "SERVICIO DE PERFORACION DE DIMANATINA PARA MEJORAMIENTO DEL SERVICIO DE TRANSITABILIDAD VIAL INTERURBANA EN LA CARRETERA DEPARTAMENTAL CU-105 TRAMO: EMP. PE-28 B (DV. QUELLOUNO) - QUELLOUNO - LOROHUACHANA - PTE. SANTIAGO - PTE.QUESQUENTO - TURIJHUAY",
+        "statusDetails": "ADJUDICADO",
+        "status": "pending",
+        "classification": {
+         "id": "7110150200345392",
+         "description": "SERVICIO DE EXTRACCION DE TESTIGOS DE DIAMANTINA",
+         "scheme": "CUBSO"
+        },
+        "additionalClassifications": [
+         {
+          "id": "71101502",
+          "description": "Perforación de prueba o perforación con extracción de testigos",
+          "scheme": "UNSPSC"
+         }
+        ],
+        "quantity": 1,
+        "totalValue": {
+         "amount": 1299208,
+         "currency": "PEN",
+         "currencyName": "Soles"
+        },
+        "unit": {
+         "id": "36",
+         "name": "Servicio",
+         "scheme": "PE-SEACE3-UnidadMedida"
+        }
+       }
+      ],
+      "date": "2026-09-01T00:00:00-05:00",
+      "suppliers": [
+       {
+        "id": "PE-RUC-1827210",
+        "name": "CONSORCIO DRILLING CORPORATION"
+       }
+      ]
+     }
+    ]
+   },
+   "ocid": "ocds-dgv273-seacev3-1232004",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-10-15T10:18:53.031131-05:00",
+     "date": "2026-10-15T10:18:53.031119-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-10-15T10:18:53.031131-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-10-14T10:22:54.874486-05:00",
+     "date": "2026-10-14T10:22:54.874472-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-10-14T10:22:54.874486-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-10-13T10:10:42.680698-05:00",
+     "date": "2026-10-13T10:10:42.680686-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-10-13T10:10:42.680698-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-09-10T10:19:16.667508-05:00",
+     "date": "2026-09-10T10:19:16.667495-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-09-10T10:19:16.667508-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-09-09T10:23:20.279471-05:00",
+     "date": "2026-09-09T10:23:20.279458-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-09-09T10:23:20.279471-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-09-03T10:49:11.841006-05:00",
+     "date": "2026-09-03T10:49:11.840992-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-09-03T10:49:11.841006-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-09-02T10:28:52.047299-05:00",
+     "date": "2026-09-02T10:28:52.047284-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-09-02T10:28:52.047299-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-09-01T10:23:15.210681-05:00",
+     "date": "2026-09-01T10:23:15.210669-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-09-01T10:23:15.210681-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-08-31T10:01:45.759457-05:00",
+     "date": "2026-08-31T10:01:45.759445-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-08-31T10:01:45.759457-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-08-27T10:32:05.053494-05:00",
+     "date": "2026-08-27T10:32:05.053481-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-08-27T10:32:05.053494-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-08-26T10:28:06.929767-05:00",
+     "date": "2026-08-26T10:28:06.929754-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-08-26T10:28:06.929767-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-08-06T10:26:35.541167-05:00",
+     "date": "2026-08-06T10:26:35.541154-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-08-06T10:26:35.541167-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-08-05T10:25:16.427419-05:00",
+     "date": "2026-08-05T10:25:16.427404-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-08-05T10:25:16.427419-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-08-04T10:21:08.761294-05:00",
+     "date": "2026-08-04T10:21:08.761280-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-08-04T10:21:08.761294-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-08-03T10:03:32.216184-05:00",
+     "date": "2026-08-03T10:03:32.216172-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-08-03T10:03:32.216184-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-08-01T10:18:20.899489-05:00",
+     "date": "2026-08-01T10:18:20.899475-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-08-01T10:18:20.899489-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-31T10:15:22.917824-05:00",
+     "date": "2026-07-31T10:15:22.917812-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-31T10:15:22.917824-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-30T10:06:40.968725-05:00",
+     "date": "2026-07-30T10:06:40.968698-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-30T10:06:40.968725-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-29T10:04:54.670921-05:00",
+     "date": "2026-07-29T10:04:54.670898-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-29T10:04:54.670921-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-28T10:09:22.907831-05:00",
+     "date": "2026-07-28T10:09:22.907818-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-28T10:09:22.907831-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-26T10:07:46.667904-05:00",
+     "date": "2026-07-26T10:07:46.667891-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-26T10:07:46.667904-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-25T10:12:07.444288-05:00",
+     "date": "2026-07-25T10:12:07.444276-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-25T10:12:07.444288-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-24T10:23:50.727299-05:00",
+     "date": "2026-07-24T10:23:50.727286-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-24T10:23:50.727299-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-23T10:29:09.871192-05:00",
+     "date": "2026-07-23T10:29:09.871179-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-23T10:29:09.871192-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-22T10:30:47.829461-05:00",
+     "date": "2026-07-22T10:30:47.829449-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-22T10:30:47.829461-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-21T10:15:57.974587-05:00",
+     "date": "2026-07-21T10:15:57.974574-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-21T10:15:57.974587-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-20T10:03:16.026445-05:00",
+     "date": "2026-07-20T10:03:16.026433-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-20T10:03:16.026445-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-19T10:08:17.742567-05:00",
+     "date": "2026-07-19T10:08:17.742554-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-19T10:08:17.742567-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-18T10:17:21.892151-05:00",
+     "date": "2026-07-18T10:17:21.892139-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-18T10:17:21.892151-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-17T10:26:07.628939-05:00",
+     "date": "2026-07-17T10:26:07.628926-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-17T10:26:07.628939-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-16T10:25:04.436054-05:00",
+     "date": "2026-07-16T10:25:04.436041-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-16T10:25:04.436054-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-15T10:29:47.256263-05:00",
+     "date": "2026-07-15T10:29:47.256250-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-15T10:29:47.256263-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-14T10:22:19.468610-05:00",
+     "date": "2026-07-14T10:22:19.468598-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-14T10:22:19.468610-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-13T10:19:56.800241-05:00",
+     "date": "2026-07-13T10:19:56.800228-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-13T10:19:56.800241-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-11T10:21:31.296556-05:00",
+     "date": "2026-07-11T10:21:31.296541-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-11T10:21:31.296556-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-10T10:41:02.192060-05:00",
+     "date": "2026-07-10T10:41:02.192047-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-10T10:41:02.192060-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-09T10:38:08.731298-05:00",
+     "date": "2026-07-09T10:38:08.731285-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-09T10:38:08.731298-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1232004-2026-07-08T12:23:03.827225-05:00",
+     "date": "2026-07-08T12:23:03.827213-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1232004-2026-07-08T12:23:03.827225-05:00",
+      "tender": {
+       "id": "1232004",
+       "title": "CP SER-SM-20-2026-GRTC-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1232004"
+}

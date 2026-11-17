@@ -1,0 +1,628 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:55:11.536673-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1247379-2026-11-05T10:22:01.744340-05:00",
+    "date": "2026-11-05T10:22:01.744327-05:00",
+    "ocid": "ocds-dgv273-seacev3-1247379",
+    "publishedDate": "2026-11-05T10:22:01.744345-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-33",
+     "name": "GOBIERNO REGIONAL DE ANCASH - SEDE CENTRAL"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos",
+      "project": "MEJORAMIENTO DE LA RED DE SERVICIO(S)  DE TRANSITABILIDAD VIAL INTERURBANA EN 2 UNIDADES PRODUCTORAS   DEL DEPARTAMENTO DE ANCASH",
+      "projectID": "2684083"
+     }
+    },
+    "tender": {
+     "id": "1247379",
+     "title": "CP CON-SM-4-2026-GRA-C-1",
+     "description": "CONTRATACIÓN DEL SERVICIO DE CONSULTORIA DE OBRA PARA LA SUPERVISION DE LA OBRA: MEJORAMIENTO DE LA RED DE SERVICIO(S) DE TRANSITABILIDAD VIAL INTERURBANA EN 2 UNIDADES PRODUCTORAS DEL DEPARTAMENTO DE ANCASH I ETAPA CON CUI 2684083",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-33",
+      "name": "GOBIERNO REGIONAL DE ANCASH - SEDE CENTRAL"
+     },
+     "datePublished": "2026-09-03T21:14:00-05:00",
+     "procurementMethodDetails": "Concurso Público para Consultoría",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 7678052.13,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 7678052.13
+     },
+     "tenderPeriod": {
+      "startDate": "2026-09-03T00:00:00-05:00",
+      "endDate": "2026-09-03T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-09-04T00:01:00-05:00",
+      "endDate": "2026-09-17T23:59:00-05:00",
+      "durationInDays": 13
+     },
+     "items": [
+      {
+       "id": "21362994",
+       "position": "1",
+       "description": "CONTRATACIÓN DEL SERVICIO DE CONSULTORIA DE OBRA PARA LA SUPERVISION DE LA OBRA: MEJORAMIENTO DE LA RED DE SERVICIO(S) DE TRANSITABILIDAD VIAL INTERURBANA EN 2 UNIDADES PRODUCTORAS DEL DEPARTAMENTO DE ANCASH I ETAPA CON CUI 2684083",
+       "statusDetails": "CONVOCADO",
+       "status": "active",
+       "classification": {
+        "id": "8110151000336392",
+        "description": "SUPERVISION DE OBRA DE CONSTRUCCION DE CARRETERAS CON PAVIMENTOS ASFALTICOS O CONCRETO",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "81101510",
+         "description": "Ingeniería de carreteras",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 7678052.13,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474986084060",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=d90f8cb3-8780-4d6e-acb1-4ce781c1988e",
+       "datePublished": "2026-09-03T21:14:00-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es",
+       "dateModified": "2026-11-02T22:29:36-05:00"
+      },
+      {
+       "id": "24831474986151166",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=e096d80e-fa11-4059-9a93-c07bdd17f1d7",
+       "datePublished": "2026-11-02T22:29:36-05:00",
+       "dateModified": "2026-11-02T22:29:36-05:00",
+       "format": "pdf",
+       "documentType": "clarifications",
+       "title": "Pliego de absolución de consultas y observaciones",
+       "language": "es"
+      },
+      {
+       "id": "24831474986151167",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=c927f9b8-f40b-4a87-9c8d-97dbe0d650cd",
+       "datePublished": "2026-11-02T22:29:36-05:00",
+       "dateModified": "2026-11-02T22:29:37-05:00",
+       "format": "zip",
+       "documentType": "biddingDocuments",
+       "title": "Bases Integradas",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": true
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-33",
+      "name": "GOBIERNO REGIONAL DE ANCASH - SEDE CENTRAL",
+      "identifier": {
+       "id": "33",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "GOBIERNO REGIONAL DE ANCASH - SEDE CENTRAL"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20530689019",
+        "scheme": "PE-RUC",
+        "legalName": "GOBIERNO REGIONAL DE ANCASH - SEDE CENTRAL"
+       }
+      ],
+      "address": {
+       "streetAddress": "NRO. S/N CAMPAMENTO VICHAY ANCASH - HUARAZ - INDEPENDENCIA",
+       "locality": "INDEPENDENCIA",
+       "region": "HUARAZ",
+       "department": "ANCASH",
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "telephone": "043421132"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-09",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    }
+   },
+   "ocid": "ocds-dgv273-seacev3-1247379",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-11-05T10:22:01.744340-05:00",
+     "date": "2026-11-05T10:22:01.744327-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-11-05T10:22:01.744340-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-11-04T10:21:02.797254-05:00",
+     "date": "2026-11-04T10:21:02.797241-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-11-04T10:21:02.797254-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-11-03T10:08:47.260030-05:00",
+     "date": "2026-11-03T10:08:47.260017-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-11-03T10:08:47.260030-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-11-01T10:08:51.543676-05:00",
+     "date": "2026-11-01T10:08:51.543662-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-11-01T10:08:51.543676-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-10-31T11:45:00.894850-05:00",
+     "date": "2026-10-31T11:45:00.894836-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-10-31T11:45:00.894850-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-10-29T10:24:40.281556-05:00",
+     "date": "2026-10-29T10:24:40.281526-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-10-29T10:24:40.281556-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-10-28T10:20:07.997493-05:00",
+     "date": "2026-10-28T10:20:07.997481-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-10-28T10:20:07.997493-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-10-27T10:11:16.128774-05:00",
+     "date": "2026-10-27T10:11:16.128762-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-10-27T10:11:16.128774-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-10-26T10:00:04.734120-05:00",
+     "date": "2026-10-26T10:00:04.734106-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-10-26T10:00:04.734120-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-10-25T10:12:41.196067-05:00",
+     "date": "2026-10-25T10:12:41.196054-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-10-25T10:12:41.196067-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-10-05T09:59:30.482582-05:00",
+     "date": "2026-10-05T09:59:30.482565-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-10-05T09:59:30.482582-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-10-04T10:03:55.634896-05:00",
+     "date": "2026-10-04T10:03:55.634882-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-10-04T10:03:55.634896-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-10-03T10:13:06.314778-05:00",
+     "date": "2026-10-03T10:13:06.314766-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-10-03T10:13:06.314778-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-23T10:18:03.441953-05:00",
+     "date": "2026-09-23T10:18:03.441940-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-23T10:18:03.441953-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-22T10:12:30.714476-05:00",
+     "date": "2026-09-22T10:12:30.714464-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-22T10:12:30.714476-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-18T10:23:18.856874-05:00",
+     "date": "2026-09-18T10:23:18.856861-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-18T10:23:18.856874-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-17T10:20:18.732742-05:00",
+     "date": "2026-09-17T10:20:18.732729-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-17T10:20:18.732742-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-16T10:19:11.134432-05:00",
+     "date": "2026-09-16T10:19:11.134419-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-16T10:19:11.134432-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-15T10:09:51.418480-05:00",
+     "date": "2026-09-15T10:09:51.418468-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-15T10:09:51.418480-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-14T09:59:19.229131-05:00",
+     "date": "2026-09-14T09:59:19.229117-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-14T09:59:19.229131-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-13T12:05:39.138683-05:00",
+     "date": "2026-09-13T12:05:39.138671-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-13T12:05:39.138683-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-11T10:24:23.247151-05:00",
+     "date": "2026-09-11T10:24:23.247138-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-11T10:24:23.247151-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-10T10:20:25.272557-05:00",
+     "date": "2026-09-10T10:20:25.272545-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-10T10:20:25.272557-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-09T10:24:35.825039-05:00",
+     "date": "2026-09-09T10:24:35.825026-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-09T10:24:35.825039-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-08T10:14:22.592774-05:00",
+     "date": "2026-09-08T10:14:22.592761-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-08T10:14:22.592774-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-07T10:14:50.240334-05:00",
+     "date": "2026-09-07T10:14:50.240321-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-07T10:14:50.240334-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-05T13:37:11.785507-05:00",
+     "date": "2026-09-05T13:37:11.785495-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-05T13:37:11.785507-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-05T10:24:47.211233-05:00",
+     "date": "2026-09-05T10:24:47.211220-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-05T10:24:47.211233-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1247379-2026-09-04T13:58:16.434185-05:00",
+     "date": "2026-09-04T13:58:16.434172-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1247379-2026-09-04T13:58:16.434185-05:00",
+      "tender": {
+       "id": "1247379",
+       "title": "CP CON-SM-4-2026-GRA-C-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1247379"
+}

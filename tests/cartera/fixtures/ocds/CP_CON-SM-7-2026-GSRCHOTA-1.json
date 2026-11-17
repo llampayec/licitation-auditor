@@ -1,0 +1,394 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:55:36.931228-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1250581-2026-10-18T18:50:39.839393-05:00",
+    "date": "2026-10-18T18:50:39.839380-05:00",
+    "ocid": "ocds-dgv273-seacev3-1250581",
+    "publishedDate": "2026-10-18T18:50:39.839398-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-10431",
+     "name": "GOBIERNO REGIONAL DE CAJAMARCA - GERENCIA SUB REGIONAL CHOTA"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos",
+      "project": "MEJORAMIENTO DEL SERVICIO DE EDUCACIÓN SECUNDARIA EN I.E. SAGRADO CORAZON DE JESUS  DE CENTRO POBLADO CHOTA DISTRITO DE CHOTA DE LA PROVINCIA DE CHOTA DEL DEPARTAMENTO DE CAJAMARCA",
+      "projectID": "2585452"
+     }
+    },
+    "tender": {
+     "id": "1250581",
+     "title": "CP CON-SM-7-2026-GSRCHOTA-1",
+     "description": "CONTRATACIÓN DEL SERVICIO DE CONSULTORÍA DE OBRA PARA LA SUPERVISIÓN DE LA EJECUCIÓN DE LA OBRA: \"MEJORAMIENTO DEL SERVICIO DE EDUCACIÓN SECUNDARIA EN I.E. SAGRADO CORAZON DE JESUS DE CENTRO POBLADO CHOTA DISTRITO DE CHOTA DE LA PROVINCIA DE CHOTA DEL DEPARTAMENTO DE CAJAMARCA\".",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-10431",
+      "name": "GOBIERNO REGIONAL DE CAJAMARCA - GERENCIA SUB REGIONAL CHOTA"
+     },
+     "datePublished": "2026-09-16T16:08:00-05:00",
+     "procurementMethodDetails": "Concurso Público para Consultoría",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 1883866.32,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 1883866.32
+     },
+     "tenderPeriod": {
+      "startDate": "2026-09-16T00:00:00-05:00",
+      "endDate": "2026-09-16T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-09-17T00:01:00-05:00",
+      "endDate": "2026-09-29T23:59:00-05:00",
+      "durationInDays": 12
+     },
+     "items": [
+      {
+       "id": "21370944",
+       "position": "1",
+       "description": "CONTRATACIÓN DEL SERVICIO DE CONSULTORÍA DE OBRA PARA LA SUPERVISIÓN DE LA EJECUCIÓN DE LA OBRA: \"MEJORAMIENTO DEL SERVICIO DE EDUCACIÓN SECUNDARIA EN I.E. SAGRADO CORAZON DE JESUS DE CENTRO POBLADO CHOTA DISTRITO DE CHOTA DE LA PROVINCIA DE CHOTA DE",
+       "statusDetails": "CONVOCADO",
+       "status": "active",
+       "classification": {
+        "id": "8110150800337178",
+        "description": "SUPERVISION DE OBRA DE CONSTRUCCION DE CENTROS EDUCATIVOS",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "81101508",
+         "description": "Ingeniería arquitectónica",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 1883866.32,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474986098441",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=2af07ec3-4f04-488d-94f3-93a2b283e1c0",
+       "datePublished": "2026-09-16T16:11:53-05:00",
+       "format": "rar",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": true
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-10431",
+      "name": "GOBIERNO REGIONAL DE CAJAMARCA - GERENCIA SUB REGIONAL CHOTA",
+      "identifier": {
+       "id": "10431",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "GOBIERNO REGIONAL DE CAJAMARCA - GERENCIA SUB REGIONAL CHOTA"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20368999726",
+        "scheme": "PE-RUC",
+        "legalName": "GOBIERNO REGIONAL DE CAJAMARCA - GERENCIA SUB REGIONAL CHOTA"
+       }
+      ],
+      "address": {
+       "streetAddress": "JR. CORONEL  BECERRA  248 CHOTA",
+       "locality": "CHOTA",
+       "region": "CHOTA",
+       "department": "CAJAMARCA",
+       "countryName": "PERU"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-09",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    }
+   },
+   "ocid": "ocds-dgv273-seacev3-1250581",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-10-18T18:50:39.839393-05:00",
+     "date": "2026-10-18T18:50:39.839380-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-10-18T18:50:39.839393-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-10-18T10:14:12.885417-05:00",
+     "date": "2026-10-18T10:14:12.885405-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-10-18T10:14:12.885417-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-10-17T10:11:55.915183-05:00",
+     "date": "2026-10-17T10:11:55.915170-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-10-17T10:11:55.915183-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-10-15T10:19:28.921119-05:00",
+     "date": "2026-10-15T10:19:28.921106-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-10-15T10:19:28.921119-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-10-14T10:23:32.398184-05:00",
+     "date": "2026-10-14T10:23:32.398171-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-10-14T10:23:32.398184-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-10-09T10:01:51.053879-05:00",
+     "date": "2026-10-09T10:01:51.053857-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-10-09T10:01:51.053879-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-10-08T10:08:05.305457-05:00",
+     "date": "2026-10-08T10:08:05.305444-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-10-08T10:08:05.305457-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-10-05T09:59:24.566366-05:00",
+     "date": "2026-10-05T09:59:24.566353-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-10-05T09:59:24.566366-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-10-04T10:03:46.979194-05:00",
+     "date": "2026-10-04T10:03:46.979181-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-10-04T10:03:46.979194-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-09-25T10:17:56.456934-05:00",
+     "date": "2026-09-25T10:17:56.456922-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-09-25T10:17:56.456934-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-09-23T10:17:44.873603-05:00",
+     "date": "2026-09-23T10:17:44.873590-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-09-23T10:17:44.873603-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-09-22T10:12:22.790045-05:00",
+     "date": "2026-09-22T10:12:22.790033-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-09-22T10:12:22.790045-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-09-21T09:59:28.911363-05:00",
+     "date": "2026-09-21T09:59:28.911351-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-09-21T09:59:28.911363-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-09-18T10:22:59.867306-05:00",
+     "date": "2026-09-18T10:22:59.867293-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-09-18T10:22:59.867306-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1250581-2026-09-17T10:20:00.618382-05:00",
+     "date": "2026-09-17T10:20:00.618369-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1250581-2026-09-17T10:20:00.618382-05:00",
+      "tender": {
+       "id": "1250581",
+       "title": "CP CON-SM-7-2026-GSRCHOTA-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1250581"
+}

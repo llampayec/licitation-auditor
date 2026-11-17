@@ -1,0 +1,204 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:56:16.761879-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1215739-2026-05-17T10:13:13.598818-05:00",
+    "date": "2026-05-17T10:13:13.598805-05:00",
+    "ocid": "ocds-dgv273-seacev3-1215739",
+    "publishedDate": "2026-05-17T10:13:13.598823-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-41",
+     "name": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos",
+      "project": "MEJORAMIENTO DE LA CARRETERA DEPARTAMENTAL JU-103 TRAMO: EMP. PE-22 A PALCA - TAPO - ANTACUCHO - RICRAN - ABRA CAYAN - YAULI -PACÁN - EMP. PE-3S A JAUJA - REGIÓN JUNÍN",
+      "projectID": "2329618"
+     }
+    },
+    "tender": {
+     "id": "1215739",
+     "title": "LP-SM-8-2026-GRJ-1",
+     "description": "CONTRATACIÓN PARA LA EJECUCIÓN DE SALDO DE OBRA: MEJORAMIENTO DE LA CARRETERA DEPARTAMENTAL JU-103 TRAMO: EMP. PE-22 A PALCA - TAPO - ANTACUCHO - RICRAN - ABRA CAYAN - YAULI -PACÁN - EMP. PE-3S A JAUJA - REGIÓN JUNÍN, CON CUI N° 2329618 II ETAPA",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-41",
+      "name": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL"
+     },
+     "datePublished": "2026-04-29T22:54:00-05:00",
+     "procurementMethod": "open",
+     "procurementMethodDetails": "Licitación Pública",
+     "mainProcurementCategory": "works",
+     "additionalProcurementCategories": [
+      "works"
+     ],
+     "value": {
+      "amount": 119596624.22,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 119596624.22
+     },
+     "tenderPeriod": {
+      "startDate": "2026-04-29T00:00:00-05:00",
+      "endDate": "2026-04-29T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-04-30T00:01:00-05:00",
+      "endDate": "2026-05-14T23:59:00-05:00",
+      "durationInDays": 14
+     },
+     "items": [
+      {
+       "id": "21277330",
+       "position": "1",
+       "description": "CONTRATACIÓN PARA LA EJECUCIÓN DE SALDO DE OBRA: MEJORAMIENTO DE LA CARRETERA DEPARTAMENTAL JU-103 TRAMO: EMP. PE-22 A PALCA - TAPO - ANTACUCHO - RICRAN - ABRA CAYAN - YAULI -PACÁN - EMP. PE-3S A JAUJA - REGIÓN JUNÍN, CON CUI N° 2329618 II ETAPA",
+       "statusDetails": "CONVOCADO",
+       "status": "active",
+       "classification": {
+        "id": "7214100100233029",
+        "description": "CONSTRUCCION DE CARRETERA",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "72141001",
+         "description": "Servicios de construcción de pistas y carreteras nuevas",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 119596624.22,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474985934108",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=ff7bf555-2da2-42b7-81de-002ed127d2a0",
+       "datePublished": "2026-04-29T22:54:00-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": true
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-41",
+      "name": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL",
+      "identifier": {
+       "id": "41",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20486021692",
+        "scheme": "PE-RUC",
+        "legalName": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL"
+       }
+      ],
+      "address": {
+       "streetAddress": "JR.LORETO363-3ER PISO CENTRO CIVICO",
+       "locality": "HUANCAYO",
+       "region": "HUANCAYO",
+       "department": "JUNIN",
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "telephone": "064-232230",
+       "url": "https://WWW.REGIONJUNIN.GOB.PE"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-04",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    }
+   },
+   "ocid": "ocds-dgv273-seacev3-1215739",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1215739-2026-05-17T10:13:13.598818-05:00",
+     "date": "2026-05-17T10:13:13.598805-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1215739-2026-05-17T10:13:13.598818-05:00",
+      "tender": {
+       "id": "1215739",
+       "title": "LP-SM-8-2026-GRJ-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1215739-2026-05-16T10:22:38.028189-05:00",
+     "date": "2026-05-16T10:22:38.028176-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1215739-2026-05-16T10:22:38.028189-05:00",
+      "tender": {
+       "id": "1215739",
+       "title": "LP-SM-8-2026-GRJ-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1215739"
+}

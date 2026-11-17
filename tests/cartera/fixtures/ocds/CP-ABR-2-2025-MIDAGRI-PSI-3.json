@@ -1,0 +1,532 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:56:06.180088-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1225518-2026-11-05T10:21:30.500215-05:00",
+    "date": "2026-11-05T10:21:30.500202-05:00",
+    "ocid": "ocds-dgv273-seacev3-1225518",
+    "publishedDate": "2026-11-05T10:21:30.500220-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-10015",
+     "name": "PROGRAMA SUBSECTORIAL DE IRRIGACIONES - PSI"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos"
+     }
+    },
+    "tender": {
+     "id": "1225518",
+     "title": "CP-ABR-2-2025-MIDAGRI-PSI-3",
+     "description": "SERVICIO DE CONSULTORIA DE INVESTIGACIONES GEOLOGICO-GEOTECNICAS Y GEOFISICAS PARA LA PRESA, CANTERAS LA LINEA DE CONDUCCION, PARA EL PROYECTO CREACION DEL SERVICIO DE AGUA PARA RIEGO DEL SISTEMA DE RIEGO EN EL SECTOR ACOCANCHA DE LA SUBCUENCA DEL RIO CACHI, DISTRITO DE YANACANCHA DE LA PROVINCIA D",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-10015",
+      "name": "PROGRAMA SUBSECTORIAL DE IRRIGACIONES - PSI"
+     },
+     "datePublished": "2026-06-16T13:00:00-05:00",
+     "procurementMethodDetails": "Concurso Público Abreviado",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 0,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 0
+     },
+     "tenderPeriod": {
+      "startDate": "2026-06-16T00:00:00-05:00",
+      "endDate": "2026-06-16T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-06-17T00:01:00-05:00",
+      "endDate": "2026-06-19T23:59:00-05:00",
+      "durationInDays": 2
+     },
+     "items": [
+      {
+       "id": "21307707",
+       "position": "1",
+       "description": "SERVICIO DE CONSULTORIA DE INVESTIGACIONES GEOLOGICO-GEOTECNICAS Y GEOFISICAS PARA LA PRESA, CANTERAS LA LINEA DE CONDUCCION",
+       "statusDetails": "CONVOCADO",
+       "status": "active",
+       "classification": {
+        "id": "8115170300230078",
+        "description": "SERVICIO DE ESTUDIO E INVESTIGACION GEOLOGICA",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "81151703",
+         "description": "Estudios geológicos",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 0,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474985993882",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=515efa0d-601a-4d83-aed5-cf8c57e38c99",
+       "datePublished": "2026-06-16T13:13:01-05:00",
+       "format": "rar",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es",
+       "dateModified": "2026-08-12T17:19:21-05:00"
+      },
+      {
+       "id": "24831474985993835",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=4dabf025-60a0-41c9-b1a6-03f100aa2ae9",
+       "datePublished": "2026-06-16T13:00:00-05:00",
+       "format": "pdf",
+       "documentType": "evaluationReports",
+       "title": "Informe que sustenta la declaratoria de Desierto",
+       "language": "es",
+       "dateModified": "2026-08-12T17:19:21-05:00"
+      },
+      {
+       "id": "24831474986056126",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=3cda365c-c2ce-4d66-bf75-ca5ef673b1c7",
+       "datePublished": "2026-08-12T17:19:20-05:00",
+       "dateModified": "2026-08-12T17:19:21-05:00",
+       "format": "pdf",
+       "documentType": "clarifications",
+       "title": "Pliego de absolución de consultas y observaciones",
+       "language": "es"
+      },
+      {
+       "id": "24831474986056127",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=9b67d037-d098-4e60-bfb3-92a04c14cb74",
+       "datePublished": "2026-08-12T17:19:21-05:00",
+       "dateModified": "2026-08-12T17:19:21-05:00",
+       "format": "rar",
+       "documentType": "biddingDocuments",
+       "title": "Bases Integradas",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": true
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-10015",
+      "name": "PROGRAMA SUBSECTORIAL DE IRRIGACIONES - PSI",
+      "identifier": {
+       "id": "10015",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "PROGRAMA SUBSECTORIAL DE IRRIGACIONES - PSI"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20414868216",
+        "scheme": "PE-RUC",
+        "legalName": "PROGRAMA SUBSECTORIAL DE IRRIGACIONES - PSI"
+       }
+      ],
+      "address": {
+       "streetAddress": "AV. REPÚBLICA DE CHILE NRO 485",
+       "locality": "JESUS MARIA",
+       "region": "LIMA",
+       "department": "LIMA",
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "telephone": "4244488 - 142",
+       "url": "https://WWW.GOB.PE/PSI"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-06",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    }
+   },
+   "ocid": "ocds-dgv273-seacev3-1225518",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-11-05T10:21:30.500215-05:00",
+     "date": "2026-11-05T10:21:30.500202-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-11-05T10:21:30.500215-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-11-04T10:20:39.232038-05:00",
+     "date": "2026-11-04T10:20:39.232026-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-11-04T10:20:39.232038-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-08-26T10:28:40.340468-05:00",
+     "date": "2026-08-26T10:28:40.340455-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-08-26T10:28:40.340468-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-08-25T10:17:26.384105-05:00",
+     "date": "2026-08-25T10:17:26.384093-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-08-25T10:17:26.384105-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-08-20T10:30:43.854786-05:00",
+     "date": "2026-08-20T10:30:43.854773-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-08-20T10:30:43.854786-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-08-19T10:31:24.608951-05:00",
+     "date": "2026-08-19T10:31:24.608938-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-08-19T10:31:24.608951-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-08-18T10:20:35.558868-05:00",
+     "date": "2026-08-18T10:20:35.558854-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-08-18T10:20:35.558868-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-08-17T10:04:04.136941-05:00",
+     "date": "2026-08-17T10:04:04.136927-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-08-17T10:04:04.136941-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-08-15T10:17:16.676644-05:00",
+     "date": "2026-08-15T10:17:16.676631-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-08-15T10:17:16.676644-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-08-14T10:32:50.943877-05:00",
+     "date": "2026-08-14T10:32:50.943865-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-08-14T10:32:50.943877-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-08-13T10:27:59.329394-05:00",
+     "date": "2026-08-13T10:27:59.329381-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-08-13T10:27:59.329394-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-08-01T10:18:53.900482-05:00",
+     "date": "2026-08-01T10:18:53.900470-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-08-01T10:18:53.900482-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-07-31T10:15:41.630154-05:00",
+     "date": "2026-07-31T10:15:41.630141-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-07-31T10:15:41.630154-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-07-22T10:31:31.262104-05:00",
+     "date": "2026-07-22T10:31:31.262091-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-07-22T10:31:31.262104-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-07-21T10:16:14.033941-05:00",
+     "date": "2026-07-21T10:16:14.033919-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-07-21T10:16:14.033941-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-06-25T10:28:27.086665-05:00",
+     "date": "2026-06-25T10:28:27.086653-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-06-25T10:28:27.086665-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-06-24T10:30:51.262238-05:00",
+     "date": "2026-06-24T10:30:51.262226-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-06-24T10:30:51.262238-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-06-21T10:12:17.755828-05:00",
+     "date": "2026-06-21T10:12:17.755816-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-06-21T10:12:17.755828-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-06-20T10:18:54.354337-05:00",
+     "date": "2026-06-20T10:18:54.354325-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-06-20T10:18:54.354337-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-06-19T10:29:58.227871-05:00",
+     "date": "2026-06-19T10:29:58.227858-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-06-19T10:29:58.227871-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-06-18T10:26:04.640003-05:00",
+     "date": "2026-06-18T10:26:04.639991-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-06-18T10:26:04.640003-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-06-17T10:33:43.766647-05:00",
+     "date": "2026-06-17T10:33:43.766634-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-06-17T10:33:43.766647-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1225518"
+}

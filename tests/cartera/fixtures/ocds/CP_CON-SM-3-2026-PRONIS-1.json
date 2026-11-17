@@ -1,0 +1,473 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:55:53.012409-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1222784-2026-06-25T10:28:16.884407-05:00",
+    "date": "2026-06-25T10:28:16.884394-05:00",
+    "ocid": "ocds-dgv273-seacev3-1222784",
+    "publishedDate": "2026-06-25T10:28:16.884412-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-203226",
+     "name": "UNIDAD EJECUTORA 125 PROGRAMA NACIONAL DE INVERSIONES EN SALUD"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos",
+      "project": "MEJORAMIENTO DE ATENCIÓN DE SERVICIOS DE SALUD HOSPITALARIOS EN HOSPITAL NACIONAL ARZOBISPO LOAYZA   DISTRITO DE LIMA DE LA PROVINCIA DE LIMA DEL DEPARTAMENTO DE LIMA",
+      "projectID": "2638397"
+     }
+    },
+    "tender": {
+     "id": "1222784",
+     "title": "CP CON-SM-3-2026-PRONIS-1",
+     "description": "Contratación del servicio de consultoría de obra - supervisión del expediente técnico, a nivel de estudio definitivo, de la obra de contingencia, obra nueva, obra de restauración y equipamiento del proyecto de inversión denominado: Mejoramiento de atención de servicios de salud hospitalarios en el H",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-203226",
+      "name": "UNIDAD EJECUTORA 125 PROGRAMA NACIONAL DE INVERSIONES EN SALUD"
+     },
+     "datePublished": "2026-06-05T18:09:00-05:00",
+     "procurementMethodDetails": "Concurso Público para Consultoría",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 9593315.38,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 9593315.38
+     },
+     "tenderPeriod": {
+      "startDate": "2026-06-05T00:00:00-05:00",
+      "endDate": "2026-06-05T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-06-06T00:01:00-05:00",
+      "endDate": "2026-06-19T23:59:00-05:00",
+      "durationInDays": 13
+     },
+     "items": [
+      {
+       "id": "21299650",
+       "position": "1",
+       "description": "Supervisión del expediente técnico, a nivel de estudio definitivo, de la obra de contingencia, obra nueva, obra de restauración y equipamiento del proyecto de inversión denominado: Mejoramiento de at",
+       "statusDetails": "CONVOCADO",
+       "status": "active",
+       "classification": {
+        "id": "8010160400316269",
+        "description": "SUPERVISION DE ELABORACION DE EXPEDIENTE TECNICO PARA PROYECTO DE INVERSION",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "80101604",
+         "description": "Administración o planificación de proyectos",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 9593315.38,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474985982151",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=d7172a07-64a7-4379-93ac-bf6eaff8fb31",
+       "datePublished": "2026-06-05T18:09:00-05:00",
+       "format": "zip",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": true
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-203226",
+      "name": "UNIDAD EJECUTORA 125 PROGRAMA NACIONAL DE INVERSIONES EN SALUD",
+      "identifier": {
+       "id": "203226",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "UNIDAD EJECUTORA 125 PROGRAMA NACIONAL DE INVERSIONES EN SALUD"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20601765226",
+        "scheme": "PE-RUC",
+        "legalName": "UNIDAD EJECUTORA 125 PROGRAMA NACIONAL DE INVERSIONES EN SALUD"
+       }
+      ],
+      "address": {
+       "streetAddress": "JAVIER PRADO 2108",
+       "locality": "SAN ISIDRO",
+       "region": "LIMA",
+       "department": "LIMA",
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "telephone": "6118181",
+       "url": "https://WWW.PRONIS.GOB.PE"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-06",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    }
+   },
+   "ocid": "ocds-dgv273-seacev3-1222784",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-25T10:28:16.884407-05:00",
+     "date": "2026-06-25T10:28:16.884394-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-25T10:28:16.884407-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-24T10:30:51.740552-05:00",
+     "date": "2026-06-24T10:30:51.740539-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-24T10:30:51.740552-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-23T10:16:35.700896-05:00",
+     "date": "2026-06-23T10:16:35.700884-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-23T10:16:35.700896-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-22T10:04:13.499787-05:00",
+     "date": "2026-06-22T10:04:13.499774-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-22T10:04:13.499787-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-21T10:12:18.280594-05:00",
+     "date": "2026-06-21T10:12:18.280581-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-21T10:12:18.280594-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-20T10:18:44.298852-05:00",
+     "date": "2026-06-20T10:18:44.298839-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-20T10:18:44.298852-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-19T10:29:58.893080-05:00",
+     "date": "2026-06-19T10:29:58.893058-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-19T10:29:58.893080-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-18T10:26:05.791891-05:00",
+     "date": "2026-06-18T10:26:05.791878-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-18T10:26:05.791891-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-17T10:33:44.226249-05:00",
+     "date": "2026-06-17T10:33:44.226236-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-17T10:33:44.226249-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-16T10:20:49.432899-05:00",
+     "date": "2026-06-16T10:20:49.432887-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-16T10:20:49.432899-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-15T10:04:54.829522-05:00",
+     "date": "2026-06-15T10:04:54.829510-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-15T10:04:54.829522-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-14T10:13:15.543867-05:00",
+     "date": "2026-06-14T10:13:15.543856-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-14T10:13:15.543867-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-13T10:20:17.637404-05:00",
+     "date": "2026-06-13T10:20:17.637391-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-13T10:20:17.637404-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-12T10:32:47.710581-05:00",
+     "date": "2026-06-12T10:32:47.710569-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-12T10:32:47.710581-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-11T10:25:59.291998-05:00",
+     "date": "2026-06-11T10:25:59.291985-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-11T10:25:59.291998-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-10T10:32:54.983748-05:00",
+     "date": "2026-06-10T10:32:54.983735-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-10T10:32:54.983748-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-09T10:26:02.950495-05:00",
+     "date": "2026-06-09T10:26:02.950483-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-09T10:26:02.950495-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-08T10:03:50.878917-05:00",
+     "date": "2026-06-08T10:03:50.878905-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-08T10:03:50.878917-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-07T10:10:35.137452-05:00",
+     "date": "2026-06-07T10:10:35.137440-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-07T10:10:35.137452-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1222784-2026-06-06T10:21:42.702020-05:00",
+     "date": "2026-06-06T10:21:42.702008-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1222784-2026-06-06T10:21:42.702020-05:00",
+      "tender": {
+       "id": "1222784",
+       "title": "CP CON-SM-3-2026-PRONIS-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1222784"
+}

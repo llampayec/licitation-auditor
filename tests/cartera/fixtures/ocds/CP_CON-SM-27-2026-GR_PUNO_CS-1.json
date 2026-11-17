@@ -1,0 +1,395 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:55:57.187113-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1256391-2026-11-05T10:21:56.583268-05:00",
+    "date": "2026-11-05T10:21:56.583256-05:00",
+    "ocid": "ocds-dgv273-seacev3-1256391",
+    "publishedDate": "2026-11-05T10:21:56.583274-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-49",
+     "name": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos"
+     }
+    },
+    "tender": {
+     "id": "1256391",
+     "title": "CP CON-SM-27-2026-GR PUNO/CS-1",
+     "description": "SERVICIO DE CONSULTORÍA DE OBRA PARA LA SUPERVICIÓN DE LA EJECUCIÓN DE LA OBRA: MEJORAMIENTO Y AMPLIACIÓN DEL SERVICIO DE ATENCIÓN DE SALUD BÁSICOS EN ASILLO DEL DISTRITO DE ASILLO DE LA PROVINCIA DE AZÁNGARO DEL DEPARTAMENTO DE PUNO, CON CUI N° 2594994",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-49",
+      "name": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL"
+     },
+     "datePublished": "2026-10-07T22:12:00-05:00",
+     "procurementMethodDetails": "Concurso Público para Consultoría",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 2334260.97,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 2334260.97
+     },
+     "tenderPeriod": {
+      "startDate": "2026-10-07T00:00:00-05:00",
+      "endDate": "2026-10-07T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-10-08T00:01:00-05:00",
+      "endDate": "2026-10-21T23:59:00-05:00",
+      "durationInDays": 13
+     },
+     "items": [
+      {
+       "id": "21388310",
+       "position": "1",
+       "description": "SERVICIO DE CONSULTORÍA DE OBRA PARA LA SUPERVICIÓN DE LA EJECUCIÓN DE LA OBRA: MEJORAMIENTO Y AMPLIACIÓN DEL SERVICIO DE ATENCIÓN DE SALUD BÁSICOS EN ASILLO DEL DISTRITO DE ASILLO DE LA PROVINCIA DE AZÁNGARO DEL DEPARTAMENTO DE PUNO, CON CUI N° 2594",
+       "statusDetails": "CONVOCADO",
+       "status": "active",
+       "classification": {
+        "id": "8110150800354139",
+        "description": "SUPERVISION DE OBRA DE CONSTRUCCION DE INFRAESTRUCTURA DE SALUD",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "81101508",
+         "description": "Ingeniería arquitectónica",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 2334260.97,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474986123252",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=acae46fd-b853-4a27-99ad-5d8f39a4937a",
+       "datePublished": "2026-10-07T22:12:00-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": true
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-49",
+      "name": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL",
+      "identifier": {
+       "id": "49",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20406325815",
+        "scheme": "PE-RUC",
+        "legalName": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL"
+       }
+      ],
+      "address": {
+       "streetAddress": "JR.DEUSTUA 356",
+       "locality": "PUNO",
+       "region": "PUNO",
+       "department": "PUNO",
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "telephone": "054 3517"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-10",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    }
+   },
+   "ocid": "ocds-dgv273-seacev3-1256391",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-11-05T10:21:56.583268-05:00",
+     "date": "2026-11-05T10:21:56.583256-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-11-05T10:21:56.583268-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-24T10:11:36.736270-05:00",
+     "date": "2026-10-24T10:11:36.736258-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-24T10:11:36.736270-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-23T10:43:47.749961-05:00",
+     "date": "2026-10-23T10:43:47.749949-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-23T10:43:47.749961-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-22T10:47:07.345881-05:00",
+     "date": "2026-10-22T10:47:07.345869-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-22T10:47:07.345881-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-17T10:12:21.169879-05:00",
+     "date": "2026-10-17T10:12:21.169867-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-17T10:12:21.169879-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-16T10:21:35.230223-05:00",
+     "date": "2026-10-16T10:21:35.230211-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-16T10:21:35.230223-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-15T10:19:53.964583-05:00",
+     "date": "2026-10-15T10:19:53.964570-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-15T10:19:53.964583-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-14T10:23:57.338792-05:00",
+     "date": "2026-10-14T10:23:57.338780-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-14T10:23:57.338792-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-13T10:11:17.131439-05:00",
+     "date": "2026-10-13T10:11:17.131427-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-13T10:11:17.131439-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-12T17:18:06.913387-05:00",
+     "date": "2026-10-12T17:18:06.913375-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-12T17:18:06.913387-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-12T09:59:26.041865-05:00",
+     "date": "2026-10-12T09:59:26.041853-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-12T09:59:26.041865-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-11T10:08:21.579506-05:00",
+     "date": "2026-10-11T10:08:21.579494-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-11T10:08:21.579506-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-10T10:09:26.016615-05:00",
+     "date": "2026-10-10T10:09:26.016602-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-10T10:09:26.016615-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-09T10:02:13.907774-05:00",
+     "date": "2026-10-09T10:02:13.907761-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-09T10:02:13.907774-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1256391-2026-10-08T10:08:30.651566-05:00",
+     "date": "2026-10-08T10:08:30.651553-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1256391-2026-10-08T10:08:30.651566-05:00",
+      "tender": {
+       "id": "1256391",
+       "title": "CP CON-SM-27-2026-GR PUNO/CS-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1256391"
+}

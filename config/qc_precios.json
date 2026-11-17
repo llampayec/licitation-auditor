@@ -1,0 +1,4 @@
+{
+  "nota": "Precio por millón de tokens en dólares. Verificar con la tarifa vigente de cada proveedor antes de usar el costo como dato.",
+  "claude-sonnet-5-5": { "entrada": 2, "salida": 10 }
+}

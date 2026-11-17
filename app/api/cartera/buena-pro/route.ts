@@ -1,0 +1,74 @@
+import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
+import { z } from 'zod';
+import { db } from '@/lib/db';
+import { auth } from '@/auth';
+import { ahoraISO, procesoPorNomenclatura, registrarHistorial } from '@/core/cartera/db/repo';
+import { usuarioDeClave } from '@/core/cartera/db/claves';
+import { actualizarPostulacion, postulacionDe } from '@/core/postulaciones/db/repo';
+import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
+
+const esquema = z.object({
+  nomenclatura: z.string().trim().min(5).max(120),
+  decision: z.enum(['GANAMOS', 'NO_GANAMOS', 'DESIERTO', 'NULO', 'AUN_NO']),
+  estado_ficha: z.string().max(120).nullish(),
+  ganador: z.string().max(300).nullish(),
+  monto: z.number().positive().nullish(),
+  evidencia: z.string().max(500).nullish(),
+});
+
+const RESULTADO = { GANAMOS: 'GANO', NO_GANAMOS: 'NO_GANO', DESIERTO: 'DESIERTO', NULO: 'NULO' } as const;
+
+/**
+ * La persona revisó la buena pro en la ficha del SEACE con la extensión y dijo qué encontró.
+ * Con resultado, queda registrado en la propuesta; si aún no sale, se anota la revisión y el aviso vuelve el siguiente día hábil.
+ */
+export async function POST(req: Request) {
+  const base = db();
+  const sesion = await auth();
+  const clave = req.headers.get('x-api-key') ?? req.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ?? null;
+  const usuario = sesion?.user?.id ?? usuarioDeClave(base, clave);
+  if (!usuario) return NextResponse.json({ error: 'Clave no válida. Genere su clave personal en la plataforma y cópiela en la extensión.' }, { status: 401 });
+
+  const p = esquema.safeParse(await req.json().catch(() => null));
+  if (!p.success) return NextResponse.json({ error: 'Los datos enviados no tienen el formato esperado.' }, { status: 400 });
+  const d = p.data;
+  const proceso = procesoPorNomenclatura(base, d.nomenclatura);
+  if (!proceso) return NextResponse.json({ error: `No hay en la cartera ningún proceso con la nomenclatura «${d.nomenclatura}».` }, { status: 404 });
+  const post = postulacionDe(base, proceso.id);
+  if (!post) return NextResponse.json({ error: 'Esta convocatoria no tiene una propuesta registrada en la plataforma.' }, { status: 404 });
+
+  const ahora = ahoraISO();
+  const hallazgo = JSON.stringify({ decision: d.decision, estado_ficha: d.estado_ficha ?? null, ganador: d.ganador ?? null, monto: d.monto ?? null, evidencia: d.evidencia ?? null, en: ahora });
+  base.transaction(() => {
+    if (d.decision === 'AUN_NO') {
+      actualizarPostulacion(base, post.id, { buena_pro_revisada_en: ahora, buena_pro_hallazgo: hallazgo });
+      registrarHistorial(base, { autor: usuario, proceso_id: proceso.id, campo: 'buena_pro', valor_nuevo: 'Revisada en el SEACE: aún no se publica', tipo: 'EDICION' });
+    } else {
+      const resultado = RESULTADO[d.decision];
+      const nota = [d.ganador ? `Ganador según el SEACE: ${d.ganador}` : null, d.estado_ficha ? `Estado en la ficha: ${d.estado_ficha}` : null].filter(Boolean).join('. ') || null;
+      actualizarPostulacion(base, post.id, {
+        resultado,
+        resultado_nota: nota,
+        resultado_fuente: 'SEACE',
+        monto_adjudicado: d.decision === 'GANAMOS' ? (d.monto ?? null) : (post.monto_adjudicado ?? null),
+        situacion: resultado === 'GANO' ? 'GANADA' : 'NO_GANADA',
+        buena_pro_revisada_en: ahora,
+        buena_pro_hallazgo: hallazgo,
+      });
+      registrarHistorial(base, { autor: usuario, proceso_id: proceso.id, campo: 'resultado', valor_anterior: post.resultado ?? null, valor_nuevo: resultado, tipo: 'EDICION' });
+      sincronizarPostulacion(base, proceso.id, { autor: usuario });
+    }
+  })();
+  revalidatePath('/');
+  revalidatePath('/convocatorias');
+  return NextResponse.json({
+    ok: true,
+    mensaje:
+      d.decision === 'AUN_NO'
+        ? 'Anotado: la buena pro aún no sale. El aviso vuelve el siguiente día hábil.'
+        : d.decision === 'GANAMOS'
+          ? 'Resultado registrado: ganamos la buena pro.'
+          : 'Resultado registrado en la propuesta.',
+  });
+}

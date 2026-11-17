@@ -1,0 +1,536 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:56:08.465484-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-2026-2383-100-2026-11-05T10:21:01.756368-05:00",
+    "date": "2026-11-05T10:21:01.756355-05:00",
+    "ocid": "ocds-dgv273-seacev3-2026-2383-100",
+    "publishedDate": "2026-11-05T10:21:01.756373-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-2383",
+     "name": "SERVICIO DE AGUA POTABLE Y ALCANTARILLADO DE LIMA - SEDAPAL"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos"
+     }
+    },
+    "tender": {
+     "id": "1254255",
+     "title": "CP SER-SM-47-2026-SEDAPAL-1",
+     "description": "SERVICIO DE TOPOGRAFÍA Y VULNERABILIDAD PARA LA IDENTIFICACIÓN, EVALUACIÓN Y MITIGACIÓN DE RIESGOS DEL SISTEMA DE PLANTA 1 Y 2, Y RESERVORIOS DEL COP LA ATARJEA",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-2383",
+      "name": "SERVICIO DE AGUA POTABLE Y ALCANTARILLADO DE LIMA - SEDAPAL"
+     },
+     "datePublished": "2026-09-30T15:53:00-05:00",
+     "procurementMethodDetails": "Concurso Público de Servicios",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 0,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 0
+     },
+     "tenderPeriod": {
+      "startDate": "2026-09-30T00:00:00-05:00",
+      "endDate": "2026-09-30T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-10-01T00:01:00-05:00",
+      "endDate": "2026-10-12T23:59:00-05:00",
+      "durationInDays": 11
+     },
+     "items": [
+      {
+       "id": "21382147",
+       "position": "1",
+       "description": "SERVICIO DE TOPOGRAFÍA Y VULNERABILIDAD PARA LA IDENTIFICACIÓN, EVALUACIÓN Y MITIGACIÓN DE RIESGOS DEL SISTEMA DE PLANTA 1 Y 2, Y RESERVORIOS DEL COP LA ATARJEA",
+       "statusDetails": "CONVOCADO",
+       "status": "active",
+       "classification": {
+        "id": "8010151000307061",
+        "description": "SERVICIO DE MONITOREO DE SEGURIDAD Y RIESGOS EN OPERACIONES",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "80101510",
+         "description": "Servicio de consultoría de gestión de riesgos",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 0,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474986114481",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=75305db2-a3d9-439e-be56-f75f5a6cc396",
+       "datePublished": "2026-09-30T15:53:00-05:00",
+       "format": "docx",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es",
+       "dateModified": "2026-11-04T16:26:09-05:00"
+      },
+      {
+       "id": "24831474986153722",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=f6788455-e5ac-4e8f-bb64-f50a97b49159",
+       "datePublished": "2026-11-04T16:26:08-05:00",
+       "dateModified": "2026-11-04T16:26:09-05:00",
+       "format": "pdf",
+       "documentType": "clarifications",
+       "title": "Pliego de absolución de consultas y observaciones",
+       "language": "es"
+      },
+      {
+       "id": "24831474986153723",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=f2ffbed0-8c4d-40fc-89b9-09b9ede23606",
+       "datePublished": "2026-11-04T16:26:09-05:00",
+       "dateModified": "2026-11-04T16:26:09-05:00",
+       "format": "docx",
+       "documentType": "biddingDocuments",
+       "title": "Bases Integradas",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": true
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-2383",
+      "name": "SERVICIO DE AGUA POTABLE Y ALCANTARILLADO DE LIMA - SEDAPAL",
+      "identifier": {
+       "id": "2383",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "SERVICIO DE AGUA POTABLE Y ALCANTARILLADO DE LIMA - SEDAPAL"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20100152356",
+        "scheme": "PE-RUC",
+        "legalName": "SERVICIO DE AGUA POTABLE Y ALCANTARILLADO DE LIMA - SEDAPAL"
+       }
+      ],
+      "address": {
+       "streetAddress": "AUTOPISTA RAMIRO PRIALÉ NO. 210 \"ATARJEA\"",
+       "locality": "EL AGUSTINO",
+       "region": "LIMA",
+       "department": "LIMA",
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "telephone": "981334114"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-09",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    }
+   },
+   "ocid": "ocds-dgv273-seacev3-2026-2383-100",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-11-05T10:21:01.756368-05:00",
+     "date": "2026-11-05T10:21:01.756355-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-11-05T10:21:01.756368-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-11-04T10:20:11.871022-05:00",
+     "date": "2026-11-04T10:20:11.871009-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-11-04T10:20:11.871022-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-11-03T10:08:22.804402-05:00",
+     "date": "2026-11-03T10:08:22.804390-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-11-03T10:08:22.804402-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-30T11:21:39.579804-05:00",
+     "date": "2026-10-30T11:21:39.579791-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-30T11:21:39.579804-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-29T10:23:32.488943-05:00",
+     "date": "2026-10-29T10:23:32.488930-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-29T10:23:32.488943-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-27T10:10:51.026052-05:00",
+     "date": "2026-10-27T10:10:51.026040-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-27T10:10:51.026052-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-26T10:00:01.525383-05:00",
+     "date": "2026-10-26T10:00:01.525369-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-26T10:00:01.525383-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-25T10:12:15.601746-05:00",
+     "date": "2026-10-25T10:12:15.601733-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-25T10:12:15.601746-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-24T10:10:42.464904-05:00",
+     "date": "2026-10-24T10:10:42.464892-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-24T10:10:42.464904-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-23T10:41:15.812529-05:00",
+     "date": "2026-10-23T10:41:15.812517-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-23T10:41:15.812529-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-22T10:44:30.987565-05:00",
+     "date": "2026-10-22T10:44:30.987553-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-22T10:44:30.987565-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-21T10:20:34.789329-05:00",
+     "date": "2026-10-21T10:20:34.789317-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-21T10:20:34.789329-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-17T10:11:24.962102-05:00",
+     "date": "2026-10-17T10:11:24.962090-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-17T10:11:24.962102-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-16T10:20:39.276783-05:00",
+     "date": "2026-10-16T10:20:39.276771-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-16T10:20:39.276783-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-14T10:23:00.082930-05:00",
+     "date": "2026-10-14T10:23:00.082917-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-14T10:23:00.082930-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-13T10:10:48.296512-05:00",
+     "date": "2026-10-13T10:10:48.296500-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-13T10:10:48.296512-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-11T10:07:51.084366-05:00",
+     "date": "2026-10-11T10:07:51.084353-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-11T10:07:51.084366-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-10T10:08:55.829359-05:00",
+     "date": "2026-10-10T10:08:55.829346-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-10T10:08:55.829359-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-09T10:01:34.894957-05:00",
+     "date": "2026-10-09T10:01:34.894944-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-09T10:01:34.894957-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-08T10:07:34.758209-05:00",
+     "date": "2026-10-08T10:07:34.758197-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-08T10:07:34.758209-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-05T09:59:28.252392-05:00",
+     "date": "2026-10-05T09:59:28.252380-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-05T09:59:28.252392-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-04T10:03:30.297563-05:00",
+     "date": "2026-10-04T10:03:30.297550-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-04T10:03:30.297563-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-2026-2383-100-2026-10-03T10:12:07.650757-05:00",
+     "date": "2026-10-03T10:12:07.650744-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-2026-2383-100-2026-10-03T10:12:07.650757-05:00",
+      "tender": {
+       "id": "1254255",
+       "title": "CP SER-SM-47-2026-SEDAPAL-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-2026-2383-100"
+}

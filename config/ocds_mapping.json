@@ -1,0 +1,39 @@
+{
+  "_descripcion": "Reglas de correspondencia entre campos y documentos OCDS 1.1 y el modelo de cartera (§7.2)",
+  "campos": {
+    "entidad": "tender.procuringEntity.name",
+    "objeto": "tender.description",
+    "tipo": "tender.procurementMethodDetails",
+    "valor_referencial": "tender.value.amount",
+    "moneda": "tender.value.currency",
+    "estado": "tender.items[].statusDetails"
+  },
+  "hitos": {
+    "convocatoria": {
+      "tipo": "CONVOCATORIA",
+      "fuente": "tender.datePublished"
+    },
+    "consultas": {
+      "tipo": "CONSULTAS",
+      "fuente": "tender.enquiryPeriod.endDate",
+      "nota": "Fecha original de consultas; no refleja prórrogas"
+    },
+    "documentos": [
+      {
+        "tipo_documento": "clarifications",
+        "tipo_hito": "INTEGRACION",
+        "descripcion": "Pliego de absolución de consultas y observaciones"
+      },
+      {
+        "patron_titulo": "bases\\s+integradas",
+        "tipo_hito": "INTEGRACION",
+        "descripcion": "Publicación de bases integradas"
+      },
+      {
+        "tipo_documento": "awardNotice",
+        "tipo_hito": "BUENA_PRO",
+        "descripcion": "Documentos de otorgamiento de buena pro"
+      }
+    ]
+  }
+}

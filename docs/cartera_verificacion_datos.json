@@ -1,0 +1,2598 @@
+[
+ {
+  "nomenclatura": "CP CON-SM-5-2026-CS-GRP-1",
+  "origen": [
+   "CARRETERAS!B5"
+  ],
+  "ocid": "ocds-dgv273-seacev3-2026-47-3",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-5-2026-CS-GRP-1",
+  "entregas": 32,
+  "ultima_entrega": "2026-08-14T10:32:38.497262-05:00",
+  "convocatoria": "2026-04-10",
+  "consultas_inicio": "2026-04-11",
+  "consultas_fin": "2026-04-21",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PASCO SEDE CENTRAL",
+  "valor": {
+   "amount": 3998302.4,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 3998302.4
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-11-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B8"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1213610",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-11-2026-MTC/21-1",
+  "entregas": 79,
+  "ultima_entrega": "2026-10-22T10:47:03.122372-05:00",
+  "convocatoria": "2026-05-08",
+  "consultas_inicio": "2026-05-09",
+  "consultas_fin": "2026-05-19",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-09-18",
+  "pliego_absolucion": "2026-09-18",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 5610852.5,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 5610852.5
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-10-2026-MTC/21.-1",
+  "origen": [
+   "CARRETERAS!B11"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1215126",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-10-2026-MTC/21.-1",
+  "entregas": 93,
+  "ultima_entrega": "2026-10-22T10:44:43.611588-05:00",
+  "convocatoria": "2026-05-13",
+  "consultas_inicio": "2026-05-14",
+  "consultas_fin": "2026-05-22",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-09-23",
+  "pliego_absolucion": "2026-09-23",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 1188565.38,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1188565.38
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-8-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B14"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1213754",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-8-2026-MTC/21-1",
+  "entregas": 45,
+  "ultima_entrega": "2026-10-28T10:19:01.374451-05:00",
+  "convocatoria": "2026-05-08",
+  "consultas_inicio": "2026-05-09",
+  "consultas_fin": "2026-05-19",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 2743523.46,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2743523.46
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-9-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B17"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1214359",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-9-2026-MTC/21-1",
+  "entregas": 50,
+  "ultima_entrega": "2026-11-01T10:08:19.320960-05:00",
+  "convocatoria": "2026-05-08",
+  "consultas_inicio": "2026-05-09",
+  "consultas_fin": "2026-05-21",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-07-08",
+  "pliego_absolucion": "2026-07-08",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 2400316.52,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2400316.52
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-3-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B20"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1212491",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-3-2026-MTC/21-1",
+  "entregas": 64,
+  "ultima_entrega": "2026-10-14T10:23:06.766449-05:00",
+  "convocatoria": "2026-05-06",
+  "consultas_inicio": "2026-05-07",
+  "consultas_fin": "2026-05-18",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-06-26",
+  "pliego_absolucion": "2026-06-26",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 2000731.3,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2000731.3
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-16-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B23"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1220461",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-16-2026-MTC/21-1",
+  "entregas": 46,
+  "ultima_entrega": "2026-10-29T10:24:04.486868-05:00",
+  "convocatoria": "2026-05-28",
+  "consultas_inicio": "2026-05-29",
+  "consultas_fin": "2026-06-08",
+  "estado_items": [
+   "CANCELADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 2371102.23,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2371102.23
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-MTC/10-1",
+  "origen": [
+   "CARRETERAS!B26"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1222871",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-1-2026-MTC/10-1",
+  "entregas": 74,
+  "ultima_entrega": "2026-11-05T10:21:08.355569-05:00",
+  "convocatoria": "2026-06-05",
+  "consultas_inicio": "2026-06-06",
+  "consultas_fin": "2026-06-16",
+  "estado_items": [
+   "CONSENTIDO"
+  ],
+  "bases_integradas": "2026-08-05",
+  "pliego_absolucion": "2026-08-05",
+  "evaluacion": "2026-10-21",
+  "buena_pro": "2026-10-21",
+  "adjudicaciones": 1,
+  "contratos": 0,
+  "entidad": "MINISTERIO DE TRANSPORTES Y COMUNICACIONES",
+  "valor": {
+   "amount": 5106684.41,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 5106684.41
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-3-2026-INVERMET-CE-1",
+  "origen": [
+   "CARRETERAS!B29"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1221949",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-3-2026-INVERMET-CE-1",
+  "entregas": 22,
+  "ultima_entrega": "2026-07-08T12:23:12.259310-05:00",
+  "convocatoria": "2026-06-03",
+  "consultas_inicio": "2026-06-04",
+  "consultas_fin": "2026-06-12",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "FONDO METROPOLITANO DE INVERSIONES",
+  "valor": {
+   "amount": 2087269.67,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2087269.67
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-19-2026-MTC/21.-1",
+  "origen": [
+   "CARRETERAS!B32"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1232313",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-19-2026-MTC/21.-1",
+  "entregas": 63,
+  "ultima_entrega": "2026-10-29T10:23:27.909078-05:00",
+  "convocatoria": "2026-07-08",
+  "consultas_inicio": "2026-07-09",
+  "consultas_fin": "2026-07-22",
+  "estado_items": [
+   "CANCELADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 1218645,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1218645
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-15-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B35"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1217351",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-15-2026-MTC/21-1",
+  "entregas": 45,
+  "ultima_entrega": "2026-10-14T10:23:06.840200-05:00",
+  "convocatoria": "2026-06-11",
+  "consultas_inicio": "2026-06-12",
+  "consultas_fin": "2026-06-23",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-07-15",
+  "pliego_absolucion": "2026-07-15",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 2340510.15,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2340510.15
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-25-2026-GRA-SEDECENTRAL-1",
+  "origen": [
+   "CARRETERAS!B38"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1244749",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-25-2026-GRA-SEDECENTRAL-1",
+  "entregas": 35,
+  "ultima_entrega": "2026-11-05T10:21:41.778177-05:00",
+  "convocatoria": "2026-08-26",
+  "consultas_inicio": "2026-08-27",
+  "consultas_fin": "2026-09-04",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-10-13",
+  "pliego_absolucion": "2026-10-13",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE AYACUCHO SEDE CENTRAL",
+  "valor": {
+   "amount": 1999287.48,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1999287.48
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-4-2026-GRA-C-1",
+  "origen": [
+   "CARRETERAS!B41"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1247379",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-4-2026-GRA-C-1",
+  "entregas": 29,
+  "ultima_entrega": "2026-11-05T10:22:01.744327-05:00",
+  "convocatoria": "2026-09-03",
+  "consultas_inicio": "2026-09-04",
+  "consultas_fin": "2026-09-17",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-11-02",
+  "pliego_absolucion": "2026-11-02",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE ANCASH - SEDE CENTRAL",
+  "valor": {
+   "amount": 7678052.13,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 7678052.13
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-3-2026-GRSM/C-1",
+  "origen": [
+   "CARRETERAS!B44"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1248188",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-3-2026-GRSM/C-1",
+  "entregas": 27,
+  "ultima_entrega": "2026-10-31T11:41:44.734052-05:00",
+  "convocatoria": "2026-09-07",
+  "consultas_inicio": "2026-09-08",
+  "consultas_fin": "2026-09-21",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-10-14",
+  "pliego_absolucion": "2026-10-14",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE SAN MARTIN Sede Central",
+  "valor": {
+   "amount": 1897319.57,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1897319.57
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-5-2026-GRA/CS-1",
+  "origen": [
+   "CARRETERAS!B47"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1248149",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-5-2026-GRA/CS-1",
+  "entregas": 21,
+  "ultima_entrega": "2026-11-05T10:20:57.357443-05:00",
+  "convocatoria": "2026-09-07",
+  "consultas_inicio": "2026-09-08",
+  "consultas_fin": "2026-09-21",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-10-29",
+  "pliego_absolucion": "2026-10-29",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE ANCASH - SEDE CENTRAL",
+  "valor": {
+   "amount": 0,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 0
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-GRU-GR-C-1",
+  "origen": [
+   "CARRETERAS!B50"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1204542",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-2-2026-GRU-GR-C-1",
+  "entregas": 63,
+  "ultima_entrega": "2026-09-09T10:24:05.376457-05:00",
+  "convocatoria": "2026-04-10",
+  "consultas_inicio": "2026-04-11",
+  "consultas_fin": "2026-04-21",
+  "estado_items": [
+   "NULO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 2537321.14,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2537321.14
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-8-2026-GRC-C-1",
+  "origen": [
+   "CARRETERAS!B53"
+  ],
+  "ocid": "ocds-dgv273-seacev3-2026-20005-25",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-8-2026-GRC-C-1",
+  "entregas": 14,
+  "ultima_entrega": "2026-10-25T10:12:14.940578-05:00",
+  "convocatoria": "2026-09-25",
+  "consultas_inicio": "2026-09-26",
+  "consultas_fin": "2026-10-06",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE CALLAO SEDE CENTRAL",
+  "valor": {
+   "amount": 1745968.52,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1745968.52
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-9-2026-GRSM/DRTC-CS-1",
+  "origen": [
+   "CARRETERAS!B56"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1253092",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-9-2026-GRSM/DRTC-CS-1",
+  "entregas": 18,
+  "ultima_entrega": "2026-10-31T11:41:49.335057-05:00",
+  "convocatoria": "2026-09-25",
+  "consultas_inicio": "2026-09-26",
+  "consultas_fin": "2026-10-06",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-10-13",
+  "pliego_absolucion": "2026-10-13",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE SAN MARTIN-TRANSPORTES",
+  "valor": {
+   "amount": 1315659.79,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1315659.79
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-8-2026-GRSM/DRTC-CS-1",
+  "origen": [
+   "CARRETERAS!B59"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1253036",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-8-2026-GRSM/DRTC-CS-1",
+  "entregas": 20,
+  "ultima_entrega": "2026-10-31T11:40:32.875365-05:00",
+  "convocatoria": "2026-09-24",
+  "consultas_inicio": "2026-09-25",
+  "consultas_fin": "2026-10-05",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-10-13",
+  "pliego_absolucion": "2026-10-13",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE SAN MARTIN-TRANSPORTES",
+  "valor": {
+   "amount": 1782425.08,
+   "currency": "PEN",
+   "currencyName": "Nuevos Soles",
+   "amount_PEN": 1782425.08
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-GOB.REG.HVCA/C-1",
+  "origen": [
+   "CARRETERAS!B62"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1249987",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-2-2026-GOB.REG.HVCA/C-1",
+  "entregas": 17,
+  "ultima_entrega": "2026-11-04T10:20:08.084181-05:00",
+  "convocatoria": "2026-09-14",
+  "consultas_inicio": "2026-09-15",
+  "consultas_fin": "2026-09-23",
+  "estado_items": [
+   "NULO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE HUANCAVELICA Sede Central",
+  "valor": {
+   "amount": 1545813.92,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1545813.92
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-6-2026-GRL/CS-1",
+  "origen": [
+   "CARRETERAS!B65"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1249531",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-6-2026-GRL/CS-1",
+  "entregas": 25,
+  "ultima_entrega": "2026-10-24T10:11:11.970969-05:00",
+  "convocatoria": "2026-09-11",
+  "consultas_inicio": "2026-09-12",
+  "consultas_fin": "2026-09-22",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-10-16",
+  "pliego_absolucion": "2026-10-16",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE LIMA SEDE CENTRAL",
+  "valor": {
+   "amount": 1669570.71,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1669570.71
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-8-2026-GRC-CS-1",
+  "origen": [
+   "CARRETERAS!B68"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1254145",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-8-2026-GRC-CS-1",
+  "entregas": 17,
+  "ultima_entrega": "2026-11-05T10:21:21.424131-05:00",
+  "convocatoria": "2026-09-29",
+  "consultas_inicio": "2026-09-30",
+  "consultas_fin": "2026-10-09",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-11-04",
+  "pliego_absolucion": "2026-11-04",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE CALLAO SEDE CENTRAL",
+  "valor": {
+   "amount": 949350,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 949350
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-16-2026-CS/GRP-1",
+  "origen": [
+   "CARRETERAS!B71"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1253841",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-16-2026-CS/GRP-1",
+  "entregas": 19,
+  "ultima_entrega": "2026-10-31T11:43:02.617381-05:00",
+  "convocatoria": "2026-09-28",
+  "consultas_inicio": "2026-09-29",
+  "consultas_fin": "2026-10-07",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PASCO SEDE CENTRAL",
+  "valor": {
+   "amount": 6794651.69,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 6794651.69
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-25-2026-CS/GR PUNO-1",
+  "origen": [
+   "CARRETERAS!B74"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1257989",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-25-2026-CS/GR PUNO-1",
+  "entregas": 19,
+  "ultima_entrega": "2026-11-05T10:22:04.392289-05:00",
+  "convocatoria": "2026-10-14",
+  "consultas_inicio": "2026-10-15",
+  "consultas_fin": "2026-10-23",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL",
+  "valor": {
+   "amount": 3730992.62,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 3730992.62
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-GRSM-PEAM-CS-1",
+  "origen": [
+   "CARRETERAS!B77"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1261614",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-1-2026-GRSM-PEAM-CS-1",
+  "entregas": 6,
+  "ultima_entrega": "2026-11-05T10:21:42.803274-05:00",
+  "convocatoria": "2026-10-28",
+  "consultas_inicio": "2026-10-29",
+  "consultas_fin": "2026-11-11",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE SAN MARTIN - PROYECTO ESPECIAL ALTO MAYO",
+  "valor": {
+   "amount": 1095216.68,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1095216.68
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-GRSM-PEHCBM/C-1",
+  "origen": [
+   "CARRETERAS!B80"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1260870",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-1-2026-GRSM-PEHCBM/C-1",
+  "entregas": 8,
+  "ultima_entrega": "2026-11-05T10:21:33.616318-05:00",
+  "convocatoria": "2026-10-27",
+  "consultas_inicio": "2026-10-28",
+  "consultas_fin": "2026-11-05",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE SAN MARTIN - PROYECTO ESPECIAL HUALLAGA CENTRAL Y BAJO MAYO",
+  "valor": {
+   "amount": 1925411.38,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1925411.38
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-GRJ-1",
+  "origen": [
+   "COLEGIOS!B5"
+  ],
+  "ocid": "ocds-dgv273-seacev3-2026-41-34",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-2-2026-GRJ-1",
+  "entregas": 46,
+  "ultima_entrega": "2026-10-29T10:23:26.227186-05:00",
+  "convocatoria": "2026-03-05",
+  "consultas_inicio": "2026-03-06",
+  "consultas_fin": "2026-03-19",
+  "estado_items": [
+   "NULO"
+  ],
+  "bases_integradas": "2026-06-25",
+  "pliego_absolucion": "2026-06-25",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL",
+  "valor": {
+   "amount": 2084614.38,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2084614.38
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-GOB.REG.HVCA/C-1",
+  "origen": [
+   "COLEGIOS!B8"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1242905",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-1-2026-GOB.REG.HVCA/C-1",
+  "entregas": 31,
+  "ultima_entrega": "2026-11-01T10:08:41.268043-05:00",
+  "convocatoria": "2026-08-19",
+  "consultas_inicio": "2026-08-20",
+  "consultas_fin": "2026-08-28",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-09-16",
+  "pliego_absolucion": "2026-09-16",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE HUANCAVELICA Sede Central",
+  "valor": {
+   "amount": 1323579.1,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1323579.1
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-41-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B11"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1244241",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-41-2026-GRU-GR-C-1",
+  "entregas": 32,
+  "ultima_entrega": "2026-10-22T10:45:40.063746-05:00",
+  "convocatoria": "2026-08-25",
+  "consultas_inicio": "2026-08-26",
+  "consultas_fin": "2026-09-03",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-10-07",
+  "pliego_absolucion": "2026-10-07",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 3642569.86,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 3642569.86
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-EF/43-1",
+  "origen": [
+   "COLEGIOS!B14"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1241727",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-1-2026-EF/43-1",
+  "entregas": 23,
+  "ultima_entrega": "2026-09-08T10:14:16.474872-05:00",
+  "convocatoria": "2026-08-14",
+  "consultas_inicio": "2026-08-15",
+  "consultas_fin": "2026-08-26",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MINISTERIO DE ECONOMIA Y FINANZAS",
+  "valor": {
+   "amount": 5758414.91,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 5758414.91
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-43-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B17"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1246975",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-43-2026-GRU-GR-C-1",
+  "entregas": 37,
+  "ultima_entrega": "2026-11-05T10:20:57.335347-05:00",
+  "convocatoria": "2026-09-03",
+  "consultas_inicio": "2026-09-04",
+  "consultas_fin": "2026-09-14",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 3827365.36,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 3827365.36
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-42-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B20"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1246566",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-42-2026-GRU-GR-C-1",
+  "entregas": 32,
+  "ultima_entrega": "2026-10-23T10:40:59.872224-05:00",
+  "convocatoria": "2026-09-01",
+  "consultas_inicio": "2026-09-02",
+  "consultas_fin": "2026-09-10",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-10-14",
+  "pliego_absolucion": "2026-10-14",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 1472541,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1472541
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-38-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B23"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1251857",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-38-2026-GRU-GR-C-1",
+  "entregas": 23,
+  "ultima_entrega": "2026-11-05T10:21:16.040326-05:00",
+  "convocatoria": "2026-09-21",
+  "consultas_inicio": "2026-09-22",
+  "consultas_fin": "2026-09-30",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 1078742.81,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1078742.81
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-13-2026-CS/GRP-1",
+  "origen": [
+   "COLEGIOS!B26",
+   "COLEGIOS!B53"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1253828",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-13-2026-CS/GRP-1",
+  "entregas": 18,
+  "ultima_entrega": "2026-10-26T09:59:58.452665-05:00",
+  "convocatoria": "2026-09-28",
+  "consultas_inicio": "2026-09-29",
+  "consultas_fin": "2026-10-07",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PASCO SEDE CENTRAL",
+  "valor": {
+   "amount": 2503500,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2503500
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-20-2026-CS/GR PUNO-1",
+  "origen": [
+   "COLEGIOS!B29"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1253090",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-20-2026-CS/GR PUNO-1",
+  "entregas": 9,
+  "ultima_entrega": "2026-10-14T10:23:59.752519-05:00",
+  "convocatoria": "2026-09-24",
+  "consultas_inicio": "2026-09-25",
+  "consultas_fin": "2026-10-05",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL",
+  "valor": {
+   "amount": 1129770.55,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1129770.55
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-IN/OGIN-1",
+  "origen": [
+   "COLEGIOS!B32"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1250669",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-1-2026-IN/OGIN-1",
+  "entregas": 34,
+  "ultima_entrega": "2026-11-05T10:21:42.426965-05:00",
+  "convocatoria": "2026-09-16",
+  "consultas_inicio": "2026-09-17",
+  "consultas_fin": "2026-09-25",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-11-03",
+  "pliego_absolucion": "2026-11-03",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "UNIDAD EJECUTORA 032: DIRECCION GENERAL DE INFRAESTRUCTURA",
+  "valor": {
+   "amount": 1304469.55,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1304469.55
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-7-2026-GSRCHOTA-1",
+  "origen": [
+   "COLEGIOS!B35"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1250581",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-7-2026-GSRCHOTA-1",
+  "entregas": 15,
+  "ultima_entrega": "2026-10-18T18:50:39.839380-05:00",
+  "convocatoria": "2026-09-16",
+  "consultas_inicio": "2026-09-17",
+  "consultas_fin": "2026-09-29",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE CAJAMARCA - GERENCIA SUB REGIONAL CHOTA",
+  "valor": {
+   "amount": 1883866.32,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1883866.32
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-7-2026-CS/GR-PUNO-1-1",
+  "origen": [
+   "COLEGIOS!B38"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1199561",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-7-2026-CS/GR-PUNO-1-1",
+  "entregas": 29,
+  "ultima_entrega": "2026-09-18T10:22:55.449923-05:00",
+  "convocatoria": "2026-03-25",
+  "consultas_inicio": "2026-03-26",
+  "consultas_fin": "2026-04-08",
+  "estado_items": [
+   "NULO"
+  ],
+  "bases_integradas": "2026-06-26",
+  "pliego_absolucion": "2026-06-26",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL",
+  "valor": {
+   "amount": 1096105.15,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1096105.15
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-10-2026-GRC-C-1",
+  "origen": [
+   "COLEGIOS!B41"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1256009",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-10-2026-GRC-C-1",
+  "entregas": 23,
+  "ultima_entrega": "2026-11-05T10:21:26.567446-05:00",
+  "convocatoria": "2026-10-07",
+  "consultas_inicio": "2026-10-08",
+  "consultas_fin": "2026-10-22",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE CALLAO SEDE CENTRAL",
+  "valor": {
+   "amount": 0,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 0
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-30-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B44"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1255584",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-30-2026-GRU-GR-C-1",
+  "entregas": 21,
+  "ultima_entrega": "2026-11-05T10:21:13.915832-05:00",
+  "convocatoria": "2026-10-06",
+  "consultas_inicio": "2026-10-07",
+  "consultas_fin": "2026-10-16",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 3203836.01,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 3203836.01
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-17-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B47"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1210924",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-17-2026-GRU-GR-C-1",
+  "entregas": 55,
+  "ultima_entrega": "2026-10-08T10:07:51.569131-05:00",
+  "convocatoria": "2026-04-29",
+  "consultas_inicio": "2026-04-30",
+  "consultas_fin": "2026-05-11",
+  "estado_items": [
+   "RETROTRAIDO_POR_RESOLUCION"
+  ],
+  "bases_integradas": "2026-05-21",
+  "pliego_absolucion": "2026-05-21",
+  "evaluacion": "2026-07-06",
+  "buena_pro": "2026-07-06",
+  "adjudicaciones": 1,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 2007263.52,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2007263.52
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-GRL/UELS/CS-1",
+  "origen": [
+   "COLEGIOS!B50"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1193764",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-1-2026-GRL/UELS/CS-1",
+  "entregas": 52,
+  "ultima_entrega": "2026-06-20T10:19:12.743382-05:00",
+  "convocatoria": "2026-03-06",
+  "consultas_inicio": "2026-03-07",
+  "consultas_fin": "2026-03-17",
+  "estado_items": [
+   "NULO"
+  ],
+  "bases_integradas": "2026-03-31",
+  "pliego_absolucion": "2026-03-31",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE LIMA-UNIDAD EJECUTORA LIMA SUR",
+  "valor": {
+   "amount": 2499125.8,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2499125.8
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-UNAAT-1",
+  "origen": [
+   "COLEGIOS!B56"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1220821",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-1-2026-UNAAT-1",
+  "entregas": 38,
+  "ultima_entrega": "2026-09-23T10:17:42.259546-05:00",
+  "convocatoria": "2026-05-29",
+  "consultas_inicio": "2026-05-30",
+  "consultas_fin": "2026-06-09",
+  "estado_items": [
+   "NULO"
+  ],
+  "bases_integradas": "2026-07-06",
+  "pliego_absolucion": "2026-07-06",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "UNIVERSIDAD NACIONAL AUTONOMA ALTOANDINA DE TARMA",
+  "valor": {
+   "amount": 1802833.71,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1802833.71
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-47-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B59"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1257996",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-47-2026-GRU-GR-C-1",
+  "entregas": 15,
+  "ultima_entrega": "2026-10-31T11:40:32.742707-05:00",
+  "convocatoria": "2026-10-14",
+  "consultas_inicio": "2026-10-15",
+  "consultas_fin": "2026-10-23",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 2903962.44,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2903962.44
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-45-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B62"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1257468",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-45-2026-GRU-GR-C-1",
+  "entregas": 17,
+  "ultima_entrega": "2026-11-05T10:21:26.239318-05:00",
+  "convocatoria": "2026-10-13",
+  "consultas_inicio": "2026-10-14",
+  "consultas_fin": "2026-10-22",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 2298884.61,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2298884.61
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-RE-1",
+  "origen": [
+   "COLEGIOS!B65"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1260179",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-2-2026-RE-1",
+  "entregas": 14,
+  "ultima_entrega": "2026-11-05T10:22:05.278165-05:00",
+  "convocatoria": "2026-10-22",
+  "consultas_inicio": "2026-10-23",
+  "consultas_fin": "2026-11-02",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MINISTERIO DE RELACIONES EXTERIORES",
+  "valor": {
+   "amount": 1215903.71,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1215903.71
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-15-2026-GRP-GRI-C-CP-1",
+  "origen": [
+   "COLEGIOS!B68"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1258651",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-15-2026-GRP-GRI-C-CP-1",
+  "entregas": 16,
+  "ultima_entrega": "2026-11-02T10:04:04.001285-05:00",
+  "convocatoria": "2026-10-16",
+  "consultas_inicio": "2026-10-17",
+  "consultas_fin": "2026-10-29",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PIURA SEDE CENTRAL",
+  "valor": {
+   "amount": 1841470.27,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1841470.27
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-67-2025-CS/GR PUNO-1",
+  "origen": [
+   "HOSPITALES!B5"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1180353",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-67-2025-CS/GR PUNO-1",
+  "entregas": 27,
+  "ultima_entrega": "2026-07-19T10:08:53.060154-05:00",
+  "convocatoria": "2025-12-19",
+  "consultas_inicio": "2025-12-20",
+  "consultas_fin": "2026-01-06",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-07-03",
+  "pliego_absolucion": "2026-07-03",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL",
+  "valor": {
+   "amount": 0,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 0
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2025-JUS-1",
+  "origen": [
+   "HOSPITALES!B8"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1178522",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-1-2025-JUS-1",
+  "entregas": 119,
+  "ultima_entrega": "2026-11-01T10:08:50.609698-05:00",
+  "convocatoria": "2025-12-15",
+  "consultas_inicio": "2025-12-16",
+  "consultas_fin": "2025-12-24",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MINISTERIO DE JUSTICIA Y DERECHOS HUMANOS",
+  "valor": {
+   "amount": 26040000,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 26040000
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-8-2026-CS/GR-PUNO-1-1",
+  "origen": [
+   "HOSPITALES!B11"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1200683",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-8-2026-CS/GR-PUNO-1-1",
+  "entregas": 21,
+  "ultima_entrega": "2026-04-29T10:19:05.141025-05:00",
+  "convocatoria": "2026-03-27",
+  "consultas_inicio": "2026-03-28",
+  "consultas_fin": "2026-04-09",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL",
+  "valor": {
+   "amount": 2498690.74,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2498690.74
+  }
+ },
+ {
+  "nomenclatura": "CP-ABR-4-2025-GRA/C-1",
+  "origen": [
+   "HOSPITALES!B14"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1200967",
+  "metodo": "EXACTO",
+  "titulo": "CP-ABR-4-2025-GRA/C-1",
+  "entregas": 27,
+  "ultima_entrega": "2026-05-20T10:31:05.870363-05:00",
+  "convocatoria": "2026-04-01",
+  "consultas_inicio": "2026-04-02",
+  "consultas_fin": "2026-04-08",
+  "estado_items": [
+   "CONTRATADO"
+  ],
+  "bases_integradas": "2026-04-27",
+  "pliego_absolucion": "2026-04-27",
+  "evaluacion": "2026-04-01",
+  "buena_pro": "2026-05-05",
+  "adjudicaciones": 1,
+  "contratos": 1,
+  "entidad": "GOBIERNO REGIONAL DE AMAZONAS SEDE CENTRAL",
+  "valor": {
+   "amount": 3856086.63,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 3856086.63
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-MDCGAL-1",
+  "origen": [
+   "HOSPITALES!B17"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1203904",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-2-2026-MDCGAL-1",
+  "entregas": 21,
+  "ultima_entrega": "2026-05-06T10:33:26.355498-05:00",
+  "convocatoria": "2026-04-08",
+  "consultas_inicio": "2026-04-09",
+  "consultas_fin": "2026-04-17",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MUNICIPALIDAD DISTRITAL DE CORONEL GREGORIO ALBARRACIN LANCHIPA",
+  "valor": {
+   "amount": 3631350.76,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 3631350.76
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-3-2026-PRONIS-1",
+  "origen": [
+   "HOSPITALES!B20"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1222784",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-3-2026-PRONIS-1",
+  "entregas": 20,
+  "ultima_entrega": "2026-06-25T10:28:16.884394-05:00",
+  "convocatoria": "2026-06-05",
+  "consultas_inicio": "2026-06-06",
+  "consultas_fin": "2026-06-19",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "UNIDAD EJECUTORA 125 PROGRAMA NACIONAL DE INVERSIONES EN SALUD",
+  "valor": {
+   "amount": 9593315.38,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 9593315.38
+  }
+ },
+ {
+  "nomenclatura": "CP N° 04-2026-CS-GR CUSCO-1",
+  "origen": [
+   "HOSPITALES!B23"
+  ],
+  "ocid": null,
+  "metodo": "NO_ENCONTRADO",
+  "candidatos": [
+   "CP-ABR-8-2026-UGEL 04 - COMAS-1",
+   "AS-SM-34-2023-GR-CUSCO-PM/CS-1",
+   "SIE-SIE-19-2026-GR-CUSCO-1"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-14-2026-GRJ-1",
+  "origen": [
+   "HOSPITALES!B26"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1242491",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-14-2026-GRJ-1",
+  "entregas": 33,
+  "ultima_entrega": "2026-10-23T10:44:08.429430-05:00",
+  "convocatoria": "2026-08-19",
+  "consultas_inicio": "2026-08-20",
+  "consultas_fin": "2026-08-28",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-10-05",
+  "pliego_absolucion": "2026-10-05",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL",
+  "valor": {
+   "amount": 2101881,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2101881
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-19-2026-CS/GR PUNO-1",
+  "origen": [
+   "HOSPITALES!B29"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1248891",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-19-2026-CS/GR PUNO-1",
+  "entregas": 14,
+  "ultima_entrega": "2026-10-14T10:23:31.566750-05:00",
+  "convocatoria": "2026-09-10",
+  "consultas_inicio": "2026-09-11",
+  "consultas_fin": "2026-09-21",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL",
+  "valor": {
+   "amount": 5479886.81,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 5479886.81
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-27-2026-GR PUNO/CS-1",
+  "origen": [
+   "HOSPITALES!B32"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1256391",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-27-2026-GR PUNO/CS-1",
+  "entregas": 15,
+  "ultima_entrega": "2026-11-05T10:21:56.583256-05:00",
+  "convocatoria": "2026-10-07",
+  "consultas_inicio": "2026-10-08",
+  "consultas_fin": "2026-10-21",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL",
+  "valor": {
+   "amount": 2334260.97,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2334260.97
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-26-2026-GR PUNO/CS-1",
+  "origen": [
+   "HOSPITALES!B35"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1256820",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-26-2026-GR PUNO/CS-1",
+  "entregas": 18,
+  "ultima_entrega": "2026-11-05T10:21:00.901254-05:00",
+  "convocatoria": "2026-10-09",
+  "consultas_inicio": "2026-10-10",
+  "consultas_fin": "2026-10-21",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PUNO SEDE CENTRAL",
+  "valor": {
+   "amount": 2089358.36,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2089358.36
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-GOB.REG.TACNA-1",
+  "origen": [
+   "HOSPITALES!B38"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1261885",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-2-2026-GOB.REG.TACNA-1",
+  "entregas": 7,
+  "ultima_entrega": "2026-11-04T10:20:22.791902-05:00",
+  "convocatoria": "2026-10-28",
+  "consultas_inicio": "2026-10-29",
+  "consultas_fin": "2026-11-06",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE TACNA Sede Central",
+  "valor": {
+   "amount": 2615352,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2615352
+  }
+ },
+ {
+  "nomenclatura": "CP-ABR-66-2026-GRU-GR-C-1",
+  "origen": [
+   "HOSPITALES!B41"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1260561",
+  "metodo": "EXACTO",
+  "titulo": "CP-ABR-66-2026-GRU-GR-C-1",
+  "entregas": 12,
+  "ultima_entrega": "2026-11-05T10:21:32.750778-05:00",
+  "convocatoria": "2026-10-23",
+  "consultas_inicio": "2026-10-24",
+  "consultas_fin": "2026-10-28",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": "2026-10-23",
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 2146700.3,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 2146700.3
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-PASLC-1",
+  "origen": [
+   "AGUA&SANEAMIENTO!B5"
+  ],
+  "ocid": "ocds-dgv273-seacev3-2026-174340-4",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-2-2026-PASLC-1",
+  "entregas": 45,
+  "ultima_entrega": "2026-11-03T10:08:38.596555-05:00",
+  "convocatoria": "2026-06-03",
+  "consultas_inicio": "2026-06-04",
+  "consultas_fin": "2026-06-12",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "PROGRAMA AGUA SEGURA PARA LIMA Y CALLAO",
+  "valor": {
+   "amount": 8930060.19,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 8930060.19
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-3-2026-SEDAPAL-1",
+  "origen": [
+   "AGUA&SANEAMIENTO!B8"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1229101",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-3-2026-SEDAPAL-1",
+  "entregas": 29,
+  "ultima_entrega": "2026-09-18T10:22:11.157854-05:00",
+  "convocatoria": "2026-06-26",
+  "consultas_inicio": "2026-06-27",
+  "consultas_fin": "2026-07-13",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-08-25",
+  "pliego_absolucion": "2026-08-25",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "SERVICIO DE AGUA POTABLE Y ALCANTARILLADO DE LIMA - SEDAPAL",
+  "valor": {
+   "amount": 4418882.79,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 4418882.79
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-13-2026-GRJ-1",
+  "origen": [
+   "AGUA&SANEAMIENTO!B11"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1249943",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-13-2026-GRJ-1",
+  "entregas": 23,
+  "ultima_entrega": "2026-11-05T10:21:03.794989-05:00",
+  "convocatoria": "2026-10-07",
+  "consultas_inicio": "2026-10-08",
+  "consultas_fin": "2026-10-22",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL",
+  "valor": {
+   "amount": 11798823.8,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 11798823.8
+  }
+ },
+ {
+  "nomenclatura": "CP CON-SM-4-2026-SEDAPAL-1",
+  "origen": [
+   "AGUA&SANEAMIENTO!B14"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1253627",
+  "metodo": "EXACTO",
+  "titulo": "CP CON-SM-4-2026-SEDAPAL-1",
+  "entregas": 24,
+  "ultima_entrega": "2026-11-05T10:21:57.919164-05:00",
+  "convocatoria": "2026-09-28",
+  "consultas_inicio": "2026-09-29",
+  "consultas_fin": "2026-10-07",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "SERVICIO DE AGUA POTABLE Y ALCANTARILLADO DE LIMA - SEDAPAL",
+  "valor": {
+   "amount": 6752807.28,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 6752807.28
+  }
+ },
+ {
+  "nomenclatura": "CP SER-SM-20-2026-GRTC-1",
+  "origen": [
+   "SERVICIOS_SUELOS y AFINES!B5"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1232004",
+  "metodo": "EXACTO",
+  "titulo": "CP SER-SM-20-2026-GRTC-1",
+  "entregas": 38,
+  "ultima_entrega": "2026-10-15T10:18:53.031119-05:00",
+  "convocatoria": "2026-07-07",
+  "consultas_inicio": "2026-07-08",
+  "consultas_fin": "2026-07-16",
+  "estado_items": [
+   "RETROTRAIDO_POR_RESOLUCION"
+  ],
+  "bases_integradas": "2026-08-04",
+  "pliego_absolucion": "2026-08-04",
+  "evaluacion": "2026-09-01",
+  "buena_pro": "2026-09-01",
+  "adjudicaciones": 1,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE CUSCO - DIRECCION REGIONAL DE TRANSPORTES Y COMUNICACIONES CUSCO",
+  "valor": {
+   "amount": 1571000,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 1571000
+  }
+ },
+ {
+  "nomenclatura": "CP-ABR-2-2025-MIDAGRI-PSI-3",
+  "origen": [
+   "SERVICIOS_SUELOS y AFINES!B8"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1225518",
+  "metodo": "EXACTO",
+  "titulo": "CP-ABR-2-2025-MIDAGRI-PSI-3",
+  "entregas": 22,
+  "ultima_entrega": "2026-11-05T10:21:30.500202-05:00",
+  "convocatoria": "2026-06-16",
+  "consultas_inicio": "2026-06-17",
+  "consultas_fin": "2026-06-19",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-08-12",
+  "pliego_absolucion": "2026-08-12",
+  "evaluacion": "2026-06-16",
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "PROGRAMA SUBSECTORIAL DE IRRIGACIONES - PSI",
+  "valor": {
+   "amount": 0,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 0
+  }
+ },
+ {
+  "nomenclatura": "CP-ABR-7-2026-MTC/21-1",
+  "origen": [
+   "SERVICIOS_SUELOS y AFINES!B11"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1238511",
+  "metodo": "EXACTO",
+  "titulo": "CP-ABR-7-2026-MTC/21-1",
+  "entregas": 15,
+  "ultima_entrega": "2026-10-31T11:43:39.430457-05:00",
+  "convocatoria": "2026-08-12",
+  "consultas_inicio": "2026-08-13",
+  "consultas_fin": "2026-08-17",
+  "estado_items": [
+   "NULO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 103612.68,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 103612.68
+  }
+ },
+ {
+  "nomenclatura": "CP SER-SM-47-2026-SEDAPAL-1",
+  "origen": [
+   "SERVICIOS_SUELOS y AFINES!B14"
+  ],
+  "ocid": "ocds-dgv273-seacev3-2026-2383-100",
+  "metodo": "EXACTO",
+  "titulo": "CP SER-SM-47-2026-SEDAPAL-1",
+  "entregas": 23,
+  "ultima_entrega": "2026-11-05T10:21:01.756355-05:00",
+  "convocatoria": "2026-09-30",
+  "consultas_inicio": "2026-10-01",
+  "consultas_fin": "2026-10-12",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-11-04",
+  "pliego_absolucion": "2026-11-04",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "SERVICIO DE AGUA POTABLE Y ALCANTARILLADO DE LIMA - SEDAPAL",
+  "valor": {
+   "amount": 0,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 0
+  }
+ },
+ {
+  "nomenclatura": "CP-ABR-12-2026-PRORRIDRE/DEC-1",
+  "origen": [
+   "SERVICIOS_SUELOS y AFINES!B17"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1261757",
+  "metodo": "EXACTO",
+  "titulo": "CP-ABR-12-2026-PRORRIDRE/DEC-1",
+  "entregas": 5,
+  "ultima_entrega": "2026-11-05T10:21:58.784047-05:00",
+  "convocatoria": "2026-10-28",
+  "consultas_inicio": "2026-10-29",
+  "consultas_fin": "2026-11-02",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PUNO-PROGRAMA REGIONAL DE RIEGO Y DRENAJE",
+  "valor": {
+   "amount": 0,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 0
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-7-2025-GRA/C-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B5"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1178425",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-7-2025-GRA/C-1",
+  "entregas": 49,
+  "ultima_entrega": "2026-09-05T13:36:16.513847-05:00",
+  "convocatoria": "2025-12-17",
+  "consultas_inicio": "2025-12-18",
+  "consultas_fin": "2026-01-05",
+  "estado_items": [
+   "NULO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE ANCASH - SEDE CENTRAL",
+  "valor": {
+   "amount": 200632580.83,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 200632580.83
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-1-2026-CS-GRP-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B8"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1202356",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-1-2026-CS-GRP-1",
+  "entregas": 41,
+  "ultima_entrega": "2026-07-08T12:25:24.287558-05:00",
+  "convocatoria": "2026-04-01",
+  "consultas_inicio": "2026-04-02",
+  "consultas_fin": "2026-04-14",
+  "estado_items": [
+   "NULO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE PASCO SEDE CENTRAL",
+  "valor": {
+   "amount": 30244247.61,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 30244247.61
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-2-2026-GRTC-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B11"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1219444",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-2-2026-GRTC-1",
+  "entregas": 28,
+  "ultima_entrega": "2026-07-24T10:24:09.794300-05:00",
+  "convocatoria": "2026-05-27",
+  "consultas_inicio": "2026-05-28",
+  "consultas_fin": "2026-06-05",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE CUSCO - DIRECCION REGIONAL DE TRANSPORTES Y COMUNICACIONES CUSCO",
+  "valor": {
+   "amount": 134708556.75,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 134708556.75
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-1-2026-MTC/21-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B14"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1212670",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-1-2026-MTC/21-1",
+  "entregas": 74,
+  "ultima_entrega": "2026-10-14T10:23:41.694470-05:00",
+  "convocatoria": "2026-05-07",
+  "consultas_inicio": "2026-05-08",
+  "consultas_fin": "2026-05-18",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": "2026-07-02",
+  "pliego_absolucion": "2026-07-02",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 38884393.15,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 38884393.15
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-4-2026-MTC/21-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B17"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1214532",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-4-2026-MTC/21-1",
+  "entregas": 72,
+  "ultima_entrega": "2026-10-21T10:20:52.130729-05:00",
+  "convocatoria": "2026-05-12",
+  "consultas_inicio": "2026-05-13",
+  "consultas_fin": "2026-05-21",
+  "estado_items": [
+   "CANCELADO"
+  ],
+  "bases_integradas": "2026-07-07",
+  "pliego_absolucion": "2026-07-07",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 47188030.43,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 47188030.43
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-6-2026-MTC/21-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B20"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1216201",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-6-2026-MTC/21-1",
+  "entregas": 33,
+  "ultima_entrega": "2026-06-22T10:04:18.185735-05:00",
+  "convocatoria": "2026-05-18",
+  "consultas_inicio": "2026-05-19",
+  "consultas_fin": "2026-05-28",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 33667247.27,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 33667247.27
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-8-2026-GRJ-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B23"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1215739",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-8-2026-GRJ-1",
+  "entregas": 2,
+  "ultima_entrega": "2026-05-17T10:13:13.598805-05:00",
+  "convocatoria": "2026-04-29",
+  "consultas_inicio": "2026-04-30",
+  "consultas_fin": "2026-05-14",
+  "estado_items": [
+   "CONVOCADO"
+  ],
+  "bases_integradas": null,
+  "pliego_absolucion": null,
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL",
+  "valor": {
+   "amount": 119596624.22,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 119596624.22
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-10-2026-GRJ-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B26",
+   "OBRAS_EDUCACION!B14"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1224941",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-10-2026-GRJ-1",
+  "entregas": 34,
+  "ultima_entrega": "2026-10-14T10:23:41.513013-05:00",
+  "convocatoria": "2026-06-12",
+  "consultas_inicio": "2026-06-13",
+  "consultas_fin": "2026-06-26",
+  "estado_items": [
+   "RETROTRAIDO_POR_RESOLUCION"
+  ],
+  "bases_integradas": "2026-08-05",
+  "pliego_absolucion": "2026-08-05",
+  "evaluacion": "2026-08-25",
+  "buena_pro": "2026-08-25",
+  "adjudicaciones": 1,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL",
+  "valor": {
+   "amount": 70256908.52,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 70256908.52
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-7-2026-MTC/21-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B29"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1224256",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-7-2026-MTC/21-1",
+  "entregas": 48,
+  "ultima_entrega": "2026-10-21T10:20:42.596255-05:00",
+  "convocatoria": "2026-06-10",
+  "consultas_inicio": "2026-06-11",
+  "consultas_fin": "2026-06-22",
+  "estado_items": [
+   "CANCELADO"
+  ],
+  "bases_integradas": "2026-07-31",
+  "pliego_absolucion": "2026-07-31",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 20115299.57,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 20115299.57
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-8-2026-MTC/21-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B32"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1227070",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-8-2026-MTC/21-1",
+  "entregas": 56,
+  "ultima_entrega": "2026-10-28T10:19:14.586307-05:00",
+  "convocatoria": "2026-06-19",
+  "consultas_inicio": "2026-06-20",
+  "consultas_fin": "2026-07-06",
+  "estado_items": [
+   "CANCELADO"
+  ],
+  "bases_integradas": "2026-08-03",
+  "pliego_absolucion": "2026-08-03",
+  "evaluacion": null,
+  "buena_pro": null,
+  "adjudicaciones": 0,
+  "contratos": 0,
+  "entidad": "MTC-PROYECTO ESPECIAL DE INFRAESTRUCTURA DE TRANSPORTE DESCENTRALIZADO - PROVIAS DESCENTRALIZADO",
+  "valor": {
+   "amount": 11541466.57,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 11541466.57
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-18-2025-GRJ-1",
+  "origen": [
+   "OBRAS_HOSPITALES!B5"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1233821",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-18-2025-GRJ-1",
+  "entregas": 25,
+  "ultima_entrega": "2026-10-30T11:24:31.364760-05:00",
+  "convocatoria": "2026-07-14",
+  "consultas_inicio": "2026-07-15",
+  "consultas_fin": "2026-07-24",
+  "estado_items": [
+   "CONTRATADO"
+  ],
+  "bases_integradas": "2026-08-05",
+  "pliego_absolucion": "2026-08-05",
+  "evaluacion": "2026-08-26",
+  "buena_pro": "2026-08-26",
+  "adjudicaciones": 1,
+  "contratos": 1,
+  "entidad": "GOBIERNO REGIONAL DE JUNIN SEDE CENTRAL",
+  "valor": {
+   "amount": 299596763.33,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 299596763.33
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-1-2026-INABIF-1",
+  "origen": [
+   "OBRAS_HOSPITALES!B8",
+   "OBRAS_EDUCACION!B23"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1208287",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-1-2026-INABIF-1",
+  "entregas": 30,
+  "ultima_entrega": "2026-08-13T10:27:24.369037-05:00",
+  "convocatoria": "2026-06-09",
+  "consultas_inicio": "2026-06-10",
+  "consultas_fin": "2026-06-18",
+  "estado_items": [
+   "NULO"
+  ],
+  "bases_integradas": "2026-07-01",
+  "pliego_absolucion": "2026-07-01",
+  "evaluacion": "2026-07-24",
+  "buena_pro": "2026-07-24",
+  "adjudicaciones": 1,
+  "contratos": 0,
+  "entidad": "UNIDAD EJECUTORA Nº 006 - INSTITUTO NACIONAL DE BIENESTAR FAMILIAR",
+  "valor": {
+   "amount": 19459984.5,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 19459984.5
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-1-2026-GRA/CS.-1",
+  "origen": [
+   "OBRAS_EDUCACION!B5"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1205097",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-1-2026-GRA/CS.-1",
+  "entregas": 52,
+  "ultima_entrega": "2026-10-24T10:11:10.770710-05:00",
+  "convocatoria": "2026-04-14",
+  "consultas_inicio": "2026-04-15",
+  "consultas_fin": "2026-04-24",
+  "estado_items": [
+   "CONTRATADO"
+  ],
+  "bases_integradas": "2026-05-29",
+  "pliego_absolucion": "2026-05-29",
+  "evaluacion": "2026-08-07",
+  "buena_pro": "2026-08-07",
+  "adjudicaciones": 1,
+  "contratos": 1,
+  "entidad": "GOBIERNO REGIONAL DE ANCASH - SEDE CENTRAL",
+  "valor": {
+   "amount": 171807265.62,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 171807265.62
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-2-2026-GOB.REG.HVCA/C-1",
+  "origen": [
+   "OBRAS_EDUCACION!B8"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1215129",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-2-2026-GOB.REG.HVCA/C-1",
+  "entregas": 27,
+  "ultima_entrega": "2026-09-11T10:23:53.142490-05:00",
+  "convocatoria": "2026-05-13",
+  "consultas_inicio": "2026-05-14",
+  "consultas_fin": "2026-05-27",
+  "estado_items": [
+   "CONTRATADO"
+  ],
+  "bases_integradas": "2026-06-25",
+  "pliego_absolucion": "2026-06-25",
+  "evaluacion": "2026-07-31",
+  "buena_pro": "2026-07-31",
+  "adjudicaciones": 1,
+  "contratos": 1,
+  "entidad": "GOBIERNO REGIONAL DE HUANCAVELICA Sede Central",
+  "valor": {
+   "amount": 23862389.6,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 23862389.6
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-1-2026-UNAAT-1",
+  "origen": [
+   "OBRAS_EDUCACION!B11"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1217326",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-1-2026-UNAAT-1",
+  "entregas": 29,
+  "ultima_entrega": "2026-10-31T11:40:22.835495-05:00",
+  "convocatoria": "2026-05-29",
+  "consultas_inicio": "2026-05-30",
+  "consultas_fin": "2026-06-12",
+  "estado_items": [
+   "CONTRATADO"
+  ],
+  "bases_integradas": "2026-06-19",
+  "pliego_absolucion": "2026-06-19",
+  "evaluacion": "2026-07-08",
+  "buena_pro": "2026-07-08",
+  "adjudicaciones": 1,
+  "contratos": 1,
+  "entidad": "UNIVERSIDAD NACIONAL AUTONOMA ALTOANDINA DE TARMA",
+  "valor": {
+   "amount": 39277423.04,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 39277423.04
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-18-2026-GRU-GR-C-1",
+  "origen": [
+   "OBRAS_EDUCACION!B17"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1224778",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-18-2026-GRU-GR-C-1",
+  "entregas": 20,
+  "ultima_entrega": "2026-07-25T10:12:47.006464-05:00",
+  "convocatoria": "2026-06-12",
+  "consultas_inicio": "2026-06-13",
+  "consultas_fin": "2026-06-23",
+  "estado_items": [
+   "CONSENTIDO"
+  ],
+  "bases_integradas": "2026-07-02",
+  "pliego_absolucion": "2026-07-02",
+  "evaluacion": "2026-07-17",
+  "buena_pro": "2026-07-17",
+  "adjudicaciones": 1,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 21668018.66,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 21668018.66
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-21-2026-GRU-GR-C-1",
+  "origen": [
+   "OBRAS_EDUCACION!B20"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1224751",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-21-2026-GRU-GR-C-1",
+  "entregas": 24,
+  "ultima_entrega": "2026-10-30T11:23:00.859929-05:00",
+  "convocatoria": "2026-06-12",
+  "consultas_inicio": "2026-06-13",
+  "consultas_fin": "2026-06-23",
+  "estado_items": [
+   "CONTRATADO"
+  ],
+  "bases_integradas": "2026-07-03",
+  "pliego_absolucion": "2026-07-03",
+  "evaluacion": "2026-07-30",
+  "buena_pro": "2026-07-30",
+  "adjudicaciones": 1,
+  "contratos": 1,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 14494647.31,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 14494647.31
+  }
+ },
+ {
+  "nomenclatura": "LP-SM-19-2026-GRU-GR-C-1",
+  "origen": [
+   "OBRAS_EDUCACION!B26"
+  ],
+  "ocid": "ocds-dgv273-seacev3-1238385",
+  "metodo": "EXACTO",
+  "titulo": "LP-SM-19-2026-GRU-GR-C-1",
+  "entregas": 47,
+  "ultima_entrega": "2026-10-22T10:47:05.799567-05:00",
+  "convocatoria": "2026-08-03",
+  "consultas_inicio": "2026-08-04",
+  "consultas_fin": "2026-08-13",
+  "estado_items": [
+   "CONSENTIDO"
+  ],
+  "bases_integradas": "2026-09-01",
+  "pliego_absolucion": "2026-09-01",
+  "evaluacion": "2026-10-06",
+  "buena_pro": "2026-10-06",
+  "adjudicaciones": 1,
+  "contratos": 0,
+  "entidad": "GOBIERNO REGIONAL DE UCAYALI SEDE CENTRAL",
+  "valor": {
+   "amount": 5869139.22,
+   "currency": "PEN",
+   "currencyName": "Soles",
+   "amount_PEN": 5869139.22
+  }
+ }
+]

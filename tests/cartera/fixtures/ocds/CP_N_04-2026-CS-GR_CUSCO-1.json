@@ -1,0 +1,583 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T18:03:35.883272-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1238197-2026-11-04T10:20:18.820602-05:00",
+    "date": "2026-11-04T10:20:18.820588-05:00",
+    "ocid": "ocds-dgv273-seacev3-1238197",
+    "publishedDate": "2026-11-04T10:20:18.820608-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-37",
+     "name": "GOBIERNO REGIONAL DE CUSCO SEDE CENTRAL"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos",
+      "project": "MEJORAMIENTO Y AMPLIACION DE LOS SERVICIOS DE SALUD DEL HOSPITAL SANTO TOMAS,  DISTRITO DE SANTO TOMAS - PROVINCIA DE CHUMBIVILCAS - DEPARTAMENTO DE CUSCO",
+      "projectID": "2493108"
+     }
+    },
+    "tender": {
+     "id": "1238197",
+     "title": "CP CON-SM-4-2026-CS- GR CUSCO-1",
+     "description": "CONTRATACION DEL SERVICIO DE CONSULTORIA PARA LA SUPERVISION DE LA EJECUCION DE OBRA DEL PLAN DE CONTINGENCIA DEL PROYECTO DE INVERSION: MEJORAMIENTO Y AMPLIACION DE LOS SERVICIOS DE SALUD DEL HOSPITAL SANTO TOMAS, DISTRITO DE SANTO TOMAS ¿ PROVINCIA DE CHUMBIVILCAS ¿ DEPARTAMENTO DE CUSCO",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-37",
+      "name": "GOBIERNO REGIONAL DE CUSCO SEDE CENTRAL"
+     },
+     "datePublished": "2026-08-03T17:47:00-05:00",
+     "procurementMethodDetails": "Concurso Público para Consultoría",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 0,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 0
+     },
+     "tenderPeriod": {
+      "startDate": "2026-08-03T00:00:00-05:00",
+      "endDate": "2026-08-03T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-08-04T00:01:00-05:00",
+      "endDate": "2026-08-13T23:59:00-05:00",
+      "durationInDays": 9
+     },
+     "items": [
+      {
+       "id": "21341150",
+       "position": "1",
+       "description": "CONSULTORIA DE OBRA-SUPERVISION DE OBRA",
+       "statusDetails": "CONVOCADO",
+       "status": "active",
+       "classification": {
+        "id": "8110150800354139",
+        "description": "SUPERVISION DE OBRA DE CONSTRUCCION DE INFRAESTRUCTURA DE SALUD",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "81101508",
+         "description": "Ingeniería arquitectónica",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 0,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474986045997",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=93e986cc-8407-4d01-bc71-239eed9576de",
+       "datePublished": "2026-08-03T17:47:00-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es",
+       "dateModified": "2026-10-22T18:24:24-05:00"
+      },
+      {
+       "id": "24831474986139567",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=67992f93-ce08-447e-9aea-8ab563f6eece",
+       "datePublished": "2026-10-22T18:24:24-05:00",
+       "dateModified": "2026-10-22T18:24:24-05:00",
+       "format": "pdf",
+       "documentType": "clarifications",
+       "title": "Pliego de absolución de consultas y observaciones",
+       "language": "es"
+      },
+      {
+       "id": "24831474986139569",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=f35b8b97-e3c2-4873-9f70-c224c284e0af",
+       "datePublished": "2026-10-22T18:24:24-05:00",
+       "dateModified": "2026-10-22T18:24:24-05:00",
+       "format": "zip",
+       "documentType": "biddingDocuments",
+       "title": "Bases Integradas",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": true
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-37",
+      "name": "GOBIERNO REGIONAL DE CUSCO SEDE CENTRAL",
+      "identifier": {
+       "id": "37",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "GOBIERNO REGIONAL DE CUSCO SEDE CENTRAL"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20527147612",
+        "scheme": "PE-RUC",
+        "legalName": "GOBIERNO REGIONAL DE CUSCO SEDE CENTRAL"
+       }
+      ],
+      "address": {
+       "streetAddress": "AV.TOMASA TITO CONDEMAYTA S/N WANCHAQ",
+       "locality": "CUSCO",
+       "region": "CUSCO",
+       "department": "CUSCO",
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "telephone": "084 221131"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-08",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    }
+   },
+   "ocid": "ocds-dgv273-seacev3-1238197",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-11-04T10:20:18.820602-05:00",
+     "date": "2026-11-04T10:20:18.820588-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-11-04T10:20:18.820602-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-11-03T10:08:18.810613-05:00",
+     "date": "2026-11-03T10:08:18.810600-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-11-03T10:08:18.810613-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-10-31T11:41:06.307438-05:00",
+     "date": "2026-10-31T11:41:06.307426-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-10-31T11:41:06.307438-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-10-30T11:22:15.938317-05:00",
+     "date": "2026-10-30T11:22:15.938304-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-10-30T11:22:15.938317-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-10-25T10:12:10.933000-05:00",
+     "date": "2026-10-25T10:12:10.932987-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-10-25T10:12:10.933000-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-10-24T10:10:50.158720-05:00",
+     "date": "2026-10-24T10:10:50.158707-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-10-24T10:10:50.158720-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-10-23T10:41:29.719239-05:00",
+     "date": "2026-10-23T10:41:29.719226-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-10-23T10:41:29.719239-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-09-03T10:49:26.831165-05:00",
+     "date": "2026-09-03T10:49:26.831151-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-09-03T10:49:26.831165-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-09-02T10:29:06.629271-05:00",
+     "date": "2026-09-02T10:29:06.629258-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-09-02T10:29:06.629271-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-09-01T10:23:16.702077-05:00",
+     "date": "2026-09-01T10:23:16.702064-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-09-01T10:23:16.702077-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-26T10:28:21.799411-05:00",
+     "date": "2026-08-26T10:28:21.799398-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-26T10:28:21.799411-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-25T10:17:07.594410-05:00",
+     "date": "2026-08-25T10:17:07.594397-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-25T10:17:07.594410-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-22T10:43:10.870536-05:00",
+     "date": "2026-08-22T10:43:10.870523-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-22T10:43:10.870536-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-21T10:30:11.692915-05:00",
+     "date": "2026-08-21T10:30:11.692903-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-21T10:30:11.692915-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-18T10:20:19.909839-05:00",
+     "date": "2026-08-18T10:20:19.909826-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-18T10:20:19.909839-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-17T10:04:06.191380-05:00",
+     "date": "2026-08-17T10:04:06.191367-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-17T10:04:06.191380-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-16T10:07:42.244756-05:00",
+     "date": "2026-08-16T10:07:42.244740-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-16T10:07:42.244756-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-15T10:16:58.556228-05:00",
+     "date": "2026-08-15T10:16:58.556215-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-15T10:16:58.556228-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-14T10:32:32.862494-05:00",
+     "date": "2026-08-14T10:32:32.862481-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-14T10:32:32.862494-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-13T10:27:40.507954-05:00",
+     "date": "2026-08-13T10:27:40.507942-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-13T10:27:40.507954-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-12T10:29:48.069210-05:00",
+     "date": "2026-08-12T10:29:48.069198-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-12T10:29:48.069210-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-10T10:05:34.747395-05:00",
+     "date": "2026-08-10T10:05:34.747383-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-10T10:05:34.747395-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-07T10:22:08.381208-05:00",
+     "date": "2026-08-07T10:22:08.381195-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-07T10:22:08.381208-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-06T10:26:49.788124-05:00",
+     "date": "2026-08-06T10:26:49.788111-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-06T10:26:49.788124-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-05T10:25:29.622729-05:00",
+     "date": "2026-08-05T10:25:29.622701-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-05T10:25:29.622729-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238197-2026-08-04T10:21:21.663361-05:00",
+     "date": "2026-08-04T10:21:21.663349-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238197-2026-08-04T10:21:21.663361-05:00",
+      "tender": {
+       "id": "1238197",
+       "title": "CP CON-SM-4-2026-CS- GR CUSCO-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1238197"
+}

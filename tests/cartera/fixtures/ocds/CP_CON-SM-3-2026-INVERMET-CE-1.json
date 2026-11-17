@@ -1,0 +1,503 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:55:07.538222-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1221949-2026-07-08T12:23:12.259323-05:00",
+    "date": "2026-07-08T12:23:12.259310-05:00",
+    "ocid": "ocds-dgv273-seacev3-1221949",
+    "publishedDate": "2026-07-08T12:23:12.259328-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-2002",
+     "name": "FONDO METROPOLITANO DE INVERSIONES"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos",
+      "project": "MEJORAMIENTO Y AMPLIACION DEL SERVICIO DE MOVILIDAD URBANA EN AV. SEPARADORA INDUSTRIAL, TRAMO AV. CESAR VALLEJO - MATEO PUMACAHUA   DISTRITO DE VILLA EL SALVADOR DE LA PROVINCIA DE LIMA DEL DEPARTAMENTO DE LIMA",
+      "projectID": "2617558"
+     }
+    },
+    "tender": {
+     "id": "1221949",
+     "title": "CP CON-SM-3-2026-INVERMET-CE-1",
+     "description": "CONSULTORIA DE OBRA PARA LA SUPERVISIÓN DE LA ELABORACIÓN DE EXPEDIENTE TÉCNICO Y EJECUCION DE LA OBRA DENOMINADA MEJORAMIENTO Y AMPLIACIÓN DEL SERVICIO DE MOVILIDAD URBANA EN AV. SEPARADORA INDUSTRIAL, TRAMO AV. CESAR VALLEJO - MATEO PUMACAHUA DISTRITO DE VILLA EL SALVADOR DE LA PROVINCIA DE LIMA",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-2002",
+      "name": "FONDO METROPOLITANO DE INVERSIONES"
+     },
+     "datePublished": "2026-06-03T18:53:00-05:00",
+     "procurementMethodDetails": "Concurso Público para Consultoría",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 2087269.67,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 2087269.67
+     },
+     "tenderPeriod": {
+      "startDate": "2026-06-03T00:00:00-05:00",
+      "endDate": "2026-06-03T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-06-04T00:01:00-05:00",
+      "endDate": "2026-06-12T23:59:00-05:00",
+      "durationInDays": 8
+     },
+     "items": [
+      {
+       "id": "21297601",
+       "position": "1",
+       "description": "SUPERVISIÓN DE LA ELABORACIÓN DE EXPEDIENTE TÉCNICO Y EJECUCION DE LA OBRA",
+       "statusDetails": "CONVOCADO",
+       "status": "active",
+       "classification": {
+        "id": "8110151000336392",
+        "description": "SUPERVISION DE OBRA DE CONSTRUCCION DE CARRETERAS CON PAVIMENTOS ASFALTICOS O CONCRETO",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "81101510",
+         "description": "Ingeniería de carreteras",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 2087269.67,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474985978683",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=bb987873-1a5e-476e-80c1-a39e7e5aca90",
+       "datePublished": "2026-06-03T18:53:00-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": true
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-2002",
+      "name": "FONDO METROPOLITANO DE INVERSIONES",
+      "identifier": {
+       "id": "2002",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "FONDO METROPOLITANO DE INVERSIONES"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20164503080",
+        "scheme": "PE-RUC",
+        "legalName": "FONDO METROPOLITANO DE INVERSIONES"
+       }
+      ],
+      "address": {
+       "streetAddress": "JR. CARABAYA 831 - CERCADO DE LIMA",
+       "locality": "LIMA",
+       "region": "LIMA",
+       "department": "LIMA",
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "telephone": "4262219",
+       "url": "https://WWW.INVERMET.GOB.PE"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-06",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    }
+   },
+   "ocid": "ocds-dgv273-seacev3-1221949",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-07-08T12:23:12.259323-05:00",
+     "date": "2026-07-08T12:23:12.259310-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-07-08T12:23:12.259323-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-25T10:27:53.538512-05:00",
+     "date": "2026-06-25T10:27:53.538499-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-25T10:27:53.538512-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-24T10:30:17.424150-05:00",
+     "date": "2026-06-24T10:30:17.424138-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-24T10:30:17.424150-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-23T10:16:13.557919-05:00",
+     "date": "2026-06-23T10:16:13.557907-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-23T10:16:13.557919-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-22T10:04:11.768153-05:00",
+     "date": "2026-06-22T10:04:11.768141-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-22T10:04:11.768153-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-21T10:11:56.483955-05:00",
+     "date": "2026-06-21T10:11:56.483942-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-21T10:11:56.483955-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-20T10:18:21.401118-05:00",
+     "date": "2026-06-20T10:18:21.401105-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-20T10:18:21.401118-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-19T10:29:24.048618-05:00",
+     "date": "2026-06-19T10:29:24.048605-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-19T10:29:24.048618-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-18T10:25:28.560362-05:00",
+     "date": "2026-06-18T10:25:28.560349-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-18T10:25:28.560362-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-17T10:33:08.609168-05:00",
+     "date": "2026-06-17T10:33:08.609156-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-17T10:33:08.609168-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-16T10:20:26.668472-05:00",
+     "date": "2026-06-16T10:20:26.668460-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-16T10:20:26.668472-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-14T10:12:53.883319-05:00",
+     "date": "2026-06-14T10:12:53.883307-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-14T10:12:53.883319-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-13T10:19:42.124373-05:00",
+     "date": "2026-06-13T10:19:42.124360-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-13T10:19:42.124373-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-12T10:32:11.353757-05:00",
+     "date": "2026-06-12T10:32:11.353745-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-12T10:32:11.353757-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-11T10:25:23.093499-05:00",
+     "date": "2026-06-11T10:25:23.093486-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-11T10:25:23.093499-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-10T10:32:19.397918-05:00",
+     "date": "2026-06-10T10:32:19.397905-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-10T10:32:19.397918-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-09T10:25:50.821754-05:00",
+     "date": "2026-06-09T10:25:50.821738-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-09T10:25:50.821754-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-08T10:03:49.195001-05:00",
+     "date": "2026-06-08T10:03:49.194989-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-08T10:03:49.195001-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-07T10:10:25.217860-05:00",
+     "date": "2026-06-07T10:10:25.217847-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-07T10:10:25.217860-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-06T10:21:06.033590-05:00",
+     "date": "2026-06-06T10:21:06.033578-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-06T10:21:06.033590-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-05T10:29:54.388826-05:00",
+     "date": "2026-06-05T10:29:54.388813-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-05T10:29:54.388826-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1221949-2026-06-04T10:34:27.020179-05:00",
+     "date": "2026-06-04T10:34:27.020166-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1221949-2026-06-04T10:34:27.020179-05:00",
+      "tender": {
+       "id": "1221949",
+       "title": "CP CON-SM-3-2026-INVERMET-CE-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1221949"
+}

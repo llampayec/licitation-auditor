@@ -1,0 +1,527 @@
+[
+ {
+  "nomenclatura": "CP CON-SM-5-2026-CS-GRP-1",
+  "origen": [
+   "CARRETERAS!B5"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-11-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B8"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-10-2026-MTC/21.-1",
+  "origen": [
+   "CARRETERAS!B11"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-8-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B14"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-9-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B17"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-3-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B20"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-16-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B23"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-MTC/10-1",
+  "origen": [
+   "CARRETERAS!B26"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-3-2026-INVERMET-CE-1",
+  "origen": [
+   "CARRETERAS!B29"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-19-2026-MTC/21.-1",
+  "origen": [
+   "CARRETERAS!B32"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-15-2026-MTC/21-1",
+  "origen": [
+   "CARRETERAS!B35"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-25-2026-GRA-SEDECENTRAL-1",
+  "origen": [
+   "CARRETERAS!B38"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-4-2026-GRA-C-1",
+  "origen": [
+   "CARRETERAS!B41"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-3-2026-GRSM/C-1",
+  "origen": [
+   "CARRETERAS!B44"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-5-2026-GRA/CS-1",
+  "origen": [
+   "CARRETERAS!B47"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-GRU-GR-C-1",
+  "origen": [
+   "CARRETERAS!B50"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-8-2026-GRC-C-1",
+  "origen": [
+   "CARRETERAS!B53"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-9-2026-GRSM/DRTC-CS-1",
+  "origen": [
+   "CARRETERAS!B56"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-8-2026-GRSM/DRTC-CS-1",
+  "origen": [
+   "CARRETERAS!B59"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-GOB.REG.HVCA/C-1",
+  "origen": [
+   "CARRETERAS!B62"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-6-2026-GRL/CS-1",
+  "origen": [
+   "CARRETERAS!B65"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-8-2026-GRC-CS-1",
+  "origen": [
+   "CARRETERAS!B68"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-16-2026-CS/GRP-1",
+  "origen": [
+   "CARRETERAS!B71"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-25-2026-CS/GR PUNO-1",
+  "origen": [
+   "CARRETERAS!B74"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-GRSM-PEAM-CS-1",
+  "origen": [
+   "CARRETERAS!B77"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-GRSM-PEHCBM/C-1",
+  "origen": [
+   "CARRETERAS!B80"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-GRJ-1",
+  "origen": [
+   "COLEGIOS!B5"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-GOB.REG.HVCA/C-1",
+  "origen": [
+   "COLEGIOS!B8"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-41-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B11"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-EF/43-1",
+  "origen": [
+   "COLEGIOS!B14"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-43-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B17"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-42-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B20"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-38-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B23"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-13-2026-CS/GRP-1",
+  "origen": [
+   "COLEGIOS!B26",
+   "COLEGIOS!B53"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-20-2026-CS/GR PUNO-1",
+  "origen": [
+   "COLEGIOS!B29"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-IN/OGIN-1",
+  "origen": [
+   "COLEGIOS!B32"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-7-2026-GSRCHOTA-1",
+  "origen": [
+   "COLEGIOS!B35"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-7-2026-CS/GR-PUNO-1-1",
+  "origen": [
+   "COLEGIOS!B38"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-10-2026-GRC-C-1",
+  "origen": [
+   "COLEGIOS!B41"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-30-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B44"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-17-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B47"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-GRL/UELS/CS-1",
+  "origen": [
+   "COLEGIOS!B50"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2026-UNAAT-1",
+  "origen": [
+   "COLEGIOS!B56"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-47-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B59"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-45-2026-GRU-GR-C-1",
+  "origen": [
+   "COLEGIOS!B62"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-RE-1",
+  "origen": [
+   "COLEGIOS!B65"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-15-2026-GRP-GRI-C-CP-1",
+  "origen": [
+   "COLEGIOS!B68"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-67-2025-CS/GR PUNO-1",
+  "origen": [
+   "HOSPITALES!B5"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-1-2025-JUS-1",
+  "origen": [
+   "HOSPITALES!B8"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-8-2026-CS/GR-PUNO-1-1",
+  "origen": [
+   "HOSPITALES!B11"
+  ]
+ },
+ {
+  "nomenclatura": "CP-ABR-4-2025-GRA/C-1",
+  "origen": [
+   "HOSPITALES!B14"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-MDCGAL-1",
+  "origen": [
+   "HOSPITALES!B17"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-3-2026-PRONIS-1",
+  "origen": [
+   "HOSPITALES!B20"
+  ]
+ },
+ {
+  "nomenclatura": "CP N° 04-2026-CS-GR CUSCO-1",
+  "origen": [
+   "HOSPITALES!B23"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-14-2026-GRJ-1",
+  "origen": [
+   "HOSPITALES!B26"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-19-2026-CS/GR PUNO-1",
+  "origen": [
+   "HOSPITALES!B29"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-27-2026-GR PUNO/CS-1",
+  "origen": [
+   "HOSPITALES!B32"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-26-2026-GR PUNO/CS-1",
+  "origen": [
+   "HOSPITALES!B35"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-GOB.REG.TACNA-1",
+  "origen": [
+   "HOSPITALES!B38"
+  ]
+ },
+ {
+  "nomenclatura": "CP-ABR-66-2026-GRU-GR-C-1",
+  "origen": [
+   "HOSPITALES!B41"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-2-2026-PASLC-1",
+  "origen": [
+   "AGUA&SANEAMIENTO!B5"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-3-2026-SEDAPAL-1",
+  "origen": [
+   "AGUA&SANEAMIENTO!B8"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-13-2026-GRJ-1",
+  "origen": [
+   "AGUA&SANEAMIENTO!B11"
+  ]
+ },
+ {
+  "nomenclatura": "CP CON-SM-4-2026-SEDAPAL-1",
+  "origen": [
+   "AGUA&SANEAMIENTO!B14"
+  ]
+ },
+ {
+  "nomenclatura": "CP SER-SM-20-2026-GRTC-1",
+  "origen": [
+   "SERVICIOS_SUELOS y AFINES!B5"
+  ]
+ },
+ {
+  "nomenclatura": "CP-ABR-2-2025-MIDAGRI-PSI-3",
+  "origen": [
+   "SERVICIOS_SUELOS y AFINES!B8"
+  ]
+ },
+ {
+  "nomenclatura": "CP-ABR-7-2026-MTC/21-1",
+  "origen": [
+   "SERVICIOS_SUELOS y AFINES!B11"
+  ]
+ },
+ {
+  "nomenclatura": "CP SER-SM-47-2026-SEDAPAL-1",
+  "origen": [
+   "SERVICIOS_SUELOS y AFINES!B14"
+  ]
+ },
+ {
+  "nomenclatura": "CP-ABR-12-2026-PRORRIDRE/DEC-1",
+  "origen": [
+   "SERVICIOS_SUELOS y AFINES!B17"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-7-2025-GRA/C-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B5"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-1-2026-CS-GRP-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B8"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-2-2026-GRTC-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B11"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-1-2026-MTC/21-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B14"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-4-2026-MTC/21-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B17"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-6-2026-MTC/21-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B20"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-8-2026-GRJ-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B23"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-10-2026-GRJ-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B26",
+   "OBRAS_EDUCACION!B14"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-7-2026-MTC/21-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B29"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-8-2026-MTC/21-1",
+  "origen": [
+   "OBRAS_CARRETERAS!B32"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-18-2025-GRJ-1",
+  "origen": [
+   "OBRAS_HOSPITALES!B5"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-1-2026-INABIF-1",
+  "origen": [
+   "OBRAS_HOSPITALES!B8",
+   "OBRAS_EDUCACION!B23"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-1-2026-GRA/CS.-1",
+  "origen": [
+   "OBRAS_EDUCACION!B5"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-2-2026-GOB.REG.HVCA/C-1",
+  "origen": [
+   "OBRAS_EDUCACION!B8"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-1-2026-UNAAT-1",
+  "origen": [
+   "OBRAS_EDUCACION!B11"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-18-2026-GRU-GR-C-1",
+  "origen": [
+   "OBRAS_EDUCACION!B17"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-21-2026-GRU-GR-C-1",
+  "origen": [
+   "OBRAS_EDUCACION!B20"
+  ]
+ },
+ {
+  "nomenclatura": "LP-SM-19-2026-GRU-GR-C-1",
+  "origen": [
+   "OBRAS_EDUCACION!B26"
+  ]
+ }
+]

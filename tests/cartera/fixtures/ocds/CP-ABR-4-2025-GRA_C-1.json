@@ -1,0 +1,1152 @@
+{
+ "version": "1.1",
+ "extensions": [
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_currencyname_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_department_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://bitbucket.org/ONCAETI/ocds_releasesource_extension/raw/c22448e1789f3e62631a93c1fee228e4ca9ef6e5/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_exchangeRate_extension/master/extension.json",
+  "https://raw.githubusercontent.com/open-contracting-extensions/ocds_contract_completion_extension/master/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_datasegmentation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_tenderinformation_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemstatus_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_releasepublisheddate_extension/raw/extension.json",
+  "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
+  "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
+ ],
+ "publishedDate": "2026-11-05T17:55:50.959532-05:00",
+ "publisher": {
+  "name": "Organismo Supervisor de las Contrataciones del Estado"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "publicationPolicy": "https://contratacionesabiertas.oece.gob.pe/downloads/politica_publicacion.pdf",
+ "records": [
+  {
+   "compiledRelease": {
+    "tag": [
+     "compiled"
+    ],
+    "id": "ocds-dgv273-seacev3-1200967-2026-05-20T10:31:05.870375-05:00",
+    "date": "2026-05-20T10:31:05.870363-05:00",
+    "ocid": "ocds-dgv273-seacev3-1200967",
+    "publishedDate": "2026-05-20T10:31:05.870381-05:00",
+    "initiationType": "tender",
+    "buyer": {
+     "id": "PE-CONSUCODE-32",
+     "name": "GOBIERNO REGIONAL DE AMAZONAS SEDE CENTRAL"
+    },
+    "planning": {
+     "budget": {
+      "description": "Fondos Públicos",
+      "project": "MEJORAMIENTO Y AMPLIACION DE LOS SERVICIOS DE SALUD DEL CENTRO DE SALUD GALILEA,  DISTRITO DE RIO SANTIAGO - PROVINCIA DE CONDORCANQUI - DEPARTAMENTO DE AMAZONAS",
+      "projectID": "2346320",
+      "amount": {
+       "amount": 3856086.63,
+       "currency": "PEN",
+       "currencyName": "Soles"
+      }
+     }
+    },
+    "tender": {
+     "id": "1200967",
+     "title": "CP-ABR-4-2025-GRA/C-1",
+     "description": "CONTRATACIÓN DE LA CONSULTORIA PARA LA SUPERVISION DE LA EJECUCION DEL PROYECTO: ¿MEJORAMIENTO Y AMPLIACION DE LOS SERVICIOS DE SALUD DEL CENTRO DE SALUD GALILEA, DISTRITO DE RIO SANTIAGO - PROVINCIA DE CONDORCANQUI ¿ DEPARTAMENTO DE AMAZONAS, CON CUI N° 2346320",
+     "procuringEntity": {
+      "id": "PE-CONSUCODE-32",
+      "name": "GOBIERNO REGIONAL DE AMAZONAS SEDE CENTRAL"
+     },
+     "datePublished": "2026-04-01T09:01:00-05:00",
+     "procurementMethodDetails": "Concurso Público Abreviado",
+     "mainProcurementCategory": "services",
+     "additionalProcurementCategories": [
+      "services"
+     ],
+     "value": {
+      "amount": 3856086.63,
+      "currency": "PEN",
+      "currencyName": "Soles",
+      "amount_PEN": 3856086.63
+     },
+     "tenderPeriod": {
+      "startDate": "2026-04-01T00:00:00-05:00",
+      "endDate": "2026-04-01T00:00:00-05:00"
+     },
+     "enquiryPeriod": {
+      "startDate": "2026-04-02T00:01:00-05:00",
+      "endDate": "2026-04-08T23:59:00-05:00",
+      "durationInDays": 6
+     },
+     "items": [
+      {
+       "id": "21237154",
+       "position": "1",
+       "description": "CONTRATACIÓN DE LA CONSULTORIA PARA LA SUPERVISION DE LA EJECUCION DEL PROYECTO: ¿MEJORAMIENTO Y AMPLIACION DE LOS SERVICIOS DE SALUD DEL CENTRO DE SALUD GALILEA, DISTRITO DE RIO SANTIAGO - PROVINCIA DE CONDORCANQUI ¿ DEPARTAMENTO DE AMAZONAS, CON CU",
+       "statusDetails": "CONTRATADO",
+       "status": "complete",
+       "classification": {
+        "id": "8110150800354139",
+        "description": "SUPERVISION DE OBRA DE CONSTRUCCION DE INFRAESTRUCTURA DE SALUD",
+        "scheme": "CUBSO"
+       },
+       "additionalClassifications": [
+        {
+         "id": "81101508",
+         "description": "Ingeniería arquitectónica",
+         "scheme": "UNSPSC"
+        }
+       ],
+       "quantity": 1,
+       "totalValue": {
+        "amount": 3856086.63,
+        "currency": "PEN",
+        "currencyName": "Soles"
+       },
+       "unit": {
+        "id": "36",
+        "name": "Servicio",
+        "scheme": "PE-SEACE3-UnidadMedida"
+       }
+      }
+     ],
+     "documents": [
+      {
+       "id": "24831474985899642",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=61fe12da-150a-4cb3-bbe8-a149389cef6b",
+       "datePublished": "2026-04-01T09:01:00-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Administrativas",
+       "language": "es",
+       "dateModified": "2026-04-27T18:01:02-05:00"
+      },
+      {
+       "id": "24831474985899643",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=3e0f035f-eea0-4f62-9f2e-8377418937c2",
+       "datePublished": "2026-04-01T09:01:00-05:00",
+       "format": "pdf",
+       "documentType": "evaluationReports",
+       "title": "Informe que sustenta la declaratoria de Desierto",
+       "language": "es",
+       "dateModified": "2026-04-27T18:01:02-05:00"
+      },
+      {
+       "id": "24831474985929770",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=68169e5f-217e-4331-82b3-7df348f52058",
+       "datePublished": "2026-04-27T18:01:02-05:00",
+       "dateModified": "2026-04-27T18:01:02-05:00",
+       "format": "pdf",
+       "documentType": "clarifications",
+       "title": "Pliego de absolución de consultas y observaciones",
+       "language": "es"
+      },
+      {
+       "id": "24831474985929771",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=1247d711-590f-45d3-b255-2bba4e0658c7",
+       "datePublished": "2026-04-27T18:01:02-05:00",
+       "dateModified": "2026-04-27T18:01:02-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Integradas",
+       "language": "es"
+      },
+      {
+       "id": "24831474985938384",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=d9a859f1-b11e-4023-8fe0-39a393791c1c",
+       "datePublished": "2026-05-05T15:23:41-05:00",
+       "format": "zip",
+       "documentType": "biddingDocuments",
+       "title": "Documentos de Presentación de Propuestas",
+       "language": "es"
+      },
+      {
+       "id": "24831474985938385",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=33bc73c7-417e-4338-8457-7f3f30d41971",
+       "datePublished": "2026-05-05T15:23:42-05:00",
+       "format": "zip",
+       "documentType": "evaluationReports",
+       "title": "Documentos de Calificación y Evaluación",
+       "language": "es"
+      },
+      {
+       "id": "24831474985938386",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=93a4b274-abad-4601-9c35-d585904616db",
+       "datePublished": "2026-05-05T15:23:42-05:00",
+       "format": "zip",
+       "documentType": "awardNotice",
+       "title": "Documentos de Otorgamiento de Buena Pro",
+       "language": "es"
+      }
+     ],
+     "hasTenderInformationProtectedByLaw": false,
+     "tenderers": [
+      {
+       "id": "PE-RUC-1786519",
+       "name": "CONSORCIO SUPERVISORES HOSPITALARIOS"
+      },
+      {
+       "id": "PE-RUC-1786647",
+       "name": "CONSORCIO HOSPITALARIO AMAZONAS"
+      },
+      {
+       "id": "PE-RUC-20512925023",
+       "name": "HK CONSULTING S.A.C."
+      },
+      {
+       "id": "PE-RUC-10294564662",
+       "name": "VALENZUELA SALAS ANTONIO"
+      },
+      {
+       "id": "PE-RUC-20495807461",
+       "name": "CONTADORES E INGENIEROS ASOCIADOS SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20392920171",
+       "name": "CONSULTORES DE INFRAESTRUCTURA Y SERVICIOS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20493991117",
+       "name": "S & S CONSULTORES Y CONTRATISTAS GENERALES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20552088167",
+       "name": "CPS INFRAESTRUCTURAS MOVILIDAD Y MEDIO AMBIENTE S.L. SUCURSAL PERÚ"
+      },
+      {
+       "id": "PE-RUC-10193233711",
+       "name": "LICERA CORREA YVAN SEGUNDO"
+      },
+      {
+       "id": "PE-RUC-10167636191",
+       "name": "ACUÑA SANTISTEBAN LUIS IVAN"
+      },
+      {
+       "id": "PE-RUC-20104191232",
+       "name": "CONSULTORES DEL ORIENTE SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20409331409",
+       "name": "GARRIDO CONSULTORES S.R.L."
+      },
+      {
+       "id": "PE-RUC-20574610045",
+       "name": "BALESTRA S.A.C."
+      },
+      {
+       "id": "PE-RUC-10708188340",
+       "name": "SANTIAGO FLORES HENRY WILDER"
+      },
+      {
+       "id": "PE-RUC-20304582147",
+       "name": "INMOBILIARIA ALPAMAYO S.A."
+      },
+      {
+       "id": "PE-RUC-20600007395",
+       "name": "PROES CONSULTORES SA SUCURSAL DEL PERU"
+      },
+      {
+       "id": "PE-RUC-10106595807",
+       "name": "MENDOZA PICOAGA CARLOS HUMBERTO"
+      },
+      {
+       "id": "PE-RUC-20600145470",
+       "name": "INGENIEROS, CONSTRUCCION, CONSULTORIA Y DISEÑO CC&D S.A.C."
+      },
+      {
+       "id": "PE-RUC-20479357332",
+       "name": "V& S CONTRATISTAS GENERALES S.A.C."
+      }
+     ],
+     "numberOfTenderers": 19
+    },
+    "parties": [
+     {
+      "id": "PE-CONSUCODE-32",
+      "name": "GOBIERNO REGIONAL DE AMAZONAS SEDE CENTRAL",
+      "identifier": {
+       "id": "32",
+       "scheme": "PE-CONSUCODE",
+       "legalName": "GOBIERNO REGIONAL DE AMAZONAS SEDE CENTRAL"
+      },
+      "additionalIdentifiers": [
+       {
+        "id": "20479569861",
+        "scheme": "PE-RUC",
+        "legalName": "GOBIERNO REGIONAL DE AMAZONAS SEDE CENTRAL"
+       }
+      ],
+      "address": {
+       "streetAddress": "JR. ORTIZ ARRIETA 1250",
+       "locality": "CHACHAPOYAS",
+       "region": "CHACHAPOYAS",
+       "department": "AMAZONAS",
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "telephone": "041-477185"
+      },
+      "roles": [
+       "buyer",
+       "procuringEntity"
+      ]
+     },
+     {
+      "id": "PE-RUC-1786519",
+      "name": "CONSORCIO SUPERVISORES HOSPITALARIOS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1786519",
+       "legalName": "CONSORCIO SUPERVISORES HOSPITALARIOS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer",
+       "supplier"
+      ]
+     },
+     {
+      "id": "PE-RUC-1786647",
+      "name": "CONSORCIO HOSPITALARIO AMAZONAS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1786647",
+       "legalName": "CONSORCIO HOSPITALARIO AMAZONAS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20512925023",
+      "name": "HK CONSULTING S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20512925023",
+       "legalName": "HK CONSULTING S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10294564662",
+      "name": "VALENZUELA SALAS ANTONIO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10294564662",
+       "legalName": "VALENZUELA SALAS ANTONIO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20495807461",
+      "name": "CONTADORES E INGENIEROS ASOCIADOS SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20495807461",
+       "legalName": "CONTADORES E INGENIEROS ASOCIADOS SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20392920171",
+      "name": "CONSULTORES DE INFRAESTRUCTURA Y SERVICIOS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20392920171",
+       "legalName": "CONSULTORES DE INFRAESTRUCTURA Y SERVICIOS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20493991117",
+      "name": "S & S CONSULTORES Y CONTRATISTAS GENERALES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20493991117",
+       "legalName": "S & S CONSULTORES Y CONTRATISTAS GENERALES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20552088167",
+      "name": "CPS INFRAESTRUCTURAS MOVILIDAD Y MEDIO AMBIENTE S.L. SUCURSAL PERÚ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20552088167",
+       "legalName": "CPS INFRAESTRUCTURAS MOVILIDAD Y MEDIO AMBIENTE S.L. SUCURSAL PERÚ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10193233711",
+      "name": "LICERA CORREA YVAN SEGUNDO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10193233711",
+       "legalName": "LICERA CORREA YVAN SEGUNDO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10167636191",
+      "name": "ACUÑA SANTISTEBAN LUIS IVAN",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10167636191",
+       "legalName": "ACUÑA SANTISTEBAN LUIS IVAN"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20104191232",
+      "name": "CONSULTORES DEL ORIENTE SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20104191232",
+       "legalName": "CONSULTORES DEL ORIENTE SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20409331409",
+      "name": "GARRIDO CONSULTORES S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20409331409",
+       "legalName": "GARRIDO CONSULTORES S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20574610045",
+      "name": "BALESTRA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20574610045",
+       "legalName": "BALESTRA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10708188340",
+      "name": "SANTIAGO FLORES HENRY WILDER",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10708188340",
+       "legalName": "SANTIAGO FLORES HENRY WILDER"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20304582147",
+      "name": "INMOBILIARIA ALPAMAYO S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20304582147",
+       "legalName": "INMOBILIARIA ALPAMAYO S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600007395",
+      "name": "PROES CONSULTORES SA SUCURSAL DEL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600007395",
+       "legalName": "PROES CONSULTORES SA SUCURSAL DEL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10106595807",
+      "name": "MENDOZA PICOAGA CARLOS HUMBERTO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10106595807",
+       "legalName": "MENDOZA PICOAGA CARLOS HUMBERTO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600145470",
+      "name": "INGENIEROS, CONSTRUCCION, CONSULTORIA Y DISEÑO CC&D S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600145470",
+       "legalName": "INGENIEROS, CONSTRUCCION, CONSULTORIA Y DISEÑO CC&D S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20479357332",
+      "name": "V& S CONTRATISTAS GENERALES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20479357332",
+       "legalName": "V& S CONTRATISTAS GENERALES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": "seace_v3",
+      "name": "Sistema Electrónico de Contrataciones del Estado - Versión 3",
+      "url": "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml"
+     }
+    ],
+    "dataSegmentation": {
+     "id": "2026-04",
+     "criteria": [
+      "añoInicioConvocatoria",
+      "mesInicioConvocatoria"
+     ]
+    },
+    "awards": [
+     {
+      "id": "1200967-1786519",
+      "value": {
+       "amount": 2941083.03,
+       "currency": "PEN",
+       "currencyName": "Soles"
+      },
+      "items": [
+       {
+        "id": "21237154",
+        "position": "1",
+        "description": "CONTRATACIÓN DE LA CONSULTORIA PARA LA SUPERVISION DE LA EJECUCION DEL PROYECTO: ¿MEJORAMIENTO Y AMPLIACION DE LOS SERVICIOS DE SALUD DEL CENTRO DE SALUD GALILEA, DISTRITO DE RIO SANTIAGO - PROVINCIA DE CONDORCANQUI ¿ DEPARTAMENTO DE AMAZONAS, CON CU",
+        "statusDetails": "CONTRATADO",
+        "status": "active",
+        "classification": {
+         "id": "8110150800354139",
+         "description": "SUPERVISION DE OBRA DE CONSTRUCCION DE INFRAESTRUCTURA DE SALUD",
+         "scheme": "CUBSO"
+        },
+        "additionalClassifications": [
+         {
+          "id": "81101508",
+          "description": "Ingeniería arquitectónica",
+          "scheme": "UNSPSC"
+         }
+        ],
+        "quantity": 1,
+        "totalValue": {
+         "amount": 2941083.03,
+         "currency": "PEN",
+         "currencyName": "Soles"
+        },
+        "unit": {
+         "id": "36",
+         "name": "Servicio",
+         "scheme": "PE-SEACE3-UnidadMedida"
+        }
+       }
+      ],
+      "date": "2026-05-05T00:00:00-05:00",
+      "suppliers": [
+       {
+        "id": "PE-RUC-1786519",
+        "name": "CONSORCIO SUPERVISORES HOSPITALARIOS"
+       }
+      ]
+     }
+    ],
+    "contracts": [
+     {
+      "id": "2393433",
+      "awardID": "1200967-1786519",
+      "title": "CONTRATO DE GERENCIA GENERAL REGIONAL N° 28-2026-GRA-GGR",
+      "description": "CONTRATACIÓN DE LA CONSULTORIA PARA LA SUPERVISIÓN DE LA EJECUCION DEL PROYECTO: ¿MEJORAMIENTO Y AMPLIACION DE LOS SERVICIOS DE SALUD DEL CENTRO DE SALUD GALILEA, DISTRITO DE RIO SANTIAGO - PROVINCIA DE CONDORCANQUI ¿ DEPARTAMENTO DE AMAZONAS, CON CUI N° 2346320",
+      "period": {
+       "startDate": "2026-05-16T00:00:00-05:00",
+       "endDate": "2027-12-07T00:00:00-05:00",
+       "durationInDays": 570
+      },
+      "value": {
+       "amount": 2941083.03,
+       "currency": "PEN",
+       "currencyName": "Soles"
+      },
+      "dateSigned": "2026-05-15T00:00:00-05:00",
+      "items": [
+       {
+        "id": "21237154",
+        "position": "1",
+        "description": "CONTRATACIÓN DE LA CONSULTORIA PARA LA SUPERVISION DE LA EJECUCION DEL PROYECTO: ¿MEJORAMIENTO Y AMPLIACION DE LOS SERVICIOS DE SALUD DEL CENTRO DE SALUD GALILEA, DISTRITO DE RIO SANTIAGO - PROVINCIA DE CONDORCANQUI ¿ DEPARTAMENTO DE AMAZONAS, CON CU",
+        "statusDetails": "Contratado",
+        "status": "active",
+        "classification": {
+         "id": "8110150800354139",
+         "description": "SUPERVISION DE OBRA DE CONSTRUCCION DE INFRAESTRUCTURA DE SALUD",
+         "scheme": "CUBSO"
+        },
+        "additionalClassifications": [
+         {
+          "id": "81101508",
+          "description": "Ingeniería arquitectónica",
+          "scheme": "UNSPSC"
+         }
+        ],
+        "quantity": 1,
+        "totalValue": {
+         "amount": 2941083.03,
+         "currency": "PEN",
+         "currencyName": "Soles"
+        },
+        "unit": {
+         "id": "36",
+         "name": "Servicio",
+         "scheme": "PE-SEACE3-UnidadMedida"
+        }
+       }
+      ],
+      "documents": [
+       {
+        "id": "153097804",
+        "documentType": "contractSigned",
+        "title": "Archivos del contrato",
+        "url": "https://prod4.seace.gob.pe:9000/api/con/documentos/descargar/153097804",
+        "datePublished": "2026-05-18T12:47:11-05:00",
+        "format": "application/pdf",
+        "language": "es"
+       },
+       {
+        "id": "153097805",
+        "documentType": "contractSigned",
+        "title": "Archivos del contrato",
+        "url": "https://prod4.seace.gob.pe:9000/api/con/documentos/descargar/153097805",
+        "datePublished": "2026-05-18T12:47:10-05:00",
+        "format": "application/pdf",
+        "language": "es"
+       }
+      ]
+     }
+    ]
+   },
+   "ocid": "ocds-dgv273-seacev3-1200967",
+   "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-05-20T10:31:05.870375-05:00",
+     "date": "2026-05-20T10:31:05.870363-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award",
+      "contract"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-05-20T10:31:05.870375-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-05-19T10:24:45.042255-05:00",
+     "date": "2026-05-19T10:24:45.042243-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award",
+      "contract"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-05-19T10:24:45.042255-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-05-15T10:33:46.209427-05:00",
+     "date": "2026-05-15T10:33:46.209414-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-05-15T10:33:46.209427-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-05-14T10:36:17.094368-05:00",
+     "date": "2026-05-14T10:36:17.094355-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-05-14T10:36:17.094368-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-05-07T10:35:56.503370-05:00",
+     "date": "2026-05-07T10:35:56.503346-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-05-07T10:35:56.503370-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-05-06T10:33:16.875284-05:00",
+     "date": "2026-05-06T10:33:16.875271-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-05-06T10:33:16.875284-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-05-05T17:56:25.291389-05:00",
+     "date": "2026-05-05T17:56:25.291376-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-05-05T17:56:25.291389-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-05-05T10:26:38.787616-05:00",
+     "date": "2026-05-05T10:26:38.787603-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-05-05T10:26:38.787616-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-05-02T10:08:33.055020-05:00",
+     "date": "2026-05-02T10:08:33.055007-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-05-02T10:08:33.055020-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-05-01T10:33:50.046973-05:00",
+     "date": "2026-05-01T10:33:50.046960-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-05-01T10:33:50.046973-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-29T10:18:48.978404-05:00",
+     "date": "2026-04-29T10:18:48.978392-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-29T10:18:48.978404-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-28T10:07:35.152912-05:00",
+     "date": "2026-04-28T10:07:35.152900-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-28T10:07:35.152912-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-27T10:00:35.927598-05:00",
+     "date": "2026-04-27T10:00:35.927585-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-27T10:00:35.927598-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-26T10:13:25.041546-05:00",
+     "date": "2026-04-26T10:13:25.041534-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-26T10:13:25.041546-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-25T10:20:18.955394-05:00",
+     "date": "2026-04-25T10:20:18.955381-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-25T10:20:18.955394-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-24T10:19:14.179583-05:00",
+     "date": "2026-04-24T10:19:14.179571-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-24T10:19:14.179583-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-22T10:35:36.341472-05:00",
+     "date": "2026-04-22T10:35:36.341459-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-22T10:35:36.341472-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-21T10:14:58.182901-05:00",
+     "date": "2026-04-21T10:14:58.182888-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-21T10:14:58.182901-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-17T10:28:53.169807-05:00",
+     "date": "2026-04-17T10:28:53.169795-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-17T10:28:53.169807-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-16T10:36:25.947255-05:00",
+     "date": "2026-04-16T10:36:25.947222-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-16T10:36:25.947255-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-10T10:15:34.303013-05:00",
+     "date": "2026-04-10T10:15:34.302997-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-10T10:15:34.303013-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-09T10:18:02.070143-05:00",
+     "date": "2026-04-09T10:18:02.070128-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-09T10:18:02.070143-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-08T10:12:39.101865-05:00",
+     "date": "2026-04-08T10:12:39.101848-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-08T10:12:39.101865-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-07T10:05:22.135640-05:00",
+     "date": "2026-04-07T10:05:22.135627-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-07T10:05:22.135640-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-06T10:08:18.398540-05:00",
+     "date": "2026-04-06T10:08:18.398527-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-06T10:08:18.398540-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-03T10:07:17.408151-05:00",
+     "date": "2026-04-03T10:07:17.408138-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-03T10:07:17.408151-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1200967-2026-04-02T10:14:56.464667-05:00",
+     "date": "2026-04-02T10:14:56.464652-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1200967-2026-04-02T10:14:56.464667-05:00",
+      "tender": {
+       "id": "1200967",
+       "title": "CP-ABR-4-2025-GRA/C-1"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "uri": "https://contratacionesabiertas.oece.gob.pe/api/v1/record/ocds-dgv273-seacev3-1200967"
+}

@@ -1,0 +1,14 @@
+{
+  "_origen": "Ficha de selección del SEACE leída el 05/11/2026 20:40 (tabla tbFicha:dtCronograma), abierta por el usuario tras su búsqueda.",
+  "nomenclatura": "CP CON-SM-5-2026-CS-GRP-1",
+  "cronograma": [
+    { "etapa": "Convocatoria", "inicio": "10/04/2026", "fin": "10/04/2026" },
+    { "etapa": "Registro de participantes(Electronica)", "inicio": "11/04/2026 00:01", "fin": "14/06/2026 23:59" },
+    { "etapa": "Formulación de consultas y observaciones(Electronica)", "inicio": "11/04/2026 00:01", "fin": "21/04/2026 23:59" },
+    { "etapa": "Absolución de consultas y observaciones(Electronica)", "inicio": "02/06/2026", "fin": "02/06/2026" },
+    { "etapa": "Integración de las Bases\nA TRAVES DEL SEACE", "inicio": "02/06/2026", "fin": "02/06/2026" },
+    { "etapa": "Presentación de propuestas(Electronica)", "inicio": "15/06/2026 00:01", "fin": "15/06/2026 23:59" },
+    { "etapa": "Calificación y Evaluación de propuestas\nA TRAVES DEL SEACE", "inicio": "16/06/2026", "fin": "16/06/2026" },
+    { "etapa": "Otorgamiento de la Buena Pro\nA TRAVES DEL SEACE", "inicio": "16/06/2026 08:30", "fin": "16/06/2026" }
+  ]
+}

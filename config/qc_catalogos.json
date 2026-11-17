@@ -1,0 +1,26 @@
+{
+  "consultoria": [
+    { "hint_id": "C-01", "description": "Declaración jurada de datos del postor", "typical_category": "admision", "typical_evidence": "Anexo de datos del postor" },
+    { "hint_id": "C-02", "description": "Declaración jurada de cumplimiento de los términos de referencia", "typical_category": "admision", "typical_evidence": "Anexo de cumplimiento de TDR" },
+    { "hint_id": "C-03", "description": "Constancia del RNP vigente", "typical_category": "admision", "typical_evidence": "Constancia del RNP" },
+    { "hint_id": "C-04", "description": "Vigencia de poder del representante legal", "typical_category": "admision", "typical_evidence": "Vigencia de poder" },
+    { "hint_id": "C-05", "description": "Promesa de consorcio, cuando corresponda", "typical_category": "admision", "typical_evidence": "Promesa de consorcio con firmas legalizadas" },
+    { "hint_id": "C-06", "description": "Experiencia del postor en la especialidad", "typical_category": "calificacion", "typical_evidence": "Contratos con su conformidad o constancia" },
+    { "hint_id": "C-07", "description": "Calificaciones y experiencia del personal clave", "typical_category": "calificacion", "typical_evidence": "Título, colegiatura, habilitación y certificados" }
+  ],
+  "obras": [
+    { "hint_id": "O-01", "description": "Declaración jurada de datos del postor", "typical_category": "admision", "typical_evidence": "Anexo de datos del postor" },
+    { "hint_id": "O-02", "description": "Constancia del RNP vigente en ejecutor de obras", "typical_category": "admision", "typical_evidence": "Constancia del RNP" },
+    { "hint_id": "O-03", "description": "Experiencia del postor en obras similares", "typical_category": "calificacion", "typical_evidence": "Contratos con su conformidad o acta de recepción" },
+    { "hint_id": "O-04", "description": "Calificaciones y experiencia del plantel profesional", "typical_category": "calificacion", "typical_evidence": "Título, colegiatura, habilitación y certificados" },
+    { "hint_id": "O-05", "description": "Equipamiento estratégico", "typical_category": "calificacion", "typical_evidence": "Documentos de propiedad o compromiso de alquiler" }
+  ],
+  "servicios": [
+    { "hint_id": "S-01", "description": "Declaración jurada de datos del postor", "typical_category": "admision", "typical_evidence": "Anexo de datos del postor" },
+    { "hint_id": "S-02", "description": "Experiencia del postor en la especialidad", "typical_category": "calificacion", "typical_evidence": "Contratos con su conformidad" }
+  ],
+  "bienes": [
+    { "hint_id": "B-01", "description": "Declaración jurada de datos del postor", "typical_category": "admision", "typical_evidence": "Anexo de datos del postor" },
+    { "hint_id": "B-02", "description": "Experiencia del postor en la venta de bienes similares", "typical_category": "calificacion", "typical_evidence": "Contratos u órdenes de compra con su conformidad" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_descripcion": "Propuesta de correspondencia entre el estado publicado por la fuente (tender.items[].statusDetails) y las etapas del módulo (§7.2). Pendiente de aprobación en el punto de control de la Etapa 0.",
+  "campo_fuente": "tender.items[].statusDetails",
+  "estados": {
+    "CONVOCADO":                  { "etapa": "SEGUN_DOCUMENTOS", "activo": true },
+    "RETROTRAIDO_POR_RESOLUCION": { "etapa": "SEGUN_DOCUMENTOS", "activo": true, "historial": "REACTIVACION", "requiere_confirmacion_manual": true },
+    "NULO":                       { "etapa": "NULO", "activo": true, "requiere_confirmacion_manual": true, "nota": "En al menos 4 de 10 casos el Excel muestra un cronograma posterior: la nulidad retrotrajo el proceso y la fuente sigue mostrando NULO." },
+    "DESIERTO":                   { "etapa": "DESIERTO", "activo": false, "semaforo": "GRIS", "buscar_reconvocatoria_dias": 60, "nota": "No observado en la muestra; se toma del SEACE y del documento 'Informe que sustenta la declaratoria de Desierto'." },
+    "CANCELADO":                  { "etapa": "CANCELADO", "activo": false, "semaforo": "GRIS" },
+    "CONSENTIDO":                 { "etapa": "BUENA_PRO_CONSENTIDA", "activo": false, "semaforo": "GRIS" },
+    "CONTRATADO":                 { "etapa": "BUENA_PRO_CONSENTIDA", "activo": false, "semaforo": "GRIS" },
+    "SUSPENDIDO":                 { "etapa": "SUSPENDIDO", "activo": true, "semaforo": "SUSPENDIDO", "nota": "No observado en la muestra. Sin cobertura confirmada: la suspensión se registra como MANUAL." }
+  },
+  "etapa_segun_documentos": [
+    { "si_existe": "awardNotice",        "etapa": "BUENA_PRO_OTORGADA" },
+    { "si_existe": "evaluationReports",  "etapa": "EVALUACION" },
+    { "si_existe": "Bases Integradas",   "etapa": "PRESENTACION" },
+    { "si_existe": "clarifications",     "etapa": "INTEGRACION" },
+    { "si_existe": "enquiryPeriod.vigente", "etapa": "CONSULTAS_OBSERVACIONES" },
+    { "por_defecto": "CONVOCADO" }
+  ],
+  "estado_multiple": "Si los ítems tienen estados distintos, prevalece el más avanzado y se marca para revisión."
+}
