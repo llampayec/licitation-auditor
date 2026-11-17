@@ -17,6 +17,8 @@ import { decidirOportunidad } from './oportunidades/acciones';
 import { MOTIVOS_DESCARTE } from '@/core/postulaciones/db/schema';
 import { ultimaBusqueda } from '@/core/postulaciones/engine/diaria';
 import { FechaDiscreta } from '@/components/centro/FechaDiscreta';
+import { DineroPostulado } from '@/components/centro/DineroPostulado';
+import { dineroPostulado } from '@/core/centro/dinero';
 import { NOMBRE_CATEGORIA, estadoSeace } from '@/core/cartera/acciones_seace';
 import { estadoRevision, fechasSeaceDe, lunesDe, type EstadoRevision } from '@/core/centro/plan';
 import { buscarAhora, deshacer, fechaPaso, hecho, nuevaTarea, respuestaPresentacion } from './acciones-centro';
@@ -44,6 +46,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   const hoy = hoyLima();
   const cfg = leerConfiguracion(base);
   const c = centroDeControl(base, hoy, cfg);
+  const dinero = dineroPostulado(base);
 
   // Las fechas por revisar de una propuesta en curso se actualizan en su propia tarjeta, no en «Por decidir».
   const enCurso = new Set([...c.planes.filter((p) => !p.vencida).map((p) => p.proceso), ...c.proximos.map((x) => x.proceso)]);
@@ -141,6 +144,8 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
           </div>
         )}
       </header>
+
+      <DineroPostulado d={dinero} />
 
       <nav aria-label="Centro de control" className="flex flex-wrap items-center gap-1 rounded-xl bg-white p-1 text-sm shadow-[var(--sombra)] ring-1 ring-[var(--borde)] sm:inline-flex">
         {[
