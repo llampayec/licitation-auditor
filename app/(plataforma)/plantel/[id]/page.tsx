@@ -1,0 +1,281 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { requerirSesion } from '@/auth';
+import { db } from '@/lib/db';
+import { cargos } from '@/core/plantel/cargos';
+import { candidatos, filas, NOMBRE_ESTADO, type Plantel } from '@/core/plantel/repo';
+import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
+import { BotonEnlace, Chip } from '@/components/ui/Boton';
+import { BotonEnvio } from '@/components/BotonEnvio';
+import { BotonConfirmar } from '@/components/BotonConfirmar';
+import { FormAccion, MensajeAccion } from '@/components/FormAccion';
+import { SelectAuto } from '@/components/postulaciones/SelectAuto';
+import { Plegable } from '@/components/repositorio/ui';
+import {
+  agregarCargo,
+  asignarPersona,
+  editarContacto,
+  estadoFila,
+  guardarPlantilla,
+  nuevaPersonaEnFila,
+  pegarRequisitos,
+  quitarPuesto,
+} from '../acciones';
+
+export const dynamic = 'force-dynamic';
+
+const campo = 'rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-sm';
+const boton = 'rounded-lg bg-[var(--marino)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--marino-2)]';
+
+export default async function PantallaPlantel({ params }: { params: Promise<{ id: string }> }) {
+  const s = await requerirSesion();
+  if (!s) notFound();
+  const { id } = await params;
+  const base = db();
+  const p = base.prepare('SELECT * FROM planteles WHERE id = ?').get(id) as Plantel | undefined;
+  if (!p) notFound();
+
+  const proceso = p.proceso_id
+    ? (base.prepare('SELECT id, nomenclatura, objeto, entidad FROM procesos WHERE id = ?').get(p.proceso_id) as
+        | { id: string; nomenclatura: string | null; objeto: string | null; entidad: string | null }
+        | undefined)
+    : undefined;
+  const fs = filas(base, id);
+  const lista = cargos(base);
+  const porCubrir = fs.filter((f) => !f.persona).length;
+  const conReparos = fs.filter((f) => f.persona && f.reparos.length > 0).length;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
+          <Link href="/plantel" className="text-xs text-[var(--acento)] hover:underline">
+            ← Planteles
+          </Link>
+          <h1 className="mt-1 text-2xl font-semibold text-[var(--marino)]">{p.nombre}</h1>
+          <p className="mt-1 text-sm text-[var(--suave)]">
+            {proceso ? (
+              <>
+                <Link href={`/convocatorias?id=${proceso.id}`} className="text-[var(--acento)] hover:underline">
+                  {proceso.nomenclatura ?? proceso.id}
+                </Link>
+                {proceso.entidad ? ` · ${proceso.entidad}` : ''}
+                {proceso.objeto ? ` · ${tituloConvocatoria(proceso.objeto) ?? proceso.objeto}` : ''}
+              </>
+            ) : (
+              'Sin convocatoria asociada'
+            )}
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <BotonEnlace href={`/api/plantel/${id}/excel`} tono="primario">
+            Descargar en Excel
+          </BotonEnlace>
+        </div>
+      </div>
+
+      {/* La pregunta que trajo a esta pantalla: ¿tenemos al equipo o falta alguien? */}
+      <section className="panel flex flex-wrap items-center gap-x-10 gap-y-4 p-5">
+        <Cifra n={fs.length} texto={fs.length === 1 ? 'puesto que piden las bases' : 'puestos que piden las bases'} color="var(--marino)" />
+        <Cifra n={fs.length - porCubrir} texto="con alguien asignado" color="var(--verde)" />
+        <Cifra n={porCubrir} texto={porCubrir === 1 ? 'por cubrir' : 'por cubrir'} color="var(--rojo)" />
+        {conReparos > 0 && <Cifra n={conReparos} texto="con algo que revisar" color="var(--ambar)" />}
+        <p className="ml-auto max-w-sm text-sm text-[var(--suave)]">
+          {fs.length === 0
+            ? 'Pegue abajo el apartado de personal de las bases, o agregue los cargos a mano.'
+            : porCubrir > 0
+              ? `Faltan ${porCubrir} ${porCubrir === 1 ? 'persona' : 'personas'} para presentarse a este concurso.`
+              : conReparos > 0
+                ? 'El equipo está completo, pero hay observaciones por revisar.'
+                : 'El equipo está completo.'}
+        </p>
+      </section>
+
+      {fs.length > 0 && (
+        <section className="panel overflow-x-auto">
+          <table className="w-full min-w-[60rem] border-collapse text-sm">
+            <thead className="border-b border-[var(--borde)] text-left text-xs text-[var(--suave)]">
+              <tr>
+                <th className="px-5 py-3 font-medium">Cargo</th>
+                <th className="px-3 py-3 font-medium">Lo que piden las bases</th>
+                <th className="px-3 py-3 font-medium">Quién</th>
+                <th className="px-3 py-3 font-medium">Contacto</th>
+                <th className="px-3 py-3 font-medium">Qué falta</th>
+                <th className="px-5 py-3 font-medium" />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--borde)]">
+              {fs.map((f) => {
+                const opciones = candidatos(base, f.cargo);
+                return (
+                  <tr key={f.id} className={`align-top ${f.persona ? '' : 'bg-[var(--rojo-suave)]/40'}`}>
+                    <td className="px-5 py-3">
+                      <p className="font-medium text-[var(--marino)]">{f.cargo}</p>
+                      <p className="mt-0.5 text-xs text-[var(--suave)]">
+                        {f.origen === 'requisitos' ? 'de las bases' : f.origen === 'plantilla' ? 'de la plantilla' : 'agregado a mano'}
+                        {f.anios_min != null && ` · ${f.anios_min.toLocaleString('es-PE')} años`}
+                      </p>
+                    </td>
+                    <td className="max-w-xs px-3 py-3 text-xs text-[var(--suave)]">{f.perfil ?? '—'}</td>
+                    <td className="px-3 py-3">
+                      <FormAccion accion={asignarPersona} silencioso>
+                        <input type="hidden" name="fila" value={f.id} />
+                        <SelectAuto name="profesional" defaultValue={f.profesional_id ?? ''} label={`Quién ocupa ${f.cargo}`} className={`${campo} w-56`}>
+                          <option value="">Sin asignar</option>
+                          {opciones.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.nombres}
+                              {c.anios ? ` · ${c.anios.toLocaleString('es-PE')} años` : ''}
+                            </option>
+                          ))}
+                        </SelectAuto>
+                      </FormAccion>
+                      {f.persona && <p className="mt-1 text-xs text-[var(--suave)]">{[f.persona.profesion, f.persona.colegiatura].filter(Boolean).join(' · ') || 'Sin profesión registrada'}</p>}
+                    </td>
+                    <td className="px-3 py-3">
+                      {f.persona ? (
+                        <FormAccion accion={editarContacto} className="flex flex-col gap-1" silencioso>
+                          <input type="hidden" name="profesional" value={f.persona.id} />
+                          <input name="correo" defaultValue={f.persona.correo ?? ''} placeholder="correo" className={`${campo} w-52 py-1`} />
+                          <div className="flex gap-1">
+                            <input name="telefono" defaultValue={f.persona.telefono ?? ''} placeholder="teléfono" className={`${campo} w-28 py-1`} />
+                            <input name="dni" defaultValue={f.persona.dni ?? ''} placeholder="DNI" className={`${campo} w-24 py-1`} />
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <BotonEnvio enCurso="…" className="rounded-md border border-[var(--borde)] px-2 py-0.5 text-xs text-[var(--acento)] hover:bg-[var(--fondo)]">
+                              Guardar
+                            </BotonEnvio>
+                            <MensajeAccion />
+                          </div>
+                        </FormAccion>
+                      ) : (
+                        <span className="text-xs text-[var(--suave)]">—</span>
+                      )}
+                    </td>
+                    <td className="max-w-xs px-3 py-3 text-xs">
+                      {!f.persona ? (
+                        <Chip tono="rojo">Nadie asignado</Chip>
+                      ) : f.reparos.length === 0 ? (
+                        <Chip tono="verde">Sin observaciones</Chip>
+                      ) : (
+                        <span className="text-[var(--ambar)]">{f.reparos.join(' · ')}</span>
+                      )}
+                    </td>
+                    <td className="whitespace-nowrap px-5 py-3 text-xs">
+                      {f.persona && (
+                        <FormAccion accion={estadoFila} className="mb-1" silencioso>
+                          <input type="hidden" name="fila" value={f.id} />
+                          <SelectAuto name="estado" defaultValue={f.estado} label={`Estado de ${f.cargo}`} className={`${campo} py-1 text-xs`}>
+                            {Object.entries(NOMBRE_ESTADO).map(([k, v]) => (
+                              <option key={k} value={k}>
+                                {v}
+                              </option>
+                            ))}
+                          </SelectAuto>
+                        </FormAccion>
+                      )}
+                      <FormAccion accion={quitarPuesto} silencioso>
+                        <input type="hidden" name="fila" value={f.id} />
+                        <BotonConfirmar mensaje={`¿Quitar el puesto de ${f.cargo} del plantel?`} className="text-[var(--rojo)] hover:underline">
+                          Quitar
+                        </BotonConfirmar>
+                      </FormAccion>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <Plegable titulo="Pegar los requisitos de personal de las bases" abierto={fs.length === 0}>
+          <FormAccion accion={pegarRequisitos} className="space-y-2">
+            <input type="hidden" name="plantel" value={id} />
+            <p className="text-xs text-[var(--suave)]">
+              Solo el apartado de personal clave, no las bases enteras. Sale una fila por puesto, con los años que exigen.
+            </p>
+            <textarea
+              name="texto"
+              rows={8}
+              defaultValue={p.requisitos ?? ''}
+              placeholder={'PERSONAL CLAVE\n1. Jefe de supervisión: ingeniero civil colegiado, 10 años de experiencia…'}
+              className={`${campo} w-full font-mono text-xs`}
+            />
+            <BotonEnvio enCurso="Leyendo…" className={boton}>
+              Leer los puestos
+            </BotonEnvio>
+          </FormAccion>
+        </Plegable>
+
+        <div className="space-y-4">
+          <Plegable titulo="Agregar un cargo a mano">
+            <FormAccion accion={agregarCargo} className="space-y-2">
+              <input type="hidden" name="plantel" value={id} />
+              <div className="flex flex-wrap gap-2">
+                <input name="cargo" list="cargos-conocidos" required placeholder="Cargo" className={`${campo} min-w-56 flex-1`} />
+                <datalist id="cargos-conocidos">
+                  {lista.map((c) => (
+                    <option key={c.id} value={c.nombre} />
+                  ))}
+                </datalist>
+                <input name="anios_min" inputMode="decimal" placeholder="Años" className={`${campo} w-24`} />
+              </div>
+              <input name="perfil" placeholder="Lo que piden además del cargo" className={`${campo} w-full`} />
+              <BotonEnvio enCurso="…" className={boton}>
+                Agregar
+              </BotonEnvio>
+            </FormAccion>
+          </Plegable>
+
+          <Plegable titulo="Registrar a alguien que no está en el repositorio">
+            <FormAccion accion={nuevaPersonaEnFila} className="space-y-2">
+              <input name="nombres" required placeholder="Nombres y apellidos" className={`${campo} w-full`} />
+              <div className="flex flex-wrap gap-2">
+                <input name="profesion" placeholder="Profesión" className={`${campo} min-w-44 flex-1`} />
+                <input name="colegiatura" placeholder="Colegiatura" className={`${campo} w-36`} />
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <input name="correo" placeholder="Correo" className={`${campo} min-w-48 flex-1`} />
+                <input name="telefono" placeholder="Teléfono" className={`${campo} w-32`} />
+                <input name="dni" placeholder="DNI" className={`${campo} w-28`} />
+              </div>
+              <input name="cargo_habitual" list="cargos-conocidos" placeholder="Cargo que suele ocupar" className={`${campo} w-full`} />
+              <BotonEnvio enCurso="…" className={boton}>
+                Registrar
+              </BotonEnvio>
+            </FormAccion>
+          </Plegable>
+
+          {fs.length > 0 && (
+            <Plegable titulo="Guardar este plantel como plantilla">
+              <FormAccion accion={guardarPlantilla} className="space-y-2">
+                <input type="hidden" name="plantel" value={id} />
+                <p className="text-xs text-[var(--suave)]">
+                  Para el próximo concurso del mismo tipo: entran estos cargos con la persona que los ocupa, y solo se agregan los especialistas que
+                  cambien.
+                </p>
+                <input name="nombre" required placeholder="Supervisión de obra vial" className={`${campo} w-full`} />
+                <BotonEnvio enCurso="…" className={boton}>
+                  Guardar como plantilla
+                </BotonEnvio>
+              </FormAccion>
+            </Plegable>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Cifra({ n, texto, color }: { n: number; texto: string; color: string }) {
+  return (
+    <div>
+      <p className="text-3xl font-semibold leading-none tabular-nums" style={{ color: n === 0 ? 'var(--suave)' : color }}>
+        {n}
+      </p>
+      <p className="mt-1 text-xs text-[var(--suave)]">{texto}</p>
+    </div>
+  );
+}

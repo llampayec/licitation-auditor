@@ -179,7 +179,12 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
       <section id="personal" className="scroll-mt-20 space-y-3">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-lg font-semibold text-[var(--marino)]">Personal clave por cargo</h2>
-          <p className="text-xs text-[var(--suave)]">Años sin contar dos veces los periodos que se cruzan</p>
+          <p className="text-xs text-[var(--suave)]">
+            Años sin contar dos veces los periodos que se cruzan ·{' '}
+            <Link href="/plantel" className="text-[var(--acento)] hover:underline">
+              armar el plantel de un concurso
+            </Link>
+          </p>
         </div>
         {ordenCargos.length === 0 && <p className="panel px-5 py-6 text-sm text-[var(--suave)]">{q ? 'Ningún profesional coincide.' : 'Aún no hay profesionales.'}</p>}
         <div className="grid gap-4 lg:grid-cols-2">

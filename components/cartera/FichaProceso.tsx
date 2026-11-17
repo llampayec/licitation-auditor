@@ -13,6 +13,7 @@ import { postulacionDe } from '@/core/postulaciones/db/repo';
 import { listarEmpresas, resumenPostor } from '@/core/repositorio/repo';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { BotonEnlace, Chip } from '@/components/ui/Boton';
+import { filas as filasDelPlantel } from '@/core/plantel/repo';
 import { PasosPostulacion } from '@/components/postulaciones/FichaPostulacion';
 import { decidir, guardarDatos } from '@/app/(plataforma)/convocatorias/acciones';
 import { BloquePostor } from './BloquePostor';
@@ -96,6 +97,13 @@ export async function FichaProceso({ id, cerrarHref, pestanaHref, pestana }: { i
   const nombres = new Map((base.prepare('SELECT id, nombre FROM users').all() as { id: string; nombre: string }[]).map((u) => [u.id, u.nombre]));
   const lineas = (base.prepare(`SELECT DISTINCT linea FROM procesos WHERE linea IS NOT NULL AND linea <> '' ORDER BY linea`).all() as { linea: string }[]).map((r) => r.linea);
   const enDatos = pestana !== 'pasos';
+  const plantelDelProceso = db().prepare('SELECT id FROM planteles WHERE proceso_id = ? ORDER BY creado_en DESC LIMIT 1').get(id) as { id: string } | undefined;
+  const plantel = plantelDelProceso
+    ? (() => {
+        const fs = filasDelPlantel(db(), plantelDelProceso.id);
+        return { id: plantelDelProceso.id, puestos: fs.length, faltan: fs.filter((f) => !f.persona).length };
+      })()
+    : null;
 
   return (
     <>
@@ -138,6 +146,19 @@ export async function FichaProceso({ id, cerrarHref, pestanaHref, pestana }: { i
               Cerrar ✕
             </Link>
           </div>
+          {/* El plantel se arma en su propia pantalla: es una tabla de diez filas y no cabe en el cajón. */}
+          <p className="mt-3 text-xs">
+            {plantel ? (
+              <Link href={`/plantel/${plantel.id}`} className="font-medium text-[var(--acento)] hover:underline">
+                Plantel: {plantel.puestos} {plantel.puestos === 1 ? 'puesto' : 'puestos'}
+                {plantel.faltan > 0 ? `, ${plantel.faltan} por cubrir` : ', completo'} →
+              </Link>
+            ) : (
+              <Link href={`/plantel?proceso=${p.id}`} className="text-[var(--acento)] hover:underline">
+                Armar el plantel de este concurso →
+              </Link>
+            )}
+          </p>
           <nav className="mt-4 flex gap-6 text-sm" aria-label="Pestañas de la ficha">
             {[
               ['datos', 'Datos'],
@@ -295,7 +316,7 @@ function Datos({
         <section>
           <h3 className="mb-2 font-semibold text-[var(--marino)]">Postor</h3>
           <div className="panel overflow-hidden">
-            <BloquePostor proceso={id} p={postor} empresas={empresas} />
+            <BloquePostor proceso={id} p={postor} empresas={empresas} editable />
           </div>
         </section>
       )}

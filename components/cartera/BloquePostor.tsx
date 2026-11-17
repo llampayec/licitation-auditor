@@ -6,7 +6,18 @@ import { CampoMonto } from '@/components/ui/CampoMonto';
 import { FormAccion } from '@/components/FormAccion';
 
 /** Postor de una convocatoria: valor referencial, experiencia exigida y candidatos del repositorio que la cubren. */
-export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: ResumenPostor; empresas: { id: string; nombre: string }[] }) {
+export function BloquePostor({
+  proceso,
+  p,
+  empresas,
+  editable,
+}: {
+  proceso: string;
+  p: ResumenPostor;
+  empresas: { id: string; nombre: string }[];
+  /** En el centro de control los importes solo se leen: se corrigen en la ficha, junto a los demás. */
+  editable?: boolean;
+}) {
   const usadas = new Set(p.candidatos.map((c) => c.empresa_id));
   const libres = empresas.filter((e) => !usadas.has(e.id));
   const estado =
@@ -31,18 +42,22 @@ export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: Res
         <div>
           <dt className="text-xs text-[var(--suave)]">Experiencia exigida{p.exigidaPorDefecto && p.exigida ? ' (= VR)' : ''}</dt>
           <dd>
-            <details className="group">
-              <summary className="cursor-pointer list-none font-semibold tabular-nums text-[var(--marino)] marker:hidden">
-                {millones(p.exigida)} <span className="text-xs font-normal text-[var(--acento)] group-open:hidden">cambiar</span>
-              </summary>
-              <FormAccion accion={experienciaExigida} className="mt-1 flex gap-1.5">
-                <input type="hidden" name="proceso" value={proceso} />
-                <CampoMonto name="monto" placeholder="Monto de las bases" defaultValue={p.exigidaPorDefecto ? '' : (p.exigida ?? '')} className="w-40 rounded-md border border-[var(--borde)] bg-white py-1 pr-2 text-sm" />
-                <BotonEnvio enCurso="…" className="rounded-md bg-[var(--marino)] px-2.5 py-1 text-xs font-semibold text-white">
-                  Guardar
-                </BotonEnvio>
-              </FormAccion>
-            </details>
+            {editable ? (
+              <details className="group">
+                <summary className="cursor-pointer list-none font-semibold tabular-nums text-[var(--marino)] marker:hidden">
+                  {millones(p.exigida)} <span className="text-xs font-normal text-[var(--acento)] group-open:hidden">cambiar</span>
+                </summary>
+                <FormAccion accion={experienciaExigida} className="mt-1 flex gap-1.5">
+                  <input type="hidden" name="proceso" value={proceso} />
+                  <CampoMonto name="monto" placeholder="Monto de las bases" defaultValue={p.exigidaPorDefecto ? '' : (p.exigida ?? '')} className="w-40 rounded-md border border-[var(--borde)] bg-white py-1 pr-2 text-sm" />
+                  <BotonEnvio enCurso="…" className="rounded-md bg-[var(--marino)] px-2.5 py-1 text-xs font-semibold text-white">
+                    Guardar
+                  </BotonEnvio>
+                </FormAccion>
+              </details>
+            ) : (
+              <span className="font-semibold tabular-nums text-[var(--marino)]">{millones(p.exigida)}</span>
+            )}
           </dd>
         </div>
         <div className="ml-auto text-right">

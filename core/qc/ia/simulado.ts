@@ -246,6 +246,33 @@ function analizarFalla(d: { requisito: { description: string }; evaluacion: { re
   };
 }
 
+/**
+ * Lee los puestos de un texto de personal sin IA: una línea por puesto, los años de la frase.
+ * Sirve para que el plantel funcione antes de que GBO tenga la clave, y para las pruebas.
+ */
+function personalDe(d: { texto: string; cargos_conocidos?: string[] }): unknown {
+  const conocidos = d.cargos_conocidos ?? [];
+  const puestos = d.texto
+    .split(/\r?\n+/)
+    .map((l) => l.replace(/^\s*(?:[-*\u2022]|\(?\d+[.)]|[a-z][.)])\s*/i, '').trim())
+    .filter((l) => l.length > 6 && /(especialista|jefe|ingenier|residente|supervisor|responsable|asistente|t[eé]cnico|arque[oó]log|soci[oa]l|ambiental)/i.test(l))
+    .slice(0, 30)
+    .map((linea) => {
+      const anios = /(\d+(?:[.,]\d+)?)\s*(?:\(\s*\w+\s*\)\s*)?a[ñn]os?/i.exec(linea);
+      const meses = /(\d+)\s*meses/i.exec(linea);
+      const corte = linea.search(/[,;:.]|\s-\s/);
+      const cabeza = (corte > 3 ? linea.slice(0, corte) : linea).trim();
+      const resto = corte > 3 ? linea.slice(corte + 1).trim() : '';
+      const cargo = conocidos.find((c) => cabeza.toLowerCase().includes(c.toLowerCase().slice(0, 18))) ?? cabeza;
+      return {
+        cargo: cargo.slice(0, 80),
+        perfil: resto ? resto.slice(0, 240) : null,
+        anios_min: anios ? Number(anios[1]!.replace(',', '.')) : meses ? Math.round((Number(meses[1]) / 12) * 10) / 10 : null,
+      };
+    });
+  return { puestos };
+}
+
 export function simular(id: string, datos: unknown): Cruda {
   const d = datos as never;
   let resp: unknown;
@@ -264,6 +291,9 @@ export function simular(id: string, datos: unknown): Cruda {
       break;
     case 'failure_analyzer':
       resp = analizarFalla(d);
+      break;
+    case 'personal_extractor':
+      resp = personalDe(d);
       break;
     default:
       throw new Error(`El proveedor simulado no conoce la instrucción ${id}`);

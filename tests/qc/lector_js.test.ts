@@ -1,13 +1,17 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { BASES, pdfConPaginas, pdfEscaneado } from './fixtures';
 
-process.env.DATA_ROOT = mkdtempSync(path.join(tmpdir(), 'qc-js-'));
-process.env.LECTOR = 'js';
-
 describe('lector en JavaScript (sin poppler ni Tesseract)', () => {
+  // Dentro de la prueba y no al importar: todos los archivos se importan antes de que corra
+  // ninguna prueba, así que fijarlo arriba deja ganar al último que se importó.
+  beforeAll(() => {
+    process.env.DATA_ROOT = mkdtempSync(path.join(tmpdir(), 'qc-js-'));
+    process.env.LECTOR = 'js';
+  });
+
   it('lee el texto de un PDF', async () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'qc-pdf-'));
     const f = path.join(dir, 'b.pdf');

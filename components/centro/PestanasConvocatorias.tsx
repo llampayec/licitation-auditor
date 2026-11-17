@@ -8,6 +8,7 @@ const PESTANAS = [
   { href: '/convocatorias', texto: 'Cartera' },
   { href: '/oportunidades', texto: 'Oportunidades detectadas' },
   { href: '/postulaciones', texto: 'Avance por pasos' },
+  { href: '/plantel', texto: 'Planteles' },
 ];
 
 export function PestanasConvocatorias() {

@@ -22,7 +22,7 @@ import {
 
 const COLOR: Record<string, string> = { CUMPLE: 'FFE8F4EC', 'NO CUMPLE': 'FFFDECEA', 'NO DETERMINABLE': 'FFFDF3E2' };
 
-function hoja(libro: ExcelJS.Workbook, nombre: string, columnas: { h: string; w: number }[], filas: (string | number | null)[][], colEstado?: number) {
+export function hoja(libro: ExcelJS.Workbook, nombre: string, columnas: { h: string; w: number }[], filas: (string | number | null)[][], colEstado?: number) {
   const ws = libro.addWorksheet(nombre, { views: [{ state: 'frozen', ySplit: 1 }] });
   ws.columns = columnas.map((c) => ({ header: c.h, width: c.w }));
   const enc = ws.getRow(1);

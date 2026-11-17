@@ -55,6 +55,13 @@ export interface Profesional {
   colegiatura: string | null;
   fecha_colegiatura: string | null;
   especialidad: string | null;
+  /** Datos para armar el plantel y poder llamar a la persona. */
+  dni: string | null;
+  correo: string | null;
+  telefono: string | null;
+  /** El puesto que suele ocupar, independiente de la experiencia que tenga cargada. */
+  cargo_habitual: string | null;
+  disponible: number;
   notas: string | null;
   creado_en: string;
 }
@@ -168,18 +175,41 @@ export function facturacionDe(db: DB, empresaId: string): number {
 export function crearProfesional(db: DB, d: Partial<Profesional> & { nombres: string }, usuario: string | null): string {
   const id = siguiente(db, 'rep_profesionales', 'PRF');
   db.prepare(
-    `INSERT INTO rep_profesionales (id, nombres, profesion, colegiatura, fecha_colegiatura, especialidad, notas, creado_en, creado_por) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).run(id, d.nombres.trim(), vacio(d.profesion), vacio(d.colegiatura), vacio(d.fecha_colegiatura), vacio(d.especialidad), vacio(d.notas), ahora(), usuario);
+    `INSERT INTO rep_profesionales (id, nombres, profesion, colegiatura, fecha_colegiatura, especialidad, dni, correo, telefono, cargo_habitual, notas, creado_en, creado_por)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).run(
+    id,
+    d.nombres.trim(),
+    vacio(d.profesion),
+    vacio(d.colegiatura),
+    vacio(d.fecha_colegiatura),
+    vacio(d.especialidad),
+    vacio(d.dni),
+    vacio(d.correo),
+    vacio(d.telefono),
+    vacio(d.cargo_habitual),
+    vacio(d.notas),
+    ahora(),
+    usuario,
+  );
   return id;
 }
 
 export function editarProfesional(db: DB, id: string, d: Partial<Profesional>) {
-  db.prepare(`UPDATE rep_profesionales SET nombres = COALESCE(?, nombres), profesion = ?, colegiatura = ?, fecha_colegiatura = ?, especialidad = ?, notas = ? WHERE id = ?`).run(
+  db.prepare(
+    `UPDATE rep_profesionales SET nombres = COALESCE(?, nombres), profesion = ?, colegiatura = ?, fecha_colegiatura = ?, especialidad = ?,
+     dni = ?, correo = ?, telefono = ?, cargo_habitual = ?, disponible = COALESCE(?, disponible), notas = ? WHERE id = ?`,
+  ).run(
     vacio(d.nombres),
     vacio(d.profesion),
     vacio(d.colegiatura),
     vacio(d.fecha_colegiatura),
     vacio(d.especialidad),
+    vacio(d.dni),
+    vacio(d.correo),
+    vacio(d.telefono),
+    vacio(d.cargo_habitual),
+    d.disponible ?? null,
     vacio(d.notas),
     id,
   );

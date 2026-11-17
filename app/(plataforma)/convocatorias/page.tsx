@@ -59,7 +59,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
   };
   const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q);
   // Los filtros finos se abren solos cuando hay alguno puesto: si no, el operador no sabría por qué ve menos filas.
-  const avanzado = !!(sp.l || sp.mmin || sp.mmax || filtro.orden === 'monto');
+  const avanzado = !!(sp.l || sp.mmin || sp.mmax);
   const filas = filtrarCartera(
     todas.filter(
       (f) => vista.incluye(f.estado, f) && (!sp.l || f.linea === sp.l) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q))),
@@ -168,6 +168,24 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
           })}
         </div>
 
+        {/* Ordenar es lo que más se toca: lo que vence antes y lo que más genera son los dos criterios
+            con los que se decide postular, así que vive en la barra de filtros y no dentro de «Más filtros». */}
+        <div className="flex shrink-0 rounded-lg border border-[var(--borde)] bg-white p-0.5 text-sm" role="group" aria-label="Ordenar">
+          {([['fecha', 'Ordenar por fecha'], ['monto', 'Ordenar por monto']] as const).map(([o, texto]) => {
+            const activo = filtro.orden === o;
+            return (
+              <Link
+                key={o}
+                href={href({ o: o === 'fecha' ? '' : o })}
+                aria-current={activo ? 'true' : undefined}
+                className={`whitespace-nowrap rounded-md px-2.5 py-1.5 sm:px-3 ${activo ? 'bg-[var(--marino)] font-semibold text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
+              >
+                {texto}
+              </Link>
+            );
+          })}
+        </div>
+
         <form action="/convocatorias" className="flex min-w-56 flex-1 items-center gap-2 text-sm">
           {sp.v && <input type="hidden" name="v" value={sp.v} />}
           {filtro.desde && <input type="hidden" name="fd" value={filtro.desde} />}
@@ -184,11 +202,12 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
 
         <details className="relative">
           <summary className="cursor-pointer list-none rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-sm text-[var(--marino)] marker:hidden hover:bg-[var(--fondo)]">
-            Más filtros{avanzado && <span className="ml-1.5 rounded-full bg-[var(--marino)] px-1.5 text-xs font-semibold text-white">{[sp.l, sp.mmin || sp.mmax, filtro.orden === 'monto'].filter(Boolean).length}</span>}
+            Más filtros{avanzado && <span className="ml-1.5 rounded-full bg-[var(--marino)] px-1.5 text-xs font-semibold text-white">{[sp.l, sp.mmin || sp.mmax].filter(Boolean).length}</span>}
           </summary>
           <form action="/convocatorias" className="absolute right-0 z-20 mt-2 w-80 space-y-3 rounded-xl border border-[var(--borde)] bg-white p-4 text-sm shadow-lg">
             {sp.v && <input type="hidden" name="v" value={sp.v} />}
             {sp.q && <input type="hidden" name="q" value={sp.q} />}
+            {filtro.orden === 'monto' && <input type="hidden" name="o" value="monto" />}
             <fieldset>
               <legend className="mb-1 text-xs text-[var(--suave)]">Presentación entre</legend>
               <div className="flex items-center gap-2">
@@ -212,13 +231,6 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
                 {lineas.map((l) => (
                   <option key={l}>{l}</option>
                 ))}
-              </SelectAuto>
-            </label>
-            <label className="block">
-              <span className="mb-1 block text-xs text-[var(--suave)]">Ordenar</span>
-              <SelectAuto name="o" defaultValue={filtro.orden} label="Ordenar convocatorias" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
-                <option value="fecha">Lo que vence antes</option>
-                <option value="monto">Lo que más puede generar</option>
               </SelectAuto>
             </label>
             <div className="flex items-center justify-between">

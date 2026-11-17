@@ -9,7 +9,6 @@ import { generarExcel } from '@/core/qc/excel';
 import { estadoEfectivo, json, type Veredicto } from '@/core/qc/tipos';
 import { BASES, EXPEDIENTE_CONTRATOS, EXPEDIENTE_CV, EXPEDIENTE_DJ, EXPEDIENTE_RNP, pdfConPaginas } from './fixtures';
 
-process.env.DATA_ROOT = mkdtempSync(path.join(tmpdir(), 'qc-data-'));
 const cfg = { proveedor: 'simulado' as const, modelo: 'simulado' };
 
 describe('flujo completo en modo simulado', () => {
@@ -18,6 +17,8 @@ describe('flujo completo en modo simulado', () => {
   let corrida: string;
 
   beforeAll(async () => {
+    process.env.DATA_ROOT = mkdtempSync(path.join(tmpdir(), 'qc-data-'));
+    delete process.env.LECTOR;
     db = abrirBase(':memory:');
     db.prepare("INSERT INTO users (id, email, nombre, hash, rol) VALUES ('U1','a@b.pe','Audit','x','ADMIN')").run();
     rev = crearRevision(db, { nombre: 'Prueba', objeto: 'consultoria', fecha_presentacion: '2026-11-12' }, 'U1').id;
