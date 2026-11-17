@@ -5,6 +5,7 @@ import { DECISIONES } from '@/core/cartera/db/schema';
 import { NOMBRE_DECISION } from '@/components/cartera/ui';
 import { registrarProceso } from './acciones';
 import { CampoMonto } from '@/components/ui/CampoMonto';
+import { FormAccion } from '@/components/FormAccion';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,7 +36,7 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
         </p>
       </div>
 
-      <form action={registrarProceso} className="space-y-5">
+      <FormAccion accion={registrarProceso} className="space-y-5">
         <section className="panel space-y-4 p-5">
           <h2 className="font-semibold">Identificación</h2>
           <div className="grid gap-4 md:grid-cols-2">
@@ -172,7 +173,7 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
             Registrar
           </button>
         </div>
-      </form>
+      </FormAccion>
     </div>
   );
 }

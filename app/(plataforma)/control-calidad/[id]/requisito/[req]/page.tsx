@@ -5,6 +5,7 @@ import { documentosDe, evaluacion, obtenerCorrida, requisitoPorCodigo } from '@/
 import { NOMBRE_CATEGORIA, estadoEfectivo, json, type Estado } from '@/core/qc/tipos';
 import { Insignia } from '@/components/qc/Insignia';
 import { analizarFallaAccion, corregir } from '../../../acciones';
+import { FormAccion } from '@/components/FormAccion';
 
 export const dynamic = 'force-dynamic';
 
@@ -125,17 +126,17 @@ export default async function Detalle({ params, searchParams }: { params: Promis
                   {falla.what_to_review.length > 0 && <ul className="list-disc pl-5">{falla.what_to_review.map((x, i) => <li key={i}>{x}</li>)}</ul>}
                 </div>
               ) : (
-                <form action={analizarFallaAccion}>
+                <FormAccion accion={analizarFallaAccion}>
                   <input type="hidden" name="revision" value={id} />
                   <input type="hidden" name="corrida" value={c.id} />
                   <input type="hidden" name="requisito" value={req} />
                   <button className="rounded-lg border border-[var(--borde)] px-4 py-2 text-sm">Analizar falla</button>
-                </form>
+                </FormAccion>
               )}
             </div>
           )}
 
-          <form action={corregir} className="panel space-y-3 p-5">
+          <FormAccion accion={corregir} className="panel space-y-3 p-5">
             <h2 className="font-semibold">Corrección del auditor</h2>
             <input type="hidden" name="revision" value={id} />
             <input type="hidden" name="corrida" value={c.id} />
@@ -150,7 +151,7 @@ export default async function Detalle({ params, searchParams }: { params: Promis
               <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-sm text-white">Guardar corrección</button>
             </div>
             <p className="text-xs text-[var(--suave)]">Toda corrección queda en la bitácora con su autor, el valor anterior y el motivo.</p>
-          </form>
+          </FormAccion>
         </>
       )}
     </div>

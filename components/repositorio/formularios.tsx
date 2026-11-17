@@ -3,10 +3,11 @@ import { guardarEmpresa, guardarProfesional, nuevaExperiencia, subirDocumento } 
 import { NOMBRE_ROL, ROLES_EMPRESA, TIPOS_DOCUMENTO, type Empresa, type Fuente, type Profesional } from '@/core/repositorio/repo';
 import { botonPrincipal, campo, etiqueta } from './ui';
 import { CampoMonto } from '@/components/ui/CampoMonto';
+import { FormAccion } from '@/components/FormAccion';
 
 export function FormEmpresa({ e }: { e?: Empresa }) {
   return (
-    <form action={guardarEmpresa} className="grid gap-3 sm:grid-cols-2">
+    <FormAccion accion={guardarEmpresa} className="grid gap-3 sm:grid-cols-2">
       {e && <input type="hidden" name="id" value={e.id} />}
       <label className={`${etiqueta} sm:col-span-2`}>
         Razón social
@@ -47,13 +48,13 @@ export function FormEmpresa({ e }: { e?: Empresa }) {
           {e ? 'Guardar cambios' : 'Añadir empresa'}
         </BotonEnvio>
       </div>
-    </form>
+    </FormAccion>
   );
 }
 
 export function FormProfesional({ p }: { p?: Profesional }) {
   return (
-    <form action={guardarProfesional} className="grid gap-3 sm:grid-cols-2">
+    <FormAccion accion={guardarProfesional} className="grid gap-3 sm:grid-cols-2">
       {p && <input type="hidden" name="id" value={p.id} />}
       <label className={`${etiqueta} sm:col-span-2`}>
         Nombres y apellidos
@@ -84,14 +85,14 @@ export function FormProfesional({ p }: { p?: Profesional }) {
           {p ? 'Guardar cambios' : 'Añadir profesional'}
         </BotonEnvio>
       </div>
-    </form>
+    </FormAccion>
   );
 }
 
 export function FormExperiencia({ empresaId, profesionalId }: { empresaId?: string; profesionalId?: string }) {
   const deEmpresa = !!empresaId;
   return (
-    <form action={nuevaExperiencia} className="grid gap-3 sm:grid-cols-4">
+    <FormAccion accion={nuevaExperiencia} className="grid gap-3 sm:grid-cols-4">
       {empresaId && <input type="hidden" name="empresa_id" value={empresaId} />}
       {profesionalId && <input type="hidden" name="profesional_id" value={profesionalId} />}
       <label className={`${etiqueta} sm:col-span-4`}>
@@ -154,7 +155,7 @@ export function FormExperiencia({ empresaId, profesionalId }: { empresaId?: stri
         </BotonEnvio>
         {deEmpresa && <p className="mt-2 text-xs text-[var(--suave)]">Solo los montos en soles suman a la facturación acreditable. Convierta los montos en otra moneda con el tipo de cambio que se usó en el Anexo 10.</p>}
       </div>
-    </form>
+    </FormAccion>
   );
 }
 
@@ -172,7 +173,7 @@ export function FormDocumento({
   fuentes: Fuente[];
 }) {
   return (
-    <form action={subirDocumento} className="grid gap-3 sm:grid-cols-4">
+    <FormAccion accion={subirDocumento} className="grid gap-3 sm:grid-cols-4">
       {empresaId && <input type="hidden" name="empresa_id" value={empresaId} />}
       {profesionalId && <input type="hidden" name="profesional_id" value={profesionalId} />}
       <label className={etiqueta}>
@@ -248,6 +249,6 @@ export function FormDocumento({
           Guardar documento
         </BotonEnvio>
       </div>
-    </form>
+    </FormAccion>
   );
 }

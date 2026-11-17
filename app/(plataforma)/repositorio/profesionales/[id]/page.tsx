@@ -5,6 +5,7 @@ import { FormDocumento, FormExperiencia, FormProfesional } from '@/components/re
 import { EnlacePdf, Plegable, Volver } from '@/components/repositorio/ui';
 import { BotonConfirmar } from '@/components/BotonConfirmar';
 import { borrar } from '../../acciones';
+import { FormAccion } from '@/components/FormAccion';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,11 +64,11 @@ export default async function FichaProfesional({ params }: { params: Promise<{ i
               </span>
               <span className="flex items-start gap-3 text-xs">
                 <DocDe id={x.documento_id} />
-                <form action={borrar}>
+                <FormAccion accion={borrar}>
                   <input type="hidden" name="tabla" value="rep_experiencias" />
                   <input type="hidden" name="id" value={x.id} />
                   <BotonConfirmar mensaje="¿Quitar este cargo?" className="text-[var(--suave)] hover:text-[var(--rojo)]">Quitar</BotonConfirmar>
-                </form>
+                </FormAccion>
               </span>
             </li>
           ))}
@@ -99,12 +100,12 @@ export default async function FichaProfesional({ params }: { params: Promise<{ i
 
       <Plegable titulo="Editar datos del profesional">
         <FormProfesional p={p} />
-        <form action={borrar} className="mt-4 border-t border-[var(--borde)] pt-4">
+        <FormAccion accion={borrar} className="mt-4 border-t border-[var(--borde)] pt-4">
           <input type="hidden" name="tabla" value="rep_profesionales" />
           <input type="hidden" name="id" value={p.id} />
           <input type="hidden" name="volver" value="/repositorio#personal" />
           <BotonConfirmar mensaje="¿Eliminar al profesional con toda su experiencia?" className="text-sm text-[var(--rojo)] hover:underline">Eliminar profesional</BotonConfirmar>
-        </form>
+        </FormAccion>
       </Plegable>
     </div>
   );

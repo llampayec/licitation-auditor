@@ -13,6 +13,7 @@ import { BotonEnvio } from '@/components/BotonEnvio';
 import { SelectAuto } from '@/components/postulaciones/SelectAuto';
 import { FichaOportunidad } from '@/components/oportunidades/FichaOportunidad';
 import { decidirOportunidad } from './acciones';
+import { FormAccion } from '@/components/FormAccion';
 
 export const dynamic = 'force-dynamic';
 
@@ -135,7 +136,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
 
                 {!decididas && (
                   <div className="relative z-10 ml-auto flex shrink-0 items-center gap-2">
-                    <form action={decidirOportunidad} className="flex items-center gap-2">
+                    <FormAccion accion={decidirOportunidad} className="flex items-center gap-2">
                       <input type="hidden" name="id" value={o.id} />
                       <input type="hidden" name="accion" value="POSTULAR" />
                       {/* La línea ya viene del criterio que encontró la convocatoria; solo se pregunta
@@ -155,22 +156,22 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
                       <BotonEnvio enCurso="Pasando…" className="rounded-lg bg-[var(--marino)] px-6 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[var(--marino-2)]">
                         Postular
                       </BotonEnvio>
-                    </form>
+                    </FormAccion>
                     <details className="relative">
                       <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg text-lg text-[var(--suave)] transition hover:bg-stone-100 [&::-webkit-details-marker]:hidden" aria-label="Más opciones">
                         ⋯
                       </summary>
                       <div className="entra absolute right-0 z-10 mt-1 w-64 space-y-3 rounded-2xl bg-white p-3 shadow-xl ring-1 ring-[var(--borde)]">
                         {o.estado !== 'EVALUANDO' && (
-                          <form action={decidirOportunidad}>
+                          <FormAccion accion={decidirOportunidad}>
                             <input type="hidden" name="id" value={o.id} />
                             <input type="hidden" name="accion" value="EVALUANDO" />
                             <BotonEnvio enCurso="Guardando…" className="w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-[var(--acento-suave)]">
                               Marcar como evaluando
                             </BotonEnvio>
-                          </form>
+                          </FormAccion>
                         )}
-                        <form action={decidirOportunidad} className="space-y-2 border-t border-[var(--borde)] pt-3">
+                        <FormAccion accion={decidirOportunidad} className="space-y-2 border-t border-[var(--borde)] pt-3">
                           <input type="hidden" name="id" value={o.id} />
                           <input type="hidden" name="accion" value="DESCARTAR" />
                           <select name="motivo" defaultValue="" required className={`${sel} w-full py-1.5`} aria-label="Motivo del descarte">
@@ -184,7 +185,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
                           <BotonEnvio enCurso="Descartando…" className="w-full rounded-xl px-3 py-2 text-left text-sm text-[var(--rojo)] hover:bg-[var(--rojo-suave)]">
                             Descartar
                           </BotonEnvio>
-                        </form>
+                        </FormAccion>
                       </div>
                     </details>
                   </div>

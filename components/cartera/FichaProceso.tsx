@@ -19,6 +19,7 @@ import { BloquePostor } from './BloquePostor';
 import { describirCambio } from './FichaLateral';
 import { NOMBRE_DECISION, enlaceSeace, faltanTexto, fechaCorta, fechaHora, soles } from './ui';
 import { CampoMonto } from '@/components/ui/CampoMonto';
+import { FormAccion, MensajeAccion } from '@/components/FormAccion';
 
 /**
  * Ficha de una convocatoria, en dos pestañas: sus datos (lo que era la fila del Excel de cartera, editable y con
@@ -170,7 +171,7 @@ export async function FichaProceso({ id, cerrarHref, pestanaHref, pestana }: { i
                 Al decidir postular se abren los pasos: coordinación con el postor, propuesta técnica, económica, control de calidad y envío, y después la buena pro y el
                 contrato.
               </p>
-              <form action={decidir} className="flex gap-2">
+              <FormAccion accion={decidir} className="flex gap-2">
                 <input type="hidden" name="id" value={id} />
                 <BotonEnvio name="decision" value="PARTICIPAR" enCurso="Guardando…" className="rounded-lg bg-[var(--marino)] px-4 py-2 font-medium text-white hover:bg-[var(--marino-2)]">
                   Postular
@@ -178,7 +179,7 @@ export async function FichaProceso({ id, cerrarHref, pestanaHref, pestana }: { i
                 <BotonEnvio name="decision" value="DESCARTADO" enCurso="Guardando…" className="rounded-lg border border-[var(--borde)] px-4 py-2 text-[var(--suave)] hover:bg-stone-100">
                   Descartar
                 </BotonEnvio>
-              </form>
+              </FormAccion>
             </div>
           )}
         </div>
@@ -211,7 +212,7 @@ function Datos({
 
   return (
     <div className="space-y-6">
-      <form action={guardarDatos} className="space-y-4">
+      <FormAccion accion={guardarDatos} silencioso className="space-y-4">
         <input type="hidden" name="id" value={id} />
         <div className="grid grid-cols-2 gap-3">
           <Campo etiqueta="Nomenclatura">
@@ -280,13 +281,15 @@ function Datos({
           <textarea name="observaciones" defaultValue={p.observaciones ?? ''} rows={3} className={caja} />
         </Campo>
 
-        {/* Barra fija: la ficha mide más de dos pantallas, así que el botón de guardar acompaña al formulario. */}
-        <div className="sticky bottom-0 -mx-6 flex justify-end border-t border-[var(--borde)] bg-white/95 px-6 py-3 backdrop-blur">
-          <BotonEnvio enCurso="Guardando…" className="rounded-lg bg-[var(--marino)] px-5 py-2 font-medium text-white hover:bg-[var(--marino-2)]">
+        {/* Barra fija: la ficha mide más de dos pantallas, así que el botón de guardar y lo que responde
+            el servidor acompañan al formulario en vez de quedar al final. */}
+        <div className="sticky bottom-0 -mx-6 flex items-center justify-end gap-4 border-t border-[var(--borde)] bg-white/95 px-6 py-3 backdrop-blur">
+          <MensajeAccion className="text-right" />
+          <BotonEnvio enCurso="Guardando…" className="shrink-0 rounded-lg bg-[var(--marino)] px-5 py-2 font-medium text-white hover:bg-[var(--marino-2)]">
             Guardar cambios
           </BotonEnvio>
         </div>
-      </form>
+      </FormAccion>
 
       {postor && (
         <section>

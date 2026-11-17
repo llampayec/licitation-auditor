@@ -20,6 +20,7 @@ import { FechaDiscreta } from '@/components/centro/FechaDiscreta';
 import { NOMBRE_CATEGORIA, estadoSeace } from '@/core/cartera/acciones_seace';
 import { estadoRevision, fechasSeaceDe, lunesDe, type EstadoRevision } from '@/core/centro/plan';
 import { buscarAhora, deshacer, fechaPaso, hecho, nuevaTarea, respuestaPresentacion } from './acciones-centro';
+import { FormAccion } from '@/components/FormAccion';
 
 export const dynamic = 'force-dynamic';
 
@@ -206,20 +207,20 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                       {pl.convocatoria}
                     </Link>
                     <span className="flex gap-1.5">
-                      <form action={respuestaPresentacion}>
+                      <FormAccion accion={respuestaPresentacion}>
                         <input type="hidden" name="postulacion" value={pl.postulacion} />
                         <input type="hidden" name="presentada" value="si" />
                         <BotonEnvio enCurso="…" className="rounded-md bg-[var(--marino)] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[var(--marino-2)]">
                           Sí
                         </BotonEnvio>
-                      </form>
-                      <form action={respuestaPresentacion}>
+                      </FormAccion>
+                      <FormAccion accion={respuestaPresentacion}>
                         <input type="hidden" name="postulacion" value={pl.postulacion} />
                         <input type="hidden" name="presentada" value="no" />
                         <BotonEnvio enCurso="…" className="rounded-md border border-[var(--borde)] bg-white px-2.5 py-1 text-xs font-medium text-[var(--marino)] hover:bg-[var(--fondo)]">
                           No
                         </BotonEnvio>
-                      </form>
+                      </FormAccion>
                     </span>
                   </li>
                 ))}
@@ -251,7 +252,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                     <span className="min-w-0 flex-1 truncate text-[var(--suave)]">
                       <span className="text-[var(--texto)] line-through decoration-[var(--verde)]/50">{h.texto}</span> · {h.convocatoria}
                     </span>
-                    <form action={deshacer}>
+                    <FormAccion accion={deshacer}>
                       <input type="hidden" name="tipo" value={h.tipo} />
                       <input type="hidden" name="postulacion" value={h.postulacion} />
                       <input type="hidden" name="paso" value={h.paso} />
@@ -259,7 +260,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                       <BotonEnvio enCurso="…" className="text-xs text-[var(--suave)] hover:text-[var(--acento)]">
                         Deshacer
                       </BotonEnvio>
-                    </form>
+                    </FormAccion>
                   </li>
                 ))}
               </ul>
@@ -283,11 +284,11 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                 'La búsqueda corre sola cada día; todavía no ha corrido.'
               )}
             </p>
-            <form action={buscarAhora}>
+            <FormAccion accion={buscarAhora}>
               <BotonEnvio enCurso="Buscando…" className="shrink-0 rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 font-medium text-[var(--marino)] hover:bg-[var(--acento-suave)]">
                 Buscar ahora
               </BotonEnvio>
-            </form>
+            </FormAccion>
           </div>
           {(ultima?.seace.error || ultima?.oxi.error) && (
             <p className="px-1 text-[11px] text-[var(--ambar)]">{[ultima.seace.error && `SEACE: ${ultima.seace.error}`, ultima.oxi.error && `Obras por Impuestos: ${ultima.oxi.error}`].filter(Boolean).join(' · ')}</p>
@@ -302,7 +303,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
               <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[var(--marino)]">{d.titulo}</h3>
               <p className="mt-1 line-clamp-2 text-xs text-[var(--suave)]">{d.detalle}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <form action={decidirOportunidad} className="flex gap-2">
+                <FormAccion accion={decidirOportunidad} className="flex gap-2">
                   <input type="hidden" name="id" value={d.id} />
                   <input type="hidden" name="volver" value="/" />
                   <BotonEnvio name="accion" value="POSTULAR" enCurso="…" className="rounded-lg bg-[var(--marino)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--marino-2)]">
@@ -311,12 +312,12 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                   <BotonEnvio name="accion" value="EVALUANDO" enCurso="…" className="rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--marino)] hover:bg-[var(--acento-suave)]">
                     Evaluar
                   </BotonEnvio>
-                </form>
+                </FormAccion>
                 <details className="group/descartar">
                   <summary className="cursor-pointer list-none rounded-lg px-2 py-1.5 text-xs font-medium text-[var(--suave)] marker:hidden hover:text-[var(--rojo)] group-open/descartar:text-[var(--rojo)]">
                     Descartar
                   </summary>
-                  <form action={decidirOportunidad} className="mt-2 w-64 space-y-2 rounded-lg bg-[var(--fondo)] p-3 text-xs">
+                  <FormAccion accion={decidirOportunidad} className="mt-2 w-64 space-y-2 rounded-lg bg-[var(--fondo)] p-3 text-xs">
                     <input type="hidden" name="id" value={d.id} />
                     <input type="hidden" name="volver" value="/" />
                     <input type="hidden" name="accion" value="DESCARTAR" />
@@ -335,7 +336,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                     <BotonEnvio enCurso="…" className="rounded-lg bg-[var(--rojo)] px-3 py-1.5 text-xs font-semibold text-white">
                       Descartar
                     </BotonEnvio>
-                  </form>
+                  </FormAccion>
                 </details>
                 {d.url && (
                   <a href={d.url} target="_blank" rel="noreferrer" className="ml-auto px-1 py-1.5 text-xs text-[var(--acento)] hover:underline">
@@ -377,7 +378,7 @@ function FilaAccion({ a, hoy, hrefFicha, hrefTarea, abierta, cerrarTarea, conCon
     <li className="group">
       <div className="flex items-start gap-3 px-5 py-3">
         {puedeMarcar ? (
-          <form action={hecho} className="pt-0.5">
+          <FormAccion accion={hecho} className="pt-0.5">
             <input type="hidden" name="tipo" value={a.tipo} />
             <input type="hidden" name="postulacion" value={a.postulacion} />
             <input type="hidden" name="paso" value={a.paso} />
@@ -391,7 +392,7 @@ function FilaAccion({ a, hoy, hrefFicha, hrefTarea, abierta, cerrarTarea, conCon
               <span aria-hidden>✓</span>
               <span className="sr-only">Marcar como hecho: {a.texto}</span>
             </BotonEnvio>
-          </form>
+          </FormAccion>
         ) : (
           <span className="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-dashed border-[var(--borde)]" aria-hidden />
         )}
@@ -465,7 +466,7 @@ function FilaAccion({ a, hoy, hrefFicha, hrefTarea, abierta, cerrarTarea, conCon
         </div>
       </div>
       {abierta && (
-        <form action={nuevaTarea} className="flex flex-wrap items-end gap-2 border-t border-dashed border-[var(--borde)] bg-[var(--fondo)]/60 px-4 py-3 pl-13">
+        <FormAccion accion={nuevaTarea} className="flex flex-wrap items-end gap-2 border-t border-dashed border-[var(--borde)] bg-[var(--fondo)]/60 px-4 py-3 pl-13">
           <input type="hidden" name="postulacion" value={a.postulacion} />
           <input type="hidden" name="paso" value={a.paso} />
           <label className="min-w-[14rem] flex-1 text-xs text-[var(--suave)]">
@@ -479,7 +480,7 @@ function FilaAccion({ a, hoy, hrefFicha, hrefTarea, abierta, cerrarTarea, conCon
           <BotonEnvio enCurso="Añadiendo…" className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-sm font-medium text-white">
             Añadir
           </BotonEnvio>
-        </form>
+        </FormAccion>
       )}
     </li>
   );
@@ -528,20 +529,20 @@ function TarjetaPropuesta({
           {plan.nomenclatura && <p className="mt-0.5 text-xs text-[var(--suave)]">{plan.nomenclatura}</p>}
         </div>
         <div className="flex gap-2">
-          <form action={respuestaPresentacion}>
+          <FormAccion accion={respuestaPresentacion}>
             <input type="hidden" name="postulacion" value={plan.postulacion} />
             <input type="hidden" name="presentada" value="si" />
             <BotonEnvio enCurso="Guardando…" className="rounded-lg bg-[var(--marino)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--marino-2)]">
               Sí, se presentó
             </BotonEnvio>
-          </form>
-          <form action={respuestaPresentacion}>
+          </FormAccion>
+          <FormAccion accion={respuestaPresentacion}>
             <input type="hidden" name="postulacion" value={plan.postulacion} />
             <input type="hidden" name="presentada" value="no" />
             <BotonEnvio enCurso="Guardando…" className="rounded-lg border border-[var(--borde)] bg-white px-4 py-2 text-sm font-medium text-[var(--marino)] hover:bg-[var(--fondo)]">
               No se presentó
             </BotonEnvio>
-          </form>
+          </FormAccion>
         </div>
       </article>
     );
@@ -643,7 +644,7 @@ function TarjetaProxima({
         {x.presentada ? (
           <p className="text-xs text-[var(--suave)]">Propuesta presentada. El día de la buena pro aparece el botón para ver el resultado en el SEACE.</p>
         ) : (
-        <form action={decidir} className="flex gap-2">
+        <FormAccion accion={decidir} className="flex gap-2">
           <input type="hidden" name="id" value={x.proceso} />
           <BotonEnvio name="decision" value="PARTICIPAR" enCurso="…" className="rounded-lg bg-[var(--marino)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--marino-2)]">
             Postular
@@ -651,7 +652,7 @@ function TarjetaProxima({
           <BotonEnvio name="decision" value="DESCARTADO" enCurso="…" className="rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--marino)] hover:bg-[var(--fondo)]">
             Descartar
           </BotonEnvio>
-        </form>
+        </FormAccion>
         )}
         <Link href={hrefFicha} scroll={false} className="ml-auto text-xs font-medium text-[var(--acento)] hover:underline">
           Abrir ficha
@@ -744,7 +745,7 @@ function PlanPasos({ plan }: { plan: PlanPropuesta }) {
             {h.estado === 'HECHO' ? (
               <p className="mt-1 py-0.5 text-xs text-[var(--suave)]">Lista</p>
             ) : (
-              <form action={fechaPaso} className="mt-1">
+              <FormAccion accion={fechaPaso} className="mt-1">
                 <input type="hidden" name="postulacion" value={plan.postulacion} />
                 <input type="hidden" name="paso" value={h.paso} />
                 <FechaDiscreta
@@ -754,7 +755,7 @@ function PlanPasos({ plan }: { plan: PlanPropuesta }) {
                   label={`Cambiar la fecha de ${CORTO[h.paso]}`}
                   className={h.estado === 'ATRASADO' ? 'text-[var(--rojo)]' : 'text-[var(--suave)]'}
                 />
-              </form>
+              </FormAccion>
             )}
           </li>
         );

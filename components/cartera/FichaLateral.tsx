@@ -11,6 +11,7 @@ import { guardarEquipo } from '@/app/(plataforma)/cartera/acciones';
 import {
   BotonSeace, NOMBRE_DECISION, NOMBRE_ETAPA, NOMBRE_FUENTE, NOMBRE_HITO, Semaforo, diasTexto, fechaHora, fechaPeru, soles,
 } from './ui';
+import { FormAccion } from '@/components/FormAccion';
 
 const ORDEN = ['CONVOCATORIA', 'CONSULTAS', 'INTEGRACION', 'PRESENTACION', 'BUENA_PRO', 'CONSENTIMIENTO'];
 
@@ -199,7 +200,7 @@ export function FichaLateral({ id, cerrarHref }: { id: string; cerrarHref: strin
 
         <section>
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--suave)]">Datos del equipo</h3>
-          <form action={guardarEquipo} className="space-y-3">
+          <FormAccion accion={guardarEquipo} className="space-y-3">
             <input type="hidden" name="id" value={p.id} />
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
@@ -225,7 +226,7 @@ export function FichaLateral({ id, cerrarHref }: { id: string; cerrarHref: strin
               <textarea name="observaciones" defaultValue={p.observaciones ?? ''} rows={3} className="mt-1 w-full rounded-lg border border-[var(--borde)] px-3 py-2" />
             </label>
             <button className="rounded-lg bg-[var(--marino)] px-5 py-2 font-medium text-white hover:bg-[var(--marino-2)]">Guardar</button>
-          </form>
+          </FormAccion>
         </section>
 
         <section>

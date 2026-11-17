@@ -10,6 +10,7 @@ import { valoresFiltro } from '@/core/cartera/db/consultas';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { BotonSeace, fechaCorta, soles } from '@/components/cartera/ui';
 import { decidirOportunidad } from '@/app/(plataforma)/oportunidades/acciones';
+import { FormAccion } from '@/components/FormAccion';
 
 const LINEAS_BASE = ['Hospitales', 'Carreteras', 'Colegios', 'Agua y saneamiento', 'Servicios de suelos y afines'];
 const RESULTADO: Record<string, string> = {
@@ -146,7 +147,7 @@ export async function FichaOportunidad({ id, cerrarHref, faltaLinea }: { id: str
           {pendiente && (
             <section className="panel space-y-4 p-5">
               <h3 className="text-sm font-semibold text-[var(--marino)]">Decisión</h3>
-              <form action={decidirOportunidad} className="space-y-3">
+              <FormAccion accion={decidirOportunidad} className="space-y-3">
                 <input type="hidden" name="id" value={o.id} />
                 <input type="hidden" name="volver" value={cerrarHref} />
                 <textarea name="nota" rows={2} maxLength={500} placeholder="Nota de la decisión (opcional)" className={`${campo} w-full`} />
@@ -172,7 +173,7 @@ export async function FichaOportunidad({ id, cerrarHref, faltaLinea }: { id: str
                   </select>
                   <BotonEnvio name="accion" value="DESCARTAR" enCurso="Descartando…" className="rounded-lg px-4 py-2 text-sm text-[var(--rojo)] hover:bg-[var(--rojo-suave)]">Descartar</BotonEnvio>
                 </div>
-              </form>
+              </FormAccion>
             </section>
           )}
           {!pendiente && (

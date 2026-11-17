@@ -3,6 +3,7 @@ import { millones } from '@/components/repositorio/ui';
 import type { ResumenPostor } from '@/core/repositorio/repo';
 import { agregarCandidato, estadoCandidato, experienciaExigida } from '@/app/(plataforma)/acciones-centro';
 import { CampoMonto } from '@/components/ui/CampoMonto';
+import { FormAccion } from '@/components/FormAccion';
 
 /** Postor de una convocatoria: valor referencial, experiencia exigida y candidatos del repositorio que la cubren. */
 export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: ResumenPostor; empresas: { id: string; nombre: string }[] }) {
@@ -34,13 +35,13 @@ export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: Res
               <summary className="cursor-pointer list-none font-semibold tabular-nums text-[var(--marino)] marker:hidden">
                 {millones(p.exigida)} <span className="text-xs font-normal text-[var(--acento)] group-open:hidden">cambiar</span>
               </summary>
-              <form action={experienciaExigida} className="mt-1 flex gap-1.5">
+              <FormAccion accion={experienciaExigida} className="mt-1 flex gap-1.5">
                 <input type="hidden" name="proceso" value={proceso} />
                 <CampoMonto name="monto" placeholder="Monto de las bases" defaultValue={p.exigidaPorDefecto ? '' : (p.exigida ?? '')} className="w-40 rounded-md border border-[var(--borde)] bg-white py-1 pr-2 text-sm" />
                 <BotonEnvio enCurso="…" className="rounded-md bg-[var(--marino)] px-2.5 py-1 text-xs font-semibold text-white">
                   Guardar
                 </BotonEnvio>
-              </form>
+              </FormAccion>
             </details>
           </dd>
         </div>
@@ -64,7 +65,7 @@ export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: Res
             </a>
             {c.participacion_pct != null && <span className="text-[var(--suave)]">{c.participacion_pct} %</span>}
             <span className="tabular-nums text-[var(--suave)]">{millones(c.facturacion)}</span>
-            <form action={estadoCandidato} className="flex">
+            <FormAccion accion={estadoCandidato} className="flex">
               <input type="hidden" name="proceso" value={proceso} />
               <input type="hidden" name="empresa" value={c.empresa_id} />
               <input type="hidden" name="pct" value={c.participacion_pct ?? ''} />
@@ -78,11 +79,11 @@ export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: Res
                 <span aria-hidden>×</span>
                 <span className="sr-only">Quitar a {c.empresa}</span>
               </BotonEnvio>
-            </form>
+            </FormAccion>
           </span>
         ))}
         {p.sugerida ? (
-          <form action={agregarCandidato} className="inline-flex items-center gap-1.5">
+          <FormAccion accion={agregarCandidato} className="inline-flex items-center gap-1.5">
             <input type="hidden" name="proceso" value={proceso} />
             <input type="hidden" name="empresa" value={p.sugerida.id} />
             <BotonEnvio
@@ -91,7 +92,7 @@ export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: Res
             >
               + {p.sugerida.nombre} <span className="font-normal">· cliente o socio de la ficha</span>
             </BotonEnvio>
-          </form>
+          </FormAccion>
         ) : (
           p.cliente &&
           p.candidatos.length === 0 && (
@@ -105,7 +106,7 @@ export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: Res
           )
         )}
         {libres.length > 0 ? (
-          <form action={agregarCandidato} className="inline-flex items-center gap-1.5">
+          <FormAccion accion={agregarCandidato} className="inline-flex items-center gap-1.5">
             <input type="hidden" name="proceso" value={proceso} />
             <select name="empresa" required defaultValue="" aria-label="Empresa candidata" className="max-w-[13rem] rounded-full border border-[var(--borde)] bg-white px-3 py-1 text-xs text-[var(--texto)]">
               <option value="" disabled>
@@ -121,7 +122,7 @@ export function BloquePostor({ proceso, p, empresas }: { proceso: string; p: Res
             <BotonEnvio enCurso="…" className="rounded-full bg-[var(--marino)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--marino-2)]">
               Añadir
             </BotonEnvio>
-          </form>
+          </FormAccion>
         ) : (
           empresas.length === 0 && (
             <a href="/repositorio#empresas" className="text-xs text-[var(--acento)] hover:underline">

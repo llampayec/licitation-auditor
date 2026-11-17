@@ -12,6 +12,7 @@ import { hoyLima } from '@/core/cartera/engine/deadlines';
 import { DECISIONES } from '@/core/cartera/db/schema';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 import { crearOportunidad } from '@/core/postulaciones/db/repo';
+import { accion, errorDeUso, SESION_VENCIDA, type Resultado } from '@/core/resultado';
 
 const fecha = z
   .string()
@@ -46,120 +47,122 @@ const esquema = z.object({
  * El cronograma que se escriba aquí entra como MANUAL: la ficha del SEACE lo reemplaza en cuanto
  * alguien la revise, porque esa fuente manda sobre lo cargado a mano.
  */
-export async function registrarProceso(form: FormData) {
-  const sesion = await requerirSesion();
-  if (!sesion) throw new Error('Sesión vencida. Vuelva a ingresar.');
-  const d = esquema.parse(Object.fromEntries(form));
-  if (d.origen === 'SEACE' && !d.nomenclatura) {
-    throw new Error('Un proceso del SEACE necesita su nomenclatura.');
-  }
-  const base = db();
-  if (d.nomenclatura && procesoPorNomenclatura(base, d.nomenclatura)) {
-    throw new Error(`${d.nomenclatura} ya está en la cartera.`);
-  }
-
-  const hoy = hoyLima();
-  const cfg = leerConfiguracion(base);
-
-  if (d.decision === 'OPORTUNIDADES') {
-    if (!d.nomenclatura && !d.objeto) throw new Error('Escriba la nomenclatura o el objeto de la licitación.');
-    if (d.nomenclatura && base.prepare('SELECT 1 FROM oportunidades WHERE nomenclatura = ?').get(d.nomenclatura)) {
-      throw new Error(`${d.nomenclatura} ya está en Oportunidades.`);
+export async function registrarProceso(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const sesion = await requerirSesion();
+    if (!sesion) errorDeUso(SESION_VENCIDA);
+    const d = esquema.parse(Object.fromEntries(form));
+    if (d.origen === 'SEACE' && !d.nomenclatura) {
+      errorDeUso('Un proceso del SEACE necesita su nomenclatura.');
     }
-    const opo = base.transaction(() => {
-      const nueva = crearOportunidad(
+    const base = db();
+    if (d.nomenclatura && procesoPorNomenclatura(base, d.nomenclatura)) {
+      errorDeUso(`${d.nomenclatura} ya está en la cartera.`);
+    }
+
+    const hoy = hoyLima();
+    const cfg = leerConfiguracion(base);
+
+    if (d.decision === 'OPORTUNIDADES') {
+      if (!d.nomenclatura && !d.objeto) errorDeUso('Escriba la nomenclatura o el objeto de la licitación.');
+      if (d.nomenclatura && base.prepare('SELECT 1 FROM oportunidades WHERE nomenclatura = ?').get(d.nomenclatura)) {
+        errorDeUso(`${d.nomenclatura} ya está en Oportunidades.`);
+      }
+      const opo = base.transaction(() => {
+        const nueva = crearOportunidad(
+          base,
+          {
+            ocid: `MANUAL-${Date.now()}`,
+            nomenclatura: d.nomenclatura || null,
+            entidad: d.entidad,
+            objeto: d.objeto,
+            tipo: d.tipo,
+            valor_referencial: d.valor_referencial,
+            moneda: d.moneda,
+            publicada_en: d.convocatoria,
+            presentacion: d.presentacion,
+            linea_sugerida: d.linea,
+          },
+          new Date().toISOString(),
+        )!;
+        base
+          .prepare('UPDATE oportunidades SET manual = ? WHERE id = ?')
+          .run(
+            JSON.stringify({
+              origen: d.origen,
+              cronograma: { CONVOCATORIA: d.convocatoria, CONSULTAS: d.consultas, INTEGRACION: d.integracion, PRESENTACION: d.presentacion, BUENA_PRO: d.buena_pro },
+              cliente: d.cliente,
+              responsable_id: d.responsable_id,
+              enlace_bases: d.enlace_bases,
+              observaciones: d.observaciones,
+            }),
+            nueva.id,
+          );
+        return nueva.id;
+      })();
+      revalidatePath('/oportunidades', 'layout');
+      redirect(`/oportunidades?id=${opo}`);
+    }
+    const decisionDirecta = d.decision;
+
+    const hitos = (
+      [
+        ['CONVOCATORIA', d.convocatoria],
+        ['CONSULTAS', d.consultas],
+        ['INTEGRACION', d.integracion],
+        ['PRESENTACION', d.presentacion],
+        ['BUENA_PRO', d.buena_pro],
+      ] as const
+    ).filter(([, f]) => f);
+
+    const id = base.transaction(() => {
+      const nuevo = crearProceso(
         base,
         {
-          ocid: `MANUAL-${Date.now()}`,
           nomenclatura: d.nomenclatura || null,
+          origen: d.origen,
+          linea: d.linea,
           entidad: d.entidad,
           objeto: d.objeto,
           tipo: d.tipo,
           valor_referencial: d.valor_referencial,
           moneda: d.moneda,
-          publicada_en: d.convocatoria,
-          presentacion: d.presentacion,
-          linea_sugerida: d.linea,
+          cliente: d.cliente,
+          responsable_id: d.responsable_id,
+          decision: decisionDirecta,
+          enlace_bases: d.enlace_bases,
+          observaciones: d.observaciones,
         },
-        new Date().toISOString(),
-      )!;
-      base
-        .prepare('UPDATE oportunidades SET manual = ? WHERE id = ?')
-        .run(
-          JSON.stringify({
-            origen: d.origen,
-            cronograma: { CONVOCATORIA: d.convocatoria, CONSULTAS: d.consultas, INTEGRACION: d.integracion, PRESENTACION: d.presentacion, BUENA_PRO: d.buena_pro },
-            cliente: d.cliente,
-            responsable_id: d.responsable_id,
-            enlace_bases: d.enlace_bases,
-            observaciones: d.observaciones,
-          }),
-          nueva.id,
-        );
-      return nueva.id;
-    })();
-    revalidatePath('/oportunidades', 'layout');
-    redirect(`/oportunidades?id=${opo}`);
-  }
-  const decisionDirecta = d.decision;
-
-  const hitos = (
-    [
-      ['CONVOCATORIA', d.convocatoria],
-      ['CONSULTAS', d.consultas],
-      ['INTEGRACION', d.integracion],
-      ['PRESENTACION', d.presentacion],
-      ['BUENA_PRO', d.buena_pro],
-    ] as const
-  ).filter(([, f]) => f);
-
-  const id = base.transaction(() => {
-    const nuevo = crearProceso(
-      base,
-      {
-        nomenclatura: d.nomenclatura || null,
-        origen: d.origen,
-        linea: d.linea,
-        entidad: d.entidad,
-        objeto: d.objeto,
-        tipo: d.tipo,
-        valor_referencial: d.valor_referencial,
-        moneda: d.moneda,
-        cliente: d.cliente,
-        responsable_id: d.responsable_id,
-        decision: decisionDirecta,
-        enlace_bases: d.enlace_bases,
-        observaciones: d.observaciones,
-      },
-      sesion.user.id,
-    );
-    const inserta = base.prepare(
-      `INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, ?, ?, 'MANUAL', 'MANUAL', ?)`,
-    );
-    for (const [tipo, f] of hitos) {
-      inserta.run(nuevo, tipo, f, sesion.user.id);
-      registrarHistorial(base, {
-        autor: sesion.user.id,
-        proceso_id: nuevo,
-        campo: `hito.${tipo}`,
-        valor_nuevo: f,
-        tipo: 'EDICION',
-      });
-    }
-    recalcular(base, nuevo, hoy, cfg);
-    // Un proceso del SEACE cargado a mano siempre se confirma en la ficha antes de confiar en sus fechas.
-    if (d.origen === 'SEACE') {
-      marcarRevision(
-        base,
-        nuevo,
-        hitos.length ? 'Registrado a mano: confirmar el cronograma en el SEACE' : 'Registrado a mano sin cronograma: tomarlo de la ficha',
+        sesion.user.id,
       );
-    }
-    sincronizarPostulacion(base, nuevo, { autor: sesion.user.id });
-    return nuevo;
-  })();
+      const inserta = base.prepare(
+        `INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, ?, ?, 'MANUAL', 'MANUAL', ?)`,
+      );
+      for (const [tipo, f] of hitos) {
+        inserta.run(nuevo, tipo, f, sesion.user.id);
+        registrarHistorial(base, {
+          autor: sesion.user.id,
+          proceso_id: nuevo,
+          campo: `hito.${tipo}`,
+          valor_nuevo: f,
+          tipo: 'EDICION',
+        });
+      }
+      recalcular(base, nuevo, hoy, cfg);
+      // Un proceso del SEACE cargado a mano siempre se confirma en la ficha antes de confiar en sus fechas.
+      if (d.origen === 'SEACE') {
+        marcarRevision(
+          base,
+          nuevo,
+          hitos.length ? 'Registrado a mano: confirmar el cronograma en el SEACE' : 'Registrado a mano sin cronograma: tomarlo de la ficha',
+        );
+      }
+      sincronizarPostulacion(base, nuevo, { autor: sesion.user.id });
+      return nuevo;
+    })();
 
-  revalidatePath('/cartera', 'layout');
-  revalidatePath('/postulaciones', 'layout');
-  redirect(`/cartera/procesos?id=${id}`);
+    revalidatePath('/cartera', 'layout');
+    revalidatePath('/postulaciones', 'layout');
+    redirect(`/cartera/procesos?id=${id}`);
+  });
 }

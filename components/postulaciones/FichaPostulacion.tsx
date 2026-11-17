@@ -15,6 +15,7 @@ import { describirCambio } from '@/components/cartera/FichaLateral';
 import { BotonSeace, NOMBRE_DECISION, fechaCorta, faltanTexto, fechaHora, fechaPeru, soles } from '@/components/cartera/ui';
 import { cambiarActividad, cambiarLimiteActividad, cambiarResponsable, nuevaActividad, corregirPaso, guardarPostulacion, moverPaso } from '@/app/(plataforma)/postulaciones/acciones';
 import { CampoMonto } from '@/components/ui/CampoMonto';
+import { FormAccion } from '@/components/FormAccion';
 
 const RESULTADOS: [string, string][] = [
   ['', 'Sin resultado todavía'],
@@ -190,7 +191,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                         )}
                       </div>
                     </div>
-                    <form action={cambiarResponsable} className="flex items-center gap-2">
+                    <FormAccion accion={cambiarResponsable} className="flex items-center gap-2">
                       <input type="hidden" name="postulacion" value={d.postulacion.id} />
                       <input type="hidden" name="numero" value={p.paso.numero} />
                       <Avatar nombre={p.responsable} definido={definido} />
@@ -202,7 +203,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                           </option>
                         ))}
                       </SelectAuto>
-                    </form>
+                    </FormAccion>
                   </div>
 
                   {p.paso.estado !== 'NO_APLICA' && !(p.paso.numero >= 8 && !ganada) && (
@@ -228,20 +229,20 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                           <span>{p.paso.inicio ? `Inicio ${fechaHora(p.paso.inicio)}` : 'Sin iniciar'}</span>
                           {p.paso.fin && <span>Fin {fechaHora(p.paso.fin)}</span>}
                           {p.paso.estado === 'PENDIENTE' && (
-                            <form action={moverPaso}>
+                            <FormAccion accion={moverPaso}>
                               <input type="hidden" name="postulacion" value={d.postulacion.id} />
                               <input type="hidden" name="numero" value={p.paso.numero} />
                               <input type="hidden" name="accion" value="INICIAR" />
                               <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-xs font-medium text-white hover:bg-[var(--marino-2)]">Iniciar paso</button>
-                            </form>
+                            </FormAccion>
                           )}
                           {p.paso.estado === 'EN_CURSO' && (
-                            <form action={moverPaso}>
+                            <FormAccion accion={moverPaso}>
                               <input type="hidden" name="postulacion" value={d.postulacion.id} />
                               <input type="hidden" name="numero" value={p.paso.numero} />
                               <input type="hidden" name="accion" value="TERMINAR" />
                               <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-xs font-medium text-white hover:bg-[var(--marino-2)]">Terminar paso</button>
-                            </form>
+                            </FormAccion>
                           )}
                         </div>
 
@@ -255,7 +256,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                           <ul className="space-y-1.5">
                             {p.actividades.map((a) => (
                               <li key={a.id} className="group/act flex items-center gap-2 text-sm">
-                                <form action={cambiarActividad}>
+                                <FormAccion accion={cambiarActividad}>
                                   <input type="hidden" name="postulacion" value={d.postulacion.id} />
                                   <input type="hidden" name="numero" value={p.paso.numero} />
                                   <input type="hidden" name="id" value={a.id} />
@@ -266,9 +267,9 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                                   >
                                     {a.hecha_en ? '✓' : ''}
                                   </button>
-                                </form>
+                                </FormAccion>
                                 <span className={`flex-1 ${a.hecha_en ? 'text-[var(--suave)] line-through' : ''}`}>{a.nombre}</span>
-                                <form action={cambiarLimiteActividad} className="flex items-center gap-1 text-xs text-[var(--suave)]">
+                                <FormAccion accion={cambiarLimiteActividad} className="flex items-center gap-1 text-xs text-[var(--suave)]">
                                   <input type="hidden" name="postulacion" value={d.postulacion.id} />
                                   <input type="hidden" name="numero" value={p.paso.numero} />
                                   <input type="hidden" name="id" value={a.id} />
@@ -283,14 +284,14 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                                         : 'border-[var(--borde)] bg-white text-[var(--texto)]'
                                     }`}
                                   />
-                                </form>
+                                </FormAccion>
                                 {a.hecha_en && (
                                   <span className="text-xs text-[var(--suave)]">
                                     {fechaHora(a.hecha_en)}
                                     {a.hecha_por ? ` · ${a.hecha_por}` : ''}
                                   </span>
                                 )}
-                                <form action={cambiarActividad} className="opacity-0 transition group-hover/act:opacity-100 focus-within:opacity-100">
+                                <FormAccion accion={cambiarActividad} className="opacity-0 transition group-hover/act:opacity-100 focus-within:opacity-100">
                                   <input type="hidden" name="postulacion" value={d.postulacion.id} />
                                   <input type="hidden" name="numero" value={p.paso.numero} />
                                   <input type="hidden" name="id" value={a.id} />
@@ -298,11 +299,11 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                                   <button className="rounded-lg px-2 text-xs text-[var(--suave)] hover:bg-stone-100" aria-label="Quitar actividad">
                                     ✕
                                   </button>
-                                </form>
+                                </FormAccion>
                               </li>
                             ))}
                           </ul>
-                          <form action={nuevaActividad} className="mt-2 flex flex-wrap gap-2">
+                          <FormAccion accion={nuevaActividad} className="mt-2 flex flex-wrap gap-2">
                             <input type="hidden" name="postulacion" value={d.postulacion.id} />
                             <input type="hidden" name="numero" value={p.paso.numero} />
                             <input
@@ -322,7 +323,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                               />
                             </label>
                             <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-sm font-medium text-white hover:bg-[var(--marino-2)]">Agregar</button>
-                          </form>
+                          </FormAccion>
                         </div>
 
                         {(
@@ -335,14 +336,14 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                             valor && (
                               <details key={parte}>
                                 <summary className="cursor-pointer text-xs text-[var(--suave)] hover:underline">{texto}</summary>
-                                <form action={corregirPaso} className="mt-2 flex flex-wrap items-end gap-2 text-xs">
+                                <FormAccion accion={corregirPaso} className="mt-2 flex flex-wrap items-end gap-2 text-xs">
                                   <input type="hidden" name="postulacion" value={d.postulacion.id} />
                                   <input type="hidden" name="numero" value={p.paso.numero} />
                                   <input type="hidden" name="parte" value={parte} />
                                   <input type="datetime-local" name="fecha" defaultValue={paraInput(valor)} className={`${campo} py-1.5 text-xs`} />
                                   <input name="motivo" placeholder="Motivo del cambio" required minLength={3} className={`${campo} flex-1 py-1.5 text-xs`} />
                                   <button className="rounded-lg border border-[var(--borde)] px-4 py-1.5 hover:bg-[var(--acento-suave)]">Guardar</button>
-                                </form>
+                                </FormAccion>
                               </details>
                             ),
                         )}
@@ -356,7 +357,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
 
           <details className="panel p-4">
             <summary className="cursor-pointer text-sm font-semibold text-[var(--marino)]">Cliente, modalidad y resultado</summary>
-            <form action={guardarPostulacion} className="mt-3 space-y-3 text-sm">
+            <FormAccion accion={guardarPostulacion} className="mt-3 space-y-3 text-sm">
               <input type="hidden" name="postulacion" value={d.postulacion.id} />
               <div className="grid grid-cols-2 gap-3">
                 <label className="space-y-1">
@@ -397,7 +398,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                 </span>
                 <button className="rounded-lg bg-[var(--marino)] px-5 py-2 text-sm font-medium text-white hover:bg-[var(--marino-2)]">Guardar</button>
               </div>
-            </form>
+            </FormAccion>
           </details>
 
           <section>

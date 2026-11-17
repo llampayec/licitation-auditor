@@ -5,6 +5,7 @@ import { catalogoPasos, criterios, responsablesActivos } from '@/core/postulacio
 import { NOMBRE_CATEGORIA, ORDEN_RECONOCIMIENTO, accionesSinReconocer, leerPalabras } from '@/core/cartera/acciones_seace';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { agregarResponsable, guardarCriterio, guardarPalabrasAcciones, quitarResponsable, guardarPostulacionConfig, guardarResponsablePaso, tiposDisponibles } from './acciones';
+import { FormAccion } from '@/components/FormAccion';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,7 +77,7 @@ export default async function Configuracion() {
         <p className="mb-3 text-xs text-[var(--suave)]">
           Una postulación cuenta como «antes» si la decisión de postular es anterior a la fecha de corte.
         </p>
-        <form action={guardarPostulacionConfig} className="flex flex-wrap items-end gap-3">
+        <FormAccion accion={guardarPostulacionConfig} className="flex flex-wrap items-end gap-3">
           <label className="space-y-1">
             <span className="text-xs text-[var(--suave)]">Fecha de corte</span>
             <input type="date" name="fecha_corte" defaultValue={cfg.postulacion_fecha_corte ?? '2026-11-10'} className={campo} />
@@ -91,7 +92,7 @@ export default async function Configuracion() {
             />
           </label>
           <button className={boton}>Guardar</button>
-        </form>
+        </FormAccion>
       </section>
 
       <section id="criterios" className="panel scroll-mt-24 p-5">
@@ -102,7 +103,7 @@ export default async function Configuracion() {
         </p>
         <div className="space-y-4">
           {[...lista, null].map((c, i) => (
-            <form key={c?.id ?? 'nuevo'} action={guardarCriterio} className="grid gap-3 rounded-xl border border-[var(--borde)] p-4 md:grid-cols-2">
+            <FormAccion key={c?.id ?? 'nuevo'} accion={guardarCriterio} className="grid gap-3 rounded-xl border border-[var(--borde)] p-4 md:grid-cols-2">
               {c && <input type="hidden" name="id" value={c.id} />}
               <div className="space-y-3">
                 <label className="block space-y-1">
@@ -139,7 +140,7 @@ export default async function Configuracion() {
                 <span className="text-xs text-[var(--suave)]">Tipos que publica el OECE: {tipos.join(' · ')}</span>
                 <button className={boton}>{c ? 'Guardar' : 'Agregar criterio'}</button>
               </div>
-            </form>
+            </FormAccion>
           ))}
         </div>
       </section>
@@ -153,17 +154,17 @@ export default async function Configuracion() {
           {responsables.map((r) => (
             <li key={r} className="flex items-center gap-1 rounded-lg bg-[var(--acento-suave)] py-1 pl-3 pr-1 text-sm text-[var(--acento)]">
               {r}
-              <form action={quitarResponsable}>
+              <FormAccion accion={quitarResponsable}>
                 <input type="hidden" name="nombre" value={r} />
                 <button className="rounded-lg px-2 text-xs hover:bg-white" aria-label={`Quitar a ${r}`}>✕</button>
-              </form>
+              </FormAccion>
             </li>
           ))}
         </ul>
-        <form action={agregarResponsable} className="flex gap-2">
+        <FormAccion accion={agregarResponsable} className="flex gap-2">
           <input name="nombre" required maxLength={60} placeholder="Agregar un nombre…" className={`${campo} max-w-64`} />
           <button className={boton}>Agregar</button>
-        </form>
+        </FormAccion>
       </section>
 
       <section id="acciones-seace" className="panel scroll-mt-24 p-5">
@@ -185,7 +186,7 @@ export default async function Configuracion() {
             </ul>
           </div>
         )}
-        <form action={guardarPalabrasAcciones} className="space-y-3">
+        <FormAccion accion={guardarPalabrasAcciones} className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {ORDEN_RECONOCIMIENTO.map((c, i) => (
               <label key={c} className="block text-sm">
@@ -199,7 +200,7 @@ export default async function Configuracion() {
           <BotonEnvio enCurso="Guardando…" className={boton}>
             Guardar palabras
           </BotonEnvio>
-        </form>
+        </FormAccion>
       </section>
 
       <section id="pasos" className="panel scroll-mt-24 p-5">
@@ -210,7 +211,7 @@ export default async function Configuracion() {
         <ul className="divide-y divide-[var(--borde)]">
           {pasos.map((p) => (
             <li key={p.numero}>
-              <form action={guardarResponsablePaso} className="flex flex-wrap items-center gap-3 py-2">
+              <FormAccion accion={guardarResponsablePaso} className="flex flex-wrap items-center gap-3 py-2">
                 <input type="hidden" name="numero" value={p.numero} />
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--marino)] text-xs font-semibold text-white">
                   {p.numero}
@@ -223,7 +224,7 @@ export default async function Configuracion() {
                   ))}
                 </select>
                 <button className="rounded-lg border border-[var(--borde)] px-3 py-2 text-sm hover:bg-[var(--acento-suave)]">Guardar</button>
-              </form>
+              </FormAccion>
             </li>
           ))}
         </ul>

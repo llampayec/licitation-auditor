@@ -6,6 +6,7 @@ import { FormDocumento, FormEmpresa, FormExperiencia } from '@/components/reposi
 import { EnlacePdf, Plegable, Volver, millones, soles } from '@/components/repositorio/ui';
 import { BotonConfirmar } from '@/components/BotonConfirmar';
 import { borrar } from '../../acciones';
+import { FormAccion } from '@/components/FormAccion';
 
 export const dynamic = 'force-dynamic';
 
@@ -61,11 +62,11 @@ export default async function FichaEmpresa({ params }: { params: Promise<{ id: s
                 <p className="font-semibold tabular-nums">{soles(x.acreditable, x.moneda ?? 'PEN')}</p>
                 {x.participacion_pct != null && x.participacion_pct !== 100 && <p className="text-xs text-[var(--suave)]">{x.participacion_pct} % de {soles(x.monto, x.moneda ?? 'PEN')}</p>}
               </div>
-              <form action={borrar} className="self-center">
+              <FormAccion accion={borrar} className="self-center">
                 <input type="hidden" name="tabla" value="rep_experiencias" />
                 <input type="hidden" name="id" value={x.id} />
                 <BotonConfirmar mensaje="¿Quitar este contrato del repositorio?" className="text-xs text-[var(--suave)] hover:text-[var(--rojo)]">Quitar</BotonConfirmar>
-              </form>
+              </FormAccion>
             </li>
           ))}
         </ul>
@@ -113,12 +114,12 @@ export default async function FichaEmpresa({ params }: { params: Promise<{ id: s
 
       <Plegable titulo="Editar datos de la empresa">
         <FormEmpresa e={e} />
-        <form action={borrar} className="mt-4 border-t border-[var(--borde)] pt-4">
+        <FormAccion accion={borrar} className="mt-4 border-t border-[var(--borde)] pt-4">
           <input type="hidden" name="tabla" value="rep_empresas" />
           <input type="hidden" name="id" value={e.id} />
           <input type="hidden" name="volver" value="/repositorio#empresas" />
           <BotonConfirmar mensaje="¿Eliminar la empresa con todos sus contratos? Los documentos quedan sin titular." className="text-sm text-[var(--rojo)] hover:underline">Eliminar empresa</BotonConfirmar>
-        </form>
+        </FormAccion>
       </Plegable>
     </div>
   );

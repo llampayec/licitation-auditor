@@ -11,6 +11,7 @@ import { millones } from '@/components/repositorio/ui';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { SelectAuto } from '@/components/postulaciones/SelectAuto';
 import { subirExcelCartera } from './acciones';
+import { FormAccion } from '@/components/FormAccion';
 
 export const dynamic = 'force-dynamic';
 
@@ -90,13 +91,13 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
           <summary className="cursor-pointer list-none rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-sm text-[var(--marino)] marker:hidden hover:bg-[var(--fondo)]">
             Actualizar desde el Excel
           </summary>
-          <form action={subirExcelCartera} className="absolute right-0 z-20 mt-2 w-80 space-y-2 rounded-xl border border-[var(--borde)] bg-white p-4 text-xs shadow-lg">
+          <FormAccion accion={subirExcelCartera} className="absolute right-0 z-20 mt-2 w-80 space-y-2 rounded-xl border border-[var(--borde)] bg-white p-4 text-xs shadow-lg">
             <p className="text-[var(--suave)]">Suba la versión más reciente de CARTERA_PROCESOS.xlsx. Se agregan las convocatorias nuevas, se actualizan las fechas que venían del Excel y el estado según sus notas. Lo leído del SEACE o corregido aquí se mantiene.</p>
             <input name="excel" type="file" accept=".xlsx" required className="block w-full text-xs" />
             <BotonEnvio enCurso="Importando…" className="rounded-lg bg-[var(--marino)] px-3 py-1.5 font-semibold text-white">
               Importar
             </BotonEnvio>
-          </form>
+          </FormAccion>
         </details>
         </div>
       </header>

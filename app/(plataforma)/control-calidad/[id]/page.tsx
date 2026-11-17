@@ -16,6 +16,7 @@ import { hoyLima } from '@/core/cartera/engine/deadlines';
 import { Ruta } from '@/components/qc/Ruta';
 import { cuando, dia } from '@/core/formato/fecha';
 import { aprobar, eliminarRevisionAccion, fijarTraduccion, guardarRequisito, nuevoRequisito, quitarRequisito } from '../acciones';
+import { FormAccion } from '@/components/FormAccion';
 
 export const dynamic = 'force-dynamic';
 
@@ -179,7 +180,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
                         {d.paginas ? <span className="text-xs text-[var(--suave)]"> · {d.paginas_legibles}/{d.paginas} pág.</span> : null}
                       </td>
                       <td className="px-3 py-2">
-                        <form action={fijarTraduccion} className="flex gap-1">
+                        <FormAccion accion={fijarTraduccion} className="flex gap-1">
                           <input type="hidden" name="revision" value={id} />
                           <input type="hidden" name="documento" value={d.id} />
                           <select name="original" defaultValue={d.traduccion_de ?? ''} className="max-w-[9rem] rounded border border-[var(--borde)] px-1 py-1 text-xs">
@@ -191,7 +192,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
                             ))}
                           </select>
                           <button className="rounded border border-[var(--borde)] px-2 text-xs">Fijar</button>
-                        </form>
+                        </FormAccion>
                       </td>
                     </tr>
                   );
@@ -201,7 +202,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <BotonAccion revision={id} accion="completo" texto={ultima ? 'Analizar de nuevo' : 'Analizar documentos'} deshabilitado={!hayBases || !docs.some((d) => d.rol === 'expediente' && !d.duplicado_de) || enMarcha} />
-            <form action={eliminarRevisionAccion} className="ml-auto">
+            <FormAccion accion={eliminarRevisionAccion} className="ml-auto">
               <input type="hidden" name="revision" value={id} />
               <BotonConfirmar
                 mensaje={`¿Eliminar la revisión «${rev.nombre}»? Se borran sus documentos, requisitos y análisis, y no se puede deshacer.`}
@@ -209,7 +210,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
               >
                 Eliminar revisión
               </BotonConfirmar>
-            </form>
+            </FormAccion>
           </div>
         </section>
       )}
@@ -233,7 +234,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
                     {r.eliminatorio ? <span className="mr-2 rounded bg-[var(--rojo-suave)] px-2 py-0.5 text-xs text-[var(--rojo)]">Eliminatorio</span> : null}
                     {r.descripcion}
                   </summary>
-                  <form action={guardarRequisito} className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <FormAccion accion={guardarRequisito} className="mt-3 grid gap-3 sm:grid-cols-2">
                     <input type="hidden" name="revision" value={id} />
                     <input type="hidden" name="codigo" value={r.codigo} />
                     <label className="text-sm sm:col-span-2">
@@ -263,18 +264,18 @@ export default async function Revision({ params, searchParams }: { params: Promi
                     </label>
                     <div className="flex items-center gap-3 sm:justify-end">
                       <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-sm text-white">Guardar</button>
-                      <BotonConfirmar formAction={quitarRequisito} mensaje={`¿Quitar el requisito ${r.codigo}? Dejará de evaluarse en los próximos análisis.`} className="text-sm text-[var(--rojo)]">
+                      <BotonConfirmar accion={quitarRequisito} mensaje={`¿Quitar el requisito ${r.codigo}? Dejará de evaluarse en los próximos análisis.`} className="text-sm text-[var(--rojo)]">
                         Quitar
                       </BotonConfirmar>
                     </div>
-                  </form>
+                  </FormAccion>
                 </details>
               ))}
             </div>
           )}
           <details className="panel px-4 py-3">
             <summary className="cursor-pointer text-sm font-medium">Añadir un requisito a mano</summary>
-            <form action={nuevoRequisito} className="mt-3 grid gap-3 sm:grid-cols-2">
+            <FormAccion accion={nuevoRequisito} className="mt-3 grid gap-3 sm:grid-cols-2">
               <input type="hidden" name="revision" value={id} />
               <label className="text-sm sm:col-span-2">
                 Descripción
@@ -298,7 +299,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
                 <input type="checkbox" name="eliminatorio" /> Eliminatorio
               </label>
               <button className="w-fit rounded-lg bg-[var(--marino)] px-4 py-1.5 text-sm text-white">Añadir</button>
-            </form>
+            </FormAccion>
           </details>
         </section>
       )}
