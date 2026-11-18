@@ -34,7 +34,7 @@ export async function nuevoPlantel(form: FormData): Promise<Resultado> {
     const d = z
       .object({
         proceso: z.union([PROCESO, z.literal('')]).optional(),
-        nombre: z.string().trim().min(2, 'Póngale un nombre al plantel').max(120),
+        nombre: z.string().trim().min(2, 'Escriba un nombre para el plantel').max(120),
         plantilla: z.string().max(40).optional(),
       })
       .parse(Object.fromEntries(form));
@@ -58,7 +58,7 @@ export async function pegarRequisitos(form: FormData): Promise<Resultado> {
       .parse(Object.fromEntries(form));
     const r = await leerRequisitosDePersonal(db(), d.plantel, d.texto);
     refresca();
-    if (r.agregados === 0) return 'No se reconoció ningún puesto en ese texto. Revise que sea el apartado de personal clave, o agregue los cargos a mano.';
+    if (r.agregados === 0) return 'No se reconoció ningún puesto en ese texto. Revise que sea el apartado de personal clave, o agregue los cargos manualmente.';
     return `${r.agregados} ${r.agregados === 1 ? 'puesto agregado' : 'puestos agregados'}${r.proveedor === 'simulado' ? ' (modo simulado, sin IA: revíselos)' : ''}.`;
   });
 }
@@ -76,7 +76,7 @@ export async function agregarCargo(form: FormData): Promise<Resultado> {
       })
       .parse(Object.fromEntries(form));
     const anios = d.anios_min ? Number(d.anios_min.replace(',', '.')) : null;
-    if (anios !== null && !Number.isFinite(anios)) errorDeUso('Los años tienen que ser un número.', 'anios_min');
+    if (anios !== null && !Number.isFinite(anios)) errorDeUso('Los años deben ser un número.', 'anios_min');
     agregarFila(db(), d.plantel, { cargo: d.cargo, perfil: d.perfil ?? null, anios_min: anios });
     refresca();
     return `${d.cargo} agregado.`;
@@ -110,7 +110,7 @@ export async function nuevaPersonaEnFila(form: FormData): Promise<Resultado> {
         cargo_habitual: z.string().max(120).optional(),
       })
       .parse(Object.fromEntries(form));
-    if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo.trim())) errorDeUso('El correo no tiene forma de correo.', 'correo');
+    if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo.trim())) errorDeUso('El correo no tiene un formato válido.', 'correo');
     const base = db();
     const id = crearProfesional(base, d as never, s.user.id);
     if (d.fila) asignar(base, d.fila, id);
@@ -133,7 +133,7 @@ export async function editarContacto(form: FormData): Promise<Resultado> {
         cargo_habitual: z.string().max(120).optional(),
       })
       .parse(Object.fromEntries(form));
-    if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo.trim())) errorDeUso('El correo no tiene forma de correo.', 'correo');
+    if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo.trim())) errorDeUso('El correo no tiene un formato válido.', 'correo');
     editarProfesional(db(), d.profesional, d as never);
     refresca();
     return 'Contacto guardado.';
@@ -158,7 +158,7 @@ export async function editarPuesto(form: FormData): Promise<Resultado> {
       .object({ fila: z.string().max(40), cargo: z.string().trim().max(120).optional(), perfil: z.string().max(400).optional(), anios_min: z.string().max(10).optional() })
       .parse(Object.fromEntries(form));
     const anios = d.anios_min ? Number(d.anios_min.replace(',', '.')) : null;
-    if (anios !== null && !Number.isFinite(anios)) errorDeUso('Los años tienen que ser un número.', 'anios_min');
+    if (anios !== null && !Number.isFinite(anios)) errorDeUso('Los años deben ser un número.', 'anios_min');
     editarFila(db(), d.fila, { cargo: d.cargo || undefined, perfil: d.perfil ?? null, anios_min: anios });
     refresca();
     return 'Puesto guardado.';
@@ -180,10 +180,10 @@ export async function guardarPlantilla(form: FormData): Promise<Resultado> {
   return accion(async () => {
     const s = await requerirSesion();
     if (!s) errorDeUso(SESION_VENCIDA);
-    const d = z.object({ plantel: z.string().max(40), nombre: z.string().trim().min(3, 'Póngale un nombre a la plantilla').max(120) }).parse(Object.fromEntries(form));
+    const d = z.object({ plantel: z.string().max(40), nombre: z.string().trim().min(3, 'Escriba un nombre para la plantilla').max(120) }).parse(Object.fromEntries(form));
     const base = db();
     const n = (base.prepare(`SELECT COUNT(*) c FROM plantel_filas WHERE plantel_id = ? AND estado <> 'descartado'`).get(d.plantel) as { c: number }).c;
-    if (n === 0) errorDeUso('El plantel está vacío: no hay nada que guardar como plantilla.');
+    if (n === 0) errorDeUso('El plantel no tiene puestos: no hay nada que guardar como plantilla.');
     guardarComoPlantilla(base, d.plantel, d.nombre, s.user.id);
     refresca();
     return `Plantilla «${d.nombre}» guardada con ${n} ${n === 1 ? 'cargo' : 'cargos'}.`;

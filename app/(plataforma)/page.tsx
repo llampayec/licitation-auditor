@@ -76,7 +76,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
 
   // Frase del día: lo que hay, en lenguaje llano.
   const frase = [
-    urgentes.length ? `${urgentes.length} ${urgentes.length === 1 ? 'cosa por hacer' : 'cosas por hacer'}${atrasadas ? `, ${atrasadas} ${atrasadas === 1 ? 'atrasada' : 'atrasadas'}` : ''}` : 'nada urgente por hacer',
+    urgentes.length ? `${urgentes.length} ${urgentes.length === 1 ? 'tarea pendiente' : 'tareas pendientes'}${atrasadas ? `, ${atrasadas} ${atrasadas === 1 ? 'atrasada' : 'atrasadas'}` : ''}` : 'nada urgente por hacer',
     sinRespuesta ? `${sinRespuesta} ${sinRespuesta === 1 ? 'presentación' : 'presentaciones'} por confirmar` : null,
     oportunidades.length ? `${oportunidades.length} ${oportunidades.length === 1 ? "oportunidad detectada" : "oportunidades detectadas"}` : null,
     proximaFecha ? `la próxima presentación es ${cuandoDe(proximaFecha, hoy, (f) => `el ${diaLargo(f)}`)}` : null,
@@ -136,9 +136,9 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             {porRevisar > 0 && (
               <span className="text-xs text-[var(--ambar)]">
                 {porRevisar === lista.length
-                  ? `Ninguna de las ${lista.length} convocatorias de abajo se revisó hoy en el SEACE.`
-                  : `${porRevisar} de ${lista.length} convocatorias de abajo todavía no se revisan hoy en el SEACE.`}{' '}
-                El botón para revisarlas está dentro de cada una.
+                  ? `Ninguna de las ${lista.length} convocatorias de esta lista se revisó hoy en el SEACE.`
+                  : `${porRevisar} de ${lista.length} convocatorias de esta lista todavía no se revisan hoy en el SEACE.`}{' '}
+                El botón para revisarlas está en cada ficha.
               </span>
             )}
           </div>
@@ -283,10 +283,10 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
               {ultima ? (
                 <>
                   Búsqueda {diaHora(ultima.en, hoy)}: SEACE {ultima.seace.error ? 'con error' : `${ultima.seace.nuevas} ${ultima.seace.nuevas === 1 ? 'nueva' : 'nuevas'}`}
-                  {' · '}Obras por Impuestos {ultima.oxi.omitida ? 'sin clave de Claude' : ultima.oxi.error ? 'con error' : `${ultima.oxi.nuevas} ${ultima.oxi.nuevas === 1 ? 'nueva' : 'nuevas'}`}
+                  {' · '}Obras por Impuestos {ultima.oxi.omitida ? 'sin clave de IA configurada' : ultima.oxi.error ? 'con error' : `${ultima.oxi.nuevas} ${ultima.oxi.nuevas === 1 ? 'nueva' : 'nuevas'}`}
                 </>
               ) : (
-                'La búsqueda corre sola cada día; todavía no ha corrido.'
+                'La búsqueda diaria todavía no se ha ejecutado.'
               )}
             </p>
             <FormAccion accion={buscarAhora}>
@@ -464,7 +464,7 @@ function FilaAccion({ a, hoy, hrefFicha, hrefTarea, abierta, cerrarTarea, conCon
                 Ver en el SEACE
               </a>
               <Link href={hrefFicha} scroll={false} className="text-[11px] text-[var(--suave)] hover:text-[var(--acento)]">
-                o registrar a mano
+                o registrar manualmente
               </Link>
             </span>
           )}

@@ -66,7 +66,7 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--marino)]">Repositorio</h1>
-          <p className="text-sm text-[var(--suave)]">Lo que se reutiliza de una propuesta a otra: empresas y sus papeles, personal clave por cargo y las ofertas ya presentadas.</p>
+          <p className="text-sm text-[var(--suave)]">Lo que se reutiliza de una propuesta a otra: empresas y sus documentos, personal clave por cargo y las ofertas ya presentadas.</p>
         </div>
         <form action="/repositorio" className="flex gap-2">
           <input
@@ -95,7 +95,7 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
       <section id="empresas" className="scroll-mt-20 space-y-3">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-lg font-semibold text-[var(--marino)]">Empresas</h2>
-          <p className="text-xs text-[var(--suave)]">Ordenadas por facturación acreditable · los papeles abren el PDF en su página</p>
+          <p className="text-xs text-[var(--suave)]">Ordenadas por facturación acreditable · los documentos abren el PDF en su página</p>
         </div>
         <div className="panel overflow-x-auto">
           <table className="w-full min-w-[56rem] text-sm">
@@ -103,7 +103,7 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
               <tr className="border-b border-[var(--borde)]">
                 <th className="px-5 py-2.5 font-medium">Empresa</th>
                 <th className="px-3 py-2.5 text-right font-medium">Facturación</th>
-                <th className="px-3 py-2.5 font-medium">Papeles</th>
+                <th className="px-3 py-2.5 font-medium">Documentos</th>
                 <th className="px-5 py-2.5 font-medium" />
               </tr>
             </thead>
@@ -159,7 +159,7 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
         </div>
         {sinDatos.length > 0 && (
           <p className="text-sm text-[var(--suave)]">
-            Sin papeles ni contratos cargados todavía:{' '}
+            Sin documentos ni contratos cargados todavía:{' '}
             {sinDatos.map((e, i) => (
               <span key={e.id}>
                 {i > 0 && ' · '}

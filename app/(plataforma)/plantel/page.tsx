@@ -50,7 +50,7 @@ export default async function Planteles({ searchParams }: { searchParams: Promis
       <div>
         <h1 className="text-2xl font-semibold text-[var(--marino)]">Planteles</h1>
         <p className="mt-1 text-sm text-[var(--suave)]">
-          El equipo que pide cada concurso, con quién lo cubre y de quién falta. Se arma antes de decidir si se postula.
+          El equipo que exige cada concurso, quién ocupa cada puesto y cuáles siguen por cubrir. Se arma antes de decidir si se postula.
         </p>
       </div>
 
@@ -58,7 +58,7 @@ export default async function Planteles({ searchParams }: { searchParams: Promis
         <FormAccion accion={nuevoPlantel} className="space-y-3">
           <div className="flex flex-wrap gap-2">
             <select name="proceso" defaultValue={preseleccion} aria-label="Convocatoria" className={`${campo} min-w-72 flex-1`}>
-              <option value="">Sin convocatoria, solo para tener la lista</option>
+              <option value="">Sin convocatoria asociada</option>
               {abiertos.map((x) => (
                 <option key={x.id} value={x.id}>
                   {x.nomenclatura ?? x.id} · {(tituloConvocatoria(x.objeto) ?? x.objeto ?? '').slice(0, 70)}
@@ -66,7 +66,7 @@ export default async function Planteles({ searchParams }: { searchParams: Promis
               ))}
             </select>
             <select name="plantilla" defaultValue="" aria-label="Plantilla" className={`${campo} w-64`}>
-              <option value="">Empezar en blanco</option>
+              <option value="">Sin plantilla</option>
               {pls.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.nombre} · {t.cargos} {t.cargos === 1 ? 'cargo' : 'cargos'}
@@ -86,8 +86,8 @@ export default async function Planteles({ searchParams }: { searchParams: Promis
           </BotonEnvio>
           {pls.length === 0 && (
             <p className="text-xs text-[var(--suave)]">
-              Todavía no hay plantillas. Se crean guardando un plantel ya armado, para que el siguiente concurso del mismo tipo arranque con los cargos
-              puestos.
+              Todavía no hay plantillas. Se crean guardando un plantel ya armado, para que el siguiente concurso del mismo tipo empiece con esos
+              cargos.
             </p>
           )}
         </FormAccion>
@@ -120,7 +120,7 @@ export default async function Planteles({ searchParams }: { searchParams: Promis
                 ) : fs.length > 0 ? (
                   <Chip tono="verde">Completo</Chip>
                 ) : (
-                  <Chip tono="neutro">Vacío</Chip>
+                  <Chip tono="neutro">Sin puestos</Chip>
                 )}
                 <Link href={`/api/plantel/${p.id}/excel`} className="text-sm text-[var(--acento)] hover:underline">
                   Excel

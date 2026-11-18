@@ -13,7 +13,7 @@ import { lineaSugerida, normalizar } from './busqueda';
 export interface ResultadoOxi {
   revisadas: number;
   nuevas: number;
-  /** Motivo por el que no se buscó (falta la clave de Claude). */
+  /** Motivo por el que no se buscó (falta la clave de IA). */
   omitida?: string;
   busquedas?: number;
 }
@@ -118,7 +118,7 @@ export function guardarHallazgosOxi(db: DB, hallazgos: Hallazgo[], ahora: string
 }
 
 export async function buscarOxi(db: DB, ahora = new Date().toISOString()): Promise<ResultadoOxi> {
-  if (!process.env.ANTHROPIC_API_KEY) return { revisadas: 0, nuevas: 0, omitida: 'Falta la clave de Claude (ANTHROPIC_API_KEY): la búsqueda en internet la hace Claude.' };
+  if (!process.env.ANTHROPIC_API_KEY) return { revisadas: 0, nuevas: 0, omitida: 'Falta la clave de IA (ANTHROPIC_API_KEY): sin ella no se puede buscar en internet.' };
   const hoy = new Date(Date.parse(ahora) - 5 * 3600_000).toISOString().slice(0, 10);
   const { hallazgos, busquedas } = await preguntarClaude(instrucciones(db, hoy));
   const vigentes = hallazgos.filter((h) => !fecha(h.presentacion) || h.presentacion! >= hoy);

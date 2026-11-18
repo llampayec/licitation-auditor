@@ -154,7 +154,7 @@ export async function registrarProceso(form: FormData): Promise<Resultado> {
         marcarRevision(
           base,
           nuevo,
-          hitos.length ? 'Registrado a mano: confirmar el cronograma en el SEACE' : 'Registrado a mano sin cronograma: tomarlo de la ficha',
+          hitos.length ? 'Registrado manualmente: confirmar el cronograma en el SEACE' : 'Registrado manualmente sin cronograma: tomarlo de la ficha',
         );
       }
       sincronizarPostulacion(base, nuevo, { autor: sesion.user.id });

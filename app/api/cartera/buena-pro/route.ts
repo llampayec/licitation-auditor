@@ -66,7 +66,7 @@ export async function POST(req: Request) {
     ok: true,
     mensaje:
       d.decision === 'AUN_NO'
-        ? 'Anotado: la buena pro aún no sale. El aviso vuelve el siguiente día hábil.'
+        ? 'Registrado: la buena pro aún no se publica. El aviso vuelve el siguiente día hábil.'
         : d.decision === 'GANAMOS'
           ? 'Resultado registrado: ganamos la buena pro.'
           : 'Resultado registrado en la propuesta.',

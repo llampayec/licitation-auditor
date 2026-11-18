@@ -335,7 +335,7 @@ function Datos({
         )}
         {acciones.length === 0 ? (
           <p className="text-[var(--suave)]">
-            Aún no se leen. Use «Revisar en el SEACE»: la extensión lee la ficha y abre sola «Ver acciones generales al procedimiento».
+            Aún no se leen. Use «Revisar en el SEACE»: la extensión lee la ficha y abre automáticamente «Ver acciones generales al procedimiento».
           </p>
         ) : (
           <ol className="divide-y divide-[var(--borde)] rounded-xl border border-[var(--borde)] bg-white">

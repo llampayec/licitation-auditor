@@ -34,7 +34,7 @@ function alta(nom: string | null, origen: 'SEACE' | 'MANUAL', fechas: [string, s
     );
     for (const [tipo, f] of fechas) inserta.run(id, tipo, f, usuario);
     recalcular(db, id, HOY, cfg);
-    if (origen === 'SEACE') marcarRevision(db, id, 'Registrado a mano: confirmar el cronograma en el SEACE');
+    if (origen === 'SEACE') marcarRevision(db, id, 'Registrado manualmente: confirmar el cronograma en el SEACE');
     sincronizarPostulacion(db, id, { autor: usuario });
     return id;
   })();

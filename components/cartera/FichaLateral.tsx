@@ -193,7 +193,7 @@ export function FichaLateral({ id, cerrarHref }: { id: string; cerrarHref: strin
             <dd>{p.enlace_bases ? <a href={p.enlace_bases} target="_blank" rel="noreferrer" className="text-[var(--acento)] underline">Abrir bases</a> : '—'}</dd>
             <dt className="text-[var(--suave)]">Experiencia requerida</dt><dd>{p.experiencia_requerida ?? '—'}</dd>
             <dt className="text-[var(--suave)]">Última verificación</dt><dd>{p.ultima_verificacion ? fechaHora(p.ultima_verificacion) : '—'}</dd>
-            <dt className="text-[var(--suave)]">Origen</dt><dd>{p.origen === 'MANUAL' ? 'Registrado a mano' : 'SEACE'}{p.origen_migracion ? ` · ${p.origen_migracion}` : ''}</dd>
+            <dt className="text-[var(--suave)]">Origen</dt><dd>{p.origen === 'MANUAL' ? 'Registrado manualmente' : 'SEACE'}{p.origen_migracion ? ` · ${p.origen_migracion}` : ''}</dd>
             <dt className="text-[var(--suave)]">Registrado</dt><dd>{fechaHora(p.creado_en)}</dd>
           </dl>
         </section>

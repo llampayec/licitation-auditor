@@ -15,7 +15,7 @@ export function DineroPostulado({ d }: { d: Dinero }) {
   const resueltas = d.ganado.n + d.sinBuenaPro.n;
   const partes = [
     { clave: 'enPreparacion', texto: 'En preparación', color: 'var(--ambar)', g: d.enPreparacion },
-    { clave: 'esperando', texto: 'Esperando resultado', color: 'var(--acento)', g: d.esperando },
+    { clave: 'esperando', texto: 'Presentadas', color: 'var(--acento)', g: d.esperando },
     { clave: 'ganado', texto: 'Ganadas', color: 'var(--verde)', g: d.ganado },
     { clave: 'sinBuenaPro', texto: 'Sin buena pro', color: 'var(--gris)', g: d.sinBuenaPro },
   ].filter((p) => p.g.monto > 0);
@@ -23,10 +23,10 @@ export function DineroPostulado({ d }: { d: Dinero }) {
   const pesos = d.total.monto > 0 ? partes.map((p) => (p.g.monto / d.total.monto) * 100) : [];
   const reparos = [
     d.sinImporte > 0
-      ? `${d.sinImporte} ${d.sinImporte === 1 ? 'convocatoria no tiene' : 'convocatorias no tienen'} valor referencial: el total es un piso, no la cifra final.`
+      ? `${d.sinImporte} ${d.sinImporte === 1 ? 'convocatoria no tiene' : 'convocatorias no tienen'} valor referencial registrado: el total mostrado es menor que el real.`
       : null,
     d.otrasMonedas.length > 0
-      ? `${d.otrasMonedas.map((m) => `${m.n} en ${m.moneda}`).join(' y ')} ${d.otrasMonedas.reduce((s, m) => s + m.n, 0) === 1 ? 'queda' : 'quedan'} fuera del total: no se suman monedas distintas.`
+      ? `${d.otrasMonedas.map((m) => `${m.n} en ${m.moneda}`).join(' y ')} ${d.otrasMonedas.reduce((s, m) => s + m.n, 0) === 1 ? 'queda' : 'quedan'} fuera del total por estar en otra moneda.`
       : null,
   ].filter(Boolean);
 
@@ -34,9 +34,9 @@ export function DineroPostulado({ d }: { d: Dinero }) {
     <section aria-labelledby="t-dinero" className="panel px-5 py-4">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2 id="t-dinero" className="text-sm font-semibold text-[var(--marino)]">
-          Dinero postulado
+          Monto postulado
         </h2>
-        <p className="text-xs text-[var(--suave)]">Todo lo que decidimos postular, por valor referencial</p>
+        <p className="text-xs text-[var(--suave)]">Valor referencial de las convocatorias que se decidió postular</p>
         <Link href="/convocatorias?o=monto" className="ml-auto text-xs text-[var(--acento)] hover:underline">
           Ver las convocatorias
         </Link>
@@ -44,13 +44,13 @@ export function DineroPostulado({ d }: { d: Dinero }) {
 
       <dl className="mt-3 flex flex-wrap items-start gap-x-10 gap-y-4">
         <Importe
-          titulo="En juego"
+          titulo="Sin resolver"
           monto={d.enJuego.monto}
           moneda={d.moneda}
           color="var(--marino)"
           detalle={[
             d.enPreparacion.n ? `${d.enPreparacion.n} en preparación` : null,
-            d.esperando.n ? `${d.esperando.n} esperando resultado` : null,
+            d.esperando.n ? `${d.esperando.n} presentadas` : null,
           ]
             .filter(Boolean)
             .join(' · ')}
@@ -62,7 +62,7 @@ export function DineroPostulado({ d }: { d: Dinero }) {
           color="var(--verde)"
           detalle={
             resueltas === 0
-              ? 'Todavía no hay ninguna resuelta'
+              ? 'Ninguna resuelta todavía'
               : `${d.ganado.n} de ${resueltas} ${resueltas === 1 ? 'resuelta' : 'resueltas'}`
           }
         />

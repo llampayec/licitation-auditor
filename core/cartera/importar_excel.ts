@@ -339,7 +339,7 @@ export function importarFilas(db: DB, filas: FilaExcel[], usuario: string, hoy =
           r.fechasCambiadas++;
           cambiados.add(id);
         } else if (h.fecha >= hoy || (ya.fecha ?? '') >= hoy) {
-          r.avisos.push(`${f.nomenclatura ?? id}: ${NOMBRE_HITO_EXCEL[h.tipo] ?? h.tipo} ${ya.fecha ?? 'sin fecha'} en la plataforma (${ya.fuente === 'MANUAL' ? 'corregida a mano' : 'leída del SEACE'}), ${h.fecha} en el Excel`);
+          r.avisos.push(`${f.nomenclatura ?? id}: ${NOMBRE_HITO_EXCEL[h.tipo] ?? h.tipo} ${ya.fecha ?? 'sin fecha'} en la plataforma (${ya.fuente === 'MANUAL' ? 'corregida manualmente' : 'leída del SEACE'}), ${h.fecha} en el Excel`);
         }
       }
 

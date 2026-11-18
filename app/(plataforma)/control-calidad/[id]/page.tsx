@@ -97,7 +97,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
               </Chip>
               <Cifra n={veredicto.conteos.cumple} de={veredicto.conteos.total} texto="cumplen" color="var(--verde)" />
               <Cifra n={veredicto.conteos.no_cumple} de={veredicto.conteos.total} texto="no cumplen" color="var(--rojo)" />
-              <Cifra n={veredicto.conteos.no_determinable} de={veredicto.conteos.total} texto="por revisar a mano" color="var(--ambar)" />
+              <Cifra n={veredicto.conteos.no_determinable} de={veredicto.conteos.total} texto="por revisar manualmente" color="var(--ambar)" />
             </>
           ) : (
             <p className="text-sm text-[var(--suave)]">
@@ -218,7 +218,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
       {t === 'requisitos' && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm text-[var(--suave)]">Los requisitos se identifican solos al analizar. Ajústelos si hace falta y vuelva a analizar para ver el efecto.</p>
+            <p className="text-sm text-[var(--suave)]">Los requisitos se identifican automáticamente al analizar. Ajústelos si hace falta y vuelva a analizar.</p>
             <span className="ml-auto" />
             <BotonAccion revision={id} accion="completo" texto="Analizar de nuevo con estos requisitos" deshabilitado={reqs.length === 0 || enMarcha} />
           </div>
@@ -274,7 +274,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
             </div>
           )}
           <details className="panel px-4 py-3">
-            <summary className="cursor-pointer text-sm font-medium">Añadir un requisito a mano</summary>
+            <summary className="cursor-pointer text-sm font-medium">Añadir un requisito manualmente</summary>
             <FormAccion accion={nuevoRequisito} className="mt-3 grid gap-3 sm:grid-cols-2">
               <input type="hidden" name="revision" value={id} />
               <label className="text-sm sm:col-span-2">

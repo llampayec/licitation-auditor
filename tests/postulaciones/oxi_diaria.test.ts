@@ -34,10 +34,10 @@ describe('Obras por Impuestos', () => {
     expect(o.url).toMatch(/^https:\/\/www\.gob\.pe/);
   });
 
-  it('sin clave de Claude no busca y lo dice', async () => {
+  it('sin clave de IA no busca y lo dice', async () => {
     vi.stubEnv('ANTHROPIC_API_KEY', '');
     const r = await buscarOxi(db);
-    expect(r.omitida).toMatch(/clave de Claude/);
+    expect(r.omitida).toMatch(/clave de IA/);
     vi.unstubAllEnvs();
   });
 });

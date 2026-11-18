@@ -21,7 +21,7 @@ export async function subirExcelCartera(form: FormData): Promise<Resultado> {
     if (!s) errorDeUso(SESION_VENCIDA);
     const archivo = form.get('excel');
     if (!(archivo instanceof File) || archivo.size === 0) errorDeUso('Elija el archivo Excel de la cartera.', 'excel');
-    if (!/\.xlsx$/i.test(archivo.name)) errorDeUso('El archivo debe ser .xlsx: el que eligió no lo es.', 'excel');
+    if (!/\.xlsx$/i.test(archivo.name)) errorDeUso('El archivo debe tener extensión .xlsx.', 'excel');
     const base = db();
     const r = await importarExcelCartera(base, await archivo.arrayBuffer(), s.user.id);
     // El resumen de la última importación queda guardado para mostrarlo en la cartera.

@@ -27,7 +27,7 @@ export default function ControlCalidad() {
       </div>
       {cfg.proveedor === 'simulado' && (
         <p className="mb-4 rounded-lg border border-[var(--ambar)]/35 bg-[var(--ambar-suave)] px-4 py-2.5 text-sm text-[var(--ambar)]">
-          <strong className="font-semibold">Modo simulado, sin IA.</strong> Los resultados son de demostración: prueban el recorrido, no la propuesta. Se cambia en Configuración.
+          <strong className="font-semibold">Modo simulado, sin IA.</strong> Los resultados son de demostración: sirven para probar el recorrido, no para evaluar la propuesta. Se cambia en Configuración.
         </p>
       )}
       {filas.length === 0 ? (

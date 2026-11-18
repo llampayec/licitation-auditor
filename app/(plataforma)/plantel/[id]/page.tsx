@@ -76,15 +76,15 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
 
       {/* La pregunta que trajo a esta pantalla: ¿tenemos al equipo o falta alguien? */}
       <section className="panel flex flex-wrap items-center gap-x-10 gap-y-4 p-5">
-        <Cifra n={fs.length} texto={fs.length === 1 ? 'puesto que piden las bases' : 'puestos que piden las bases'} color="var(--marino)" />
-        <Cifra n={fs.length - porCubrir} texto="con alguien asignado" color="var(--verde)" />
+        <Cifra n={fs.length} texto={fs.length === 1 ? 'puesto que exigen las bases' : 'puestos que exigen las bases'} color="var(--marino)" />
+        <Cifra n={fs.length - porCubrir} texto="con persona asignada" color="var(--verde)" />
         <Cifra n={porCubrir} texto={porCubrir === 1 ? 'por cubrir' : 'por cubrir'} color="var(--rojo)" />
-        {conReparos > 0 && <Cifra n={conReparos} texto="con algo que revisar" color="var(--ambar)" />}
+        {conReparos > 0 && <Cifra n={conReparos} texto="con observaciones" color="var(--ambar)" />}
         <p className="ml-auto max-w-sm text-sm text-[var(--suave)]">
           {fs.length === 0
-            ? 'Pegue abajo el apartado de personal de las bases, o agregue los cargos a mano.'
+            ? 'Pegue el apartado de personal de las bases, o agregue los cargos manualmente.'
             : porCubrir > 0
-              ? `Faltan ${porCubrir} ${porCubrir === 1 ? 'persona' : 'personas'} para presentarse a este concurso.`
+              ? `${porCubrir === 1 ? 'Falta 1 persona' : `Faltan ${porCubrir} personas`} para presentarse a este concurso.`
               : conReparos > 0
                 ? 'El equipo está completo, pero hay observaciones por revisar.'
                 : 'El equipo está completo.'}
@@ -97,10 +97,10 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
             <thead className="border-b border-[var(--borde)] text-left text-xs text-[var(--suave)]">
               <tr>
                 <th className="px-5 py-3 font-medium">Cargo</th>
-                <th className="px-3 py-3 font-medium">Lo que piden las bases</th>
-                <th className="px-3 py-3 font-medium">Quién</th>
+                <th className="px-3 py-3 font-medium">Perfil exigido</th>
+                <th className="px-3 py-3 font-medium">Persona</th>
                 <th className="px-3 py-3 font-medium">Contacto</th>
-                <th className="px-3 py-3 font-medium">Qué falta</th>
+                <th className="px-3 py-3 font-medium">Observaciones</th>
                 <th className="px-5 py-3 font-medium" />
               </tr>
             </thead>
@@ -112,7 +112,7 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
                     <td className="px-5 py-3">
                       <p className="font-medium text-[var(--marino)]">{f.cargo}</p>
                       <p className="mt-0.5 text-xs text-[var(--suave)]">
-                        {f.origen === 'requisitos' ? 'de las bases' : f.origen === 'plantilla' ? 'de la plantilla' : 'agregado a mano'}
+                        {f.origen === 'requisitos' ? 'de las bases' : f.origen === 'plantilla' ? 'de la plantilla' : 'agregado manualmente'}
                         {f.anios_min != null && ` · ${f.anios_min.toLocaleString('es-PE')} años`}
                       </p>
                     </td>
@@ -120,7 +120,7 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
                     <td className="px-3 py-3">
                       <FormAccion accion={asignarPersona} silencioso>
                         <input type="hidden" name="fila" value={f.id} />
-                        <SelectAuto name="profesional" defaultValue={f.profesional_id ?? ''} label={`Quién ocupa ${f.cargo}`} className={`${campo} w-56`}>
+                        <SelectAuto name="profesional" defaultValue={f.profesional_id ?? ''} label={`Persona asignada a ${f.cargo}`} className={`${campo} w-56`}>
                           <option value="">Sin asignar</option>
                           {opciones.map((c) => (
                             <option key={c.id} value={c.id}>
@@ -154,7 +154,7 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
                     </td>
                     <td className="max-w-xs px-3 py-3 text-xs">
                       {!f.persona ? (
-                        <Chip tono="rojo">Nadie asignado</Chip>
+                        <Chip tono="rojo">Puesto por cubrir</Chip>
                       ) : f.reparos.length === 0 ? (
                         <Chip tono="verde">Sin observaciones</Chip>
                       ) : (
@@ -194,7 +194,7 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
           <FormAccion accion={pegarRequisitos} className="space-y-2">
             <input type="hidden" name="plantel" value={id} />
             <p className="text-xs text-[var(--suave)]">
-              Solo el apartado de personal clave, no las bases enteras. Sale una fila por puesto, con los años que exigen.
+              Solo el apartado de personal clave, no las bases completas. Se crea una fila por puesto, con los años exigidos.
             </p>
             <textarea
               name="texto"
@@ -210,7 +210,7 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
         </Plegable>
 
         <div className="space-y-4">
-          <Plegable titulo="Agregar un cargo a mano">
+          <Plegable titulo="Agregar un cargo manualmente">
             <FormAccion accion={agregarCargo} className="space-y-2">
               <input type="hidden" name="plantel" value={id} />
               <div className="flex flex-wrap gap-2">
@@ -222,7 +222,7 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
                 </datalist>
                 <input name="anios_min" inputMode="decimal" placeholder="Años" className={`${campo} w-24`} />
               </div>
-              <input name="perfil" placeholder="Lo que piden además del cargo" className={`${campo} w-full`} />
+              <input name="perfil" placeholder="Perfil exigido además del cargo" className={`${campo} w-full`} />
               <BotonEnvio enCurso="…" className={boton}>
                 Agregar
               </BotonEnvio>
@@ -253,8 +253,8 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
               <FormAccion accion={guardarPlantilla} className="space-y-2">
                 <input type="hidden" name="plantel" value={id} />
                 <p className="text-xs text-[var(--suave)]">
-                  Para el próximo concurso del mismo tipo: entran estos cargos con la persona que los ocupa, y solo se agregan los especialistas que
-                  cambien.
+                  Para el próximo concurso del mismo tipo: se copian estos cargos con la persona que los ocupa, y solo se agregan los especialistas
+                  que cambien.
                 </p>
                 <input name="nombre" required placeholder="Supervisión de obra vial" className={`${campo} w-full`} />
                 <BotonEnvio enCurso="…" className={boton}>

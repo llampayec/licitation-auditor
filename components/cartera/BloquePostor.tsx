@@ -26,7 +26,7 @@ export function BloquePostor({
       : p.candidatos.length === 0
         ? { texto: 'Sin candidatos a postor', clase: 'text-[var(--ambar)]' }
         : p.alcanza
-          ? { texto: 'La experiencia alcanza', clase: 'text-[var(--verde)]' }
+          ? { texto: 'Cumple la experiencia exigida', clase: 'text-[var(--verde)]' }
           : { texto: `Faltan ${millones(p.falta)}`, clase: 'text-[var(--rojo)]' };
   return (
     <div className="space-y-3 border-b border-[var(--borde)] bg-[var(--fondo)]/50 px-5 py-3.5">
@@ -61,7 +61,7 @@ export function BloquePostor({
           </dd>
         </div>
         <div className="ml-auto text-right">
-          <dt className="text-xs text-[var(--suave)]">Suman los candidatos</dt>
+          <dt className="text-xs text-[var(--suave)]">Suma de los candidatos</dt>
           <dd className="tabular-nums">
             <span className="font-semibold text-[var(--marino)]">{millones(p.suma)}</span> <span className={`text-xs font-semibold ${estado.clase}`}>· {estado.texto}</span>
           </dd>

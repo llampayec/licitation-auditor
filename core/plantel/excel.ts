@@ -28,7 +28,7 @@ export async function generarExcelPlantel(db: DB, plantelId: string): Promise<{ 
     'Equipo',
     [
       { h: 'Cargo', w: 34 },
-      { h: 'Perfil que piden las bases', w: 48 },
+      { h: 'Perfil exigido', w: 48 },
       { h: 'Años exigidos', w: 13 },
       { h: 'Nombre', w: 30 },
       { h: 'Profesión', w: 26 },
@@ -38,7 +38,7 @@ export async function generarExcelPlantel(db: DB, plantelId: string): Promise<{ 
       { h: 'Teléfono', w: 16 },
       { h: 'Años acreditados', w: 15 },
       { h: 'Estado', w: 14 },
-      { h: 'Qué falta', w: 46 },
+      { h: 'Observaciones', w: 46 },
     ],
     fs.map((f) => [
       f.cargo,
@@ -79,13 +79,13 @@ export async function generarExcelPlantel(db: DB, plantelId: string): Promise<{ 
   }
   hoja(
     libro,
-    'Papeles a juntar',
+    'Documentos por reunir',
     [
       { h: 'Persona', w: 30 },
       { h: 'Cargo', w: 34 },
       { h: 'Tipo', w: 24 },
       { h: 'Documento', w: 44 },
-      { h: 'En qué archivo está', w: 34 },
+      { h: 'Archivo', w: 34 },
       { h: 'Páginas', w: 12 },
       { h: 'Vigente hasta', w: 14 },
     ],

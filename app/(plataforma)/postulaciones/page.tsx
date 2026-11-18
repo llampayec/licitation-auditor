@@ -162,7 +162,7 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
             <span className="inline-block h-4 w-4 rounded-full border-2 border-stone-300" /> pendiente
           </span>
           <span className="inline-flex items-center gap-1.5"><span className="text-stone-300">–</span> no aplica</span>
-          <span className="ml-auto">Los pasos que no están en la grilla se ven en la ficha.</span>
+          <span className="ml-auto">Los pasos que no aparecen en esta tabla se ven en la ficha.</span>
         </div>
         <div className="panel max-h-[calc(100vh-15rem)] overflow-auto">
           <table className="w-full min-w-[900px] table-fixed text-left">
@@ -183,7 +183,7 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
                     {c.nombre}
                   </th>
                 ))}
-                <th className="px-3 py-3 text-xs font-medium">En qué va</th>
+                <th className="px-3 py-3 text-xs font-medium">Avance</th>
               </tr>
             </thead>
             <tbody>

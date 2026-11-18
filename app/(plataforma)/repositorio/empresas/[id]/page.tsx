@@ -48,7 +48,7 @@ export default async function FichaEmpresa({ params }: { params: Promise<{ id: s
       <section>
         <h2 className="mb-2 text-sm font-semibold text-[var(--marino)]">Contratos <span className="font-normal text-[var(--suave)]">{contratos.length}</span></h2>
         <ul className="panel divide-y divide-[var(--borde)]">
-          {contratos.length === 0 && <li className="px-5 py-4 text-sm text-[var(--suave)]">Aún no hay contratos. Sin ellos, el Centro de control no puede saber si la empresa alcanza la experiencia exigida.</li>}
+          {contratos.length === 0 && <li className="px-5 py-4 text-sm text-[var(--suave)]">Aún no hay contratos. Sin ellos, el Centro de control no puede calcular si la empresa cubre la experiencia exigida.</li>}
           {contratos.map((x) => (
             <li key={x.id} className="flex flex-wrap items-start gap-x-6 gap-y-1 px-5 py-3.5 text-sm">
               <div className="min-w-0 flex-1 basis-80">

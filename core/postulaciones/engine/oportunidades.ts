@@ -107,7 +107,7 @@ function crearProcesoDesde(
         registrarHistorial(db, { autor: usuarioId, proceso_id: procesoId, campo: `hito.${tipo}`, valor_nuevo: f, tipo: 'EDICION' });
       }
       if (manual.origen === 'SEACE') {
-        marcarRevision(db, procesoId, Object.values(manual.cronograma).some(Boolean) ? 'Registrado a mano: confirmar el cronograma en el SEACE' : 'Registrado a mano sin cronograma: tomarlo de la ficha');
+        marcarRevision(db, procesoId, Object.values(manual.cronograma).some(Boolean) ? 'Registrado manualmente: confirmar el cronograma en el SEACE' : 'Registrado manualmente sin cronograma: tomarlo de la ficha');
       }
     }
     escribirSistema(db, procesoId, {

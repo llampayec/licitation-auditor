@@ -527,7 +527,7 @@ function decisionesPendientes(db: DB, hoy: string): { decisiones: Decision[]; oc
 export function motivoLlano(m: string | null): string {
   if (!m) return 'Compare estas fechas con el cronograma del SEACE.';
   if (/nunca revisada/i.test(m)) return 'Nadie ha comparado todavía estas fechas con el SEACE.';
-  if (/d[ií]as h[aá]biles|vence/i.test(m)) return 'Se acerca un plazo: confirme que el SEACE no movió las fechas.';
+  if (/d[ií]as h[aá]biles|vence/i.test(m)) return 'Se acerca un plazo: confirme que las fechas del SEACE no cambiaron.';
   if (/Estado en la fuente/i.test(m)) return `El SEACE muestra un estado distinto (${m.replace(/Estado en la fuente:\s*/i, '')}). Revise si el proceso sigue en pie.`;
   return m;
 }
@@ -602,7 +602,7 @@ export function confirmarFichaSeace(db: DB, procesoId: string, u: ContextoUsuari
   const antes = db.prepare('SELECT motivo_revision FROM procesos WHERE id = ?').get(procesoId) as { motivo_revision: string | null } | undefined;
   if (!antes) throw new Error('La convocatoria no existe');
   db.prepare('UPDATE procesos SET revision_pendiente = 0, motivo_revision = NULL, ultima_revision_ficha = ?, actualizado_en = ? WHERE id = ?').run(ahora, ahora, procesoId);
-  registrarHistorial(db, { autor: u.usuario, proceso_id: procesoId, campo: 'revision_pendiente', valor_anterior: antes.motivo_revision, valor_nuevo: 'Confirmada a mano en el SEACE', tipo: 'EDICION' });
+  registrarHistorial(db, { autor: u.usuario, proceso_id: procesoId, campo: 'revision_pendiente', valor_anterior: antes.motivo_revision, valor_nuevo: 'Confirmada manualmente en el SEACE', tipo: 'EDICION' });
 }
 
 /** Al cargar documentos en el control de calidad de una propuesta, su paso 6 queda en curso. */

@@ -98,8 +98,8 @@ export default async function Configuracion() {
       <section id="criterios" className="panel scroll-mt-24 p-5">
         <h2 className="font-semibold">Criterios de la búsqueda diaria</h2>
         <p className="mb-3 text-xs text-[var(--suave)]">
-          El sistema revisa cada día las convocatorias nuevas del OECE. Entra la que es de uno de los tipos elegidos y
-          tiene al menos una de las palabras del objeto. El valor mínimo se aplica solo cuando la fuente publica el valor.
+          El sistema revisa cada día las convocatorias nuevas del OECE. Se incluye la que sea de uno de los tipos elegidos y
+          contenga al menos una de las palabras del objeto. El valor mínimo se aplica solo cuando la fuente publica el valor.
         </p>
         <div className="space-y-4">
           {[...lista, null].map((c, i) => (
@@ -111,7 +111,7 @@ export default async function Configuracion() {
                   <input name="nombre" defaultValue={c?.nombre ?? ''} placeholder={i === lista.length ? 'Criterio nuevo' : ''} required className={campo} />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-xs text-[var(--suave)]">Línea sugerida (si el objeto no la delata)</span>
+                  <span className="text-xs text-[var(--suave)]">Línea sugerida (si el objeto no la indica)</span>
                   <input name="linea" defaultValue={c?.linea ?? ''} className={campo} />
                 </label>
                 <label className="block space-y-1">
@@ -128,7 +128,7 @@ export default async function Configuracion() {
                   <textarea name="tipos" rows={5} defaultValue={c ? texto(c.tipos) : ''} className={campo} />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-xs text-[var(--suave)]">Palabras del objeto (basta una)</span>
+                  <span className="text-xs text-[var(--suave)]">Palabras del objeto (basta con una)</span>
                   <textarea name="incluir" rows={7} defaultValue={c ? texto(c.incluir) : ''} className={campo} />
                 </label>
                 <label className="block space-y-1">
