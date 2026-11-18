@@ -45,13 +45,33 @@ export function abrirBase(ruta: string): DB {
 }
 
 let instancia: DB | undefined;
+let ultimaRevision = 0;
 
-/** Conexión única del proceso de Node (servidor web o script). */
+/**
+ * Conexión única del proceso de Node (servidor web o script).
+ *
+ * En desarrollo se vuelve a mirar si quedó alguna migración pendiente. El servidor abre la base una
+ * sola vez al arrancar, pero el código se recarga solo al guardar un archivo: sin esta revisión, una
+ * migración nueva deja al código pidiendo columnas que la base todavía no tiene y la aplicación se
+ * cae entera hasta que alguien reinicia. La revisión es una lectura de `_migraciones` y un listado
+ * del directorio, y solo cada pocos segundos.
+ */
 export function db(): DB {
   if (!instancia) {
     instancia = abrirBase(process.env.DATABASE_PATH ?? './data/licitation-auditor.db');
     importarCarteraInicial(instancia);
     sembrarRepositorio(instancia);
+    ultimaRevision = Date.now();
+    return instancia;
+  }
+  if (process.env.NODE_ENV !== 'production' && Date.now() - ultimaRevision > 3000) {
+    ultimaRevision = Date.now();
+    try {
+      const nuevas = migrar(instancia);
+      if (nuevas.length) console.log(`Migraciones aplicadas sin reiniciar: ${nuevas.join(', ')}`);
+    } catch (e) {
+      console.error('No se pudieron aplicar las migraciones pendientes:', e);
+    }
   }
   return instancia;
 }
