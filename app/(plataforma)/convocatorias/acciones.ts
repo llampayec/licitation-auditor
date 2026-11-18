@@ -44,6 +44,7 @@ export async function guardarDatos(form: FormData): Promise<Resultado> {
     const d = z
       .object({
       id: z.string().regex(/^PRO-\d{4,}$/),
+      previo: z.string().max(8000).optional(),
       nomenclatura: z.string().max(120).transform(vacio),
       entidad: z.string().max(300).transform(vacio),
       objeto: z.string().max(2000).transform(vacio),
@@ -63,15 +64,28 @@ export async function guardarDatos(form: FormData): Promise<Resultado> {
       BUENA_PRO: FECHA,
     })
     .parse(Object.fromEntries(form));
-    const { id, CONSULTAS, INTEGRACION, PRESENTACION, BUENA_PRO, ...campos } = d;
+    const { id, previo: previoJson, CONSULTAS, INTEGRACION, PRESENTACION, BUENA_PRO, ...campos } = d;
+    let previo: Record<string, unknown> | undefined;
+    if (previoJson) {
+      try {
+        previo = JSON.parse(previoJson) as Record<string, unknown>;
+      } catch {
+        previo = undefined;
+      }
+    }
     const base = db();
-    const n = editarDatosProceso(base, id, { campos, fechas: { CONSULTAS, INTEGRACION, PRESENTACION, BUENA_PRO } }, s.user.id);
+    const r = editarDatosProceso(base, id, { campos, fechas: { CONSULTAS, INTEGRACION, PRESENTACION, BUENA_PRO }, previo }, s.user.id);
+    const n = r.guardados;
     if (n > 0) {
       recalcular(base, id, hoyLima(), leerConfiguracion(base));
       sincronizarPostulacion(base, id, { autor: s.user.id });
     }
     revalidatePath('/', 'layout');
-    return n === 0 ? 'Sin cambios que guardar.' : n === 1 ? '1 dato guardado.' : `${n} datos guardados.`;
+    const aviso =
+      r.desactualizados > 0
+        ? ` ${r.desactualizados} ${r.desactualizados === 1 ? 'dato había cambiado' : 'datos habían cambiado'} desde que abrió la ficha: se mantuvo lo último leído del SEACE. Recargue para verlo.`
+        : '';
+    return n === 0 ? `Sin cambios que guardar.${aviso}` : `${n === 1 ? '1 dato guardado' : `${n} datos guardados`}.${aviso}`;
   });
 }
 
@@ -82,7 +96,7 @@ export async function decidir(form: FormData): Promise<Resultado> {
     if (!s) errorDeUso(SESION_VENCIDA);
     const d = z.object({ id: z.string().regex(/^PRO-\d{4,}$/), decision: z.enum(DECISIONES) }).parse(Object.fromEntries(form));
     const base = db();
-    if (editarDatosProceso(base, d.id, { campos: { decision: d.decision }, fechas: {} }, s.user.id) > 0) sincronizarPostulacion(base, d.id, { autor: s.user.id });
+    if (editarDatosProceso(base, d.id, { campos: { decision: d.decision }, fechas: {} }, s.user.id).guardados > 0) sincronizarPostulacion(base, d.id, { autor: s.user.id });
     revalidatePath('/', 'layout');
   });
 }

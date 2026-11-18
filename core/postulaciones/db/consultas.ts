@@ -195,7 +195,7 @@ export interface DetallePaso {
   dias: number | null;
   responsable: string;
   puntos: { orden: number; nombre: string; marcado_en: string | null; marcado_por: string | null }[];
-  actividades: { id: number; nombre: string; fecha_limite: string | null; hecha_en: string | null; hecha_por: string | null }[];
+  actividades: { id: number; nombre: string; fecha_limite: string | null; hecha_en: string | null; hecha_por: string | null; delChecklist: boolean; opcional: boolean; no_aplica_en: string | null }[];
 }
 
 export function detallePostulacion(db: DB, procesoId: string, hoy: string, feriados: ReadonlySet<string>) {
@@ -215,10 +215,14 @@ export function detallePostulacion(db: DB, procesoId: string, hoy: string, feria
     .all() as { paso_id: number; orden: number; marcado_en: string; persona: string | null }[];
   const acts = db
     .prepare(
-      `SELECT a.id, a.paso_id, a.nombre, a.fecha_limite, a.hecha_en, u.nombre AS hecha_por
-       FROM actividades a LEFT JOIN users u ON u.id = a.hecha_por ORDER BY a.id`,
+      `SELECT a.id, a.paso_id, a.nombre, a.fecha_limite, a.hecha_en, a.opcional, a.no_aplica_en,
+              a.catalogo_id IS NOT NULL AS del_checklist, c.orden AS orden_catalogo, u.nombre AS hecha_por
+       FROM actividades a
+         LEFT JOIN users u ON u.id = a.hecha_por
+         LEFT JOIN actividades_catalogo c ON c.id = a.catalogo_id
+       ORDER BY orden_catalogo IS NULL, orden_catalogo, a.id`,
     )
-    .all() as { id: number; paso_id: number; nombre: string; fecha_limite: string | null; hecha_en: string | null; hecha_por: string | null }[];
+    .all() as { id: number; paso_id: number; nombre: string; fecha_limite: string | null; hecha_en: string | null; hecha_por: string | null; opcional: number; no_aplica_en: string | null; del_checklist: number }[];
   const catalogo = new Map(catalogoPasos(db).map((c) => [c.numero, c]));
   const detalle: DetallePaso[] = pasos.map((p) => {
     const cat = catalogo.get(p.numero)!;
@@ -228,7 +232,7 @@ export function detallePostulacion(db: DB, procesoId: string, hoy: string, feria
       catalogo: cat,
       dias: diasEnCancha(p, hoy, feriados),
       responsable: responsableDe(p, cat, nombres),
-      actividades: acts.filter((a) => a.paso_id === p.id),
+      actividades: acts.filter((a) => a.paso_id === p.id).map((a) => ({ ...a, delChecklist: !!a.del_checklist, opcional: !!a.opcional })),
       puntos: nombresPuntos.map((nombre, i) => {
         const m = marcas.find((x) => x.paso_id === p.id && x.orden === i + 1);
         return { orden: i + 1, nombre, marcado_en: m?.marcado_en ?? null, marcado_por: m?.persona ?? null };

@@ -247,10 +247,23 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                         </div>
 
                         <div>
-                          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--suave)]">Actividades del paso</p>
+                          {(() => {
+                            const vivas = p.actividades.filter((a) => !a.no_aplica_en);
+                            const hechas = vivas.filter((a) => a.hecha_en).length;
+                            return (
+                              <p className="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-sm">
+                                <span className="font-semibold text-[var(--marino)]">Checklist del paso</span>
+                                {vivas.length > 0 && (
+                                  <span className="text-xs text-[var(--suave)]">
+                                    {hechas} de {vivas.length} {hechas === vivas.length ? '· completo' : 'hechas'}
+                                  </span>
+                                )}
+                              </p>
+                            );
+                          })()}
                           {p.actividades.length === 0 && (
                             <p className="rounded-xl border border-dashed border-[var(--borde)] px-4 py-4 text-center text-xs text-[var(--suave)]">
-                              Todavía no hay actividades en este paso.
+                              Este paso no tiene checklist estándar. Agregue abajo lo que haga falta.
                             </p>
                           )}
                           <ul className="space-y-1.5">
@@ -268,38 +281,55 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                                     {a.hecha_en ? '✓' : ''}
                                   </button>
                                 </FormAccion>
-                                <span className={`flex-1 ${a.hecha_en ? 'text-[var(--suave)] line-through' : ''}`}>{a.nombre}</span>
-                                <FormAccion accion={cambiarLimiteActividad} className="flex items-center gap-1 text-xs text-[var(--suave)]">
-                                  <input type="hidden" name="postulacion" value={d.postulacion.id} />
-                                  <input type="hidden" name="numero" value={p.paso.numero} />
-                                  <input type="hidden" name="id" value={a.id} />
-                                  Límite
-                                  <DateAuto
-                                    name="fecha_limite"
-                                    defaultValue={a.fecha_limite ?? ''}
-                                    label={`Fecha límite de ${a.nombre}`}
-                                    className={`rounded-lg border px-2 py-0.5 text-xs outline-none focus:border-[var(--acento)] ${
-                                      !a.hecha_en && a.fecha_limite && a.fecha_limite < hoy
-                                        ? 'border-[var(--rojo)]/30 bg-[var(--rojo-suave)] text-[var(--rojo)]'
-                                        : 'border-[var(--borde)] bg-white text-[var(--texto)]'
-                                    }`}
-                                  />
-                                </FormAccion>
+                                <span className={`flex-1 ${a.hecha_en || a.no_aplica_en ? 'text-[var(--suave)] line-through' : ''}`}>{a.nombre}</span>
+                                {a.opcional && !a.hecha_en && !a.no_aplica_en && (
+                                  <span className="rounded-full bg-[var(--fondo)] px-2 py-0.5 text-[11px] text-[var(--suave)]">si aplica</span>
+                                )}
+                                {a.delChecklist ? (
+                                  <FormAccion accion={cambiarActividad} className="opacity-0 transition group-hover/act:opacity-100 focus-within:opacity-100">
+                                    <input type="hidden" name="postulacion" value={d.postulacion.id} />
+                                    <input type="hidden" name="numero" value={p.paso.numero} />
+                                    <input type="hidden" name="id" value={a.id} />
+                                    <input type="hidden" name="accion" value={a.no_aplica_en ? 'APLICA' : 'NO_APLICA'} />
+                                    <button className="rounded-lg px-2 text-xs text-[var(--acento)] hover:bg-[var(--fondo)]">
+                                      {a.no_aplica_en ? 'Sí aplica' : 'No aplica'}
+                                    </button>
+                                  </FormAccion>
+                                ) : (
+                                  <FormAccion accion={cambiarLimiteActividad} className="flex items-center gap-1 text-xs text-[var(--suave)]">
+                                    <input type="hidden" name="postulacion" value={d.postulacion.id} />
+                                    <input type="hidden" name="numero" value={p.paso.numero} />
+                                    <input type="hidden" name="id" value={a.id} />
+                                    Límite
+                                    <DateAuto
+                                      name="fecha_limite"
+                                      defaultValue={a.fecha_limite ?? ''}
+                                      label={`Fecha límite de ${a.nombre}`}
+                                      className={`rounded-lg border px-2 py-0.5 text-xs outline-none focus:border-[var(--acento)] ${
+                                        !a.hecha_en && a.fecha_limite && a.fecha_limite < hoy
+                                          ? 'border-[var(--rojo)]/30 bg-[var(--rojo-suave)] text-[var(--rojo)]'
+                                          : 'border-[var(--borde)] bg-white text-[var(--texto)]'
+                                      }`}
+                                    />
+                                  </FormAccion>
+                                )}
                                 {a.hecha_en && (
                                   <span className="text-xs text-[var(--suave)]">
                                     {fechaHora(a.hecha_en)}
                                     {a.hecha_por ? ` · ${a.hecha_por}` : ''}
                                   </span>
                                 )}
-                                <FormAccion accion={cambiarActividad} className="opacity-0 transition group-hover/act:opacity-100 focus-within:opacity-100">
-                                  <input type="hidden" name="postulacion" value={d.postulacion.id} />
-                                  <input type="hidden" name="numero" value={p.paso.numero} />
-                                  <input type="hidden" name="id" value={a.id} />
-                                  <input type="hidden" name="accion" value="QUITAR" />
-                                  <button className="rounded-lg px-2 text-xs text-[var(--suave)] hover:bg-stone-100" aria-label="Quitar actividad">
-                                    ✕
-                                  </button>
-                                </FormAccion>
+                                {!a.delChecklist && (
+                                  <FormAccion accion={cambiarActividad} className="opacity-0 transition group-hover/act:opacity-100 focus-within:opacity-100">
+                                    <input type="hidden" name="postulacion" value={d.postulacion.id} />
+                                    <input type="hidden" name="numero" value={p.paso.numero} />
+                                    <input type="hidden" name="id" value={a.id} />
+                                    <input type="hidden" name="accion" value="QUITAR" />
+                                    <button className="rounded-lg px-2 text-xs text-[var(--suave)] hover:bg-stone-100" aria-label="Quitar tarea">
+                                      ✕
+                                    </button>
+                                  </FormAccion>
+                                )}
                               </li>
                             ))}
                           </ul>

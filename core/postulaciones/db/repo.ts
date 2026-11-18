@@ -1,4 +1,5 @@
 import type { DB } from '@/lib/db';
+import { aplicarChecklist } from '../checklist';
 import { ahoraISO, registrarHistorial } from '@/core/cartera/db/repo';
 import type {
   CriterioBusqueda,
@@ -205,6 +206,8 @@ export function iniciarPaso(
   const p = paso(db, postulacionId, numero);
   if (!p || p.inicio) return false;
   escribirPaso(db, p, { estado: 'EN_CURSO', inicio: cuando, origen_inicio: origen }, ctx, 'inicio', null, cuando);
+  // Al abrirse el paso entra su checklist estándar, con la fecha del paso: no hay que escribirlo a mano cada vez.
+  aplicarChecklist(db, p.id, numero, cuando, null);
   return true;
 }
 

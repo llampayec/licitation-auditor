@@ -408,18 +408,38 @@
     const limpio = (t) => (t || '').replace(/\s+/g, ' ').trim();
     const sinTildes = (t) => limpio(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-    /** Tabla «Listado de acciones del procedimiento» (página «Ver acciones generales al procedimiento»). */
+    /** Filas que son de esta tabla y no de una anidada dentro suyo. */
+    function filasPropias(tabla) {
+      return [...tabla.rows].filter((r) => r.closest('table') === tabla);
+    }
+
+    /**
+     * Tabla «Listado de acciones del procedimiento» (página «Ver acciones generales al procedimiento»).
+     *
+     * El SEACE la dibuja dentro de otras tablas de maquetado. Como el texto de una tabla incluye el de
+     * las que tiene adentro, la de afuera también parece la buena: por eso se mira solo el encabezado
+     * propio de cada una y, entre las que calzan, se toma la más interna.
+     */
     function tablaAcciones() {
-      return [...document.querySelectorAll('table')].find((t) => {
-        const cab = sinTildes((t.querySelector('thead') || t.rows[0] || {}).textContent || '');
+      // El encabezado puede venir partido en varias filas: una con el título y otra con las columnas.
+      const encabezado = (t) => {
+        const propias = filasPropias(t);
+        const conTh = propias.filter((r) => r.querySelector(':scope > th'));
+        const cab = conTh.length ? conTh : propias.slice(0, 2);
+        return sinTildes(cab.map((r) => [...r.cells].map((c) => c.textContent).join(' ')).join(' '));
+      };
+      const calzan = [...document.querySelectorAll('table')].filter((t) => {
+        const cab = encabezado(t);
         return /accion/.test(cab) && /motivo de la accion/.test(cab) && /fecha/.test(cab);
       });
+      // De afuera hacia adentro, la buena es la más interna; y entre ellas, la que de verdad da filas.
+      const porDentro = calzan.slice().sort((a, b) => (a.contains(b) ? 1 : b.contains(a) ? -1 : 0));
+      return porDentro.find((t) => leerAcciones(t).length > 0) || porDentro[0];
     }
 
     function leerAcciones(tabla) {
-      const filas = tabla.tBodies.length ? [...tabla.tBodies].flatMap((b) => [...b.rows]) : [...tabla.rows].slice(1);
-      return filas
-        .map((r) => [...r.cells].map((c) => limpio(c.innerText)))
+      return filasPropias(tabla)
+        .map((r) => [...r.cells].map((c) => limpio(c.innerText || c.textContent)))
         .filter((c) => c.length >= 4 && /^\d+$/.test(c[0]))
         .map((c) => ({ nro: Number(c[0]), accion: c[1], fecha: c[2] || null, motivo: c[3] || null }));
     }

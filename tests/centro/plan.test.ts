@@ -61,18 +61,28 @@ describe('plan contrarreloj', () => {
     expect(c.calendario.some((e) => e.tipo === 'PRESENTACION' && e.fecha === '2026-11-23')).toBe(true);
   });
 
-  it('las tareas del paso reemplazan al cierre hasta que se hacen', () => {
+  it('el paso es una sola línea con su avance, no una línea por tarea', () => {
     const { proceso, post } = propuesta('CP-4', '2026-11-23');
     agregarActividad(db, post, 4, 'Pedir cartas de compromiso', '2026-11-11', new Date().toISOString(), { autor: U, procesoId: proceso });
     let c = centroDeControl(db, HOY, leerConfiguracion(db));
-    const a = c.acciones.find((x) => x.tipo === 'ACTIVIDAD')!;
-    expect(a.urgencia).toBe('ATRASADA');
-    expect(c.acciones[0]!.clave).toBe(a.clave);
-    expect(c.acciones.some((x) => x.paso === 4 && x.tipo === 'TERMINAR')).toBe(false);
-    actividadHecha(db, a.actividad!, true, { usuario: U });
+    const p4 = c.acciones.filter((x) => x.paso === 4);
+    expect(p4).toHaveLength(1);
+    expect(p4[0]!.tipo).toBe('TERMINAR');
+    // Una tarea con fecha propia y vencida adelanta la del paso, aunque no se muestre sola.
+    expect(p4[0]!.urgencia).toBe('ATRASADA');
+    expect(c.acciones[0]!.clave).toBe(p4[0]!.clave);
+    const antes = p4[0]!.avance!;
+    expect(antes.total).toBeGreaterThan(1);
+    expect(antes.hechas).toBe(0);
+
+    const tarea = db
+      .prepare(`SELECT a.id FROM actividades a JOIN pasos_postulacion pp ON pp.id = a.paso_id WHERE pp.postulacion_id = ? AND a.nombre = 'Pedir cartas de compromiso'`)
+      .get(post) as { id: number };
+    actividadHecha(db, tarea.id, true, { usuario: U });
     c = centroDeControl(db, HOY, leerConfiguracion(db));
-    expect(c.acciones.some((x) => x.tipo === 'ACTIVIDAD')).toBe(false);
-    expect(c.acciones.some((x) => x.paso === 4 && x.tipo === 'TERMINAR')).toBe(true);
+    const despues = c.acciones.find((x) => x.paso === 4)!;
+    expect(despues.avance!.hechas).toBe(1);
+    expect(despues.urgencia).not.toBe('ATRASADA');
   });
 
   it('cerrar un paso lo saca de la lista; deshacer lo reabre', () => {

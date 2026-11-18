@@ -235,6 +235,28 @@ function Datos({
     <div className="space-y-6">
       <FormAccion accion={guardarDatos} silencioso className="space-y-4">
         <input type="hidden" name="id" value={id} />
+        {/* Lo que la ficha tenía al dibujarse. Guardar escribe solo lo que la persona cambió, así una
+            pestaña abierta desde antes no pisa lo que la extensión acaba de leer del SEACE. */}
+        <input
+          type="hidden"
+          name="previo"
+          value={JSON.stringify({
+            nomenclatura: p.nomenclatura ?? '',
+            entidad: p.entidad ?? '',
+            objeto: p.objeto ?? '',
+            linea: p.linea ?? '',
+            valor_referencial: p.valor_referencial ?? null,
+            comite: p.comite ?? '',
+            cliente: p.cliente ?? '',
+            decision: p.decision,
+            responsable_id: p.responsable_id ?? '',
+            observaciones: p.observaciones ?? '',
+            CONSULTAS: hitos.get('CONSULTAS') ?? '',
+            INTEGRACION: hitos.get('INTEGRACION') ?? '',
+            PRESENTACION: hitos.get('PRESENTACION') ?? '',
+            BUENA_PRO: hitos.get('BUENA_PRO') ?? '',
+          })}
+        />
         <div className="grid grid-cols-2 gap-3">
           <Campo etiqueta="Nomenclatura">
             <input name="nomenclatura" defaultValue={p.nomenclatura ?? ''} className={caja} />

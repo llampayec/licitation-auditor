@@ -427,6 +427,12 @@ function FilaAccion({ a, hoy, hrefFicha, hrefTarea, abierta, cerrarTarea, conCon
             ) : (
               <>
                 {(a.tipo === 'ACTIVIDAD' || conConvocatoria) && <span className="rounded-md bg-[var(--fondo)] px-1.5 py-0.5">{a.pasoNombre}</span>}
+                {a.avance && (
+                  <Link href={hrefFicha} scroll={false} className="hover:text-[var(--acento)] hover:underline">
+                    {a.avance.hechas} de {a.avance.total} del checklist
+                    {a.avance.opcionalesSinTocar > 0 && ` · ${a.avance.opcionalesSinTocar} si aplica`}
+                  </Link>
+                )}
                 {conConvocatoria && a.presentacion && <span>presenta {cuando(a.presentacion, hoy)}</span>}
               </>
             )}

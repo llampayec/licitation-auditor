@@ -24,10 +24,42 @@ function proceso(nom: string, presentacion: string): string {
 }
 
 describe('ficha de la convocatoria', () => {
+  it('una ficha abierta desde antes no pisa lo que cambió por detrás', () => {
+    const id = proceso('CP-9', '2026-11-23');
+    // La ficha se dibujó con el 20/11; mientras estaba abierta, la extensión leyó el 19/11 del SEACE.
+    editarDatosProceso(db, id, { campos: {}, fechas: { PRESENTACION: '2026-11-20' } }, U);
+    editarDatosProceso(db, id, { campos: {}, fechas: { PRESENTACION: '2026-11-19' } }, 'sistema');
+    // Ahora alguien guarda esa ficha vieja sin haber tocado la fecha.
+    const r = editarDatosProceso(
+      db,
+      id,
+      { campos: {}, fechas: { PRESENTACION: '2026-11-20' }, previo: { PRESENTACION: '2026-11-20' } },
+      U,
+    );
+    expect(r.guardados).toBe(0);
+    expect(r.desactualizados).toBe(1);
+    const hito = db.prepare("SELECT fecha FROM hitos WHERE proceso_id = ? AND tipo = 'PRESENTACION'").get(id) as { fecha: string };
+    expect(hito.fecha).toBe('2026-11-19');
+  });
+
+  it('lo que la persona sí cambia se guarda aunque haya cambiado por detrás', () => {
+    const id = proceso('CP-10', '2026-11-23');
+    editarDatosProceso(db, id, { campos: {}, fechas: { PRESENTACION: '2026-11-20' } }, U);
+    const r = editarDatosProceso(
+      db,
+      id,
+      { campos: {}, fechas: { PRESENTACION: '2026-11-26' }, previo: { PRESENTACION: '2026-11-20' } },
+      U,
+    );
+    expect(r.guardados).toBe(1);
+    const hito = db.prepare("SELECT fecha FROM hitos WHERE proceso_id = ? AND tipo = 'PRESENTACION'").get(id) as { fecha: string };
+    expect(hito.fecha).toBe('2026-11-26');
+  });
+
   it('guarda solo lo que cambia y deja quién lo cambió', () => {
     const id = proceso('CP-1', '2026-11-23');
-    const n = editarDatosProceso(db, id, { campos: { valor_referencial: 1500000, linea: 'COLEGIOS', entidad: 'GORE Puno' }, fechas: { PRESENTACION: '2026-11-25', CONSULTAS: '' } }, U);
-    expect(n).toBe(3);
+    const r = editarDatosProceso(db, id, { campos: { valor_referencial: 1500000, linea: 'COLEGIOS', entidad: 'GORE Puno' }, fechas: { PRESENTACION: '2026-11-25', CONSULTAS: '' } }, U);
+    expect(r.guardados).toBe(3);
     expect(obtenerProceso(db, id)!.valor_referencial).toBe(1500000);
     const h = historialProceso(db, id).filter((x) => x.tipo === 'EDICION');
     expect(h.map((x) => x.campo).sort()).toEqual(['entidad', 'hito.PRESENTACION', 'valor_referencial']);

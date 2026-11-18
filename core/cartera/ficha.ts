@@ -21,19 +21,38 @@ const texto = (v: unknown): string | null => (v === null || v === undefined || v
 export interface CambiosFicha {
   campos: Partial<Record<CampoFicha, string | number | null>>;
   fechas: Partial<Record<FechaFicha, string | null>>;
+  /**
+   * Lo que la ficha mostraba cuando se dibujó. Sin esto, guardar escribe todo el formulario y una
+   * pestaña abierta desde antes pisa lo que la extensión leyó del SEACE entretanto. Con esto, se
+   * escribe solo lo que la persona tocó, y lo que cambió por detrás se deja como está.
+   */
+  previo?: Record<string, unknown>;
 }
 
-/** Guarda solo lo que cambió. Devuelve cuántos datos cambiaron. */
-export function editarDatosProceso(db: DB, procesoId: string, cambios: CambiosFicha, usuario: string): number {
+export interface ResultadoFicha {
+  guardados: number;
+  /** Campos que la persona no tocó y que alguien más cambió desde que abrió la ficha. */
+  desactualizados: number;
+}
+
+/** Guarda solo lo que la persona cambió. */
+export function editarDatosProceso(db: DB, procesoId: string, cambios: CambiosFicha, usuario: string): ResultadoFicha {
   return db.transaction(() => {
     const actual = obtenerProceso(db, procesoId);
     if (!actual) throw new Error(`No existe el proceso ${procesoId}`);
+    const previo = cambios.previo;
     let n = 0;
+    let desactualizados = 0;
     for (const campo of CAMPOS_FICHA) {
       if (!(campo in cambios.campos)) continue;
       const nuevo = cambios.campos[campo] ?? null;
       const anterior = actual[campo as keyof Proceso] as unknown;
       if (texto(anterior) === texto(nuevo)) continue;
+      // La persona no tocó este campo: lo que llega es lo que la ficha tenía al abrirse, ya viejo.
+      if (previo && campo in previo && texto(previo[campo]) === texto(nuevo)) {
+        desactualizados++;
+        continue;
+      }
       if (campo === 'nomenclatura' && nuevo) {
         const otro = db.prepare('SELECT id FROM procesos WHERE nomenclatura = ? AND id <> ?').get(nuevo, procesoId) as { id: string } | undefined;
         if (otro) throw new Error(`La nomenclatura ${nuevo} ya es de ${otro.id}`);
@@ -49,10 +68,14 @@ export function editarDatosProceso(db: DB, procesoId: string, cambios: CambiosFi
       const nueva = cambios.fechas[tipo];
       if (nueva === undefined || !nueva) continue; // una fecha no se borra desde la ficha: se corrige
       if ((hitos.get(tipo) ?? null) === nueva) continue;
+      if (previo && tipo in previo && texto(previo[tipo]) === texto(nueva)) {
+        desactualizados++;
+        continue;
+      }
       corregirFechaSeace(db, procesoId, tipo, nueva, { usuario });
       n++;
     }
-    return n;
+    return { guardados: n, desactualizados };
   })();
 }
 

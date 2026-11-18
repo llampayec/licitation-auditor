@@ -96,18 +96,20 @@ describe('actividades manuales', () => {
     const post = postulacionDe(db, id)!;
     agregarActividad(db, post.id, 4, '  Armar plantel clave ', '2026-11-12', '2026-11-09T15:00:00.000Z', { autor: usuario, procesoId: id });
     agregarActividad(db, post.id, 4, '   ', '2026-11-12', '2026-11-09T15:00:00.000Z', { autor: usuario, procesoId: id });
-    let p4 = detallePostulacion(db, id, HOY, feriados)!.pasos.find((x) => x.paso.numero === 4)!;
-    expect(p4.actividades.map((a) => [a.nombre, a.fecha_limite])).toEqual([['Armar plantel clave', '2026-11-12']]);
+    // El paso ya trae el checklist estándar: lo que se agrega a mano se distingue por no venir del catálogo.
+    const propias = () =>
+      detallePostulacion(db, id, HOY, feriados)!.pasos.find((x) => x.paso.numero === 4)!.actividades.filter((a) => !a.delChecklist);
+    expect(propias().map((a) => [a.nombre, a.fecha_limite])).toEqual([['Armar plantel clave', '2026-11-12']]);
     // Sin fecha límite válida no se registra.
     expect(() => agregarActividad(db, post.id, 4, 'Sin fecha', '', '2026-11-09T15:00:00.000Z', { autor: usuario, procesoId: id })).toThrow();
-    cambiarFechaLimite(db, p4.actividades[0]!.id, '2026-11-14', { autor: usuario, procesoId: id });
-    expect(() => cambiarFechaLimite(db, p4.actividades[0]!.id, '', { autor: usuario, procesoId: id })).toThrow();
-    alternarActividad(db, p4.actividades[0]!.id, true, '2026-11-10T15:00:00.000Z', { autor: usuario, procesoId: id });
-    p4 = detallePostulacion(db, id, HOY, feriados)!.pasos.find((x) => x.paso.numero === 4)!;
-    expect(p4.actividades[0]).toMatchObject({ fecha_limite: '2026-11-14', hecha_en: '2026-11-10T15:00:00.000Z', hecha_por: 'Mónica' });
+    cambiarFechaLimite(db, propias()[0]!.id, '2026-11-14', { autor: usuario, procesoId: id });
+    expect(() => cambiarFechaLimite(db, propias()[0]!.id, '', { autor: usuario, procesoId: id })).toThrow();
+    alternarActividad(db, propias()[0]!.id, true, '2026-11-10T15:00:00.000Z', { autor: usuario, procesoId: id });
+    expect(propias()[0]).toMatchObject({ fecha_limite: '2026-11-14', hecha_en: '2026-11-10T15:00:00.000Z', hecha_por: 'Mónica' });
+    // El paso 5 no tiene checklist estándar, así que sigue vacío.
     expect(detallePostulacion(db, id, HOY, feriados)!.pasos.find((x) => x.paso.numero === 5)!.actividades).toEqual([]);
-    quitarActividad(db, p4.actividades[0]!.id);
-    expect(detallePostulacion(db, id, HOY, feriados)!.pasos.find((x) => x.paso.numero === 4)!.actividades).toEqual([]);
+    quitarActividad(db, propias()[0]!.id);
+    expect(propias()).toEqual([]);
   });
 });
 

@@ -1,4 +1,5 @@
 import type { DB } from '@/lib/db';
+import { avanceDe } from '@/core/postulaciones/checklist';
 import { ahoraISO, editarEquipo, registrarHistorial } from '@/core/cartera/db/repo';
 import { diasHabiles, esHabil, limitesDiaLima, sumarDias } from '@/core/cartera/engine/deadlines';
 import type { ConfigCartera } from '@/core/cartera/db/configuracion';
@@ -53,6 +54,8 @@ export interface AccionHoy {
   /** Fecha del plan para el paso: la que se propone al añadir una tarea. */
   limitePaso: string | null;
   actividad?: number;
+  /** Cómo va el checklist del paso, cuando lo tiene. */
+  avance?: { total: number; hechas: number; pendientes: number; opcionalesSinTocar: number };
   vence: string;
   urgencia: Urgencia;
   responsable: string;
@@ -307,10 +310,15 @@ export function centroDeControl(db: DB, hoy: string, cfg: ConfigCartera, diasCal
       }
       if (estado === 'HECHO' || estado === 'NO_APLICA') continue;
 
-      // Tareas pendientes del paso: si tiene, ellas son las acciones; si no, la acción es cerrar el paso.
-      const pendientes = db
-        .prepare('SELECT id, nombre, fecha_limite FROM actividades WHERE paso_id = ? AND hecha_en IS NULL ORDER BY fecha_limite IS NULL, fecha_limite, id')
-        .all(p.id) as { id: number; nombre: string; fecha_limite: string | null }[];
+      // El checklist del paso no se desgrana aquí: el paso es una línea con su avance y los ítems se
+      // tildan en la ficha. Si alguien le puso fecha propia a una tarea y es más próxima, esa manda.
+      const avance = avanceDe(db, p.id);
+      const proxima = (
+        db
+          .prepare('SELECT MIN(fecha_limite) f FROM actividades WHERE paso_id = ? AND hecha_en IS NULL AND no_aplica_en IS NULL AND fecha_limite IS NOT NULL')
+          .get(p.id) as { f: string | null }
+      ).f;
+      const limite = proxima && (!vence || proxima < vence) ? proxima : vence;
       const responsable = responsableDe(p, cat, nombres);
       const base = {
         ...comun,
@@ -321,10 +329,6 @@ export function centroDeControl(db: DB, hoy: string, cfg: ConfigCartera, diasCal
         revisionCalidad: revisiones.get(f.id) ?? null,
         limitePaso: vence,
       };
-      for (const t of pendientes) {
-        const v = t.fecha_limite ?? vence ?? hoy;
-        acciones.push({ ...base, clave: `A-${t.id}`, texto: t.nombre, tipo: 'ACTIVIDAD', actividad: t.id, vence: v, urgencia: urgenciaDe(v, hoy, feriados) });
-      }
       if (n === PASO_CALIDAD) {
         // Control de calidad: el análisis en el módulo de calidad, si aún no tiene resultado, y siempre el envío,
         // que vence el día de la presentación (se puede enviar aunque el control se haya hecho por fuera).
@@ -336,10 +340,26 @@ export function centroDeControl(db: DB, hoy: string, cfg: ConfigCartera, diasCal
           acciones.push({ ...base, clave: `C-${f.id}`, texto: 'Pasar el control de calidad', tipo: 'CALIDAD', vence: v, urgencia: urgenciaDe(v, hoy, feriados) });
         }
         const v = f.presentacion ?? vence ?? hoy;
-        acciones.push({ ...base, clave: `E-${f.id}`, texto: 'Enviar la propuesta', tipo: 'ENVIAR', vence: v, urgencia: urgenciaDe(v, hoy, feriados) });
-      } else if (pendientes.length === 0) {
-        const v = vence ?? hoy;
-        acciones.push({ ...base, clave: `T-${f.id}-${n}`, texto: CIERRE[n] ?? `Terminar: ${cat.nombre}`, tipo: 'TERMINAR', vence: v, urgencia: urgenciaDe(v, hoy, feriados) });
+        acciones.push({
+          ...base,
+          clave: `E-${f.id}`,
+          texto: 'Enviar la propuesta',
+          tipo: 'ENVIAR',
+          vence: v,
+          urgencia: urgenciaDe(v, hoy, feriados),
+          ...(avance.total > 0 ? { avance } : {}),
+        });
+      } else {
+        const v = limite ?? hoy;
+        acciones.push({
+          ...base,
+          clave: `T-${f.id}-${n}`,
+          texto: CIERRE[n] ?? `Terminar: ${cat.nombre}`,
+          tipo: 'TERMINAR',
+          vence: v,
+          urgencia: urgenciaDe(v, hoy, feriados),
+          ...(avance.total > 0 ? { avance } : {}),
+        });
       }
     }
 

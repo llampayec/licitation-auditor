@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { requerirSesion } from '@/auth';
 import { db } from '@/lib/db';
 import { ahoraISO } from '@/core/cartera/db/repo';
+import { marcarNoAplica } from '@/core/postulaciones/checklist';
 import {
   agregarActividad,
   cambiarFechaLimite,
@@ -122,7 +123,7 @@ export async function cambiarLimiteActividad(form: FormData): Promise<Resultado>
 export async function cambiarActividad(form: FormData): Promise<Resultado> {
   return accion(async () => {
     const d = base
-      .extend({ id: z.coerce.number().int().positive(), accion: z.enum(['HECHA', 'PENDIENTE', 'QUITAR']) })
+      .extend({ id: z.coerce.number().int().positive(), accion: z.enum(['HECHA', 'PENDIENTE', 'QUITAR', 'NO_APLICA', 'APLICA']) })
       .parse(Object.fromEntries(form));
     const { conexion, post, ctx } = await contexto(d.postulacion);
     // La actividad debe pertenecer a esta postulación.
@@ -131,6 +132,7 @@ export async function cambiarActividad(form: FormData): Promise<Resultado> {
       .get(d.id, post.id);
     if (!ok) errorDeUso('Esa tarea es de otra postulación. Recargue la página.');
     if (d.accion === 'QUITAR') quitarActividad(conexion, d.id);
+    else if (d.accion === 'NO_APLICA' || d.accion === 'APLICA') marcarNoAplica(conexion, d.id, d.accion === 'NO_APLICA' ? ahoraISO() : null);
     else alternarActividad(conexion, d.id, d.accion === 'HECHA', ahoraISO(), ctx);
     refrescar(post.proceso_id);
   });
