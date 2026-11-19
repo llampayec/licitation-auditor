@@ -10,6 +10,7 @@ import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { recalcular } from '@/core/cartera/engine/recalculo';
 import { agregarActividad, asignarResponsable, obtenerPostulacion } from '@/core/postulaciones/db/repo';
 import { ahoraISO } from '@/core/cartera/db/repo';
+import { marcarVisto } from '@/core/centro/novedades';
 import { postularOportunidad } from '@/core/postulaciones/engine/oportunidades';
 import { guardarCandidato, quitarCandidato } from '@/core/repositorio/repo';
 import { cambiarExperienciaExigida, registrarCambioPostor } from '@/core/cartera/ficha';
@@ -208,5 +209,15 @@ export async function buscarAhora(): Promise<Resultado> {
     await usuario();
     await buscarHoy(db());
     refrescar();
+  });
+}
+
+/** «Ya lo vi»: de aquí en adelante, novedad es lo que pase después de este momento. */
+export async function marcarNovedadesVistas(): Promise<Resultado> {
+  return accion(async () => {
+    const u = await usuario();
+    marcarVisto(db(), u, ahoraISO());
+    refrescar();
+    return 'Listo. Lo próximo que cambie aparece acá.';
   });
 }

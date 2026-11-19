@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { db } from '@/lib/db';
+import { requerirSesion } from '@/auth';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { esHabil, hoyLima, sumarDias } from '@/core/cartera/engine/deadlines';
 import { cuando as cuandoDe, diaLargo, diaSinMes as diaCorto, mesLargo, mismoMes, numeroDia } from '@/core/formato/fecha';
@@ -17,6 +18,8 @@ import { decidirOportunidad } from './oportunidades/acciones';
 import { MOTIVOS_DESCARTE } from '@/core/postulaciones/db/schema';
 import { ultimaBusqueda } from '@/core/postulaciones/engine/diaria';
 import { FechaDiscreta } from '@/components/centro/FechaDiscreta';
+import { LoQueCambio } from '@/components/centro/LoQueCambio';
+import { cuantasConNovedad, desdeCuando, novedades } from '@/core/centro/novedades';
 import { DineroPostulado } from '@/components/centro/DineroPostulado';
 import { dineroPostulado } from '@/core/centro/dinero';
 import { NOMBRE_CATEGORIA, estadoSeace } from '@/core/cartera/acciones_seace';
@@ -42,6 +45,7 @@ const cuando = (vence: string, hoy: string) => (vence < hoy ? `venció el ${diaC
 
 export default async function CentroDeControl({ searchParams }: { searchParams: Promise<{ ficha?: string; op?: string; tarea?: string; falta?: string; s?: string; t?: string }> }) {
   const sp = await searchParams;
+  const sesion = await requerirSesion();
   const base = db();
   const hoy = hoyLima();
   const cfg = leerConfiguracion(base);
@@ -98,6 +102,11 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
     { titulo: 'Esta semana', items: lista.filter((x) => x.fecha > hoy && x.fecha <= finDeSemana) },
     { titulo: 'Más adelante', items: lista.filter((x) => x.fecha > finDeSemana) },
   ].filter((g) => g.items.length > 0);
+
+  // Lo que cambió desde la última vez que esta persona miró: va arriba porque es lo único que se pierde.
+  const desdeVisto = sesion ? desdeCuando(base, sesion.user.id) : new Date().toISOString();
+  const cambios = novedades(base, desdeVisto);
+  const totalConCambios = cambios.length > 0 ? cuantasConNovedad(base, desdeVisto) : 0;
 
   const responsables = responsablesActivos(base);
   const empresas = listarEmpresas(base).map((e) => ({ id: e.id, nombre: e.nombre }));
@@ -161,7 +170,39 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
       {vista === 'calendario' ? (
         <Calendario c={c} hoy={hoy} feriados={cfg.feriadosSet} hrefFicha={(id) => href({ ficha: id })} />
       ) : (
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="space-y-6">
+        <LoQueCambio novedades={cambios} desde={desdeVisto} total={totalConCambios} hoy={hoy} />
+
+        {/* ------------------------------------------------------------------ Lo que trajo la búsqueda */}
+        <section aria-labelledby="t-oportunidades" className="panel flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
+          <h2 id="t-oportunidades" className="text-sm font-semibold text-[var(--marino)]">
+            Oportunidades detectadas <span className="font-normal text-[var(--suave)]">{oportunidades.length}</span>
+          </h2>
+          <p className="min-w-0 flex-1 text-xs text-[var(--suave)]">
+            {ultima ? (
+              <>
+                Búsqueda {diaHora(ultima.en, hoy)}: SEACE {ultima.seace.error ? 'con error' : `${ultima.seace.nuevas} ${ultima.seace.nuevas === 1 ? 'nueva' : 'nuevas'}`}
+                {' · '}Obras por Impuestos {ultima.oxi.omitida ? 'sin clave de IA configurada' : ultima.oxi.error ? 'con error' : `${ultima.oxi.nuevas} ${ultima.oxi.nuevas === 1 ? 'nueva' : 'nuevas'}`}
+              </>
+            ) : (
+              'La búsqueda diaria todavía no se ha ejecutado.'
+            )}
+            {(ultima?.seace.error || ultima?.oxi.error) && (
+              <span className="text-[var(--ambar)]"> · {[ultima.seace.error && `SEACE: ${ultima.seace.error}`, ultima.oxi.error && `Obras por Impuestos: ${ultima.oxi.error}`].filter(Boolean).join(' · ')}</span>
+            )}
+          </p>
+          {oportunidades.length > 0 && (
+            <Link href="/oportunidades" className="shrink-0 rounded-lg bg-[var(--marino)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--marino-2)]">
+              Decidir las {oportunidades.length}
+            </Link>
+          )}
+          <FormAccion accion={buscarAhora}>
+            <BotonEnvio enCurso="Buscando…" className="shrink-0 rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--marino)] hover:bg-[var(--acento-suave)]">
+              Buscar ahora
+            </BotonEnvio>
+          </FormAccion>
+        </section>
+
         {/* ------------------------------------------------------------------ Propuestas en curso */}
         <section aria-labelledby="t-hoy" className="space-y-4">
           <h2 id="t-hoy" className="flex items-baseline gap-2 text-sm font-semibold text-[var(--marino)]">
@@ -181,11 +222,11 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                 </h3>
                 {items.map(({ clave, plan: pl, proximo }, i) =>
                   proximo ? (
-                    <TarjetaProxima key={clave} x={proximo} hoy={hoy} abierta={g === 0 && i === 0} revisar={revisarHoy.has(proximo.proceso)} hrefFicha={href({ ficha: proximo.proceso })} empresas={empresas} />
+                    <TarjetaProxima key={clave} x={proximo} hoy={hoy} abierta={g === 0} revisar={revisarHoy.has(proximo.proceso)} hrefFicha={href({ ficha: proximo.proceso })} empresas={empresas} />
                   ) : (
                     <TarjetaPropuesta
                       key={clave}
-                      abierta={g === 0 && i === 0}
+                      abierta={g === 0}
                       revisar={revisarHoy.has(pl!.proceso)}
                       plan={pl!}
                       acciones={c.acciones.filter((a) => a.postulacion === pl!.postulacion)}
@@ -273,93 +314,6 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
           )}
         </section>
 
-        {/* ------------------------------------------------------------------ Decidir */}
-        <aside aria-labelledby="t-oportunidades" className="space-y-3">
-          <h2 id="t-oportunidades" className="flex items-baseline gap-2 text-sm font-semibold text-[var(--marino)]">
-            Oportunidades detectadas <span className="font-normal text-[var(--suave)]">{oportunidades.length}</span>
-          </h2>
-          <div className="panel flex items-center gap-3 px-4 py-3 text-xs text-[var(--suave)]">
-            <p className="min-w-0 flex-1">
-              {ultima ? (
-                <>
-                  Búsqueda {diaHora(ultima.en, hoy)}: SEACE {ultima.seace.error ? 'con error' : `${ultima.seace.nuevas} ${ultima.seace.nuevas === 1 ? 'nueva' : 'nuevas'}`}
-                  {' · '}Obras por Impuestos {ultima.oxi.omitida ? 'sin clave de IA configurada' : ultima.oxi.error ? 'con error' : `${ultima.oxi.nuevas} ${ultima.oxi.nuevas === 1 ? 'nueva' : 'nuevas'}`}
-                </>
-              ) : (
-                'La búsqueda diaria todavía no se ha ejecutado.'
-              )}
-            </p>
-            <FormAccion accion={buscarAhora}>
-              <BotonEnvio enCurso="Buscando…" className="shrink-0 rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 font-medium text-[var(--marino)] hover:bg-[var(--acento-suave)]">
-                Buscar ahora
-              </BotonEnvio>
-            </FormAccion>
-          </div>
-          {(ultima?.seace.error || ultima?.oxi.error) && (
-            <p className="px-1 text-[11px] text-[var(--ambar)]">{[ultima.seace.error && `SEACE: ${ultima.seace.error}`, ultima.oxi.error && `Obras por Impuestos: ${ultima.oxi.error}`].filter(Boolean).join(' · ')}</p>
-          )}
-          {oportunidades.length === 0 && <div className="panel p-5 text-sm text-[var(--suave)]">No hay oportunidades nuevas por revisar.</div>}
-          {oportunidades.slice(0, 8).map((d) => (
-            <article key={d.clave} className="panel p-4">
-              <p className="text-xs font-semibold text-[var(--acento)]">
-                {d.fuente === 'OXI' ? 'Obras por Impuestos' : 'SEACE'}
-                {d.presentacion && <span className="font-normal text-[var(--suave)]"> · presenta {cuando(d.presentacion, hoy)}</span>}
-              </p>
-              <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[var(--marino)]">{d.titulo}</h3>
-              <p className="mt-1 line-clamp-2 text-xs text-[var(--suave)]">{d.detalle}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <FormAccion accion={decidirOportunidad} className="flex gap-2">
-                  <input type="hidden" name="id" value={d.id} />
-                  <input type="hidden" name="volver" value="/" />
-                  <BotonEnvio name="accion" value="POSTULAR" enCurso="…" className="rounded-lg bg-[var(--marino)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--marino-2)]">
-                    Postular
-                  </BotonEnvio>
-                  <BotonEnvio name="accion" value="EVALUANDO" enCurso="…" className="rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--marino)] hover:bg-[var(--acento-suave)]">
-                    Evaluar
-                  </BotonEnvio>
-                </FormAccion>
-                <details className="group/descartar">
-                  <summary className="cursor-pointer list-none rounded-lg px-2 py-1.5 text-xs font-medium text-[var(--suave)] marker:hidden hover:text-[var(--rojo)] group-open/descartar:text-[var(--rojo)]">
-                    Descartar
-                  </summary>
-                  <FormAccion accion={decidirOportunidad} className="mt-2 w-64 space-y-2 rounded-lg bg-[var(--fondo)] p-3 text-xs">
-                    <input type="hidden" name="id" value={d.id} />
-                    <input type="hidden" name="volver" value="/" />
-                    <input type="hidden" name="accion" value="DESCARTAR" />
-                    <label className="block text-[var(--suave)]">
-                      Motivo
-                      <select name="motivo" required defaultValue="" className="mt-1 block w-full rounded-md border border-[var(--borde)] bg-white px-2 py-1.5 text-xs text-[var(--texto)]">
-                        <option value="" disabled>
-                          Elija el motivo
-                        </option>
-                        {MOTIVOS_DESCARTE.map((m) => (
-                          <option key={m}>{m}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <input name="nota" maxLength={300} placeholder="Detalle (opcional)" className="block w-full rounded-md border border-[var(--borde)] bg-white px-2 py-1.5 text-xs" />
-                    <BotonEnvio enCurso="…" className="rounded-lg bg-[var(--rojo)] px-3 py-1.5 text-xs font-semibold text-white">
-                      Descartar
-                    </BotonEnvio>
-                  </FormAccion>
-                </details>
-                {d.url && (
-                  <a href={d.url} target="_blank" rel="noreferrer" className="ml-auto px-1 py-1.5 text-xs text-[var(--acento)] hover:underline">
-                    Ver la fuente
-                  </a>
-                )}
-                <Link href={href({ op: d.id })} scroll={false} className={`${d.url ? '' : 'ml-auto '}px-1 py-1.5 text-xs text-[var(--acento)] hover:underline`}>
-                  Detalle
-                </Link>
-              </div>
-            </article>
-          ))}
-          {oportunidades.length > 8 && (
-            <Link href="/oportunidades" className="block px-1 text-sm text-[var(--acento)]">
-              Ver las {oportunidades.length - 8} restantes
-            </Link>
-          )}
-        </aside>
       </div>
       )}
 
