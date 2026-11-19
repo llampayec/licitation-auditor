@@ -232,6 +232,10 @@ export interface ProximoSinPropuesta {
   decision: string;
   /** Propuesta ya presentada: solo se espera la buena pro. */
   presentada: boolean;
+  /** Fecha de presentación de ofertas en el SEACE. */
+  presentacion: string | null;
+  /** Fecha de otorgamiento de la buena pro en el SEACE. */
+  buenaPro: string | null;
   /** La fecha más cercana del cronograma, desde hoy. */
   primera: string;
   fechas: { tipo: EventoCalendario['tipo']; fecha: string }[];
@@ -426,15 +430,45 @@ export function centroDeControl(db: DB, hoy: string, cfg: ConfigCartera, diasCal
       x.fechas.push({ tipo: e.tipo, fecha: e.fecha });
       continue;
     }
-    porVencer.set(e.proceso, { proceso: e.proceso, convocatoria: e.convocatoria, nomenclatura: null, decision: '', presentada: presentadas.has(e.proceso), primera: e.fecha, fechas: [{ tipo: e.tipo, fecha: e.fecha }] });
+    porVencer.set(e.proceso, {
+      proceso: e.proceso,
+      convocatoria: e.convocatoria,
+      nomenclatura: null,
+      decision: '',
+      presentada: presentadas.has(e.proceso),
+      presentacion: null,
+      buenaPro: null,
+      primera: e.fecha,
+      fechas: [{ tipo: e.tipo, fecha: e.fecha }],
+    });
   }
-  const datos = db.prepare('SELECT nomenclatura, decision FROM procesos WHERE id = ?');
+  const datos = db.prepare(`
+    SELECT nomenclatura, decision,
+           (SELECT fecha FROM hitos WHERE proceso_id = procesos.id AND tipo = 'PRESENTACION') AS presentacion,
+           (SELECT fecha FROM hitos WHERE proceso_id = procesos.id AND tipo = 'BUENA_PRO') AS buena_pro
+    FROM procesos WHERE id = ?
+  `);
   for (const x of porVencer.values()) {
-    const d = datos.get(x.proceso) as { nomenclatura: string | null; decision: string };
-    x.nomenclatura = d.nomenclatura;
-    x.decision = d.decision;
+    const d = datos.get(x.proceso) as {
+      nomenclatura: string | null;
+      decision: string;
+      presentacion: string | null;
+      buena_pro: string | null;
+    } | undefined;
+    if (d) {
+      x.nomenclatura = d.nomenclatura;
+      x.decision = d.decision;
+      x.presentacion = d.presentacion;
+      x.buenaPro = d.buena_pro;
+    }
   }
-  const proximos = [...porVencer.values()].sort((a, b) => a.primera.localeCompare(b.primera));
+  // Se ordena por lo más urgente: fecha de presentación más próxima para empezar.
+  // En las ya presentadas manda la buena pro. Si no hay fecha de presentación definida, van al final.
+  const proximos = [...porVencer.values()].sort((a, b) => {
+    const fechaA = a.presentada ? (a.buenaPro ?? a.primera) : (a.presentacion ?? '9999');
+    const fechaB = b.presentada ? (b.buenaPro ?? b.primera) : (b.presentacion ?? '9999');
+    return fechaA.localeCompare(fechaB) || a.primera.localeCompare(b.primera);
+  });
 
   return { acciones, planes, hechos: hechosDeHoy(db, hoy, catalogo), decisiones, decisionesOcultas: ocultas, calendario, revisarHoy, proximos };
 }

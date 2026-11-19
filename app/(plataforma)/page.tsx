@@ -61,17 +61,36 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   const LIMITE_DECIDIR = 6;
   c.decisiones = todasDecisiones.slice(0, LIMITE_DECIDIR);
   c.decisionesOcultas = Math.max(0, todasDecisiones.length - LIMITE_DECIDIR);
-  // Todo lo que vence en las próximas dos semanas, en una sola lista por fecha: propuestas en curso y convocatorias sin decidir.
+  // Todo lo que vence en las próximas dos semanas, en una sola lista ordenada por fecha de presentación:
+  // lo más urgente para empezar, con propuestas en preparación primero ante empate.
   const lista = [
-    ...c.planes.filter((pl) => !pl.vencida).map((pl) => ({ clave: pl.postulacion, fecha: pl.presentacion ?? '9999', plan: pl, proximo: null })),
-    ...c.proximos.map((x) => ({ clave: x.proceso, fecha: x.primera, plan: null, proximo: x })),
-  ].sort((a, b) => a.fecha.localeCompare(b.fecha));
+    ...c.planes.filter((pl) => !pl.vencida).map((pl) => ({
+      clave: pl.postulacion,
+      fecha: pl.presentacion ?? '9999',
+      plan: pl,
+      proximo: null,
+    })),
+    ...c.proximos.map((x) => ({
+      clave: x.proceso,
+      fecha: x.presentada ? (x.buenaPro ?? x.primera) : (x.presentacion ?? '9999'),
+      plan: null,
+      proximo: x,
+    })),
+  ].sort((a, b) => {
+    const cmp = a.fecha.localeCompare(b.fecha);
+    if (cmp !== 0) return cmp;
+    if (a.plan && !b.plan) return -1;
+    if (!a.plan && b.plan) return 1;
+    const nomA = a.plan ? a.plan.nomenclatura ?? a.plan.convocatoria : a.proximo!.nomenclatura ?? a.proximo!.convocatoria;
+    const nomB = b.plan ? b.plan.nomenclatura ?? b.plan.convocatoria : b.proximo!.nomenclatura ?? b.proximo!.convocatoria;
+    return nomA.localeCompare(nomB);
+  });
   const urgentes = c.acciones.filter((a) => a.urgencia !== 'LUEGO');
   const seguimiento = c.acciones.filter((a) => a.tipo === 'BUENA_PRO');
   // La próxima presentación es la primera de todo lo que está en pantalla: propuestas en curso y convocatorias sin decidir.
   const proximaFecha = [
     ...c.planes.map((p) => p.presentacion),
-    ...c.proximos.map((x) => x.fechas.find((f) => f.tipo === 'PRESENTACION')?.fecha ?? null),
+    ...c.proximos.map((x) => x.presentacion),
   ]
     .filter((f): f is string => !!f && f >= hoy)
     .sort()[0];
@@ -207,7 +226,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
         <section aria-labelledby="t-hoy" className="space-y-4">
           <h2 id="t-hoy" className="flex items-baseline gap-2 text-sm font-semibold text-[var(--marino)]">
             Próximas a vencer <span className="font-normal text-[var(--suave)]">{lista.length}</span>
-            <span className="ml-auto hidden font-normal text-[var(--suave)] sm:inline">las próximas dos semanas, por fecha</span>
+            <span className="ml-auto hidden font-normal text-[var(--suave)] sm:inline">por fecha de presentación</span>
           </h2>
           {lista.length === 0 && seguimiento.length === 0 && (
             <div className="panel p-8 text-center">
@@ -579,20 +598,46 @@ function TarjetaProxima({
   empresas: { id: string; nombre: string }[];
 }) {
   const postor = resumenPostor(db(), x.proceso);
-  const presentacion = x.fechas.find((f) => f.tipo === 'PRESENTACION')?.fecha;
-  const primera = x.fechas[0]!;
-  // La etiqueta es la fecha más cercana del cronograma, que es la que ordena la lista.
+  const presentacion = x.presentacion;
   const dia = (f: string) => (f === hoy ? 'hoy' : f === sumarDias(hoy, 1) ? 'mañana' : `el ${diaCorto(f)}`);
-  const etiqueta = primera.tipo === 'PRESENTACION' ? `Presenta ${dia(primera.fecha)}` : `${NOMBRE_FECHA[primera.tipo] ?? primera.tipo} ${dia(primera.fecha)}`;
-  const luego = presentacion && primera.tipo !== 'PRESENTACION' ? `presenta ${dia(presentacion)}` : null;
-  const tono = presentacion && presentacion <= sumarDias(hoy, 1) ? 'bg-[var(--ambar)] text-white' : 'bg-[var(--fondo)] text-[var(--marino)]';
+
+  // La etiqueta visible de entrada muestra lo más urgente: cuándo se presenta la oferta.
+  // En las ya presentadas muestra la buena pro. Las demás fechas del cronograma aparecen recién al desplegar.
+  let etiqueta: string;
+  let tono: string;
+
+  if (x.presentada) {
+    const bp = x.buenaPro;
+    etiqueta = bp ? `Buena pro ${dia(bp)}` : 'Propuesta presentada';
+    tono = bp && bp <= sumarDias(hoy, 1) ? 'bg-[var(--ambar)] text-white' : 'bg-[var(--fondo)] text-[var(--marino)]';
+  } else if (!presentacion) {
+    etiqueta = 'Sin fecha de presentación';
+    tono = 'bg-[var(--fondo)] text-[var(--suave)]';
+  } else {
+    const presentaHoy = presentacion === hoy;
+    const presentaManana = presentacion === sumarDias(hoy, 1);
+    const vencida = presentacion < hoy;
+    etiqueta = vencida
+      ? `La presentación fue el ${diaCorto(presentacion)}`
+      : presentaHoy
+        ? 'Presenta hoy'
+        : presentaManana
+          ? 'Presenta mañana'
+          : `Presenta ${dia(presentacion)}`;
+    tono = vencida || presentaHoy
+      ? 'bg-[var(--rojo)] text-white'
+      : presentaManana || presentacion <= sumarDias(hoy, 2)
+        ? 'bg-[var(--ambar)] text-white'
+        : 'bg-[var(--fondo)] text-[var(--marino)]';
+  }
+
   return (
     <details open={abierta} className="panel group/tarjeta overflow-hidden border-dashed">
       <summary className="flex cursor-pointer list-none items-start gap-x-4 px-5 py-4 marker:hidden hover:bg-[var(--fondo)]/50">
         <div className="min-w-0 flex-1">
           <p className="text-base font-bold leading-snug text-[var(--marino)]">{x.convocatoria}</p>
           <p className="mt-0.5 text-xs text-[var(--suave)]">
-            {[x.nomenclatura, x.presentada ? 'Presentada' : (DECISION_CORTA[x.decision] ?? 'Sin decidir'), luego].filter(Boolean).join(' · ')}
+            {[x.nomenclatura, x.presentada ? 'Presentada' : (DECISION_CORTA[x.decision] ?? 'Sin decidir')].filter(Boolean).join(' · ')}
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${tono}`}>{etiqueta}</span>

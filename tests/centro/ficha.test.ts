@@ -103,6 +103,31 @@ describe('próximas a vencer', () => {
       [libre, false, '2026-11-19'],
     ]);
   });
+
+  it('ordena por la fecha de presentación más próxima y no por bases integradas u otros hitos intermedios', () => {
+    // Proceso A: bases integradas mañana (13/11), pero presenta el 28/11.
+    const procA = proceso('CP-BASES-CERCA', '2026-11-28');
+    db.prepare(`INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, 'INTEGRACION', '2026-11-13', 'SEACE', 'CONFIRMADO', 'sistema')`).run(procA);
+    // Proceso B: presenta antes (20/11), aunque no tenga bases integradas registradas.
+    const procB = proceso('CP-PRESENTA-ANTES', '2026-11-20');
+    // Proceso C: sin fecha de presentación definida aún en el SEACE.
+    const procC = db.transaction(() => crearProceso(db, { nomenclatura: 'CP-SIN-FECHA', origen: 'SEACE', linea: 'COLEGIOS', objeto: 'MEJORAMIENTO' }, U))();
+    db.prepare(`INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, 'INTEGRACION', '2026-11-14', 'SEACE', 'CONFIRMADO', 'sistema')`).run(procC);
+
+    const c = centroDeControl(db, HOY, leerConfiguracion(db));
+    const orden = c.proximos.map((x) => x.proceso);
+    // ProcB debe aparecer antes que ProcA porque presenta antes (20/11 vs 28/11), a pesar de que ProcA tenía bases integradas el 13/11.
+    // ProcC (sin fecha de presentación) va al final.
+    expect(orden.indexOf(procB)).toBeLessThan(orden.indexOf(procA));
+    expect(orden.indexOf(procA)).toBeLessThan(orden.indexOf(procC));
+
+    const pB = c.proximos.find((x) => x.proceso === procB)!;
+    expect(pB.presentacion).toBe('2026-11-20');
+    const pA = c.proximos.find((x) => x.proceso === procA)!;
+    expect(pA.presentacion).toBe('2026-11-28');
+    const pC = c.proximos.find((x) => x.proceso === procC)!;
+    expect(pC.presentacion).toBeNull();
+  });
 });
 
 describe('filtro de la cartera por fecha y monto', () => {
