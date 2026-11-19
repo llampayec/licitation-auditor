@@ -318,47 +318,123 @@
     }
 
     /** Busca en la ficha señales de que la buena pro ya se publicó: estado del proceso, documentos y tabla de resultados. */
-    function leerBuenaPro() {
+    function leerBuenaPro(nomenclatura) {
       const limpio = (t) => (t || '').replace(/\s+/g, ' ').trim();
+      const sinTildes = (t) => limpio(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const nomNorm = nomenclatura ? sinTildes(nomenclatura).replace(/[^a-z0-9]/g, '') : '';
       const evidencias = [];
       let estado = null;
+
+      // 1. Estado del proceso en la ficha (etiqueta «Estado» o «Estado del proceso»).
       const etiquetaEstado = [...document.querySelectorAll('span, label, td, th')].find(
         (e) => e.children.length === 0 && /^Estado( del (procedimiento|proceso))?:?$/i.test(limpio(e.textContent)),
       );
       const filaEstado = etiquetaEstado && etiquetaEstado.closest('tr');
-      if (filaEstado && filaEstado.cells[1]) estado = limpio(filaEstado.cells[1].textContent) || null;
-      const filas = [...document.querySelectorAll('tr')];
-      for (const tr of filas) {
-        const t = limpio(tr.textContent);
-        if (/otorgamiento de (la )?buena pro|acta de (otorgamiento|buena pro)|adjudicaci[oó]n/i.test(t) && /\d{2}\/\d{2}\/\d{4}/.test(t) && t.length < 300) {
-          // En el cronograma la etapa siempre aparece con fecha; solo cuenta si hay además un documento o un resultado.
-          const enCronograma = tr.closest('#' + CSS.escape(ID.cronograma));
-          if (!enCronograma) evidencias.push(t.slice(0, 160));
+      if (filaEstado && filaEstado.cells.length >= 2) {
+        const celdas = [...filaEstado.cells];
+        const idx = celdas.indexOf(etiquetaEstado.closest('td, th') || etiquetaEstado);
+        const valor = celdas[idx >= 0 ? idx + 1 : 1];
+        if (valor) estado = limpio(valor.textContent) || null;
+      }
+
+      // Si el estado explícito indica que el proceso sigue en trámite (ej. «Convocado», «En Selección»),
+      // no hay buena pro otorgada aún.
+      const enTramite = Boolean(estado && /convocad|en evaluaci[oó]n|en selecci[oó]n|en integraci[oó]n|publicad|vigente/i.test(estado));
+
+      // 2. Documentos publicados de la buena pro (acta de calificación, otorgamiento, consentimiento).
+      // Deben estar fuera de la tabla del cronograma y de los bloques informativos iniciales.
+      const elCronograma = document.getElementById(ID.cronograma) || document.querySelector('[id*="dtCronograma"]');
+      for (const tr of document.querySelectorAll('tr')) {
+        if (elCronograma && elCronograma.contains(tr)) continue;
+        const trTexto = limpio(tr.textContent);
+        const trNorm = sinTildes(trTexto);
+        // Descartar encabezados o filas de información general / acuerdos comerciales
+        if (/nomenclatura|normativa aplicable|acuerdo(s)? comercial(es)?|cuantia|derecho de participacion/.test(trNorm)) continue;
+        // Debe ser un documento formal de otorgamiento/acta con fecha o enlace de descarga
+        const esDocumentoOtorgamiento = /acta de (otorgamiento|calificaci[oó]n|evaluaci[oó]n)|consentimiento de (la )?buena pro|cuadro comparativo de ofertas/i.test(trTexto);
+        const tieneEnlace = Boolean(tr.querySelector('a, img[src*="pdf"], img[src*="descarga"], input[type="image"]'));
+        const tieneFecha = /\d{2}\/\d{2}\/\d{4}/.test(trTexto);
+        if (esDocumentoOtorgamiento && (tieneEnlace || tieneFecha) && trTexto.length < 300) {
+          evidencias.push(trTexto.slice(0, 160));
         }
       }
+
+      // 3. Tabla de resultados / postores adjudicados.
       let ganador = null;
       let monto = null;
+
       for (const tabla of document.querySelectorAll('table')) {
-        const cabecera = limpio((tabla.querySelector('thead') || tabla.rows[0] || {}).textContent || '');
-        if (!/postor|ganador|adjudicatario|raz[oó]n social|proveedor/i.test(cabecera) || !/monto|adjudicad|buena pro|resultado/i.test(cabecera)) continue;
-        for (const tr of tabla.querySelectorAll('tbody tr')) {
+        // Ignorar tablas contenedor que tienen otras tablas anidadas dentro (maquetado JSF).
+        if (tabla.querySelector('table')) continue;
+        // Ignorar cronograma
+        if (elCronograma && elCronograma.contains(tabla)) continue;
+        if (tabla.id && /cronograma/i.test(tabla.id)) continue;
+
+        // Ignorar tablas de información general del procedimiento o acuerdos comerciales
+        const textoTabla = sinTildes(tabla.textContent);
+        if (/nomenclatura|normativa aplicable|entidad convocante|acuerdos comerciales/.test(textoTabla)) continue;
+
+        // La tabla debe tener cabecera propia que mencione postores y resultados/adjudicación
+        const propias = [...tabla.rows].filter((r) => r.closest('table') === tabla);
+        if (propias.length < 2) continue;
+        const cabecera = sinTildes(propias[0].textContent);
+        const tieneColumnasResultado =
+          (/postor|ganador|adjudicatario|razon social|proveedor/.test(cabecera) &&
+            /adjudicad|buena pro|monto|resultado|calificacion|puntaje/.test(cabecera));
+        if (!tieneColumnasResultado) continue;
+
+        for (const tr of propias.slice(1)) {
           const celdas = [...tr.cells].map((c) => limpio(c.textContent));
-          if (celdas.length < 2) continue;
-          const nombre = celdas.filter((c) => /[A-ZÁÉÍÓÚÑ]{3,}/.test(c) && !/^\d/.test(c)).sort((a, b) => b.length - a.length)[0];
+          // Una fila de tabla de resultados tiene al menos 3 columnas (N°, Postor, Resultado/Monto)
+          if (celdas.length < 3) continue;
+
+          const filaNorm = sinTildes(celdas.join(' '));
+          // Descartar postores no admitidos, descalificados o rechazados
+          if (/descalificad|no admitid|no califica|rechazad/.test(filaNorm)) continue;
+
+          // Extraer candidato a postor: texto que no sea número, ni fecha, ni nomenclatura
+          const candidatos = celdas.filter((c) => {
+            const s = sinTildes(c);
+            const soloAlfanum = s.replace(/[^a-z0-9]/g, '');
+            if (s.length < 4) return false;
+            if (/^\d+$/.test(c)) return false; // Nro o RUC
+            if (/^\d{2}\/\d{2}\/\d{4}/.test(c)) return false; // Fecha
+            if (/^\d{1,3}([,.]\d{3})*([,.]\d{2})?$/.test(c.replace(/^(s\/|soles|\$)/i, '').trim())) return false; // Monto
+            if (nomNorm && soloAlfanum.includes(nomNorm)) return false; // Es la nomenclatura de esta licitación
+            if (/^(lp|cp|as|adj|res|sie|sm|amc|adp|ads)[-\s]/i.test(c)) return false; // Es otra nomenclatura
+            if (/^(adjudicado|ganador|califica|admitido|desierto|nulo|no)/i.test(s)) return false; // Es un estado
+            return /[A-ZÁÉÍÓÚÑ]{3,}/.test(c);
+          });
+
+          // Elegir preferentemente el que tenga formato de empresa (Consorcio, S.A.C., S.R.L., etc.)
+          const nombre =
+            candidatos.find((c) => /consorcio|s\.?a\.?c\.?|s\.?a\.?|s\.?r\.?l\.?|e\.?i\.?r\.?l\.?/i.test(c)) ||
+            candidatos.sort((a, b) => b.length - a.length)[0];
+
           const dinero = celdas.find((c) => /\d{1,3}([,.]\d{3})+([,.]\d{2})?/.test(c));
-          if (nombre && !ganador) {
+
+          // Solo cuenta como ganador si la fila o el contexto confirma adjudicación
+          const esAdjudicado = /ganador|adjudicad|buena pro|obtuvo la buena pro/i.test(filaNorm);
+          if (nombre && esAdjudicado && !ganador) {
             ganador = nombre;
             if (dinero) monto = Number(dinero.replace(/[^\d.,]/g, '').replace(/,(?=\d{3})/g, '').replace(',', '.')) || null;
             evidencias.push(`Resultado: ${celdas.join(' · ').slice(0, 160)}`);
           }
         }
       }
-      const porEstado = estado && /adjudicad|consentid|contratad|buena pro|desiert|nul|cancel/i.test(estado);
-      return { publicada: Boolean(porEstado || evidencias.length || ganador), estado, ganador, monto, evidencias };
+
+      // 4. Conclusión:
+      // Se considera publicada solo si el estado es de adjudicación/desierto/nulo,
+      // o si hay un ganador confirmado o un acta de otorgamiento encontrada (y el estado no dice «en trámite»).
+      const estadoAdjudicado = Boolean(estado && /adjudicad|consentid|contratad|desiert|nul|cancel/i.test(estado) && !enTramite);
+      const tieneGanadorOActa = Boolean((ganador || evidencias.length) && !enTramite);
+      const publicada = Boolean(estadoAdjudicado || tieneGanadorOActa);
+
+      return { publicada, estado, ganador, monto, evidencias };
     }
 
     function panelBuenaPro(nomenclatura) {
-      const r = leerBuenaPro();
+      const r = leerBuenaPro(nomenclatura);
       const lineas = ['Maximize — Resultado de la buena pro', `Proceso: ${nomenclatura || 'no identificado'}`];
       if (r.estado) lineas.push(`Estado en la ficha: ${r.estado}`);
       lineas.push(r.publicada ? 'La ficha muestra señales de buena pro publicada:' : 'No se encontró publicada la buena pro en esta ficha.');
