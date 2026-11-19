@@ -124,6 +124,12 @@ export async function FichaProceso({ id, cerrarHref, pestanaHref, pestana }: { i
                     {faltan !== null ? `, ${faltanTexto(faltan)}` : ''}
                   </span>
                 )}
+                {/* Queda a la vista hasta que alguien confirme las fechas contra el SEACE. */}
+                {p.cambio_cronograma_en && (
+                  <span className="ml-2">
+                    <Chip tono="ambar">Cronograma cambiado</Chip>
+                  </span>
+                )}
               </p>
             </div>
             <div className="shrink-0 text-right">

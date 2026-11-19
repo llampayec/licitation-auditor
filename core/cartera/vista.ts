@@ -1,5 +1,5 @@
 import type { DB } from '@/lib/db';
-import { diasHabiles, sumarDias } from '@/core/cartera/engine/deadlines';
+import { diasHabiles } from '@/core/cartera/engine/deadlines';
 import { resumenPostor, type ResumenPostor } from '@/core/repositorio/repo';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { procesosElevados } from '@/core/cartera/acciones_seace';
@@ -45,6 +45,8 @@ export interface FilaCartera {
   conPostulacion: boolean;
   /** Fecha de la elevación al OECE, si está elevado y sin pronunciamiento. */
   elevado: string | null;
+  /** Cuándo el SEACE movió el cronograma, mientras nadie confirme las fechas nuevas. */
+  cronogramaCambio: string | null;
 }
 
 function estadoDe(decision: string, situacion: string | null, resultado: string | null): EstadoCartera {
@@ -96,7 +98,10 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
     // Elevado al OECE: el cronograma queda en suspenso hasta el pronunciamiento, así que una presentación pasada no lo vence.
     const enSuspenso = elevados.has(p.id);
     const estado: EstadoCartera = !enSuspenso && (base === 'EVALUANDO' || base === 'POR_REVISAR') && !!p.presentacion && p.presentacion < hoy ? 'VENCIDA' : base;
-    const cambio = p.cambio_cronograma_en && p.cambio_cronograma_en.slice(0, 10) >= sumarDias(hoy, -7) ? 'El SEACE cambió el cronograma' : null;
+    // Sin ventana de días: una fecha que se movió queda marcada hasta que alguien confirme las
+    // nuevas contra el SEACE. Que hayan pasado dos semanas no la vuelve menos cierta.
+    const cronogramaCambio = ACTIVOS.has(base) ? p.cambio_cronograma_en : null;
+    const cambio = cronogramaCambio ? 'El SEACE cambió el cronograma' : null;
     const vencida = !enSuspenso && (estado === 'PREPARANDO' || estado === 'EVALUANDO' || estado === 'POR_REVISAR') && !!p.presentacion && p.presentacion < hoy;
     const elevado = elevados.has(p.id) ? (elevados.get(p.id) ?? '') : null;
     const avisoElevado = elevado !== null && ACTIVOS.has(base)
@@ -130,6 +135,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       incidenciaTono: aviso ? 'AVISO' : p.observaciones ? 'NOTA' : null,
       conPostulacion: p.situacion !== null,
       elevado,
+      cronogramaCambio,
     };
   });
 
@@ -162,6 +168,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       incidenciaTono: 'NOTA',
       conPostulacion: false,
       elevado: null,
+      cronogramaCambio: null,
     });
   }
 

@@ -33,6 +33,7 @@ const VISTAS = [
   { id: 'evaluando', texto: 'Evaluando o por revisar', incluye: (e: EstadoCartera) => e === 'EVALUANDO' || e === 'POR_REVISAR' },
   { id: 'presentadas', texto: 'Presentadas', incluye: (e: EstadoCartera) => e === 'PRESENTADA' },
   { id: 'elevados', texto: 'Elevados', incluye: (_e: EstadoCartera, f?: FilaCartera) => !!f && f.elevado !== null },
+  { id: 'cronograma', texto: 'Cronograma cambiado', incluye: (_e: EstadoCartera, f?: FilaCartera) => !!f && f.cronogramaCambio !== null },
   { id: 'cerradas', texto: 'Cerradas', incluye: (e: EstadoCartera) => !ACTIVOS.has(e) },
   { id: 'todas', texto: 'Todas', incluye: () => true },
 ] as const;

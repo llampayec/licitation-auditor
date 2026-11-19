@@ -11,6 +11,7 @@ import { recalcular } from '@/core/cartera/engine/recalculo';
 import { agregarActividad, asignarResponsable, obtenerPostulacion } from '@/core/postulaciones/db/repo';
 import { ahoraISO } from '@/core/cartera/db/repo';
 import { marcarVisto } from '@/core/centro/novedades';
+import { cerrarAlertas } from '@/core/centro/alertas';
 import { postularOportunidad } from '@/core/postulaciones/engine/oportunidades';
 import { guardarCandidato, quitarCandidato } from '@/core/repositorio/repo';
 import { cambiarExperienciaExigida, registrarCambioPostor } from '@/core/cartera/ficha';
@@ -219,5 +220,22 @@ export async function marcarNovedadesVistas(): Promise<Resultado> {
     marcarVisto(db(), u, ahoraISO());
     refrescar();
     return 'Listo. Lo próximo que cambie aparece acá.';
+  });
+}
+
+/** «Entendido» de la alerta de cambio de fechas: el acuse es de esta persona y de estos cambios. */
+export async function cerrarAlertaCambios(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const u = await usuario();
+    const ids = z
+      .string()
+      .parse(form.get('ids'))
+      .split(',')
+      .map((x) => Number(x.trim()))
+      .filter((n) => Number.isInteger(n) && n > 0);
+    if (ids.length === 0) errorDeUso('No llegó cuál es la alerta. Recargue la página.');
+    cerrarAlertas(db(), u, ids, ahoraISO());
+    // La alerta vive en el layout, así que se refresca la plataforma entera.
+    revalidatePath('/', 'layout');
   });
 }

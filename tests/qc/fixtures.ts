@@ -1,8 +1,5 @@
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
+import { createCanvas } from '@napi-rs/canvas';
 
 /** Documentos ficticios para las pruebas: un concurso con experiencia repartida en varios contratos y periodos traslapados. */
 
@@ -30,16 +27,19 @@ export async function pdfConPaginas(paginas: string[][]): Promise<Buffer> {
 
 /** PDF de una sola página que es una imagen (sin capa de texto), como un escaneo. */
 export async function pdfEscaneado(lineas: string[]): Promise<Buffer> {
-  const dir = mkdtempSync(path.join(tmpdir(), 'qc-fx-'));
-  const png = path.join(dir, 'p.png');
-  const args = ['-size', '1654x2339', 'xc:white', '-fill', 'black', '-font', 'DejaVu-Sans', '-pointsize', '44'];
-  lineas.forEach((l, i) => args.push('-annotate', `+120+${200 + i * 90}`, l));
-  args.push(png);
-  execFileSync('convert', args);
+  const canvas = createCanvas(1654, 2339);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'white';
+  ctx.fillRect(0, 0, 1654, 2339);
+  ctx.fillStyle = 'black';
+  ctx.font = '44px sans-serif';
+  lineas.forEach((l, i) => ctx.fillText(l, 120, 200 + i * 90));
+  const png = canvas.toBuffer('image/png');
+
   const pdf = await PDFDocument.create();
   pdf.setCreationDate(FECHA_FIJA);
   pdf.setModificationDate(FECHA_FIJA);
-  const img = await pdf.embedPng(readFileSync(png));
+  const img = await pdf.embedPng(png);
   const p = pdf.addPage([595, 842]);
   p.drawImage(img, { x: 0, y: 0, width: 595, height: 842 });
   return Buffer.from(await pdf.save());

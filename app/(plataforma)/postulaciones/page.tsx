@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { PestanasConvocatorias } from '@/components/centro/PestanasConvocatorias';
 import { db } from '@/lib/db';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
@@ -72,7 +71,6 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-6">
-      <PestanasConvocatorias />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--marino)]">Preparación de propuestas</h1>

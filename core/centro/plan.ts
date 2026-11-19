@@ -621,7 +621,8 @@ export function confirmarFichaSeace(db: DB, procesoId: string, u: ContextoUsuari
   const ahora = ahoraISO();
   const antes = db.prepare('SELECT motivo_revision FROM procesos WHERE id = ?').get(procesoId) as { motivo_revision: string | null } | undefined;
   if (!antes) throw new Error('La convocatoria no existe');
-  db.prepare('UPDATE procesos SET revision_pendiente = 0, motivo_revision = NULL, ultima_revision_ficha = ?, actualizado_en = ? WHERE id = ?').run(ahora, ahora, procesoId);
+  // Confirmar es decir «estas fechas ya las miré en el SEACE»: apaga también la marca de cronograma cambiado.
+  db.prepare('UPDATE procesos SET revision_pendiente = 0, motivo_revision = NULL, cambio_cronograma_en = NULL, ultima_revision_ficha = ?, actualizado_en = ? WHERE id = ?').run(ahora, ahora, procesoId);
   registrarHistorial(db, { autor: u.usuario, proceso_id: procesoId, campo: 'revision_pendiente', valor_anterior: antes.motivo_revision, valor_nuevo: 'Confirmada manualmente en el SEACE', tipo: 'EDICION' });
 }
 

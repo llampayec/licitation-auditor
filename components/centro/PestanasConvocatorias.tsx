@@ -3,12 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-/** La cartera es la vista principal; las nuevas del SEACE y el avance por pasos son vistas de apoyo. */
+/**
+ * Dos vistas del mismo universo: lo que seguimos y lo que el SEACE trajo sin que nadie lo mire todavía.
+ *
+ * El avance por pasos y los planteles se entran desde la ficha de su convocatoria, que es donde se
+ * necesitan. Acá sobraban: convertían una decisión de dos opciones en una de cuatro.
+ */
 const PESTANAS = [
   { href: '/convocatorias', texto: 'Cartera' },
   { href: '/oportunidades', texto: 'Oportunidades detectadas' },
-  { href: '/postulaciones', texto: 'Avance por pasos' },
-  { href: '/plantel', texto: 'Planteles' },
 ];
 
 export function PestanasConvocatorias() {
