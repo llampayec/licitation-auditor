@@ -339,7 +339,14 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
 
         <p className="ml-auto shrink-0 text-xs text-[var(--suave)]">
           {filas.length} {filas.length === 1 ? 'convocatoria' : 'convocatorias'}
-          {filas.length > 0 && ` · ${millones(filas.reduce((t, f) => t + (f.valorReferencial ?? 0), 0))}`}
+          {(() => {
+            // El total suma solo lo que tiene valor publicado, y lo dice: una cifra que deja fuera
+            // filas en silencio es la primera que alguien cuestiona.
+            const conValor = filas.filter((f) => f.valorReferencial != null);
+            const sinValor = filas.length - conValor.length;
+            if (conValor.length === 0) return filas.length > 0 ? ' · ninguna con valor publicado' : '';
+            return ` · ${millones(conValor.reduce((t, f) => t + f.valorReferencial!, 0))} en ${conValor.length} con valor publicado${sinValor > 0 ? ` · ${sinValor} sin valor` : ''}`;
+          })()}
         </p>
       </div>
 
@@ -378,7 +385,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
                     <Link href={abrir(f)} scroll={false} className="group block">
                       <span className="line-clamp-2 font-semibold leading-snug text-[var(--marino)] group-hover:underline">{f.titulo}</span>
                       <span className="mt-0.5 block truncate text-xs text-[var(--suave)]">
-                        {[f.linea, f.entidad, f.nomenclatura].filter(Boolean).join(' · ')}
+                        {[f.linea, f.entidad, f.nomenclatura ?? 'sin nomenclatura'].filter(Boolean).join(' · ')}
                       </span>
                     </Link>
                     {f.incidenciaTono === 'AVISO' && f.incidencia && (
@@ -397,7 +404,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
                         {f.estado === 'PRESENTADA' && f.buenaPro && <span className="text-xs text-[var(--suave)]">buena pro {dia(f.buenaPro)}</span>}
                       </>
                     ) : (
-                      <span className="text-[var(--suave)]">—</span>
+                      <span className="text-[var(--suave)]">sin fecha</span>
                     )}
                   </td>
                   <td className="whitespace-nowrap px-3 py-3 text-right">

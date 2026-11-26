@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { DineroPostulado } from '@/core/centro/dinero';
 import { soles } from '@/components/cartera/ui';
 
@@ -15,7 +16,7 @@ import { soles } from '@/components/cartera/ui';
  * cifra al lado.
  */
 
-type Clave = 'enPreparacion' | 'esperando' | 'sinResultado';
+type Clave = 'enPreparacion' | 'esperando';
 
 /**
  * El orden es el del camino: se arma, se presenta, sale la buena pro.
@@ -26,8 +27,13 @@ type Clave = 'enPreparacion' | 'esperando' | 'sinResultado';
 const ESTADOS: { clave: Clave; nombre: string; color: string; nota: string }[] = [
   { clave: 'enPreparacion', nombre: 'En preparación', color: '#2F6FD0', nota: 'el expediente se está armando' },
   { clave: 'esperando', nombre: 'Esperando buena pro', color: '#6FB0F2', nota: 'presentada, la fecha no llegó' },
-  { clave: 'sinResultado', nombre: 'Sin resultado anotado', color: '#D95926', nota: 'la buena pro ya pasó' },
 ];
+
+/*
+ * Lo presentado cuya buena pro ya pasó sin que nadie anotara el resultado no va en la barra ni en el
+ * total: no es dinero en juego, es un dato que falta. Se dice al pie, en una línea, con el enlace
+ * para anotarlo.
+ */
 
 export function Dinero({ d }: { d: DineroPostulado }) {
   const total = ESTADOS.reduce((a, e) => a + d[e.clave].monto, 0);
@@ -39,7 +45,7 @@ export function Dinero({ d }: { d: DineroPostulado }) {
       <div className="flex flex-wrap items-baseline gap-x-2">
         <h2 className="text-[13px] font-semibold">Monto postulado</h2>
         <p className="text-[11px] text-[var(--gris)]">
-          {cuantas} {cuantas === 1 ? 'convocatoria sin cerrar' : 'convocatorias sin cerrar'}
+          {cuantas} {cuantas === 1 ? 'convocatoria en juego' : 'convocatorias en juego'}
           {d.sinImporte > 0 && ` · ${d.sinImporte} sin valor referencial`}
         </p>
         <p className="ml-auto text-sm font-semibold tabular-nums">{soles(total, d.moneda)}</p>
@@ -77,6 +83,15 @@ export function Dinero({ d }: { d: DineroPostulado }) {
           );
         })}
       </dl>
+
+      {d.sinResultado.n > 0 && (
+        <p className="mt-2 text-[11px] text-[var(--gris)]">
+          Fuera del total: {d.sinResultado.n} {d.sinResultado.n === 1 ? 'presentada' : 'presentadas'} con la buena pro ya pasada y sin resultado anotado.{' '}
+          <Link href="/convocatorias?a=RESULTADO" className="underline hover:no-underline">
+            Anotar el resultado
+          </Link>
+        </p>
+      )}
 
       {d.otrasMonedas.length > 0 && (
         <p className="mt-2 text-[11px] text-[var(--gris)]">
