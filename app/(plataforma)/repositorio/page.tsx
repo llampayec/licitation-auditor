@@ -5,6 +5,7 @@ import { NOMBRE_ROL, listarDocumentos, listarEmpresas, listarFuentes, listarProf
 import { FormDocumento, FormEmpresa, FormProfesional } from '@/components/repositorio/formularios';
 import { EnlacePdf, Plegable, millones, paginas } from '@/components/repositorio/ui';
 import { Copiar } from '@/components/repositorio/Copiar';
+import { FiltroCargo } from '@/components/repositorio/FiltroCargo';
 import { reparosPorProfesional } from '@/core/repositorio/verificacion';
 import { coberturaDeContraste } from '@/core/repositorio/oficial';
 import { TablaPersonal, ordenar, type FilaPersonal, type Orden } from '@/components/repositorio/TablaPersonal';
@@ -157,59 +158,58 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 text-sm">
-          <span className="mr-1 text-xs text-[var(--suave)]">Tipo de obra</span>
-          {[['', 'Todos'] as const, ...SECTORES].map(([id, texto]) => {
-            const n = id ? profesionales.filter((p) => leerSectores(p.sectores).includes(id)).length : profesionales.length;
-            const activo = id === sector;
-            return (
-              <Link
-                key={id || 'todos'}
-                href={conFiltros({ s: id })}
-                aria-current={activo ? 'true' : undefined}
-                className={`rounded-full px-3 py-1 ${activo ? 'bg-[var(--marino)] font-medium text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
-              >
-                {texto} <span className="text-xs opacity-70 tabular-nums">{n}</span>
-              </Link>
-            );
-          })}
-          {sinSector > 0 && (
-            <span className="ml-2 text-xs text-[var(--ambar)]">{sinSector} sin tipo de obra asignado</span>
-          )}
-          {contraste.total > contraste.contrastadas && (
-            <span className="ml-2 text-xs text-[var(--suave)]">
-              {contraste.total - contraste.contrastadas} obras sin contrastar contra el registro oficial{' '}
-              <Link href="/repositorio/contraste/certificados" className="text-[var(--acento)] underline hover:no-underline">
-                ver por propuesta
-              </Link>
-            </span>
-          )}
-          {conBloqueo > 0 && (
-            <span className="ml-2 text-xs text-[var(--rojo)]">
-              {conBloqueo} con reparos que pueden costar la propuesta{' '}
-              <Link href={conFiltros({ o: 'reparos' })} className="underline hover:no-underline">
-                ver primero
-              </Link>
-            </span>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-xs text-[var(--suave)]">Tipo de obra</span>
+            <div role="group" aria-label="Tipo de obra" className="inline-flex overflow-hidden rounded-lg border border-[var(--borde)] bg-white">
+              {[['', 'Todos'] as const, ...SECTORES]
+                .map(([id, texto]) => ({ id, texto, n: id ? profesionales.filter((p) => leerSectores(p.sectores).includes(id)).length : profesionales.length }))
+                .filter((t) => t.n > 0 || t.id === sector)
+                .map((t, i) => {
+                  const activo = t.id === sector;
+                  return (
+                    <Link
+                      key={t.id || 'todos'}
+                      href={conFiltros({ s: t.id, c: '' })}
+                      aria-current={activo ? 'true' : undefined}
+                      className={`px-3 py-1.5 ${i > 0 ? 'border-l border-[var(--borde)]' : ''} ${activo ? 'bg-[var(--marino)] font-medium text-white' : 'text-[var(--marino)] hover:bg-[var(--fondo)]'}`}
+                    >
+                      {t.texto} <span className="text-xs opacity-60 tabular-nums">{t.n}</span>
+                    </Link>
+                  );
+                })}
+            </div>
+          </div>
+          <FiltroCargo
+            actual={cargo}
+            opciones={[
+              { id: '', texto: 'Todos los cargos', n: delSector.length, href: conFiltros({ c: '' }) },
+              ...ordenCargos.map((c) => ({ id: c, texto: c, n: porCargo.get(c)?.length ?? 0, href: conFiltros({ c }) })),
+            ]}
+          />
+          {(sector || cargo) && (
+            <Link href={conFiltros({ s: '', c: '' })} className="text-xs text-[var(--suave)] hover:text-[var(--acento)]">
+              Quitar filtros
+            </Link>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-1 text-sm">
-          <span className="mr-1 text-xs text-[var(--suave)]">Cargo</span>
-          {[['', 'Todos'] as const, ...ordenCargos.map((c) => [c, c] as const)].map(([id, texto]) => {
-            const n = id ? (porCargo.get(id)?.length ?? 0) : delSector.length;
-            const activo = id === cargo;
-            return (
-              <Link
-                key={id || 'todos'}
-                href={conFiltros({ c: id })}
-                aria-current={activo ? 'true' : undefined}
-                className={`rounded-full px-3 py-1 ${activo ? 'bg-[var(--marino)] font-medium text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
-              >
-                {texto} <span className="text-xs opacity-70 tabular-nums">{n}</span>
-              </Link>
-            );
-          })}
-        </div>
+        {(conBloqueo > 0 || contraste.total > contraste.contrastadas || sinSector > 0) && (
+          <p className="flex flex-wrap gap-x-5 gap-y-1 text-xs">
+            {conBloqueo > 0 && (
+              <span className="text-[var(--rojo)]">
+                {conBloqueo} con reparos que pueden costar la propuesta ·{' '}
+                <Link href={conFiltros({ o: 'reparos' })} className="underline hover:no-underline">ver primero</Link>
+              </span>
+            )}
+            {contraste.total > contraste.contrastadas && (
+              <span className="text-[var(--suave)]">
+                {contraste.total - contraste.contrastadas} obras sin contrastar con el registro oficial ·{' '}
+                <Link href="/repositorio/contraste/certificados" className="text-[var(--acento)] underline hover:no-underline">ver por propuesta</Link>
+              </span>
+            )}
+            {sinSector > 0 && <span className="text-[var(--ambar)]">{sinSector} sin tipo de obra asignado</span>}
+          </p>
+        )}
         <TablaPersonal filas={ordenar(filasPersonal, orden)} orden={orden} enlace={conFiltros} />
         <Plegable titulo="Añadir profesional">
           <FormProfesional />
