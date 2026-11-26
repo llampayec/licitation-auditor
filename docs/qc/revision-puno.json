@@ -1,0 +1,756 @@
+[
+ {
+  "categoria": "admision",
+  "eliminatorio": 1,
+  "descripcion": "Declaración jurada de datos del postor (Anexo N° 1)",
+  "criterio": "Presenta el Anexo N° 1 firmado por quien suscribe la oferta",
+  "evidencia_pedida": "Anexo N° 1",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 18,
+    "numeral": "2.2.1.1 a)"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Presentado y firmado por la apoderada.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 6,
+    "extracto": "Anexo N° 1 · Beijing International Construction Consulting Co., Ltd Sucursal del Perú, RUC 20615121925"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "admision",
+  "eliminatorio": 1,
+  "descripcion": "Pacto de integridad (Anexo N° 2)",
+  "criterio": "Presenta el Anexo N° 2",
+  "evidencia_pedida": "Anexo N° 2",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 18,
+    "numeral": "2.2.1.1 b)"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Presentado.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 11,
+    "extracto": "Anexo N° 2 · Pacto de integridad"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "admision",
+  "eliminatorio": 1,
+  "descripcion": "Documento que acredite la representación de quien suscribe la oferta",
+  "criterio": "Certificado de vigencia de poder del representante o apoderado",
+  "evidencia_pedida": "Vigencia de poder",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 18,
+    "numeral": "2.2.1.1 c)"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Vigencia de poder de la apoderada inscrita en SUNARP.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 14,
+    "extracto": "Certificado de vigencia · SUNARP"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "admision",
+  "eliminatorio": 1,
+  "descripcion": "Declaración jurada de veracidad y de no estar impedido (Anexo N° 3)",
+  "criterio": "Presenta el Anexo N° 3",
+  "evidencia_pedida": "Anexo N° 3",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 18,
+    "numeral": "2.2.1.1 d)"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Presentado.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 71,
+    "extracto": "Anexo N° 3 · Declaración jurada"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "admision",
+  "eliminatorio": 1,
+  "descripcion": "Promesa de consorcio (Anexo N° 4), de ser el caso",
+  "criterio": "Solo si el postor es un consorcio",
+  "evidencia_pedida": "Anexo N° 4",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 18,
+    "numeral": "2.2.1.1 e)"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "No corresponde: el postor se presenta solo, sin consorcio.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 73,
+    "extracto": "«No corresponde»"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "admision",
+  "eliminatorio": 1,
+  "descripcion": "Documentación de desafectación del impedimento, de ser el caso",
+  "criterio": "Solo si presentó el Anexo N° 5 al registrarse",
+  "evidencia_pedida": "Anexo N° 5 y sustento",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 19,
+    "numeral": "2.2.1.1 f)"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "No corresponde.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 75,
+    "extracto": "«No corresponde»"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "admision",
+  "eliminatorio": 1,
+  "descripcion": "Oferta económica (Anexo N° 6) con estructura de costos",
+  "criterio": "Presenta el Anexo N° 6 con el monto ofertado",
+  "evidencia_pedida": "Anexo N° 6",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 19,
+    "numeral": "2.2.1.1 g)"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Oferta de S/ 2,018,215.06: supervisión S/ 1,981,160.99 (300 días calendario) y liquidación S/ 37,054.07. Sistema mixto de tarifas y suma alzada.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 77,
+    "extracto": "Anexo N° 6 · Total S/ 2,018,215.06"
+   },
+   {
+    "documento": "DOC-0003",
+    "pagina": 1,
+    "extracto": "Oferta económica"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del postor en la especialidad: facturación acumulada de S/ 1,793,968.94 en supervisión de ejecución de obras de establecimientos de salud, en los últimos 20 años",
+  "criterio": "Monto facturado ≥ S/ 1,793,968.94 (0.80 veces la cuantía) en las tipologías de establecimientos de salud",
+  "evidencia_pedida": "Anexo N° 11 y contratos con conformidad",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 60,
+    "numeral": "A"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Acredita S/ 5,265,172.78 con un contrato: supervisión del Hospital de Fengtai, Beijing (contrato BF-2014-0206 del 22/03/2019, conformidad del 30/06/2023), por 10,705,988.00 yuanes al tipo de cambio 0.491797. La experiencia es de la matriz en China y el postor es su sucursal, lo que las bases admiten.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 83,
+    "extracto": "Anexo N° 11 · Total S/ 5,265,172.78"
+   },
+   {
+    "documento": "DOC-0002",
+    "pagina": 84,
+    "extracto": "Experiencia N° 1 · Hospital de Fengtai de Beijing · contrato BF-2014-0206"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Formación académica de los 13 profesionales del personal clave",
+  "criterio": "Cada cargo con la profesión que piden las bases",
+  "evidencia_pedida": "Títulos profesionales",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 61,
+    "numeral": "B.1"
+   },
+   {
+    "documento": "DOC-0001",
+    "pagina": 62,
+    "numeral": "B.1"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Los 13 títulos corresponden a la profesión pedida para su cargo.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 127,
+    "extracto": "B.1 Calificaciones del personal clave"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Jefe de Supervisión: no menor de 3 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 3 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 62,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Héctor Elías José Pérez Bustamante declara 4 años, 3 meses en establecimientos de salud (Anexo N° 16), por encima de los 3 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 128,
+    "extracto": "Anexo N° 16 · Héctor Elías José Pérez Bustamante · experiencia total 4 años, 3 meses"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 3, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista Estructuras: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 62,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Freddy Alonzo Salas Cohagula declara 5 años, 11 meses y 7 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 140,
+    "extracto": "Anexo N° 16 · Freddy Alonzo Salas Cohagula · experiencia total 5 años, 11 meses y 7 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Arquitecto Especialista Infraestructura Hospitalaria: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 63,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Italo Francisco Miranda Carrillo declara 3 años, 9 meses y 12 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 145,
+    "extracto": "Anexo N° 16 · Italo Francisco Miranda Carrillo · experiencia total 3 años, 9 meses y 12 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista Instalaciones Sanitarias: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 63,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Wilfredo Guzmán León declara 3 años, 9 meses y 28 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 150,
+    "extracto": "Anexo N° 16 · Wilfredo Guzmán León · experiencia total 3 años, 9 meses y 28 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista Instalaciones Eléctricas: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 63,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "David Augusto Morales Ciudad declara 3 años, 7 meses y 25 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 155,
+    "extracto": "Anexo N° 16 · David Augusto Morales Ciudad · experiencia total 3 años, 7 meses y 25 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista Instalaciones Mecánicas: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 63,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Luis Francisco Mancilla Levano declara 2 años, 6 meses y 15 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 160,
+    "extracto": "Anexo N° 16 · Luis Francisco Mancilla Levano · experiencia total 2 años, 6 meses y 15 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista Instalaciones de Comunicaciones: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 64,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Luis Alberto Bellodas Paredes declara 3 años, 8 meses y 17 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 164,
+    "extracto": "Anexo N° 16 · Luis Alberto Bellodas Paredes · experiencia total 3 años, 8 meses y 17 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista en Seguridad y Salud: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 64,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Jorge Isaac Gamero Vildozo declara 4 años, 5 meses y 10 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 169,
+    "extracto": "Anexo N° 16 · Jorge Isaac Gamero Vildozo · experiencia total 4 años, 5 meses y 10 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista en Medio Ambiente: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 64,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Erick Arturo De la Cruz Valencia declara 4 años, 11 meses y 11 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 174,
+    "extracto": "Anexo N° 16 · Erick Arturo De la Cruz Valencia · experiencia total 4 años, 11 meses y 11 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista en Equipamiento y Mobiliario: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 64,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Juan Carlos Palma Ramírez declara 3 años, 10 meses y 24 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 179,
+    "extracto": "Anexo N° 16 · Juan Carlos Palma Ramírez · experiencia total 3 años, 10 meses y 24 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista en Planeamiento y Costos: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 65,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "NO DETERMINABLE",
+  "razon": "René Fernando Quispe Rosado declara 3 años, 8 meses y 28 días, por encima de los 2 años exigidos, pero su Anexo N° 16 firma con «CIP N° 2337», que es el número del arquitecto Miranda (CAP N° 2337). Su diploma del Colegio de Ingenieros dice CIP N° 174967. Es una declaración jurada con un dato que no corresponde a la realidad: revisar antes de dar el requisito por cumplido.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 183,
+    "extracto": "Anexo N° 16 · René Fernando Quispe Rosado · experiencia total 3 años, 8 meses y 28 días"
+   },
+   {
+    "documento": "DOC-0002",
+    "pagina": 186,
+    "extracto": "Colegio de Ingenieros del Perú · René Fernando Quispe Rosado · registro N° 174967 · 14/07/2015"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [
+   "El Anexo N° 16 (p. 184) consigna CIP N° 2337; el diploma del colegio (p. 186) dice CIP N° 174967."
+  ],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista en Gestión y Control de Calidad: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 65,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Christian Oscar Castillo Lapa declara 2 años, 10 meses y 6 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 188,
+    "extracto": "Anexo N° 16 · Christian Oscar Castillo Lapa · experiencia total 2 años, 10 meses y 6 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Experiencia del personal clave · Supervisor Especialista en Suelos: no menor de 2 años en establecimientos de salud, desde la colegiatura",
+  "criterio": "≥ 2 años efectivos en ejecución o supervisión de obras de establecimientos de salud, contados desde la colegiatura",
+  "evidencia_pedida": "Anexo N° 16 y certificados o constancias",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 65,
+    "numeral": "B.2"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Cristian Javier Capcha Castillejo declara 3 años, 2 meses y 25 días en establecimientos de salud (Anexo N° 16), por encima de los 2 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores. Título del 08/02/2022: toda su experiencia declarada es posterior, como exigen las bases.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 193,
+    "extracto": "Anexo N° 16 · Cristian Javier Capcha Castillejo · experiencia total 3 años, 2 meses y 25 días"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Equipamiento estratégico: una camioneta",
+  "criterio": "Documento que acredite la disponibilidad del vehículo",
+  "evidencia_pedida": "Propiedad, compromiso de compra, venta o alquiler",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 66,
+    "numeral": "B.3"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Carta de compromiso de alquiler de una camioneta 4x4 doble cabina, emitida por GBO Ingenieros Consultores el 13/07/2026.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 287,
+    "extracto": "Carta de compromiso de alquiler · GBO Ingenieros Consultores S.A.C."
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "calificacion",
+  "eliminatorio": 1,
+  "descripcion": "Participación en consorcio: máximo dos integrantes, participación mínima de 40 %",
+  "criterio": "Solo si el postor es un consorcio",
+  "evidencia_pedida": "Promesa de consorcio",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 66,
+    "numeral": "C"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "No corresponde: el postor se presenta solo.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 288,
+    "extracto": "«No corresponde» · Participación en consorcio"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "factor_evaluacion",
+  "eliminatorio": 0,
+  "descripcion": "A. Experiencia en la especialidad adicional del personal clave (55 puntos)",
+  "criterio": "Más del 80 % de los 7 cargos del listado supera en al menos un año la experiencia exigida: 55 puntos",
+  "evidencia_pedida": "Anexo N° 16",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 68,
+    "numeral": "4.2 A"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "Los 7 cargos del listado superan en más de un año lo exigido: jefe de supervisión, estructuras, arquitecto, sanitarias, seguridad, medio ambiente y planeamiento. 100 % del listado: 55 puntos. El de planeamiento arrastra la observación de su colegiatura.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 290,
+    "extracto": "A. Experiencia específica en la especialidad adicional del personal clave"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "factor_evaluacion",
+  "eliminatorio": 0,
+  "descripcion": "C. Sostenibilidad ambiental: ISO 14001 vigente (15 puntos)",
+  "criterio": "Certificado vigente, aplicado específicamente a consultoría de supervisión de obra de establecimientos de salud",
+  "evidencia_pedida": "Certificado ISO 14001",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 69,
+    "numeral": "4.2 B"
+   }
+  ],
+  "estado": "NO DETERMINABLE",
+  "razon": "ISO 14001:2015 de Sistemacerts, vigente del 18/12/2025 al 17/12/2028. Su alcance cubre la supervisión de obras en edificaciones en general y no nombra establecimientos de salud, que es lo que piden las bases. Lo decide el evaluador: 15 o 0 puntos.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 343,
+    "extracto": "ISO 14001:2015 · vigencia 18/12/2025 – 17/12/2028"
+   }
+  ],
+  "faltante": [
+   "Alcance específico en supervisión de establecimientos de salud"
+  ],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "factor_evaluacion",
+  "eliminatorio": 0,
+  "descripcion": "G. Integridad en la contratación pública: ISO 37001 vigente (15 puntos)",
+  "criterio": "Certificado vigente emitido por un organismo acreditado ante INACAL u otro con reconocimiento internacional",
+  "evidencia_pedida": "Certificado ISO 37001",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 69,
+    "numeral": "4.2 G"
+   }
+  ],
+  "estado": "NO DETERMINABLE",
+  "razon": "ISO 37001:2016 de Sistemacerts, vigente del 18/12/2025 al 17/12/2028. Falta comprobar que Sistemacerts esté acreditado para sistemas antisoborno, que es condición de las bases.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 346,
+    "extracto": "ISO 37001:2016 · vigencia 18/12/2025 – 17/12/2028"
+   }
+  ],
+  "faltante": [
+   "Acreditación del organismo certificador para ISO 37001"
+  ],
+  "contradicciones": [],
+  "numerico": null
+ },
+ {
+  "categoria": "factor_evaluacion",
+  "eliminatorio": 0,
+  "descripcion": "J. Gestión de calidad: ISO 9001 vigente (15 puntos)",
+  "criterio": "Certificado vigente con alcance en ejecución de obras o consultoría de obras: 15 puntos",
+  "evidencia_pedida": "Certificado ISO 9001",
+  "referencias": [
+   {
+    "documento": "DOC-0001",
+    "pagina": 70,
+    "numeral": "4.2 J"
+   }
+  ],
+  "estado": "CUMPLE",
+  "razon": "ISO 9001:2015 de Sistemacerts, vigente del 18/12/2025 al 17/12/2028, con alcance en consultoría de supervisión de ejecución de obras: 15 puntos.",
+  "evidencia": [
+   {
+    "documento": "DOC-0002",
+    "pagina": 349,
+    "extracto": "ISO 9001:2015 · vigencia 18/12/2025 – 17/12/2028"
+   }
+  ],
+  "faltante": [],
+  "contradicciones": [],
+  "numerico": null
+ }
+]
