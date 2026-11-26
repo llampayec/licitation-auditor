@@ -37,7 +37,12 @@ export default async function Contraste({ searchParams }: { searchParams: Promis
       <Volver href="/repositorio">Repositorio</Volver>
 
       <header className="space-y-3">
-        <h1 className="text-2xl font-semibold text-[var(--marino)]">Contraste contra el registro oficial</h1>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h1 className="text-2xl font-semibold text-[var(--marino)]">Contraste contra el registro oficial</h1>
+          <Link href="/repositorio/contraste/certificados" className="rounded-lg bg-[var(--marino)] px-3 py-1.5 text-sm font-medium text-white hover:bg-[var(--marino-2)]">
+            Certificados frente a Infobras
+          </Link>
+        </div>
         <p className="max-w-2xl text-sm text-[var(--suave)]">
           Que el certificado y el repositorio digan lo mismo no acredita nada: acredita que somos coherentes.
           Lo que se corrobora frente al Tribunal es que el contenido corresponda a la realidad, y eso solo lo
