@@ -29,7 +29,13 @@ si corresponde.** Todo lo demás existe para servir a eso. El sistema muestra; l
    propuesta en la que se presentó (Repositorio → Propuestas). Lo que se confirma en uno se ve en
    el otro.
 
-**Dónde se trabaja.** Perfil → Certificados, o Repositorio → Propuestas → una propuesta. Las
+**Propuesta es lo que se está preparando para presentar.** Se arma desde un proceso de la cartera:
+el plantel nace con el plantel tipo de la tipología del proceso (carreteras, colegios, hospitales),
+tomado de las propuestas reales de GBO; los candidatos de cada cargo salen ordenados por cargo,
+tipología y años, con cuántos certificados tienen confirmados; y debajo se ven los certificados del
+equipo, primero los de la misma tipología. Las ofertas ya presentadas quedan como historial.
+
+**Dónde se trabaja.** Perfil → Certificados, o Repositorio → Propuestas → una en preparación. Las
 demás pantallas del repositorio son consulta.
 
 ## Cuándo está hecho

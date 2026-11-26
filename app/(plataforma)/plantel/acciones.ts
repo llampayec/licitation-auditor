@@ -12,6 +12,7 @@ import {
   cambiarEstado,
   crearPlantel,
   editarFila,
+  plantillaDeSector,
   guardarComoPlantilla,
   quitarFila,
   ESTADOS_FILA,
@@ -43,9 +44,16 @@ export async function nuevoPlantel(form: FormData): Promise<Resultado> {
       const ya = base.prepare('SELECT id FROM planteles WHERE proceso_id = ?').get(d.proceso) as { id: string } | undefined;
       if (ya) errorDeUso('Esta convocatoria ya tiene un plantel.');
     }
-    crearPlantel(base, { proceso_id: d.proceso || null, nombre: d.nombre, plantilla_id: d.plantilla || null }, s.user.id);
+    // Sin plantilla elegida, el plantel nace con el plantel tipo de la tipología del proceso: un
+    // proceso de carreteras trae los cargos de carreteras. Elegir otra plantilla sigue mandando.
+    let plantilla = d.plantilla || null;
+    if (!plantilla && d.proceso) {
+      const pr = base.prepare('SELECT sector FROM procesos WHERE id = ?').get(d.proceso) as { sector: string | null } | undefined;
+      plantilla = plantillaDeSector(base, pr?.sector);
+    }
+    crearPlantel(base, { proceso_id: d.proceso || null, nombre: d.nombre, plantilla_id: plantilla }, s.user.id);
     refresca(d.proceso);
-    return d.plantilla ? 'Plantel creado con los cargos de la plantilla.' : 'Plantel creado.';
+    return plantilla ? 'Plantel creado con los cargos de su plantel tipo.' : 'Plantel creado.';
   });
 }
 

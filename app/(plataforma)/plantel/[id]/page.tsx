@@ -11,6 +11,9 @@ import { BotonConfirmar } from '@/components/BotonConfirmar';
 import { FormAccion, MensajeAccion } from '@/components/FormAccion';
 import { SelectAuto } from '@/components/postulaciones/SelectAuto';
 import { Plegable } from '@/components/repositorio/ui';
+import { avance, contrastes, porTipologia, type Contraste } from '@/core/repositorio/contrasteCertificados';
+import { Avance, ListaContraste } from '@/components/repositorio/Contraste';
+import { NOMBRE_SECTOR } from '@/core/cartera/clasificacion';
 import {
   agregarCargo,
   asignarPersona,
@@ -36,14 +39,26 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
   if (!p) notFound();
 
   const proceso = p.proceso_id
-    ? (base.prepare('SELECT id, nomenclatura, objeto, entidad FROM procesos WHERE id = ?').get(p.proceso_id) as
-        | { id: string; nomenclatura: string | null; objeto: string | null; entidad: string | null }
+    ? (base.prepare('SELECT id, nomenclatura, objeto, entidad, sector FROM procesos WHERE id = ?').get(p.proceso_id) as
+        | { id: string; nomenclatura: string | null; objeto: string | null; entidad: string | null; sector: string | null }
         | undefined)
     : undefined;
   const fs = filas(base, id);
   const lista = cargos(base);
   const porCubrir = fs.filter((f) => !f.persona).length;
   const conReparos = fs.filter((f) => f.persona && f.reparos.length > 0).length;
+
+  // Los certificados de cada persona, una sola vez por pantalla: sirven para elegir —cuántos tiene
+  // confirmados contra el registro oficial— y para revisar a los ya elegidos.
+  const sector = proceso?.sector ?? null;
+  const certificadosDe = new Map<string, Contraste[]>();
+  const deQuien = (pid: string) => {
+    if (!certificadosDe.has(pid)) certificadosDe.set(pid, contrastes(base, { profesional: pid }));
+    return certificadosDe.get(pid)!;
+  };
+  const elegidos = [...new Set(fs.map((f) => f.profesional_id).filter((x): x is string => Boolean(x)))];
+  const delEquipo = elegidos.flatMap((pid) => deQuien(pid));
+  const { propios, otros } = porTipologia(delEquipo, sector);
 
   return (
     <div className="space-y-6">
@@ -106,7 +121,7 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
             </thead>
             <tbody className="divide-y divide-[var(--borde)]">
               {fs.map((f) => {
-                const opciones = candidatos(base, f.cargo);
+                const opciones = candidatos(base, f.cargo, '', sector);
                 return (
                   <tr key={f.id} className={`align-top ${f.persona ? '' : 'bg-[var(--rojo-suave)]/40'}`}>
                     <td className="px-5 py-3">
@@ -126,6 +141,10 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
                             <option key={c.id} value={c.id}>
                               {c.nombres}
                               {c.anios ? ` · ${c.anios.toLocaleString('es-PE')} años` : ''}
+                              {(() => {
+                                const a = avance(deQuien(c.id));
+                                return a.total ? ` · ${a.confirmados}/${a.total} certificados confirmados` : '';
+                              })()}
                             </option>
                           ))}
                         </SelectAuto>
@@ -186,6 +205,26 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
               })}
             </tbody>
           </table>
+        </section>
+      )}
+
+      {elegidos.length > 0 && (
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-lg font-semibold text-[var(--marino)]">Certificados del equipo frente al registro oficial</h2>
+            <p className="text-sm text-[var(--suave)]">
+              {sector
+                ? `Primero los de ${NOMBRE_SECTOR[sector] ?? sector}, que es la tipología de esta obra. Lo que se confirme aquí cuenta también en el perfil de cada persona.`
+                : 'Lo que se confirme aquí cuenta también en el perfil de cada persona.'}
+            </p>
+          </div>
+          <Avance lista={propios} />
+          <ListaContraste lista={propios} />
+          {otros.length > 0 && (
+            <Plegable titulo={`Otros certificados del equipo, de otras tipologías · ${otros.length}`}>
+              <ListaContraste lista={otros} />
+            </Plegable>
+          )}
         </section>
       )}
 

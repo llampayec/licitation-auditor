@@ -242,3 +242,31 @@ export function contrastes(db: DB, filtro: Filtro): Contraste[] {
 export function avance(lista: Contraste[]): { confirmados: number; total: number } {
   return { confirmados: lista.filter((c) => c.estado === 'CONFIRMADO').length, total: lista.length };
 }
+
+/**
+ * La tipología de una obra según su nombre, con la misma clasificación de la cartera.
+ *
+ * Sirve para ordenar, no para decidir: en una propuesta de carreteras, los certificados de
+ * carreteras van primero y los demás quedan a mano pero plegados. Un nombre que no dice nada queda
+ * sin tipología y se muestra con los demás.
+ */
+const TIPOLOGIAS: [string, RegExp][] = [
+  ['HOSPITALES', /hospital|centro de salud|puesto de salud|establecimiento de salud|servicios de salud|capacidad resolutiva|cl[ií]nic/i],
+  ['COLEGIOS', /colegio|educativ|I\.\s?E\.|instituci[oó]n educativa|pedag[oó]gic|escuela|universi|instituto|emblem[aá]tic|bicentenario/i],
+  ['SANEAMIENTO', /saneamiento|agua potable|alcantarillado|desag[uü]e|PTAR/i],
+  ['CARRETERA', /carretera|\bv[ií]as?\b|vial|puente|tramo|camino|pavimenta|trocha|corredor/i],
+];
+
+export function tipologiaDeObra(nombre: string | null | undefined): string | null {
+  const t = nombre ?? '';
+  return TIPOLOGIAS.find(([, r]) => r.test(t))?.[0] ?? null;
+}
+
+/** Separa los certificados de una tipología de los demás, en ese orden. */
+export function porTipologia(lista: Contraste[], sector: string | null | undefined): { propios: Contraste[]; otros: Contraste[] } {
+  if (!sector) return { propios: lista, otros: [] };
+  const propios: Contraste[] = [];
+  const otros: Contraste[] = [];
+  for (const c of lista) (tipologiaDeObra(c.certificado.obra ?? c.objeto) === sector ? propios : otros).push(c);
+  return { propios, otros };
+}

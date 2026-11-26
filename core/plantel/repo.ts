@@ -78,22 +78,42 @@ export function persona(db: DB, id: string): Persona | null {
   return p ? { ...p, anios: aniosDe(db, id) } : null;
 }
 
-/** Las personas que podrían ocupar un cargo, las de ese cargo primero y después el resto. */
-export function candidatos(db: DB, cargo: string, q = ''): Persona[] {
+/**
+ * Las personas que podrían ocupar un cargo.
+ *
+ * Primero las que ya ocuparon ese cargo en una propuesta, después las que trabajan en la tipología
+ * de la obra —quien armó carreteras antes de quien armó colegios—, y dentro de cada grupo las de más
+ * años. Es una sugerencia de orden: nadie queda fuera de la lista.
+ */
+export function candidatos(db: DB, cargo: string, q = '', sector?: string | null): Persona[] {
   const lista = cargos(db);
   const todas = db
-    .prepare('SELECT id, nombres, profesion, colegiatura, dni, correo, telefono, cargo_habitual FROM rep_profesionales WHERE disponible = 1 ORDER BY nombres')
-    .all() as Omit<Persona, 'anios'>[];
+    .prepare('SELECT id, nombres, profesion, colegiatura, dni, correo, telefono, cargo_habitual, sectores FROM rep_profesionales WHERE disponible = 1 ORDER BY nombres')
+    .all() as (Omit<Persona, 'anios'> & { sectores: string | null })[];
   const t = normalizar(q);
   const canon = canonico(lista, cargo);
+  const mismoCargo = (p: { cargo_habitual: string | null }) => (canonico(lista, p.cargo_habitual) === canon ? 0 : 1);
+  const mismaObra = (sectores: string | null) => (sector && (sectores ?? '').split(',').includes(sector) ? 0 : 1);
   return todas
     .filter((p) => !t || normalizar(`${p.nombres} ${p.profesion ?? ''} ${p.cargo_habitual ?? ''}`).includes(t))
-    .map((p) => ({ ...p, anios: aniosDe(db, p.id) }))
-    .sort((a, b) => {
-      const ca = canonico(lista, a.cargo_habitual) === canon ? 0 : 1;
-      const cb = canonico(lista, b.cargo_habitual) === canon ? 0 : 1;
-      return ca - cb || b.anios - a.anios || a.nombres.localeCompare(b.nombres, 'es');
-    });
+    .map(({ sectores, ...p }) => ({ p: { ...p, anios: aniosDe(db, p.id) }, sectores }))
+    .sort(
+      (a, b) =>
+        mismoCargo(a.p) - mismoCargo(b.p) ||
+        mismaObra(a.sectores) - mismaObra(b.sectores) ||
+        b.p.anios - a.p.anios ||
+        a.p.nombres.localeCompare(b.p.nombres, 'es'),
+    )
+    .map((x) => x.p);
+}
+
+/** La plantilla tipo de una tipología de obra, si la hay. Si hay varias, la más reciente. */
+export function plantillaDeSector(db: DB, sector: string | null | undefined): string | null {
+  if (!sector) return null;
+  const r = db
+    .prepare('SELECT id FROM plantel_plantillas WHERE sector = ? ORDER BY creado_en DESC LIMIT 1')
+    .get(sector) as { id: string } | undefined;
+  return r?.id ?? null;
 }
 
 /** Qué le falta a una persona para el perfil que pide la fila. Solo lo comprobable con lo registrado. */
