@@ -107,6 +107,25 @@ export function candidatos(db: DB, cargo: string, q = '', sector?: string | null
     .map((x) => x.p);
 }
 
+/**
+ * Las personas que ya ocuparon este cargo: las que se propusieron para él o que tienen una obra
+ * certificada en él. Es la lista corta que se ofrece al cubrir un puesto; el resto del repositorio
+ * sigue a mano, pero aparte, para que elegir no sea recorrer a todos.
+ */
+export function sugeridosParaCargo(db: DB, cargo: string, sector?: string | null): Persona[] {
+  const lista = cargos(db);
+  const canon = canonico(lista, cargo);
+  const conObra = new Set(
+    (db.prepare('SELECT profesional_id, cargo FROM rep_experiencias WHERE profesional_id IS NOT NULL AND cargo IS NOT NULL').all() as {
+      profesional_id: string;
+      cargo: string;
+    }[])
+      .filter((e) => canonico(lista, e.cargo) === canon)
+      .map((e) => e.profesional_id),
+  );
+  return candidatos(db, cargo, '', sector).filter((p) => canonico(lista, p.cargo_habitual) === canon || conObra.has(p.id));
+}
+
 /** La plantilla tipo de una tipología de obra, si la hay. Si hay varias, la más reciente. */
 export function plantillaDeSector(db: DB, sector: string | null | undefined): string | null {
   if (!sector) return null;

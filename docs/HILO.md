@@ -35,6 +35,12 @@ tomado de las propuestas reales de GBO; los candidatos de cada cargo salen orden
 tipología y años, con cuántos certificados tienen confirmados; y debajo se ven los certificados del
 equipo, primero los de la misma tipología. Las ofertas ya presentadas quedan como historial.
 
+**El recorrido de una propuesta, en la pantalla del plantel:** (1) cargos, del plantel tipo o de
+las bases; (2) personas, eligiendo en cada cargo entre quienes ya lo ocuparon, y se guarda al
+elegir; (3) certificados del equipo, confirmados contra el registro oficial ahí mismo o desde el
+perfil de cada persona («Verificar» y se vuelve al plantel); (4) reporte, archivando con fecha la
+verificación de todo el equipo, que queda en el perfil de cada uno.
+
 **Dónde se trabaja.** Perfil → Certificados, o Repositorio → Propuestas → una en preparación. Las
 demás pantallas del repositorio son consulta.
 

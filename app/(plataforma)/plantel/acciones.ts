@@ -18,6 +18,7 @@ import {
   ESTADOS_FILA,
 } from '@/core/plantel/repo';
 import { leerRequisitosDePersonal } from '@/core/plantel/requisitos';
+import { ejecutarVerificacion } from '@/core/repositorio/verificaciones';
 
 /** El plantel de un concurso: armarlo, llenarlo y sacarlo. */
 
@@ -195,5 +196,31 @@ export async function guardarPlantilla(form: FormData): Promise<Resultado> {
     guardarComoPlantilla(base, d.plantel, d.nombre, s.user.id);
     refresca();
     return `Plantilla «${d.nombre}» guardada con ${n} ${n === 1 ? 'cargo' : 'cargos'}.`;
+  });
+}
+
+/**
+ * Archiva con fecha la verificación de cada persona del equipo, de una sola vez.
+ *
+ * Es el mismo reporte que se archiva desde el perfil de cada uno —con sus certificados, el registro
+ * oficial y quién confirmó qué—, guardado en el perfil de cada persona. Hacerlo desde el plantel
+ * deja a todo el equipo con la misma fecha, que es lo que se muestra antes de presentar.
+ */
+export async function archivarVerificacionEquipo(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const s = await requerirSesion();
+    if (!s) errorDeUso(SESION_VENCIDA);
+    const d = z.object({ plantel: z.string().max(40) }).parse(Object.fromEntries(form));
+    const base = db();
+    const equipo = (
+      base
+        .prepare('SELECT DISTINCT profesional_id FROM plantel_filas WHERE plantel_id = ? AND profesional_id IS NOT NULL')
+        .all(d.plantel) as { profesional_id: string }[]
+    ).map((x) => x.profesional_id);
+    if (equipo.length === 0) errorDeUso('Todavía no hay personas asignadas en este plantel.');
+    let n = 0;
+    for (const pid of equipo) if (ejecutarVerificacion(base, pid, s!.user.id)) n++;
+    refresca();
+    return `Verificación archivada para ${n} ${n === 1 ? 'persona' : 'personas'}, con fecha de hoy.`;
   });
 }

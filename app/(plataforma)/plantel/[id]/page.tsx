@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import { requerirSesion } from '@/auth';
 import { db } from '@/lib/db';
 import { cargos } from '@/core/plantel/cargos';
-import { candidatos, filas, NOMBRE_ESTADO, type Plantel } from '@/core/plantel/repo';
+import { candidatos, filas, NOMBRE_ESTADO, sugeridosParaCargo, type Plantel } from '@/core/plantel/repo';
+import { listarVerificaciones } from '@/core/repositorio/verificaciones';
+import { fechaLarga } from '@/components/repositorio/Reportes';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { BotonEnlace, Chip } from '@/components/ui/Boton';
 import { BotonEnvio } from '@/components/BotonEnvio';
@@ -16,6 +18,7 @@ import { Avance, ListaContraste } from '@/components/repositorio/Contraste';
 import { NOMBRE_SECTOR } from '@/core/cartera/clasificacion';
 import {
   agregarCargo,
+  archivarVerificacionEquipo,
   asignarPersona,
   editarContacto,
   estadoFila,
@@ -59,6 +62,10 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
   const elegidos = [...new Set(fs.map((f) => f.profesional_id).filter((x): x is string => Boolean(x)))];
   const delEquipo = elegidos.flatMap((pid) => deQuien(pid));
   const { propios, otros } = porTipologia(delEquipo, sector);
+  const certEquipo = avance(propios);
+  const ultimoReporte = new Map(elegidos.map((pid) => [pid, listarVerificaciones(base, pid)[0] ?? null]));
+  const conReporte = elegidos.filter((pid) => ultimoReporte.get(pid)).length;
+  const volver = `?volver=${encodeURIComponent(`/plantel/${id}`)}`;
 
   return (
     <div className="space-y-6">
@@ -89,6 +96,14 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
         </div>
       </div>
 
+      {/* El camino de una propuesta, en orden. Cada paso se guarda al hacerlo: no hay un «guardar» final. */}
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Paso n={1} titulo="Cargos" hecho={fs.length > 0} texto={fs.length > 0 ? `${fs.length} puestos${p.plantilla_id ? ', del plantel tipo' : ''}` : 'Pegue los requisitos de las bases o agregue cargos'} href="#puestos" />
+        <Paso n={2} titulo="Personas" hecho={fs.length > 0 && porCubrir === 0} texto={`${fs.length - porCubrir} de ${fs.length} puestos cubiertos · se guarda al elegir`} href="#puestos" />
+        <Paso n={3} titulo="Certificados" hecho={certEquipo.total > 0 && certEquipo.confirmados === certEquipo.total} texto={elegidos.length ? `${certEquipo.confirmados} de ${certEquipo.total} confirmados contra el registro oficial` : 'Primero asigne personas'} href="#certificados" />
+        <Paso n={4} titulo="Reporte" hecho={elegidos.length > 0 && conReporte === elegidos.length} texto={elegidos.length ? `${conReporte} de ${elegidos.length} personas con verificación archivada` : 'Al final, archive la verificación con fecha'} href="#reportes" />
+      </ol>
+
       {/* La pregunta que trajo a esta pantalla: ¿tenemos al equipo o falta alguien? */}
       <section className="panel flex flex-wrap items-center gap-x-10 gap-y-4 p-5">
         <Cifra n={fs.length} texto={fs.length === 1 ? 'puesto que exigen las bases' : 'puestos que exigen las bases'} color="var(--marino)" />
@@ -107,13 +122,14 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
       </section>
 
       {fs.length > 0 && (
-        <section className="panel overflow-x-auto">
+        <section id="puestos" className="panel scroll-mt-6 overflow-x-auto">
           <table className="w-full min-w-[60rem] border-collapse text-sm">
             <thead className="border-b border-[var(--borde)] text-left text-xs text-[var(--suave)]">
               <tr>
                 <th className="px-5 py-3 font-medium">Cargo</th>
                 <th className="px-3 py-3 font-medium">Perfil exigido</th>
-                <th className="px-3 py-3 font-medium">Persona</th>
+                <th className="px-3 py-3 font-medium">Persona <span className="font-normal">· se guarda al elegir</span></th>
+                <th className="px-3 py-3 font-medium">Certificados</th>
                 <th className="px-3 py-3 font-medium">Contacto</th>
                 <th className="px-3 py-3 font-medium">Observaciones</th>
                 <th className="px-5 py-3 font-medium" />
@@ -121,7 +137,11 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
             </thead>
             <tbody className="divide-y divide-[var(--borde)]">
               {fs.map((f) => {
-                const opciones = candidatos(base, f.cargo, '', sector);
+                const sugeridos = sugeridosParaCargo(base, f.cargo, sector);
+                const asignado = f.profesional_id && !sugeridos.some((c) => c.id === f.profesional_id) ? f.persona : null;
+                const opciones = asignado ? [asignado, ...sugeridos] : sugeridos;
+                const todos = candidatos(base, f.cargo, '', sector);
+                const cert = f.profesional_id ? avance(deQuien(f.profesional_id)) : null;
                 return (
                   <tr key={f.id} className={`align-top ${f.persona ? '' : 'bg-[var(--rojo-suave)]/40'}`}>
                     <td className="px-5 py-3">
@@ -136,7 +156,7 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
                       <FormAccion accion={asignarPersona} silencioso>
                         <input type="hidden" name="fila" value={f.id} />
                         <SelectAuto name="profesional" defaultValue={f.profesional_id ?? ''} label={`Persona asignada a ${f.cargo}`} className={`${campo} w-56`}>
-                          <option value="">Sin asignar</option>
+                          <option value="">{sugeridos.length ? 'Sin asignar' : 'Nadie del repositorio ocupó este cargo'}</option>
                           {opciones.map((c) => (
                             <option key={c.id} value={c.id}>
                               {c.nombres}
@@ -150,6 +170,38 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
                         </SelectAuto>
                       </FormAccion>
                       {f.persona && <p className="mt-1 text-xs text-[var(--suave)]">{[f.persona.profesion, f.persona.colegiatura].filter(Boolean).join(' · ') || 'Sin profesión registrada'}</p>}
+                      <details className="mt-1 text-xs">
+                        <summary className="cursor-pointer text-[var(--acento)]">Elegir a otra persona del repositorio</summary>
+                        <FormAccion accion={asignarPersona} silencioso className="mt-1">
+                          <input type="hidden" name="fila" value={f.id} />
+                          <SelectAuto name="profesional" defaultValue="" label={`Otra persona para ${f.cargo}`} className={`${campo} w-56 text-xs`}>
+                            <option value="">Elegir…</option>
+                            {todos.map((c) => (
+                              <option key={c.id} value={c.id}>
+                                {c.nombres}
+                                {c.cargo_habitual ? ` · ${c.cargo_habitual}` : ''}
+                              </option>
+                            ))}
+                          </SelectAuto>
+                        </FormAccion>
+                      </details>
+                    </td>
+                    <td className="px-3 py-3 text-xs">
+                      {f.persona && cert ? (
+                        <>
+                          <p className="tabular-nums">
+                            <span className="font-semibold text-[var(--marino)]">{cert.confirmados}</span> de {cert.total} confirmados
+                          </p>
+                          <Link href={`/repositorio/profesionales/${f.persona.id}${volver}`} className="text-[var(--acento)] hover:underline">
+                            Verificar
+                          </Link>
+                          <p className="text-[var(--suave)]">
+                            {ultimoReporte.get(f.persona.id) ? `Archivada el ${fechaLarga(ultimoReporte.get(f.persona.id)!.generado_en)}` : 'Sin verificación archivada'}
+                          </p>
+                        </>
+                      ) : (
+                        <span className="text-[var(--suave)]">—</span>
+                      )}
                     </td>
                     <td className="px-3 py-3">
                       {f.persona ? (
@@ -209,7 +261,7 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
       )}
 
       {elegidos.length > 0 && (
-        <section className="space-y-4">
+        <section id="certificados" className="scroll-mt-6 space-y-4">
           <div>
             <h2 className="text-lg font-semibold text-[var(--marino)]">Certificados del equipo frente al registro oficial</h2>
             <p className="text-sm text-[var(--suave)]">
@@ -225,6 +277,45 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
               <ListaContraste lista={otros} />
             </Plegable>
           )}
+        </section>
+      )}
+
+      {elegidos.length > 0 && (
+        <section id="reportes" className="scroll-mt-6 space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-semibold text-[var(--marino)]">Verificación del equipo, con fecha</h2>
+              <p className="text-sm text-[var(--suave)]">
+                Archiva el reporte de cada persona tal como está hoy. Queda en su perfil y ya no cambia aunque después se corrijan los datos.
+              </p>
+            </div>
+            <FormAccion accion={archivarVerificacionEquipo}>
+              <input type="hidden" name="plantel" value={id} />
+              <BotonEnvio enCurso="Archivando…" className={boton}>
+                Archivar la verificación del equipo
+              </BotonEnvio>
+            </FormAccion>
+          </div>
+          <ul className="panel divide-y divide-[var(--borde)]">
+            {elegidos.map((pid) => {
+              const persona = fs.find((f) => f.profesional_id === pid)?.persona;
+              const r = ultimoReporte.get(pid);
+              return (
+                <li key={pid} className="flex flex-wrap items-baseline justify-between gap-3 px-5 py-2.5 text-sm">
+                  <Link href={`/repositorio/profesionales/${pid}${volver}`} className="font-medium text-[var(--marino)] hover:underline">
+                    {persona?.nombres ?? pid}
+                  </Link>
+                  {r ? (
+                    <Link href={`/repositorio/profesionales/${pid}/verificacion/${r.id}`} className="text-xs text-[var(--acento)] hover:underline">
+                      Última archivada el {fechaLarga(r.generado_en)}
+                    </Link>
+                  ) : (
+                    <span className="text-xs text-[var(--suave)]">Sin verificación archivada</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
 
@@ -316,5 +407,19 @@ function Cifra({ n, texto, color }: { n: number; texto: string; color: string })
       </p>
       <p className="mt-1 text-xs text-[var(--suave)]">{texto}</p>
     </div>
+  );
+}
+
+function Paso({ n, titulo, texto, hecho, href }: { n: number; titulo: string; texto: string; hecho: boolean; href: string }) {
+  return (
+    <li>
+      <a href={href} className={`panel block h-full px-4 py-3 hover:shadow-md ${hecho ? 'border-l-[3px] border-l-[var(--verde)]' : ''}`}>
+        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--suave)]">
+          Paso {n} · {hecho ? 'listo' : 'pendiente'}
+        </p>
+        <p className="mt-0.5 font-semibold text-[var(--marino)]">{titulo}</p>
+        <p className="mt-0.5 text-xs text-[var(--suave)]">{texto}</p>
+      </a>
+    </li>
   );
 }

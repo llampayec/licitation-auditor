@@ -19,6 +19,7 @@ import { ACREDITAN, reparosDe } from '@/core/repositorio/verificacion';
 import { avance, contrastes } from '@/core/repositorio/contrasteCertificados';
 import { Avance, ListaContraste } from '@/components/repositorio/Contraste';
 import { AnalizarCertificado } from '@/components/repositorio/AnalizarCertificado';
+import { ReportesGuardados } from '@/components/repositorio/Reportes';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,10 +30,12 @@ export default async function FichaProfesional({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ t?: string }>;
+  searchParams: Promise<{ t?: string; volver?: string }>;
 }) {
   const { id } = await params;
-  const { t } = await searchParams;
+  const { t, volver } = await searchParams;
+  // Se vuelve solo a un plantel: la dirección viene de un enlace propio, pero no se confía en ella.
+  const alPlantel = volver && /^\/plantel\/PLA-\d{4,}$/.test(volver) ? volver : null;
   const pestana = t === 'verificacion' ? 'verificacion' : t === 'datos' ? 'datos' : 'certificados';
   const base = db();
   const p = profesional(base, id);
@@ -63,10 +66,19 @@ export default async function FichaProfesional({
   if (pestana === 'certificados') {
     return (
       <div className="space-y-6">
-        <Volver href="/repositorio#personal">Profesionales</Volver>
+        <div data-no-imprimir className="flex flex-wrap items-center justify-between gap-4">
+          {alPlantel ? <Volver href={alPlantel}>Volver al plantel</Volver> : <Volver href="/repositorio#personal">Profesionales</Volver>}
+          <FormAccion accion={ejecutarVerificacionProfesional}>
+            <input type="hidden" name="profesional" value={id} />
+            <BotonEnvio enCurso="Archivando…">Archivar verificación con fecha</BotonEnvio>
+          </FormAccion>
+        </div>
         <header className="space-y-1">
           <h1 className="text-2xl font-semibold text-[var(--marino)]">{p!.nombres}</h1>
-          {p!.colegiatura && <p className="text-sm text-[var(--suave)]">{p!.colegiatura}</p>}
+          <p className="text-sm text-[var(--suave)]">
+            {[p!.cargo_habitual, p!.colegiatura].filter(Boolean).join(' · ')}
+            {verificaciones[0] && ` · última verificación archivada el ${new Date(verificaciones[0].generado_en).toLocaleDateString('es-PE', { day: '2-digit', month: 'long', year: 'numeric' })}`}
+          </p>
         </header>
         {barra}
         <Avance lista={certificados} />
@@ -74,6 +86,12 @@ export default async function FichaProfesional({
           <AnalizarCertificado profesional={{ id, nombres: p!.nombres }} />
         </Plegable>
         <ListaContraste lista={certificados} conPersona={false} />
+        <section className="space-y-2">
+          <h2 className="text-lg font-semibold text-[var(--marino)]">
+            Verificaciones archivadas <span className="font-normal text-[var(--suave)]">· {verificaciones.length}</span>
+          </h2>
+          <ReportesGuardados profesionalId={id} lista={verificaciones} />
+        </section>
       </div>
     );
   }

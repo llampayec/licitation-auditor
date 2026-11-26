@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { abrirBase, type DB } from '@/lib/db';
-import { candidatos, crearPlantel, filas, plantillaDeSector } from '@/core/plantel/repo';
+import { candidatos, crearPlantel, filas, plantillaDeSector, sugeridosParaCargo } from '@/core/plantel/repo';
 import { canonico, cargos } from '@/core/plantel/cargos';
 import { tipologiaDeObra } from '@/core/repositorio/contrasteCertificados';
 
@@ -50,5 +50,17 @@ describe('la tipología de una obra por su nombre', () => {
     ['Responsable de seguridad y salud ocupacional', null],
   ])('%s', (nombre, tipo) => {
     expect(tipologiaDeObra(nombre)).toBe(tipo);
+  });
+});
+
+describe('la lista corta de cada cargo', () => {
+  it('ofrece solo a quien ocupó el cargo, por propuesta o por obra certificada', () => {
+    const p = db.prepare(`INSERT INTO rep_profesionales (id, nombres, cargo_habitual, sectores, creado_en) VALUES (?, ?, ?, ?, ?)`);
+    p.run('PRF-0001', 'Ana Supervisora', 'Supervisor de obra', 'CARRETERA', T);
+    p.run('PRF-0002', 'Beto Topógrafo', 'Especialista en topografía', 'CARRETERA', T);
+    p.run('PRF-0003', 'Ceci Sin Cargo', null, 'CARRETERA', T);
+    db.prepare(`INSERT INTO rep_experiencias (id, profesional_id, objeto, cargo, creado_en) VALUES ('EXP-0001', 'PRF-0003', 'Carretera Z', 'Supervisor de obra', ?)`).run(T);
+    expect(sugeridosParaCargo(db, 'Supervisor de obra', 'CARRETERA').map((x) => x.id).sort()).toEqual(['PRF-0001', 'PRF-0003']);
+    expect(sugeridosParaCargo(db, 'Especialista en arqueología', 'CARRETERA')).toEqual([]);
   });
 });
