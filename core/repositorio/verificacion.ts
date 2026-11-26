@@ -22,6 +22,8 @@ export type ClaveReparo =
   | 'ANTES_DE_COLEGIATURA'
   | 'TRASLAPE'
   | 'SIN_FIN'
+  | 'SIN_INICIO'
+  | 'CERTIFICADO_SIN_LEER'
   | 'SIN_PERIODO'
   | 'PERIODO_SIN_TRASLADAR'
   | 'SIN_RESPALDO'
@@ -178,7 +180,29 @@ export function reparosDe(db: DB, profesionalId: string): Reparo[] {
         });
       }
     } else if (e.fecha_inicio && !e.fecha_fin) {
-      r.push({ clave: 'SIN_FIN', gravedad: 'FALTA_DATO', contraste: 'INTERNO', que: 'Sin fecha de término: no se puede calcular el tiempo', sobre: corto(e.objeto), experiencia_id: e.id });
+      // Sin término, la obra queda abierta: tampoco se puede descartar que se cruce con las que
+      // empezaron después, y la regla de traslape no tiene con qué medirlo. Se dice aquí, con la
+      // cuenta, en vez de callarlo allá.
+      const despues = exp.filter((o) => o.id !== e.id && o.fecha_inicio && o.fecha_inicio > e.fecha_inicio!).length;
+      r.push({
+        clave: 'SIN_FIN',
+        gravedad: 'FALTA_DATO', contraste: 'INTERNO',
+        que: despues > 0
+          ? `Sin fecha de término: no se puede calcular el tiempo ni descartar que se cruce con ${despues === 1 ? 'la obra que empezó después' : `las ${despues} obras que empezaron después`}`
+          : 'Sin fecha de término: no se puede calcular el tiempo',
+        sobre: corto(e.objeto),
+        experiencia_id: e.id,
+      });
+    } else if (!e.fecha_inicio && e.fecha_fin) {
+      // El caso simétrico, que antes no tenía regla: con solo el término no hay periodo que sumar,
+      // ni colegiatura contra la cual medir el inicio, ni traslape que calcular.
+      r.push({
+        clave: 'SIN_INICIO',
+        gravedad: 'FALTA_DATO', contraste: 'INTERNO',
+        que: `Sin fecha de inicio (termina el ${e.fecha_fin}): no se puede calcular el tiempo, ni compararla con la colegiatura ni con otras obras`,
+        sobre: corto(e.objeto),
+        experiencia_id: e.id,
+      });
     }
 
     // 4. Una experiencia sin papel que la respalde no se puede presentar.
@@ -210,6 +234,23 @@ export function reparosDe(db: DB, profesionalId: string): Reparo[] {
     // mucho pero no siempre, y una lectura sin confirmar manda a mirar el papel, no a detener el
     // expediente. Lo que una persona confirmó sí pesa.
     for (const { d, papel } of papeles) {
+      // 5.0 Un certificado sin leer no produce ningún otro reparo, y por eso parecía sano.
+      //
+      // Si el documento tiene páginas y ninguna lectura vigente encontró en ellas un certificado,
+      // nada de lo que dice se comparó con la oferta: ni la persona, ni el cargo, ni el periodo.
+      // Cuenta también la lectura hecha con una instrucción anterior, que las reglas no ven.
+      if (papel.sinLeer.length > 0 && papel.pagina === null) {
+        const pags = papel.sinLeer.length === 1 ? `la página ${papel.sinLeer[0]}` : `las páginas ${papel.sinLeer[0]} a ${papel.sinLeer[papel.sinLeer.length - 1]}`;
+        r.push({
+          clave: 'CERTIFICADO_SIN_LEER',
+          gravedad: 'FALTA_DATO', contraste: 'INTERNO',
+          que: `Nadie ha leído ${pags} de este certificado: no se ha comparado lo que dice con la oferta`,
+          sobre: corto(d.titulo),
+          experiencia_id: e.id,
+          documento_id: d.id,
+        });
+      }
+
       // Solo una lectura de máquina deja la duda: lo que se registró a mano al armar el
       // repositorio no lo leyó nadie automáticamente, y vale como dato de la casa.
       const sinConfirmar = papel.periodoDe === 'AUTOMATICA';

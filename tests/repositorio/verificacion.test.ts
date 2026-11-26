@@ -257,3 +257,60 @@ describe('contra el registro oficial de la obra', () => {
     expect(claves(p)).toContain('OBRA_PARALIZADA');
   });
 });
+
+describe('los huecos que no tenían regla', () => {
+  // Cada uno de estos casos salía sin ningún reparo: la regla exigía un dato para empezar a
+  // comparar, y cuando faltaba no comparaba ni avisaba. El mismo error que dejó 25 experiencias
+  // sin periodo en verde.
+
+  function certificadoEnFuente(prof: string, experiencia_id: string, desde: number, hasta: number): string {
+    db.prepare(`INSERT OR IGNORE INTO rep_fuentes (id, nombre, ruta, creado_en) VALUES ('FTE-0001','Oferta','x.pdf','2026-11-24T00:00:00Z')`).run();
+    const id = `RDO-${String(++d).padStart(4, '0')}`;
+    db.prepare(
+      `INSERT INTO rep_documentos (id, tipo, titulo, profesional_id, experiencia_id, fuente_id, pagina_desde, pagina_hasta, creado_en)
+       VALUES (?, 'Certificado de trabajo', ?, ?, ?, 'FTE-0001', ?, ?, '2026-11-20T00:00:00Z')`,
+    ).run(id, `Certificado ${d}`, prof, experiencia_id, desde, hasta);
+    return id;
+  }
+
+  it('una experiencia con término y sin inicio se reporta', () => {
+    const p = profesional();
+    certificado(p, experiencia(p, null, '2018-01-01'));
+    const r = reparosDe(db, p).find((x) => x.clave === 'SIN_INICIO')!;
+    expect(r.gravedad).toBe('FALTA_DATO');
+    expect(r.que).toContain('2018-01-01');
+  });
+
+  it('una obra sin término dice con cuántas posteriores podría cruzarse', () => {
+    const p = profesional();
+    certificado(p, experiencia(p, '2019-01-01', null));
+    certificado(p, experiencia(p, '2019-08-01', '2021-01-01'));
+    const r = reparosDe(db, p).find((x) => x.clave === 'SIN_FIN')!;
+    expect(r.que).toMatch(/descartar que se cruce/);
+    expect(claves(p)).not.toContain('TRASLAPE');  // no se inventa el traslape, se dice que no se puede descartar
+  });
+
+  it('un certificado con páginas y sin ninguna lectura vigente se reporta', () => {
+    const p = profesional();
+    certificadoEnFuente(p, experiencia(p, '2015-01-01', '2016-01-01'), 173, 174);
+    const r = reparosDe(db, p).find((x) => x.clave === 'CERTIFICADO_SIN_LEER')!;
+    expect(r.gravedad).toBe('FALTA_DATO');
+    expect(r.que).toContain('173 a 174');
+  });
+
+  it('una lectura hecha con otra instrucción no cuenta como leída', () => {
+    const p = profesional();
+    certificadoEnFuente(p, experiencia(p, '2015-01-01', '2016-01-01'), 50, 50);
+    db.prepare(
+      `INSERT INTO rep_lecturas (id, fuente_id, pagina, instruccion, modelo, datos, leido_en)
+       VALUES ('LEC-VIEJA', 'FTE-0001', 50, 'certificate_reader@0.9.0', 'x', '{"es_certificado":true,"persona":"Profesional 1"}', '2026-11-01T00:00:00Z')`,
+    ).run();
+    expect(claves(p)).toContain('CERTIFICADO_SIN_LEER');
+  });
+
+  it('un certificado sin fuente ni páginas no se reporta como sin leer: no hay qué leer', () => {
+    const p = profesional();
+    certificado(p, experiencia(p, '2015-01-01', '2016-01-01'));
+    expect(claves(p)).toEqual([]);
+  });
+});
