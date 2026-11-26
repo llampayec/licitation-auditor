@@ -17,20 +17,27 @@ export const dynamic = 'force-dynamic';
  * La página responde a las tres en ese orden.
  */
 
+// El orden importa: gana el primer patrón que calza, así que lo específico va antes que lo general.
+// «Supervisor especialista en suelos» es un especialista en suelos, no un jefe de supervisión, y
+// «Especialista en calidad (puentes)» es de calidad, no de estructuras.
 const CARGOS: { nombre: string; patron: RegExp }[] = [
-  { nombre: 'Supervisor o jefe de supervisión', patron: /supervisor|jefe/i },
-  { nombre: 'Estructuras y puentes', patron: /estructura|puente/i },
+  { nombre: 'Calidad', patron: /calidad/i },
+  { nombre: 'Arquitectura', patron: /arquitect/i },
   { nombre: 'Instalaciones sanitarias', patron: /sanitari/i },
   { nombre: 'Instalaciones eléctricas', patron: /el[eé]ctric/i },
-  { nombre: 'Calidad', patron: /calidad/i },
+  { nombre: 'Instalaciones mecánicas', patron: /mec[aá]nic/i },
+  { nombre: 'Comunicaciones', patron: /comunicaci/i },
+  { nombre: 'Equipamiento y mobiliario', patron: /equipamiento/i },
+  { nombre: 'Estructuras y puentes', patron: /estructura|puente/i },
   { nombre: 'Suelos y pavimentos', patron: /suelo|pavimento/i },
   { nombre: 'Hidráulica e hidrología', patron: /hidr[aá]ul|hidrolog/i },
   { nombre: 'Topografía', patron: /topograf/i },
-  { nombre: 'Metrados, costos y presupuestos', patron: /metrado|costo|presupuesto/i },
+  { nombre: 'Planeamiento, metrados y costos', patron: /planeamiento|metrado|costo|presupuesto/i },
   { nombre: 'Seguridad y salud en el trabajo', patron: /seguridad/i },
-  { nombre: 'Ambiental', patron: /ambiental/i },
+  { nombre: 'Ambiental', patron: /ambient/i },
   { nombre: 'Social', patron: /social/i },
   { nombre: 'Arqueología', patron: /arqueolog/i },
+  { nombre: 'Supervisor o jefe de supervisión', patron: /supervisor|jefe/i },
 ];
 const cargoDe = (esp: string | null) => CARGOS.find((c) => c.patron.test(esp ?? ''))?.nombre ?? 'Otros cargos';
 
@@ -43,15 +50,16 @@ const CLAVE: { etiqueta: string; tipo: string; filtro?: RegExp }[] = [
   { etiqueta: 'ISO 37001', tipo: 'Certificado ISO', filtro: /37001|antisoborno/i },
 ];
 
-export default async function Repositorio({ searchParams }: { searchParams: Promise<{ q?: string; s?: string; o?: string }> }) {
+export default async function Repositorio({ searchParams }: { searchParams: Promise<{ q?: string; s?: string; o?: string; c?: string }> }) {
   const sp = await searchParams;
   const q = (sp.q ?? '').trim().slice(0, 100);
   const sector = sp.s && sp.s in NOMBRE_SECTOR ? sp.s : '';
   const o = sp.o ?? '';
+  const cargo = sp.c ?? '';
 
   /** Una dirección que cambia un filtro y conserva los demás. */
   const conFiltros = (cambios: Record<string, string>) => {
-    const p = new URLSearchParams({ ...(q ? { q } : {}), ...(sector ? { s: sector } : {}), ...(o ? { o } : {}), ...cambios });
+    const p = new URLSearchParams({ ...(q ? { q } : {}), ...(sector ? { s: sector } : {}), ...(o ? { o } : {}), ...(cargo ? { c: cargo } : {}), ...cambios });
     for (const [k, v] of [...p.entries()]) if (!v) p.delete(k);
     const t = p.toString();
     return t ? `/repositorio?${t}` : '/repositorio';
@@ -77,7 +85,10 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
   const conBloqueo = profesionales.filter((p) => (reparos.get(p.id)?.bloquean ?? 0) > 0).length;
 
   const orden: Orden = (['reparos', 'anios', 'nombre', 'cargo'] as const).includes(o as Orden) ? (o as Orden) : 'reparos';
-  const filasPersonal: FilaPersonal[] = delSector.map((p) => {
+  const enPreparacion = (base.prepare('SELECT COUNT(*) AS n FROM planteles').get() as { n: number }).n;
+  // Después de la tipología, el cargo: «de los que han hecho carreteras, ¿quién es el hidrólogo?».
+  const delCargo = cargo ? delSector.filter((p) => cargoDe(p.especialidad) === cargo) : delSector;
+  const filasPersonal: FilaPersonal[] = delCargo.map((p) => {
     const ds = docsDeProfesional(p.id);
     const titulo = ds.find((d) => /t[ií]tulo|formaci|curr[ií]cul/i.test(d.tipo + d.titulo));
     const cuenta = reparos.get(p.id);
@@ -108,13 +119,13 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--marino)]">Repositorio</h1>
-          <p className="text-sm text-[var(--suave)]">Lo que se reutiliza de una propuesta a otra: empresas y sus documentos, personal clave por cargo y las ofertas ya presentadas.</p>
+          <p className="text-sm text-[var(--suave)]">Lo que se reutiliza de una propuesta a otra: el personal clave y sus certificados, las propuestas, las ofertas ya presentadas y las empresas.</p>
         </div>
         <form action="/repositorio" className="flex gap-2">
           <input
             name="q"
             defaultValue={q}
-            placeholder="Empresa, profesional, cargo o documento…"
+            placeholder="Profesional, cargo, empresa o documento…"
             aria-label="Buscar en el repositorio"
             className="w-80 rounded-lg border border-[var(--borde)] bg-white px-3 py-2 text-sm focus:border-[var(--acento)] focus:outline-none"
           />
@@ -127,12 +138,125 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
       </header>
 
       <nav aria-label="Secciones" className="flex flex-wrap gap-x-6 gap-y-1 border-b border-[var(--borde)] pb-2 text-sm">
-        <a href="#empresas" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Empresas <span className="font-normal text-[var(--suave)]">{empresas.length}</span></a>
         <a href="#personal" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Personal clave <span className="font-normal text-[var(--suave)]">{profesionales.length}</span></a>
+        <Link href="/repositorio/contraste/certificados" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Propuestas <span className="font-normal text-[var(--suave)]">{enPreparacion} en preparación</span></Link>
         <a href="#ofertas" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Ofertas presentadas <span className="font-normal text-[var(--suave)]">{fuentes.length}</span></a>
+        <a href="#empresas" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Empresas <span className="font-normal text-[var(--suave)]">{empresas.length}</span></a>
         {q && <a href="#documentos" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Documentos que coinciden <span className="font-normal text-[var(--suave)]">{docsQ.length}</span></a>}
-        <Link href="/repositorio/contraste/certificados" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Propuestas <span className="font-normal text-[var(--suave)]">{contraste.contrastadas}/{contraste.total}</span></Link>
       </nav>
+
+      {/* ------------------------------------------------------------------ personal clave */}
+      <section id="personal" className="scroll-mt-20 space-y-3">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-lg font-semibold text-[var(--marino)]">Personal clave</h2>
+          <p className="text-xs text-[var(--suave)]">
+            los certificados nuevos se suben desde el perfil de cada persona ·{' '}
+            <Link href="/plantel" className="text-[var(--acento)] hover:underline">
+              armar el plantel de un concurso
+            </Link>
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1 text-sm">
+          <span className="mr-1 text-xs text-[var(--suave)]">Tipo de obra</span>
+          {[['', 'Todos'] as const, ...SECTORES].map(([id, texto]) => {
+            const n = id ? profesionales.filter((p) => leerSectores(p.sectores).includes(id)).length : profesionales.length;
+            const activo = id === sector;
+            return (
+              <Link
+                key={id || 'todos'}
+                href={conFiltros({ s: id })}
+                aria-current={activo ? 'true' : undefined}
+                className={`rounded-full px-3 py-1 ${activo ? 'bg-[var(--marino)] font-medium text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
+              >
+                {texto} <span className="text-xs opacity-70 tabular-nums">{n}</span>
+              </Link>
+            );
+          })}
+          {sinSector > 0 && (
+            <span className="ml-2 text-xs text-[var(--ambar)]">{sinSector} sin tipo de obra asignado</span>
+          )}
+          {contraste.total > contraste.contrastadas && (
+            <span className="ml-2 text-xs text-[var(--suave)]">
+              {contraste.total - contraste.contrastadas} obras sin contrastar contra el registro oficial{' '}
+              <Link href="/repositorio/contraste/certificados" className="text-[var(--acento)] underline hover:no-underline">
+                ver por propuesta
+              </Link>
+            </span>
+          )}
+          {conBloqueo > 0 && (
+            <span className="ml-2 text-xs text-[var(--rojo)]">
+              {conBloqueo} con reparos que pueden costar la propuesta{' '}
+              <Link href={conFiltros({ o: 'reparos' })} className="underline hover:no-underline">
+                ver primero
+              </Link>
+            </span>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-1 text-sm">
+          <span className="mr-1 text-xs text-[var(--suave)]">Cargo</span>
+          {[['', 'Todos'] as const, ...ordenCargos.map((c) => [c, c] as const)].map(([id, texto]) => {
+            const n = id ? (porCargo.get(id)?.length ?? 0) : delSector.length;
+            const activo = id === cargo;
+            return (
+              <Link
+                key={id || 'todos'}
+                href={conFiltros({ c: id })}
+                aria-current={activo ? 'true' : undefined}
+                className={`rounded-full px-3 py-1 ${activo ? 'bg-[var(--marino)] font-medium text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
+              >
+                {texto} <span className="text-xs opacity-70 tabular-nums">{n}</span>
+              </Link>
+            );
+          })}
+        </div>
+        <TablaPersonal filas={ordenar(filasPersonal, orden)} orden={orden} enlace={conFiltros} />
+        <Plegable titulo="Añadir profesional">
+          <FormProfesional />
+        </Plegable>
+      </section>
+
+      {/* ------------------------------------------------------------------ ofertas */}
+      <section id="ofertas" className="scroll-mt-20 space-y-3">
+        <h2 className="text-lg font-semibold text-[var(--marino)]">Ofertas presentadas</h2>
+        {fuentes.length === 0 && <p className="panel px-5 py-6 text-sm text-[var(--suave)]">Aún no hay ofertas cargadas.</p>}
+        {fuentes.length > 0 && (
+          <ul className="panel divide-y divide-[var(--borde)]">
+            {fuentes.map((f) => {
+              const propios = docs.filter((d) => d.fuente_id === f.id && d.pagina_desde);
+              const buscar = (prueba: (d: FilaDocumento) => boolean) => propios.filter(prueba).sort((a, b) => a.pagina_desde! - b.pagina_desde!);
+              const atajos = [
+                { texto: 'Anexo 1', docs: buscar((d) => /^Anexo 1 /.test(d.titulo)) },
+                { texto: 'Promesa de consorcio', docs: buscar((d) => d.tipo === 'Promesa de consorcio') },
+                { texto: 'Experiencia del postor', docs: buscar((d) => d.tipo === 'Contrato') },
+              ].filter((x) => x.docs.length);
+              const consorcio = f.descripcion?.split(' (')[0];
+              const fecha = f.descripcion?.match(/Presentada el ([\d/]+)/)?.[1];
+              return (
+                <li key={f.id} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 px-5 py-3 text-sm">
+                  <span className="min-w-0 flex-1 basis-72">
+                    <span className="block font-medium text-[var(--marino)]">{f.nombre}</span>
+                    <span className="text-xs text-[var(--suave)]">{[consorcio, fecha ? `presentada el ${fecha}` : null].filter(Boolean).join(' · ')}</span>
+                  </span>
+                  <span className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                    {atajos.map((x) => (
+                      <EnlacePdf key={x.texto} fuente={f.id} desde={x.docs[0]!.pagina_desde} hasta={x.docs.at(-1)!.pagina_hasta}>
+                        {x.texto}
+                      </EnlacePdf>
+                    ))}
+                    <EnlacePdf fuente={f.id} desde={null}>
+                      <span className="font-semibold">Abrir PDF</span>
+                    </EnlacePdf>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <Plegable titulo="Añadir documento u oferta">
+          <FormDocumento empresas={listarEmpresas(base)} profesionales={listarProfesionales(base)} fuentes={fuentes} />
+        </Plegable>
+      </section>
 
       {/* ------------------------------------------------------------------ empresas */}
       <section id="empresas" className="scroll-mt-20 space-y-3">
@@ -218,101 +342,6 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
         </Plegable>
       </section>
 
-      {/* ------------------------------------------------------------------ personal clave */}
-      <section id="personal" className="scroll-mt-20 space-y-3">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-semibold text-[var(--marino)]">Personal clave</h2>
-          <p className="text-xs text-[var(--suave)]">
-            los certificados nuevos se suben desde el perfil de cada persona ·{' '}
-            <Link href="/plantel" className="text-[var(--acento)] hover:underline">
-              armar el plantel de un concurso
-            </Link>
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1 text-sm">
-          <span className="mr-1 text-xs text-[var(--suave)]">Tipo de obra</span>
-          {[['', 'Todos'] as const, ...SECTORES].map(([id, texto]) => {
-            const n = id ? profesionales.filter((p) => leerSectores(p.sectores).includes(id)).length : profesionales.length;
-            const activo = id === sector;
-            return (
-              <Link
-                key={id || 'todos'}
-                href={conFiltros({ s: id })}
-                aria-current={activo ? 'true' : undefined}
-                className={`rounded-full px-3 py-1 ${activo ? 'bg-[var(--marino)] font-medium text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
-              >
-                {texto} <span className="text-xs opacity-70 tabular-nums">{n}</span>
-              </Link>
-            );
-          })}
-          {sinSector > 0 && (
-            <span className="ml-2 text-xs text-[var(--ambar)]">{sinSector} sin tipo de obra asignado</span>
-          )}
-          {contraste.total > contraste.contrastadas && (
-            <span className="ml-2 text-xs text-[var(--suave)]">
-              {contraste.total - contraste.contrastadas} obras sin contrastar contra el registro oficial{' '}
-              <Link href="/repositorio/contraste/certificados" className="text-[var(--acento)] underline hover:no-underline">
-                ver por propuesta
-              </Link>
-            </span>
-          )}
-          {conBloqueo > 0 && (
-            <span className="ml-2 text-xs text-[var(--rojo)]">
-              {conBloqueo} con reparos que pueden costar la propuesta{' '}
-              <Link href={conFiltros({ o: 'reparos' })} className="underline hover:no-underline">
-                ver primero
-              </Link>
-            </span>
-          )}
-        </div>
-        <TablaPersonal filas={ordenar(filasPersonal, orden)} orden={orden} enlace={conFiltros} />
-        <Plegable titulo="Añadir profesional">
-          <FormProfesional />
-        </Plegable>
-      </section>
-
-      {/* ------------------------------------------------------------------ ofertas */}
-      <section id="ofertas" className="scroll-mt-20 space-y-3">
-        <h2 className="text-lg font-semibold text-[var(--marino)]">Ofertas presentadas</h2>
-        {fuentes.length === 0 && <p className="panel px-5 py-6 text-sm text-[var(--suave)]">Aún no hay ofertas cargadas.</p>}
-        {fuentes.length > 0 && (
-          <ul className="panel divide-y divide-[var(--borde)]">
-            {fuentes.map((f) => {
-              const propios = docs.filter((d) => d.fuente_id === f.id && d.pagina_desde);
-              const buscar = (prueba: (d: FilaDocumento) => boolean) => propios.filter(prueba).sort((a, b) => a.pagina_desde! - b.pagina_desde!);
-              const atajos = [
-                { texto: 'Anexo 1', docs: buscar((d) => /^Anexo 1 /.test(d.titulo)) },
-                { texto: 'Promesa de consorcio', docs: buscar((d) => d.tipo === 'Promesa de consorcio') },
-                { texto: 'Experiencia del postor', docs: buscar((d) => d.tipo === 'Contrato') },
-              ].filter((x) => x.docs.length);
-              const consorcio = f.descripcion?.split(' (')[0];
-              const fecha = f.descripcion?.match(/Presentada el ([\d/]+)/)?.[1];
-              return (
-                <li key={f.id} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 px-5 py-3 text-sm">
-                  <span className="min-w-0 flex-1 basis-72">
-                    <span className="block font-medium text-[var(--marino)]">{f.nombre}</span>
-                    <span className="text-xs text-[var(--suave)]">{[consorcio, fecha ? `presentada el ${fecha}` : null].filter(Boolean).join(' · ')}</span>
-                  </span>
-                  <span className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                    {atajos.map((x) => (
-                      <EnlacePdf key={x.texto} fuente={f.id} desde={x.docs[0]!.pagina_desde} hasta={x.docs.at(-1)!.pagina_hasta}>
-                        {x.texto}
-                      </EnlacePdf>
-                    ))}
-                    <EnlacePdf fuente={f.id} desde={null}>
-                      <span className="font-semibold">Abrir PDF</span>
-                    </EnlacePdf>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        <Plegable titulo="Añadir documento u oferta">
-          <FormDocumento empresas={listarEmpresas(base)} profesionales={listarProfesionales(base)} fuentes={fuentes} />
-        </Plegable>
-      </section>
 
       {q && (
         <section id="documentos" className="scroll-mt-20 space-y-3">

@@ -55,6 +55,25 @@ export default async function Revision({ params, searchParams }: { params: Promi
         href: ultima ? `/control-calidad/${id}/requisito/${r.codigo}?corrida=${ultima.id}` : undefined,
       };
     });
+  // El puntaje técnico sale de los factores de evaluación: su peso es el puntaje máximo que dan.
+  // Solo se muestra cuando los pesos parecen puntajes (suman al menos 10): con el peso por defecto
+  // de 1 por factor, una suma sería un número sin sentido.
+  const factores = reqs.filter((r) => r.categoria === 'factor_evaluacion' && r.estado_revision !== 'eliminado');
+  const maximo = factores.reduce((a, r) => a + r.peso, 0);
+  const puntaje =
+    ultima && maximo >= 10
+      ? factores.reduce(
+          (a, r) => {
+            const e = evsUltima.get(r.codigo);
+            const est = e ? estadoEfectivo(e) : 'NO DETERMINABLE';
+            if (est === 'CUMPLE') a.asegurado += r.peso;
+            else if (est === 'NO CUMPLE') a.perdido += r.peso;
+            else a.enDuda += r.peso;
+            return a;
+          },
+          { asegurado: 0, enDuda: 0, perdido: 0, maximo },
+        )
+      : null;
   const hayBases = docs.some((d) => d.rol === 'bases' && !d.duplicado_de);
   const hayPendientes = reqs.some((r) => r.estado_revision === 'borrador') || !rev.requisitos_aprobados_en;
   const hoy = hoyLima();
@@ -85,7 +104,12 @@ export default async function Revision({ params, searchParams }: { params: Promi
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {rev.fecha_presentacion && <Chip tono={tonoPlazo}>Presenta {cuando(rev.fecha_presentacion, hoy)}</Chip>}
-            {cfg.proveedor !== 'simulado' && <span className="text-xs text-[var(--suave)]">{cfg.proveedor} · {cfg.modelo}</span>}
+            {/* Quién hizo la revisión que se muestra, no el modelo que está configurado hoy. */}
+            {ultima ? (
+              <span className="text-xs text-[var(--suave)]">{ultima.proveedor === 'manual' ? 'Revisión asistida' : `${ultima.proveedor} · ${ultima.modelo}`}</span>
+            ) : (
+              cfg.proveedor !== 'simulado' && <span className="text-xs text-[var(--suave)]">{cfg.proveedor} · {cfg.modelo}</span>
+            )}
           </div>
         </div>
 
@@ -98,6 +122,18 @@ export default async function Revision({ params, searchParams }: { params: Promi
               <Cifra n={veredicto.conteos.cumple} de={veredicto.conteos.total} texto="cumplen" color="var(--verde)" />
               <Cifra n={veredicto.conteos.no_cumple} de={veredicto.conteos.total} texto="no cumplen" color="var(--rojo)" />
               <Cifra n={veredicto.conteos.no_determinable} de={veredicto.conteos.total} texto="por revisar manualmente" color="var(--ambar)" />
+              {puntaje && (
+                <div className="border-l border-[var(--borde)] pl-10">
+                  <p className="text-3xl font-semibold leading-none tabular-nums text-[var(--marino)]">
+                    {puntaje.asegurado}
+                    <span className="ml-1 text-sm font-normal text-[var(--suave)]">de {puntaje.maximo} puntos técnicos</span>
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--suave)]">
+                    asegurados{puntaje.enDuda > 0 && <span className="text-[var(--ambar)]"> · {puntaje.enDuda} en duda</span>}
+                    {puntaje.perdido > 0 && <span className="text-[var(--rojo)]"> · {puntaje.perdido} perdidos</span>}
+                  </p>
+                </div>
+              )}
             </>
           ) : (
             <p className="text-sm text-[var(--suave)]">

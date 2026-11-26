@@ -27,6 +27,8 @@ interface Item {
   estado: 'CUMPLE' | 'NO CUMPLE' | 'NO DETERMINABLE'; razon: string;
   evidencia: { documento: string; pagina: number; extracto: string }[];
   faltante: string[]; contradicciones: string[]; numerico: string | null;
+  /** En un factor de evaluación, su puntaje máximo. */
+  peso?: number;
 }
 
 const items = JSON.parse(readFileSync(archivo, 'utf8')) as Item[];
@@ -36,8 +38,14 @@ if (!rev) {
   console.error(`No existe la revisión ${revision}.`);
   process.exit(1);
 }
-// Las columnas de autor exigen un usuario de la plataforma: se usa quien creó la revisión.
-const autor = rev.creado_por;
+// La revisión no la hizo una persona de GBO, y firmarla con quien creó la revisión diría que sí.
+// Se firma con un usuario propio, inactivo y sin clave: existe para que el autor diga la verdad,
+// no para entrar a la plataforma.
+const AUTOR = 'revision-asistida';
+db.prepare(
+  `INSERT OR IGNORE INTO users (id, email, nombre, hash, rol, activo) VALUES (?, 'revision-asistida@plataforma.local', 'Revisión asistida', '!', 'USUARIO', 0)`,
+).run(AUTOR);
+const autor = AUTOR;
 const CORRIDA = `${revision}-MANUAL`;
 const ahora = new Date().toISOString();
 
@@ -50,7 +58,7 @@ db.transaction(() => {
   const req = db.prepare(
     `INSERT INTO qc_requisitos (revision_id, codigo, orden, categoria, eliminatorio, peso, descripcion, condicion, evidencia_pedida,
        documentos_esperados, criterio, numerico, vigencia, referencias, version_bases, estado_revision)
-     VALUES (?, ?, ?, ?, ?, 1, ?, '', ?, '[]', ?, ?, NULL, ?, 'Bases integradas V1', 'aprobado')`,
+     VALUES (?, ?, ?, ?, ?, ?, ?, '', ?, '[]', ?, ?, NULL, ?, 'Bases integradas V1', 'aprobado')`,
   );
   db.prepare(
     `INSERT INTO qc_corridas (id, revision_id, iniciada_en, terminada_en, estado, etapa, proveedor, modelo, usuario, uso, versiones)
@@ -69,7 +77,7 @@ db.transaction(() => {
   let e = 0;
   items.forEach((it, i) => {
     const codigo = `REQ-${String(i + 1).padStart(3, '0')}`;
-    req.run(revision, codigo, i + 1, it.categoria, it.eliminatorio, it.descripcion, it.evidencia_pedida, it.criterio, it.numerico, JSON.stringify(it.referencias));
+    req.run(revision, codigo, i + 1, it.categoria, it.eliminatorio, it.peso ?? 1, it.descripcion, it.evidencia_pedida, it.criterio, it.numerico, JSON.stringify(it.referencias));
     const citas = it.evidencia.map((x) => {
       const id = `EVI-${String(++e).padStart(4, '0')}`;
       evi.run(CORRIDA, id, x.documento, x.pagina, x.extracto, JSON.stringify([codigo]), JSON.stringify(it.contradicciones));

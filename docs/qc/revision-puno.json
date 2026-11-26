@@ -23,7 +23,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "admision",
@@ -49,7 +50,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "admision",
@@ -75,7 +77,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "admision",
@@ -101,7 +104,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "admision",
@@ -127,7 +131,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "admision",
@@ -153,7 +158,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "admision",
@@ -184,7 +190,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -215,7 +222,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -246,7 +254,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -262,17 +271,25 @@
    }
   ],
   "estado": "CUMPLE",
-  "razon": "Héctor Elías José Pérez Bustamante declara 4 años, 3 meses en establecimientos de salud (Anexo N° 16), por encima de los 3 años exigidos. Cifra según lo declarado; los certificados que la sustentan siguen en las páginas posteriores.",
+  "razon": "Héctor Elías José Pérez Bustamante declara 4 años y 3 meses en establecimientos de salud (Anexo N° 16). Pero su certificado del Hospital del Altiplano (p. 202) acredita del 01/03/2023 al 31/03/2023, un mes, y el anexo declara del 15/08/2022 al 14/02/2023, 11 meses. Descontando la diferencia le quedan unos 3 años y 5 meses: sigue cumpliendo los 3 exigidos, pero la declaración jurada no corresponde al certificado.",
   "evidencia": [
    {
     "documento": "DOC-0002",
     "pagina": 128,
     "extracto": "Anexo N° 16 · Héctor Elías José Pérez Bustamante · experiencia total 4 años, 3 meses"
+   },
+   {
+    "documento": "DOC-0002",
+    "pagina": 202,
+    "extracto": "Certificado de trabajo · China Railway N° 10 · del 1 de marzo de 2023 al 31 de marzo de 2023"
    }
   ],
   "faltante": [],
-  "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 3, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "contradicciones": [
+   "El Anexo N° 16 (p. 128) declara del 15/08/2022 al 14/02/2023 en el Hospital del Altiplano; el certificado (p. 202) dice del 01/03/2023 al 31/03/2023."
+  ],
+  "numerico": "{\"kind\": \"min\", \"value\": 3, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -298,7 +315,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -324,7 +342,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -350,7 +369,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -376,7 +396,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -402,7 +423,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -428,7 +450,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -454,7 +477,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -480,7 +504,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -506,7 +531,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -539,7 +565,8 @@
   "contradicciones": [
    "El Anexo N° 16 (p. 184) consigna CIP N° 2337; el diploma del colegio (p. 186) dice CIP N° 174967."
   ],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -565,7 +592,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -591,7 +619,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}"
+  "numerico": "{\"kind\": \"min\", \"value\": 2, \"unit\": \"a\\u00f1os\", \"aggregation\": \"union_days\"}",
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -617,7 +646,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "calificacion",
@@ -643,7 +673,8 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 1
  },
  {
   "categoria": "factor_evaluacion",
@@ -659,7 +690,7 @@
    }
   ],
   "estado": "CUMPLE",
-  "razon": "Los 7 cargos del listado superan en más de un año lo exigido: jefe de supervisión, estructuras, arquitecto, sanitarias, seguridad, medio ambiente y planeamiento. 100 % del listado: 55 puntos. El de planeamiento arrastra la observación de su colegiatura.",
+  "razon": "De los 7 cargos del listado, 6 superan en más de un año lo exigido: estructuras, arquitecto, sanitarias, seguridad, medio ambiente y planeamiento. El jefe de supervisión declara 4 años y 3 meses, pero su certificado del Hospital del Altiplano acredita 10 meses menos de lo declarado, y con eso no supera los 4 años. 6 de 7 es el 86 %, más del 80 %: se mantienen los 55 puntos. El de planeamiento arrastra la observación de su colegiatura.",
   "evidencia": [
    {
     "documento": "DOC-0002",
@@ -668,8 +699,11 @@
    }
   ],
   "faltante": [],
-  "contradicciones": [],
-  "numerico": null
+  "contradicciones": [
+   "La experiencia del jefe de supervisión declarada en el Anexo N° 16 no corresponde a su certificado de la p. 202."
+  ],
+  "numerico": null,
+  "peso": 55
  },
  {
   "categoria": "factor_evaluacion",
@@ -697,7 +731,8 @@
    "Alcance específico en supervisión de establecimientos de salud"
   ],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 15
  },
  {
   "categoria": "factor_evaluacion",
@@ -725,7 +760,8 @@
    "Acreditación del organismo certificador para ISO 37001"
   ],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 15
  },
  {
   "categoria": "factor_evaluacion",
@@ -751,6 +787,7 @@
   ],
   "faltante": [],
   "contradicciones": [],
-  "numerico": null
+  "numerico": null,
+  "peso": 15
  }
 ]
