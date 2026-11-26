@@ -31,7 +31,7 @@ export default function ControlCalidad() {
         </p>
       )}
       {filas.length === 0 ? (
-        <div className="panel p-10 text-center text-[var(--suave)]">Todavía no hay revisiones. Cree la primera con «Nueva revisión».</div>
+        <div className="panel p-10 text-center text-[var(--suave)]">Todavía no hay revisiones.</div>
       ) : (
         <div className="space-y-3">
           {filas.map((r) => {

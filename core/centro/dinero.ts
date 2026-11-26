@@ -22,13 +22,15 @@ export interface DineroPostulado {
   moneda: string;
   /** Decidimos postular y la propuesta se está armando. */
   enPreparacion: GrupoDinero;
-  /** Presentada: solo falta que salga la buena pro. */
+  /** Presentada y su buena pro todavía no llega. */
   esperando: GrupoDinero;
+  /** Presentada, la buena pro ya pasó y nadie anotó qué pasó. No es dinero en juego: es un hueco. */
+  sinResultado: GrupoDinero;
   /** Ganada. */
   ganado: GrupoDinero;
   /** Resuelta sin buena pro a favor: no ganada, descalificada, desierta o nula. */
   sinBuenaPro: GrupoDinero;
-  /** Todo lo que decidimos postular: la suma de los cuatro grupos. */
+  /** Todo lo que decidimos postular: la suma de los cinco grupos. */
   total: GrupoDinero;
   /** Lo que sigue vivo: en preparación más lo que espera resultado. */
   enJuego: GrupoDinero;
@@ -44,16 +46,23 @@ type Fila = {
   monto_adjudicado: number | null;
   valor_referencial: number | null;
   moneda: string | null;
+  buena_pro: string | null;
 };
 
-const GRUPOS = ['enPreparacion', 'esperando', 'ganado', 'sinBuenaPro'] as const;
+const GRUPOS = ['enPreparacion', 'esperando', 'sinResultado', 'ganado', 'sinBuenaPro'] as const;
 type Grupo = (typeof GRUPOS)[number];
 
-/** En qué grupo cae una postulación, o null si todavía no es dinero comprometido. */
-export function grupoDe(f: Pick<Fila, 'situacion' | 'resultado'>): Grupo | null {
+/**
+ * En qué grupo cae una postulación, o null si todavía no es dinero comprometido.
+ *
+ * Una presentada cuya buena pro ya pasó no está esperando: el resultado salió y nadie lo anotó.
+ * Contarla como dinero en juego infla la cifra con convocatorias de hace meses. Si no se conoce la
+ * fecha de la buena pro no se adivina: sigue esperando, que es lo único que consta.
+ */
+export function grupoDe(f: Pick<Fila, 'situacion' | 'resultado'> & { buena_pro?: string | null }, hoy?: string): Grupo | null {
   if (f.situacion === 'GANADA' || f.resultado === 'GANO') return 'ganado';
   if (f.situacion === 'NO_GANADA' || f.situacion === 'CERRADA' || f.resultado) return 'sinBuenaPro';
-  if (f.situacion === 'PRESENTADA') return 'esperando';
+  if (f.situacion === 'PRESENTADA') return hoy && f.buena_pro && f.buena_pro < hoy ? 'sinResultado' : 'esperando';
   if (f.situacion === 'EN_PREPARACION') return 'enPreparacion';
   return null;
 }
@@ -64,10 +73,11 @@ const importeDe = (f: Fila, grupo: Grupo): number | null => {
   return n != null && Number.isFinite(n) ? n : null;
 };
 
-export function dineroPostulado(db: DB, moneda = 'PEN'): DineroPostulado {
+export function dineroPostulado(db: DB, moneda = 'PEN', hoy?: string): DineroPostulado {
   const filas = db
     .prepare(
-      `SELECT po.situacion, po.resultado, po.monto_adjudicado, pr.valor_referencial, pr.moneda
+      `SELECT po.situacion, po.resultado, po.monto_adjudicado, pr.valor_referencial, pr.moneda,
+              (SELECT h.fecha FROM hitos h WHERE h.proceso_id = pr.id AND h.tipo = 'BUENA_PRO') AS buena_pro
        FROM postulaciones po JOIN procesos pr ON pr.id = po.proceso_id
        WHERE po.situacion IN ('EN_PREPARACION', 'PRESENTADA', 'GANADA', 'NO_GANADA', 'CERRADA')`,
     )
@@ -78,6 +88,7 @@ export function dineroPostulado(db: DB, moneda = 'PEN'): DineroPostulado {
     moneda,
     enPreparacion: vacio(),
     esperando: vacio(),
+    sinResultado: vacio(),
     ganado: vacio(),
     sinBuenaPro: vacio(),
     total: vacio(),
@@ -88,7 +99,7 @@ export function dineroPostulado(db: DB, moneda = 'PEN'): DineroPostulado {
   const otras = new Map<string, number>();
 
   for (const f of filas) {
-    const grupo = grupoDe(f);
+    const grupo = grupoDe(f, hoy);
     if (!grupo) continue;
     const propia = f.moneda ?? moneda;
     if (propia !== moneda) {

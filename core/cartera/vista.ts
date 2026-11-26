@@ -1,8 +1,9 @@
 import type { DB } from '@/lib/db';
-import { diasHabiles } from '@/core/cartera/engine/deadlines';
+import { diasHabiles, sumarDias } from '@/core/cartera/engine/deadlines';
 import { resumenPostor, type ResumenPostor } from '@/core/repositorio/repo';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { procesosElevados } from '@/core/cartera/acciones_seace';
+import { clasificar, diasVencida, type ClaveAccion } from '@/core/cartera/clasificacion';
 
 /**
  * La cartera de convocatorias en una sola tabla: lo que el Excel de Mónica reunía en una hoja,
@@ -25,6 +26,59 @@ export const NOMBRE_ESTADO: Record<EstadoCartera, string> = {
 
 export const ACTIVOS: ReadonlySet<EstadoCartera> = new Set(['POR_REVISAR', 'EVALUANDO', 'PREPARANDO', 'PRESENTADA']);
 
+/**
+ * Qué le pasa a una convocatoria que no puede esperar, y qué hay que hacer al respecto.
+ *
+ * Son hechos verificables, no decisiones tomadas por la plataforma: que el SEACE movió el
+ * cronograma, que la fecha pasó sin que nadie decidiera, que la buena pro ya salió. Ninguno de
+ * ellos implica que haya que postular ni descartar —esa sigue siendo una decisión de personas—;
+ * lo único que dicen es que algo quedó sin mirar.
+ *
+ * Qué le pasa y en qué orden lo decide `clasificar`, en `clasificacion.ts`. Acá solo se le ponen
+ * las palabras.
+ */
+export type { ClaveAccion };
+
+export interface AccionInmediata {
+  clave: ClaveAccion;
+  /** Lo que pasó, en una frase. */
+  que: string;
+  /** Qué conviene hacer, sin dar por hecho el desenlace. */
+  siguiente: string;
+}
+
+/** Las palabras de cada caso. El criterio no vive acá. */
+const PALABRAS: Record<ClaveAccion, (f: FilaCartera) => { que: string; siguiente: string }> = {
+  PRESENTO: () => ({ que: 'La fecha de presentación pasó', siguiente: 'Diga si la propuesta llegó a entrarse' }),
+  VENCIO: (f) => ({
+    que:
+      f.venciendo === 0
+        ? 'La fecha de presentación es hoy y no hay decisión'
+        : `La fecha pasó hace ${f.venciendo} ${f.venciendo === 1 ? 'día' : 'días'} y no hay decisión`,
+    siguiente: 'Mire la ficha: puede que la hayan movido',
+  }),
+  RESULTADO: () => ({ que: 'La buena pro ya pasó', siguiente: 'Anote en qué terminó' }),
+  CRONOGRAMA: () => ({ que: 'El SEACE movió el cronograma', siguiente: 'Compare las fechas con la ficha y confírmelas' }),
+  ELEVADO: () => ({ que: 'Elevada al OECE', siguiente: 'Espere el pronunciamiento' }),
+  REVISAR: () => ({ que: 'La ficha no se miró hoy', siguiente: 'Al abrirla, la extensión lee el cronograma y la deja revisada' }),
+};
+
+export function accionInmediata(f: FilaCartera, hoy: string): AccionInmediata | null {
+  const clave = clasificar(
+    {
+      estado: f.estado,
+      activa: ACTIVOS.has(f.estado),
+      presentacion: f.presentacion,
+      buenaPro: f.buenaPro,
+      cronogramaCambio: f.cronogramaCambio,
+      elevado: f.elevado,
+      revisadaHoy: f.revisadaHoy,
+    },
+    hoy,
+  );
+  return clave ? { clave, ...PALABRAS[clave]!(f) } : null;
+}
+
 export interface FilaCartera {
   clave: string;
   tipo: 'PROCESO' | 'OPORTUNIDAD';
@@ -33,6 +87,10 @@ export interface FilaCartera {
   entidad: string | null;
   nomenclatura: string | null;
   linea: string | null;
+  /** Qué clase de trabajo es: consultoría de obra, OXI, obra o servicio. */
+  familia: string | null;
+  /** Sobre qué: carretera, colegios, hospitales, saneamiento, suelos. */
+  sector: string | null;
   presentacion: string | null;
   buenaPro: string | null;
   faltan: number | null;
@@ -47,6 +105,16 @@ export interface FilaCartera {
   elevado: string | null;
   /** Cuándo el SEACE movió el cronograma, mientras nadie confirme las fechas nuevas. */
   cronogramaCambio: string | null;
+  /** Si alguien abrió hoy su ficha del SEACE: el cronograma vigente solo vive ahí. */
+  revisadaHoy: boolean;
+  /**
+   * Días desde que venció, mientras siga dentro de la semana de gracia.
+   *
+   * Una convocatoria que acaba de vencer se queda a la vista por si la fecha está mal —el
+   * cronograma se movió y nadie leyó la ficha—. Pasada la semana sale de la lista principal: es
+   * archivo, no trabajo.
+   */
+  venciendo: number | null;
 }
 
 function estadoDe(decision: string, situacion: string | null, resultado: string | null): EstadoCartera {
@@ -62,7 +130,7 @@ function estadoDe(decision: string, situacion: string | null, resultado: string 
 export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>): FilaCartera[] {
   const procesos = db
     .prepare(
-      `SELECT p.id, p.nomenclatura, p.entidad, p.objeto, p.linea, p.decision, p.valor_referencial, p.observaciones,
+      `SELECT p.id, p.nomenclatura, p.entidad, p.objeto, p.linea, p.familia, p.sector, p.decision, p.valor_referencial, p.observaciones, p.ultima_revision_ficha,
               p.revision_pendiente, p.motivo_revision, p.cambio_cronograma_en, p.cerrado_en, p.etapa,
               po.situacion, po.resultado, po.cliente_postor, p.cliente,
               (SELECT fecha FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION') AS presentacion,
@@ -75,6 +143,9 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
     entidad: string | null;
     objeto: string | null;
     linea: string | null;
+    familia: string | null;
+    sector: string | null;
+    ultima_revision_ficha: string | null;
     decision: string;
     valor_referencial: number | null;
     observaciones: string | null;
@@ -103,11 +174,16 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
     const cronogramaCambio = ACTIVOS.has(base) ? p.cambio_cronograma_en : null;
     const cambio = cronogramaCambio ? 'El SEACE cambió el cronograma' : null;
     const vencida = !enSuspenso && (estado === 'PREPARANDO' || estado === 'EVALUANDO' || estado === 'POR_REVISAR') && !!p.presentacion && p.presentacion < hoy;
+    const venciendo = estado === 'VENCIDA' ? diasVencida(p.presentacion, hoy) : null;
     const elevado = elevados.has(p.id) ? (elevados.get(p.id) ?? '') : null;
     const avisoElevado = elevado !== null && ACTIVOS.has(base)
       ? `Elevado al OECE${elevado ? ` el ${elevado.slice(8, 10)}/${elevado.slice(5, 7)}` : ''}: espera pronunciamiento`
       : null;
-    const aviso = avisoElevado ?? (vencida
+    const avisoGracia =
+      venciendo !== null
+        ? `Venció ${venciendo === 0 ? 'hoy' : venciendo === 1 ? 'ayer' : `hace ${venciendo} días`} sin decidirse. Si la fecha está mal, revísela en el SEACE.`
+        : null;
+    const aviso = avisoElevado ?? avisoGracia ?? (vencida
       ? estado === 'PREPARANDO'
         ? 'Pasó la presentación: confirmar si se presentó'
         : 'Pasó la presentación sin decidir'
@@ -124,6 +200,9 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       entidad: p.entidad,
       nomenclatura: p.nomenclatura,
       linea: p.linea,
+      familia: p.familia,
+      sector: p.sector,
+      revisadaHoy: p.ultima_revision_ficha !== null && p.ultima_revision_ficha.slice(0, 10) >= hoy,
       presentacion: p.presentacion,
       buenaPro: p.buena_pro,
       faltan: p.presentacion && p.presentacion >= hoy ? diasHabiles(hoy, p.presentacion, feriados) : null,
@@ -136,6 +215,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       conPostulacion: p.situacion !== null,
       elevado,
       cronogramaCambio,
+      venciendo,
     };
   });
 
@@ -155,6 +235,9 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       entidad: o.entidad,
       nomenclatura: o.nomenclatura,
       linea: o.linea_sugerida,
+      familia: null,
+      sector: null,
+      revisadaHoy: false,
       presentacion: o.presentacion,
       buenaPro: null,
       faltan: o.presentacion && o.presentacion >= hoy ? diasHabiles(hoy, o.presentacion, feriados) : null,
@@ -169,6 +252,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       conPostulacion: false,
       elevado: null,
       cronogramaCambio: null,
+      venciendo: null,
     });
   }
 

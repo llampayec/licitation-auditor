@@ -17,7 +17,8 @@ import type { AlertaConvocatoria, CambioFecha } from '@/core/centro/alertas';
  * entera, y debajo cuántos días se corrió. Todo lo demás —nombre, entidad, botones— va en voz baja.
  */
 
-const dia = (f: string | null): string => (f && f.length >= 10 ? `${f.slice(8, 10)}/${f.slice(5, 7)}` : '—');
+const ES_FECHA = /^\d{4}-\d{2}-\d{2}/;
+const dia = (f: string | null): string => (!f ? '—' : ES_FECHA.test(f) ? `${f.slice(8, 10)}/${f.slice(5, 7)}` : f);
 
 function corrimientoEnPalabras(c: CambioFecha): string | null {
   if (c.corrimiento === null || c.corrimiento === 0) return null;
@@ -94,10 +95,10 @@ export function AlertaCambios({ alertas }: { alertas: AlertaConvocatoria[] }) {
                     enCurso="…"
                     className="rounded-full border border-[var(--borde)] px-6 py-2 text-sm font-medium text-[var(--marino)] transition hover:border-[var(--marino)] hover:bg-[var(--marino)] hover:text-white"
                   >
-                    Entendido
+                    Cerrar el aviso
                   </BotonEnvio>
                 </FormAccion>
-                <Link href={`/?ficha=${a.proceso}`} className="text-sm text-[var(--acento)] hover:underline">
+                <Link href={`/convocatorias/${a.proceso}`} className="text-sm text-[var(--acento)] hover:underline">
                   Abrir
                 </Link>
               </div>
@@ -106,7 +107,7 @@ export function AlertaCambios({ alertas }: { alertas: AlertaConvocatoria[] }) {
         </ul>
 
         <p className="border-t border-[var(--borde)] px-8 py-5 text-[11px] leading-relaxed text-[var(--suave)]">
-          Queda marcada en la cartera hasta que alguien confirme las fechas contra el SEACE.
+          Queda marcada hasta que alguien confirme las fechas en el SEACE.
         </p>
       </div>
     </div>

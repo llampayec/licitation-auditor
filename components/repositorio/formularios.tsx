@@ -1,4 +1,5 @@
 import { BotonEnvio } from '@/components/BotonEnvio';
+import { SECTORES, leerSectores } from '@/core/cartera/clasificacion';
 import { guardarEmpresa, guardarProfesional, nuevaExperiencia, subirDocumento } from '@/app/(plataforma)/repositorio/acciones';
 import { NOMBRE_ROL, ROLES_EMPRESA, TIPOS_DOCUMENTO, type Empresa, type Fuente, type Profesional } from '@/core/repositorio/repo';
 import { botonPrincipal, campo, etiqueta } from './ui';
@@ -76,6 +77,20 @@ export function FormProfesional({ p }: { p?: Profesional }) {
         Cargo habitual
         <input name="especialidad" defaultValue={p?.especialidad ?? ''} className={campo} placeholder="Especialista en estructuras" />
       </label>
+      <fieldset className="sm:col-span-2">
+        <legend className="mb-1.5 text-xs text-[var(--suave)]">Tipo de obra en que ha trabajado</legend>
+        <div className="flex flex-wrap gap-2">
+          {SECTORES.map(([id, texto]) => (
+            <label key={id} className="cursor-pointer">
+              <input type="checkbox" name="sectores" value={id} defaultChecked={leerSectores(p?.sectores ?? null).includes(id)} className="peer sr-only" />
+              <span className="block rounded-full border border-[var(--borde)] bg-white px-4 py-1.5 text-sm text-[var(--marino)] peer-checked:border-[var(--marino)] peer-checked:bg-[var(--marino)] peer-checked:text-white hover:bg-[var(--fondo)] peer-checked:hover:bg-[var(--marino)]">
+                {texto}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       <label className={`${etiqueta} sm:col-span-2`}>
         Notas
         <textarea name="notas" rows={2} defaultValue={p?.notas ?? ''} className={campo} />

@@ -24,6 +24,27 @@ describe('lector en JavaScript (sin poppler ni Tesseract)', () => {
     expect(p.every((x) => x.legible && x.origen === 'texto')).toBe(true);
   });
 
+  it('rinde la página como se la pida quien la va a mirar, y no siempre igual', async () => {
+    // El modelo de visión y Tesseract no quieren la misma imagen, y durante un tiempo recibieron
+    // la misma: la afinada para Tesseract. Que el rasterizado sea un parámetro es lo que permitió
+    // comparar los dos lectores con imágenes comparables.
+    const dir = mkdtempSync(path.join(tmpdir(), 'qc-png-'));
+    const f = path.join(dir, 'p.pdf');
+    writeFileSync(f, await pdfConPaginas(BASES));
+    const { paginaComoPng } = await import('@/core/qc/lector_js');
+
+    const paraTesseract = await paginaComoPng(f, 1);
+    const paraElModelo = await paginaComoPng(f, 1, { ppp: 300, color: true });
+    expect(paraTesseract).toBeTruthy();
+    expect(paraElModelo).toBeTruthy();
+    // Más resolución y color no pueden caber en menos bytes que gris a 200 ppp.
+    expect(paraElModelo!.length).toBeGreaterThan(paraTesseract!.length);
+    // Y por defecto sigue dando exactamente lo que el OCR venía recibiendo.
+    expect((await paginaComoPng(f, 1))!.equals(paraTesseract!)).toBe(true);
+
+    expect(await paginaComoPng(f, 99)).toBeNull();
+  }, 60_000);
+
   it('reconoce el texto de una página escaneada', async () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'qc-esc-'));
     const f = path.join(dir, 'e.pdf');

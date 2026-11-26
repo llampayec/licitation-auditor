@@ -33,9 +33,33 @@ export function migrar(db: DB): string[] {
   return pendientes;
 }
 
+/**
+ * Avisa si quedó más de una base en la carpeta que se está abriendo.
+ *
+ * Ya mordió una vez: con `demo.db` al lado de la real, un proceso escribió horas en la equivocada y
+ * los datos aparecían y desaparecían según quién preguntara. Las bases que no están en uso van a
+ * `data/_archivo/`. Esto solo avisa: nunca impide arrancar, porque dejar la plataforma caída por una
+ * carpeta desordenada sería peor que el desorden.
+ */
+function avisarSiHayVariasBases(ruta: string): void {
+  try {
+    const carpeta = path.dirname(path.resolve(ruta));
+    const bases = readdirSync(carpeta).filter((f) => f.endsWith('.db'));
+    if (bases.length > 1) {
+      console.warn(
+        `Hay ${bases.length} bases en ${carpeta} (${bases.join(', ')}). Se abrió ${path.basename(ruta)}. ` +
+          `Mueve las que no uses a data/_archivo/ antes de que alguien escriba en la equivocada.`,
+      );
+    }
+  } catch {
+    // Un listado fallido no es motivo para no abrir la base.
+  }
+}
+
 /** Abre una base (archivo o ':memory:') con las opciones de la plataforma y aplica migraciones. */
 export function abrirBase(ruta: string): DB {
   if (ruta !== ':memory:') mkdirSync(path.dirname(path.resolve(ruta)), { recursive: true });
+  if (ruta !== ':memory:') avisarSiHayVariasBases(ruta);
   const db = new Database(ruta);
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');

@@ -83,7 +83,21 @@ export async function textoPdfJs(ruta: string, alPagina?: (hecha: number, total:
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let abierto: { ruta: string; doc: any } | null = null;
 
-async function paginaComoPng(ruta: string, numero: number): Promise<Buffer | null> {
+/**
+ * Cómo rendir la página, que no es lo mismo según quién la vaya a mirar.
+ *
+ * Tesseract lee texto negro sobre blanco y el color solo le agrega peso, así que 200 ppp en gris
+ * es su punto. Un modelo que ve la página mira también sellos, membretes y firmas, y distingue lo
+ * impreso de lo escrito a mano por el color de la tinta: darle la imagen afinada para Tesseract es
+ * quitarle de antemano la mitad de lo que sabe leer.
+ */
+export interface Rendido {
+  ppp?: number;
+  color?: boolean;
+}
+
+export async function paginaComoPng(ruta: string, numero: number, como: Rendido = {}): Promise<Buffer | null> {
+  const { ppp = 200, color = false } = como;
   const mupdf = await importar('mupdf');
   if (abierto?.ruta !== ruta) {
     abierto?.doc.destroy?.();
@@ -93,9 +107,9 @@ async function paginaComoPng(ruta: string, numero: number): Promise<Buffer | nul
   if (numero < 1 || numero > doc.countPages()) return null;
   const pagina = doc.loadPage(numero - 1);
   try {
-    // 200 ppp en escala de grises: suficiente para Tesseract y la mitad de pesado que 300 ppp.
-    const escala = 200 / 72;
-    const pix = pagina.toPixmap(mupdf.Matrix.scale(escala, escala), mupdf.ColorSpace.DeviceGray, false, true);
+    const escala = ppp / 72;
+    const espacio = color ? mupdf.ColorSpace.DeviceRGB : mupdf.ColorSpace.DeviceGray;
+    const pix = pagina.toPixmap(mupdf.Matrix.scale(escala, escala), espacio, false, true);
     try {
       return Buffer.from(pix.asPNG());
     } finally {
@@ -137,7 +151,15 @@ async function obtenerGrupo(): Promise<Trabajador[]> {
     const langs = (process.env.OCR_LANGS ?? 'spa+eng').split('+').filter((l) => l === 'spa' || l === 'eng').join('+') || 'spa+eng';
     const carpeta = carpetaIdiomas();
     const ts = (await Promise.all(
-      Array.from({ length: trabajadoresOcr() }, () => createWorker(langs, 1, { langPath: carpeta, gzip: true, cachePath: carpeta })),
+      Array.from({ length: trabajadoresOcr() }, () => createWorker(langs, 1, {
+        langPath: carpeta,
+        gzip: true,
+        cachePath: carpeta,
+        // El motor escribe un aviso por cada renglón que no reconoce. En una página escaneada son
+        // cientos, y sepultan cualquier salida útil sin aportar nada: no son errores, son renglones.
+        logger: () => {},
+        errorHandler: () => {},
+      })),
     )) as unknown as Trabajador[];
     libres.push(...ts);
     return ts;

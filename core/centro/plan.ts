@@ -34,7 +34,7 @@ const PASO_CALIDAD = 6;
 
 /** Cómo se nombra el cierre de cada paso en la lista de hoy. */
 const CIERRE: Record<number, string> = {
-  3: 'Cerrar la coordinación con el cliente postor',
+  3: 'Formalizar la coordinación con el cliente postor',
   4: 'Terminar la propuesta técnica',
   5: 'Terminar la propuesta económica',
 };
@@ -347,7 +347,7 @@ export function centroDeControl(db: DB, hoy: string, cfg: ConfigCartera, diasCal
         acciones.push({
           ...base,
           clave: `E-${f.id}`,
-          texto: 'Enviar la propuesta',
+          texto: 'Presentar la propuesta',
           tipo: 'ENVIAR',
           vence: v,
           urgencia: urgenciaDe(v, hoy, feriados),

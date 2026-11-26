@@ -195,7 +195,20 @@ export interface DetallePaso {
   dias: number | null;
   responsable: string;
   puntos: { orden: number; nombre: string; marcado_en: string | null; marcado_por: string | null }[];
-  actividades: { id: number; nombre: string; fecha_limite: string | null; hecha_en: string | null; hecha_por: string | null; delChecklist: boolean; opcional: boolean; no_aplica_en: string | null }[];
+  actividades: {
+    id: number;
+    nombre: string;
+    fecha_limite: string | null;
+    hecha_en: string | null;
+    hecha_por: string | null;
+    delChecklist: boolean;
+    opcional: boolean;
+    no_aplica_en: string | null;
+    /** Null en los títulos; el id del título en las tareas que cuelgan de él. */
+    padreId: number | null;
+    /** Un título es un encabezado: no se tilda, su avance es el de sus hijos. */
+    esTitulo: boolean;
+  }[];
 }
 
 export function detallePostulacion(db: DB, procesoId: string, hoy: string, feriados: ReadonlySet<string>) {
@@ -215,14 +228,27 @@ export function detallePostulacion(db: DB, procesoId: string, hoy: string, feria
     .all() as { paso_id: number; orden: number; marcado_en: string; persona: string | null }[];
   const acts = db
     .prepare(
-      `SELECT a.id, a.paso_id, a.nombre, a.fecha_limite, a.hecha_en, a.opcional, a.no_aplica_en,
-              a.catalogo_id IS NOT NULL AS del_checklist, c.orden AS orden_catalogo, u.nombre AS hecha_por
+      `SELECT a.id, a.paso_id, a.nombre, a.fecha_limite, a.hecha_en, a.opcional, a.no_aplica_en, a.padre_id, a.orden,
+              a.catalogo_id IS NOT NULL AS del_checklist, u.nombre AS hecha_por,
+              EXISTS (SELECT 1 FROM actividades h WHERE h.padre_id = a.id) AS es_titulo
        FROM actividades a
          LEFT JOIN users u ON u.id = a.hecha_por
-         LEFT JOIN actividades_catalogo c ON c.id = a.catalogo_id
-       ORDER BY orden_catalogo IS NULL, orden_catalogo, a.id`,
+       ORDER BY a.orden, a.id`,
     )
-    .all() as { id: number; paso_id: number; nombre: string; fecha_limite: string | null; hecha_en: string | null; hecha_por: string | null; opcional: number; no_aplica_en: string | null; del_checklist: number }[];
+    .all() as {
+    id: number;
+    paso_id: number;
+    nombre: string;
+    fecha_limite: string | null;
+    hecha_en: string | null;
+    hecha_por: string | null;
+    opcional: number;
+    no_aplica_en: string | null;
+    del_checklist: number;
+    padre_id: number | null;
+    orden: number;
+    es_titulo: number;
+  }[];
   const catalogo = new Map(catalogoPasos(db).map((c) => [c.numero, c]));
   const detalle: DetallePaso[] = pasos.map((p) => {
     const cat = catalogo.get(p.numero)!;
@@ -232,7 +258,20 @@ export function detallePostulacion(db: DB, procesoId: string, hoy: string, feria
       catalogo: cat,
       dias: diasEnCancha(p, hoy, feriados),
       responsable: responsableDe(p, cat, nombres),
-      actividades: acts.filter((a) => a.paso_id === p.id).map((a) => ({ ...a, delChecklist: !!a.del_checklist, opcional: !!a.opcional })),
+      // En árbol: cada título seguido de sus tareas, y las sueltas al final de su nivel.
+      actividades: (() => {
+        const del = acts.filter((a) => a.paso_id === p.id);
+        const comun = (a: (typeof del)[number]) => ({
+          ...a,
+          delChecklist: !!a.del_checklist,
+          opcional: !!a.opcional,
+          padreId: a.padre_id,
+          esTitulo: !!a.es_titulo,
+        });
+        return del
+          .filter((a) => a.padre_id === null)
+          .flatMap((t) => [comun(t), ...del.filter((h) => h.padre_id === t.id).map(comun)]);
+      })(),
       puntos: nombresPuntos.map((nombre, i) => {
         const m = marcas.find((x) => x.paso_id === p.id && x.orden === i + 1);
         return { orden: i + 1, nombre, marcado_en: m?.marcado_en ?? null, marcado_por: m?.persona ?? null };

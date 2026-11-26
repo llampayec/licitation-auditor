@@ -76,3 +76,57 @@ input[type='date'], input[type='datetime-local'] { padding-right: 0.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .barrido::after { animation: none; display: none; }
 }
+
+/*
+ * Sala de control: el centro se pinta oscuro mientras el resto de la plataforma sigue claro.
+ *
+ * No es decoración. El centro es la pantalla que queda abierta todo el día para vigilar, y el resto
+ * son pantallas de taller donde se escribe y se lee de cerca. Darles la misma superficie borraba esa
+ * diferencia. Redefine los mismos tokens en vez de inventar otros, así lo que se dibuje adentro
+ * hereda el tema sin saber que existe.
+ *
+ * El clip-path estira el fondo de lado a lado sin sacar el contenido de su contenedor centrado.
+ */
+.sala {
+  --fondo: #0A1420;
+  --superficie: #0F1E2E;
+  --superficie-2: #152635;
+  --borde: #1E3345;
+  --borde-suave: #16293A;
+  --texto: #E8EFF7;
+  --suave: #94A9C0;
+  --gris: #6B829B;
+  --acento: #5B9BE8;
+  --acento-suave: #15293D;
+  --ambar: #F2C066;
+  --ambar-suave: #332817;
+  --rojo: #FF9B8A;
+  --rojo-suave: #3A1A17;
+  --verde: #7FD3A3;
+  --verde-suave: #16331F;
+  color: var(--texto);
+  background: var(--fondo);
+  box-shadow: 0 0 0 100vmax var(--fondo);
+  clip-path: inset(0 -100vmax);
+}
+
+/* ------------------------------------------------------------------ impresión
+   El reporte de verificación se lee en pantalla y se guarda en PDF desde el navegador. Al
+   imprimir se va la navegación de la plataforma y queda la hoja: los enlaces siguen vivos en el
+   PDF, que es lo que permite abrir un certificado desde el archivo entregado. */
+@media print {
+  [data-no-imprimir], body > div > header { display: none !important; }
+  body { background: #fff; }
+  main { max-width: none !important; padding: 0 !important; }
+  /* El contenedor de la hoja mide más que el ancho útil de una A4 y se cortaría al imprimir. */
+  .max-w-4xl, .max-w-3xl { max-width: 100% !important; }
+  /* Un punto menos: la hoja de un profesional con cinco obras entra en menos páginas. */
+  body { font-size: 92%; }
+  .panel { box-shadow: none; border-color: #cbd5e1; break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+  .hoja-bloque { break-inside: avoid; }
+  /* En pantalla una obra ya verificada se pliega para no estorbar; en el papel tiene que estar,
+     porque es justamente la constancia de lo que se revisó. */
+  details > *:not(summary) { display: revert !important; content-visibility: visible !important; }
+  summary { list-style: none; }
+}

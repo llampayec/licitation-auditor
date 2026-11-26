@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { aniosDe, listarDocumentos, listarExperiencias, listarFuentes, profesional } from '@/core/repositorio/repo';
@@ -6,13 +7,30 @@ import { EnlacePdf, Plegable, Volver } from '@/components/repositorio/ui';
 import { BotonConfirmar } from '@/components/BotonConfirmar';
 import { borrar } from '../../acciones';
 import { FormAccion } from '@/components/FormAccion';
+import { AtarCertificado } from '@/components/repositorio/AtarCertificado';
+import { Pestanas } from '@/components/repositorio/Pestanas';
+import { HojaVerificacion } from '@/components/repositorio/HojaVerificacion';
+import { BotonImprimir } from '@/components/repositorio/BotonImprimir';
+import { reporteDe } from '@/core/repositorio/reporte';
+import { listarVerificaciones } from '@/core/repositorio/verificaciones';
+import { ejecutarVerificacionProfesional } from '../../acciones';
+import { BotonEnvio } from '@/components/BotonEnvio';
+import { ACREDITAN, reparosDe } from '@/core/repositorio/verificacion';
 
 export const dynamic = 'force-dynamic';
 
 const f = (s: string | null) => (s ? s.split('-').reverse().join('/') : '…');
 
-export default async function FichaProfesional({ params }: { params: Promise<{ id: string }> }) {
+export default async function FichaProfesional({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ t?: string }>;
+}) {
   const { id } = await params;
+  const { t } = await searchParams;
+  const pestana = t === 'verificacion' ? 'verificacion' : 'datos';
   const base = db();
   const p = profesional(base, id);
   if (!p) notFound();
@@ -20,10 +38,79 @@ export default async function FichaProfesional({ params }: { params: Promise<{ i
   const docs = listarDocumentos(base, { profesional: id });
   const anios = aniosDe(base, id);
   const incompletos = cargos.filter((c) => !c.fecha_inicio || !c.fecha_fin).length;
+  const reparos = reparosDe(base, id);
+  const verificaciones = listarVerificaciones(base, id);
+  const bloquean = reparos.filter((r) => r.gravedad === 'BLOQUEA').length;
+  const reporte = pestana === 'verificacion' ? reporteDe(base, id) : null;
+
+  const barra = (
+    <Pestanas
+      base={`/repositorio/profesionales/${id}`}
+      actual={pestana}
+      pestanas={[
+        { id: 'datos', texto: 'Datos y documentos' },
+        { id: 'verificacion', texto: 'Verificación', aviso: bloquean },
+      ]}
+    />
+  );
+
+  if (pestana === 'verificacion' && reporte) {
+    return (
+      <div className="space-y-6">
+        <div data-no-imprimir className="flex flex-wrap items-center justify-between gap-4">
+          <Volver href="/repositorio#personal">Profesionales</Volver>
+          <div className="flex items-center gap-3">
+            <FormAccion accion={ejecutarVerificacionProfesional}>
+              <input type="hidden" name="profesional" value={id} />
+              <BotonEnvio enCurso="Verificando…">Archivar con fecha</BotonEnvio>
+            </FormAccion>
+            <BotonImprimir />
+          </div>
+        </div>
+        {barra}
+        <HojaVerificacion r={reporte} />
+      <section>
+        <h2 className="mb-2 text-sm font-semibold text-[var(--marino)]">
+          Verificaciones guardadas <span className="font-normal text-[var(--suave)]">{verificaciones.length}</span>
+        </h2>
+        <ul className="panel divide-y divide-[var(--borde)]">
+          {verificaciones.length === 0 && (
+            <li className="px-5 py-4 text-sm text-[var(--suave)]">
+              Aún ninguna. «Ejecutar verificación» guarda el reporte con su fecha, y lo guardado ya no cambia aunque después se corrijan los datos.
+            </li>
+          )}
+          {verificaciones.map((v) => (
+            <li key={v.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-2.5 text-sm">
+              <Link href={`/repositorio/profesionales/${id}/verificacion/${v.id}`} className="font-medium text-[var(--marino)] hover:underline">
+                {new Date(v.generado_en).toLocaleDateString('es-PE', { day: '2-digit', month: 'long', year: 'numeric' })}
+              </Link>
+              {v.documento_id && <span className="text-xs text-[var(--suave)]">de un certificado</span>}
+              <span className="ml-auto flex gap-3 text-xs tabular-nums">
+                {v.bloquean > 0 && <span className="text-[var(--rojo)]">{v.bloquean} puede costar la propuesta</span>}
+                {v.restan > 0 && <span className="text-[var(--ambar)]">{v.restan} resta años</span>}
+                {v.faltan > 0 && <span className="text-[var(--suave)]">{v.faltan} falta el dato</span>}
+                {v.bloquean + v.restan + v.faltan === 0 && <span className="text-[var(--verde)]">sin reparos</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
-      <Volver href="/repositorio#personal">Profesionales</Volver>
+      <div className="flex items-center justify-between gap-4">
+        <Volver href="/repositorio#personal">Profesionales</Volver>
+        <Link
+          href={`/repositorio/profesionales/${id}?t=verificacion`}
+          className="rounded-lg border border-[var(--borde)] bg-white px-4 py-2 text-sm font-medium text-[var(--marino)] hover:bg-[var(--fondo)]"
+        >
+          Ver la verificación
+        </Link>
+      </div>
+      {barra}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs text-[var(--suave)]">{[p.profesion, p.colegiatura].filter(Boolean).join(' · ') || 'Profesión por registrar'}</p>
@@ -84,12 +171,53 @@ export default async function FichaProfesional({ params }: { params: Promise<{ i
         <h2 className="mb-2 text-sm font-semibold text-[var(--marino)]">Documentos <span className="font-normal text-[var(--suave)]">{docs.length}</span></h2>
         <ul className="panel divide-y divide-[var(--borde)]">
           {docs.length === 0 && <li className="px-5 py-4 text-sm text-[var(--suave)]">Sin documentos.</li>}
-          {docs.map((d) => (
-            <li key={d.id} className="flex flex-wrap items-baseline gap-x-4 px-5 py-2.5 text-sm">
-              <span className="min-w-0 flex-1"><span className="text-[var(--marino)]">{d.titulo}</span><span className="text-xs text-[var(--suave)]"> · {d.tipo}</span></span>
-              <span className="text-xs"><EnlacePdf fuente={d.fuente_id} desde={d.pagina_desde} hasta={d.pagina_hasta} /></span>
-            </li>
-          ))}
+          {docs.map((d) => {
+            const obra = d.experiencia_id ? cargos.find((c) => c.id === d.experiencia_id) : undefined;
+            const acredita = ACREDITAN.test(`${d.tipo} ${d.titulo}`);
+            return (
+              <li key={d.id} className="px-5 py-2.5 text-sm">
+                <div className="flex flex-wrap items-baseline gap-x-4">
+                  <span className="min-w-0 flex-1"><span className="text-[var(--marino)]">{d.titulo}</span><span className="text-xs text-[var(--suave)]"> · {d.tipo}</span></span>
+                  <span className="text-xs"><EnlacePdf fuente={d.fuente_id} desde={d.pagina_desde} hasta={d.pagina_hasta} /></span>
+                </div>
+                {acredita && (
+                  <>
+                    <p className="mt-0.5 text-xs">
+                      {obra ? (
+                        <span className="text-[var(--suave)]">
+                          Acredita: <span className="text-[var(--marino)]">{obra.objeto}</span>
+                          {d.periodo_desde || d.periodo_hasta ? ` · certifica ${f(d.periodo_desde)} – ${f(d.periodo_hasta)}` : ' · sin periodo anotado'}
+                        </span>
+                      ) : (
+                        <span className="text-[var(--ambar)]">Sin obra identificada: no acredita nada hasta atarlo</span>
+                      )}
+                    </p>
+                    <FormAccion accion={ejecutarVerificacionProfesional} className="mt-1">
+                      <input type="hidden" name="profesional" value={id} />
+                      <input type="hidden" name="documento" value={d.id} />
+                      <button type="submit" className="text-xs text-[var(--acento)] hover:underline">
+                        Verificar este certificado
+                      </button>
+                    </FormAccion>
+                    <details className="group mt-1.5">
+                      <summary className="cursor-pointer list-none text-xs text-[var(--acento)] marker:hidden hover:underline">
+                        {obra ? 'Corregir' : 'Atar a su obra'}
+                      </summary>
+                      <div className="mt-2 rounded-xl border border-[var(--borde)] bg-[var(--fondo)]/50 p-4">
+                        <AtarCertificado
+                          documento={d.id}
+                          experienciaId={d.experiencia_id}
+                          desde={d.periodo_desde}
+                          hasta={d.periodo_hasta}
+                          cargos={cargos}
+                        />
+                      </div>
+                    </details>
+                  </>
+                )}
+              </li>
+            );
+          })}
         </ul>
         <div className="mt-3">
           <Plegable titulo="Añadir documento">

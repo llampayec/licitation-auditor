@@ -1,9 +1,13 @@
 import Link from 'next/link';
+import { NOMBRE_SECTOR, SECTORES, leerSectores } from '@/core/cartera/clasificacion';
 import { db } from '@/lib/db';
 import { NOMBRE_ROL, listarDocumentos, listarEmpresas, listarFuentes, listarProfesionales, type FilaDocumento } from '@/core/repositorio/repo';
 import { FormDocumento, FormEmpresa, FormProfesional } from '@/components/repositorio/formularios';
 import { EnlacePdf, Plegable, millones, paginas } from '@/components/repositorio/ui';
 import { Copiar } from '@/components/repositorio/Copiar';
+import { reparosPorProfesional } from '@/core/repositorio/verificacion';
+import { coberturaDeContraste } from '@/core/repositorio/oficial';
+import { TablaPersonal, ordenar, type FilaPersonal, type Orden } from '@/components/repositorio/TablaPersonal';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,9 +43,19 @@ const CLAVE: { etiqueta: string; tipo: string; filtro?: RegExp }[] = [
   { etiqueta: 'ISO 37001', tipo: 'Certificado ISO', filtro: /37001|antisoborno/i },
 ];
 
-export default async function Repositorio({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+export default async function Repositorio({ searchParams }: { searchParams: Promise<{ q?: string; s?: string; o?: string }> }) {
   const sp = await searchParams;
   const q = (sp.q ?? '').trim().slice(0, 100);
+  const sector = sp.s && sp.s in NOMBRE_SECTOR ? sp.s : '';
+  const o = sp.o ?? '';
+
+  /** Una dirección que cambia un filtro y conserva los demás. */
+  const conFiltros = (cambios: Record<string, string>) => {
+    const p = new URLSearchParams({ ...(q ? { q } : {}), ...(sector ? { s: sector } : {}), ...(o ? { o } : {}), ...cambios });
+    for (const [k, v] of [...p.entries()]) if (!v) p.delete(k);
+    const t = p.toString();
+    return t ? `/repositorio?${t}` : '/repositorio';
+  };
   const base = db();
   const empresas = listarEmpresas(base, q).sort((a, b) => (b.facturacion ?? 0) - (a.facturacion ?? 0) || b.n_documentos - a.n_documentos || a.nombre.localeCompare(b.nombre));
   const profesionales = listarProfesionales(base, q);
@@ -54,8 +68,36 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
   const conDatos = empresas.filter((e) => e.n_documentos > 0 || e.n_experiencias > 0);
   const sinDatos = empresas.filter((e) => e.n_documentos === 0 && e.n_experiencias === 0);
 
+  // Filtrar por sector antes de repartir por cargo: la pregunta al armar un plantel es «quiénes han
+  // hecho carreteras», y recién después «cuál de ellos es el hidrólogo».
+  const delSector = sector ? profesionales.filter((p) => leerSectores(p.sectores).includes(sector)) : profesionales;
+  const sinSector = profesionales.filter((p) => leerSectores(p.sectores).length === 0).length;
+  const reparos = reparosPorProfesional(base);
+  const contraste = coberturaDeContraste(base, sector || undefined);
+  const conBloqueo = profesionales.filter((p) => (reparos.get(p.id)?.bloquean ?? 0) > 0).length;
+
+  const orden: Orden = (['reparos', 'anios', 'nombre', 'cargo'] as const).includes(o as Orden) ? (o as Orden) : 'reparos';
+  const filasPersonal: FilaPersonal[] = delSector.map((p) => {
+    const ds = docsDeProfesional(p.id);
+    const titulo = ds.find((d) => /t[ií]tulo|formaci|curr[ií]cul/i.test(d.tipo + d.titulo));
+    const cuenta = reparos.get(p.id);
+    return {
+      id: p.id,
+      nombres: p.nombres,
+      profesion: p.profesion,
+      colegiatura: p.colegiatura,
+      cargo: cargoDe(p.especialidad),
+      sectores: p.sectores,
+      anios: p.anios,
+      bloquean: cuenta?.bloquean ?? 0,
+      reparos: cuenta?.total ?? 0,
+      titulo: titulo ? { fuente: titulo.fuente_id, desde: titulo.pagina_desde, hasta: titulo.pagina_hasta } : null,
+      certificados: ds.filter((d) => d !== titulo).length,
+    };
+  });
+
   const porCargo = new Map<string, typeof profesionales>();
-  for (const p of profesionales) {
+  for (const p of delSector) {
     const c = cargoDe(p.especialidad);
     porCargo.set(c, [...(porCargo.get(c) ?? []), p]);
   }
@@ -89,13 +131,14 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
         <a href="#personal" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Personal clave <span className="font-normal text-[var(--suave)]">{profesionales.length}</span></a>
         <a href="#ofertas" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Ofertas presentadas <span className="font-normal text-[var(--suave)]">{fuentes.length}</span></a>
         {q && <a href="#documentos" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Documentos que coinciden <span className="font-normal text-[var(--suave)]">{docsQ.length}</span></a>}
+        <Link href="/repositorio/contraste" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Contraste oficial <span className="font-normal text-[var(--suave)]">{contraste.contrastadas}/{contraste.total}</span></Link>
       </nav>
 
       {/* ------------------------------------------------------------------ empresas */}
       <section id="empresas" className="scroll-mt-20 space-y-3">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-lg font-semibold text-[var(--marino)]">Empresas</h2>
-          <p className="text-xs text-[var(--suave)]">Ordenadas por facturación acreditable · los documentos abren el PDF en su página</p>
+          <p className="text-xs text-[var(--suave)]">Ordenadas por facturación acreditable</p>
         </div>
         <div className="panel overflow-x-auto">
           <table className="w-full min-w-[56rem] text-sm">
@@ -178,54 +221,55 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
       {/* ------------------------------------------------------------------ personal clave */}
       <section id="personal" className="scroll-mt-20 space-y-3">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-semibold text-[var(--marino)]">Personal clave por cargo</h2>
+          <h2 className="text-lg font-semibold text-[var(--marino)]">Personal clave</h2>
           <p className="text-xs text-[var(--suave)]">
-            Años sin contar dos veces los periodos que se cruzan ·{' '}
+            <Link href="/repositorio/certificados/analizar" className="text-[var(--acento)] hover:underline">
+              analizar un certificado nuevo
+            </Link>{' '}
+            ·{' '}
             <Link href="/plantel" className="text-[var(--acento)] hover:underline">
               armar el plantel de un concurso
             </Link>
           </p>
         </div>
-        {ordenCargos.length === 0 && <p className="panel px-5 py-6 text-sm text-[var(--suave)]">{q ? 'Ningún profesional coincide.' : 'Aún no hay profesionales.'}</p>}
-        <div className="grid gap-4 lg:grid-cols-2">
-          {ordenCargos.map((cargo) => (
-            <div key={cargo} className="panel overflow-hidden">
-              <h3 className="border-b border-[var(--borde)] bg-[var(--fondo)]/60 px-5 py-2 text-sm font-semibold text-[var(--marino)]">
-                {cargo} <span className="font-normal text-[var(--suave)]">{porCargo.get(cargo)!.length}</span>
-              </h3>
-              <ul className="divide-y divide-[var(--borde)]">
-                {porCargo.get(cargo)!.map((p) => {
-                  const ds = docsDeProfesional(p.id);
-                  const titulo = ds.find((d) => /t[ií]tulo|formaci|curr[ií]cul/i.test(d.tipo + d.titulo));
-                  const certificados = ds.filter((d) => d !== titulo);
-                  return (
-                    <li key={p.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-2.5 text-sm">
-                      <span className="min-w-0 flex-1 basis-56">
-                        <Link href={`/repositorio/profesionales/${p.id}`} className="font-medium text-[var(--marino)] hover:underline">
-                          {p.nombres}
-                        </Link>
-                        <span className="block text-xs text-[var(--suave)]">{[p.profesion, p.colegiatura].filter(Boolean).join(' · ') || 'Profesión por registrar'}</span>
-                      </span>
-                      <span className={`w-16 text-right text-xs tabular-nums ${p.anios ? 'font-semibold text-[var(--marino)]' : 'text-[var(--gris)]'}`}>{p.anios ? `${p.anios.toLocaleString('es-PE')} años` : 's/ fechas'}</span>
-                      <span className="flex w-40 justify-end gap-3 text-xs">
-                        {titulo && (
-                          <EnlacePdf fuente={titulo.fuente_id} desde={titulo.pagina_desde} hasta={titulo.pagina_hasta}>
-                            Título
-                          </EnlacePdf>
-                        )}
-                        {certificados[0] && (
-                          <EnlacePdf fuente={certificados[0].fuente_id} desde={certificados[0].pagina_desde} hasta={certificados.at(-1)!.pagina_hasta}>
-                            {certificados.length} {certificados.length === 1 ? 'certificado' : 'certificados'}
-                          </EnlacePdf>
-                        )}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+
+        <div className="flex flex-wrap items-center gap-1 text-sm">
+          <span className="mr-1 text-xs text-[var(--suave)]">Tipo de obra</span>
+          {[['', 'Todos'] as const, ...SECTORES].map(([id, texto]) => {
+            const n = id ? profesionales.filter((p) => leerSectores(p.sectores).includes(id)).length : profesionales.length;
+            const activo = id === sector;
+            return (
+              <Link
+                key={id || 'todos'}
+                href={conFiltros({ s: id })}
+                aria-current={activo ? 'true' : undefined}
+                className={`rounded-full px-3 py-1 ${activo ? 'bg-[var(--marino)] font-medium text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
+              >
+                {texto} <span className="text-xs opacity-70 tabular-nums">{n}</span>
+              </Link>
+            );
+          })}
+          {sinSector > 0 && (
+            <span className="ml-2 text-xs text-[var(--ambar)]">{sinSector} sin tipo de obra asignado</span>
+          )}
+          {contraste.total > contraste.contrastadas && (
+            <span className="ml-2 text-xs text-[var(--suave)]">
+              {contraste.total - contraste.contrastadas} obras sin contrastar contra el registro oficial{' '}
+              <Link href={sector ? `/repositorio/contraste?s=${sector}` : '/repositorio/contraste'} className="text-[var(--acento)] underline hover:no-underline">
+                contrastar
+              </Link>
+            </span>
+          )}
+          {conBloqueo > 0 && (
+            <span className="ml-2 text-xs text-[var(--rojo)]">
+              {conBloqueo} con reparos que pueden costar la propuesta{' '}
+              <Link href={conFiltros({ o: 'reparos' })} className="underline hover:no-underline">
+                ver primero
+              </Link>
+            </span>
+          )}
         </div>
+        <TablaPersonal filas={ordenar(filasPersonal, orden)} orden={orden} enlace={conFiltros} />
         <Plegable titulo="Añadir profesional">
           <FormProfesional />
         </Plegable>

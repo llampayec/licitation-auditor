@@ -218,7 +218,7 @@ export default async function Revision({ params, searchParams }: { params: Promi
       {t === 'requisitos' && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm text-[var(--suave)]">Los requisitos se identifican automáticamente al analizar. Ajústelos si hace falta y vuelva a analizar.</p>
+            <p className="text-sm text-[var(--suave)]">Los requisitos se identifican automáticamente al analizar.</p>
             <span className="ml-auto" />
             <BotonAccion revision={id} accion="completo" texto="Analizar de nuevo con estos requisitos" deshabilitado={reqs.length === 0 || enMarcha} />
           </div>

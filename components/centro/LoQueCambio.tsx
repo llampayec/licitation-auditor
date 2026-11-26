@@ -38,7 +38,7 @@ export function LoQueCambio({ novedades, desde, total, hoy }: { novedades: Noved
             enCurso="…"
             className="rounded-lg border border-[var(--borde)] bg-white px-3 py-1 text-xs font-medium text-[var(--marino)] hover:bg-[var(--fondo)]"
           >
-            Ya lo vi
+            Marcar visto
           </BotonEnvio>
         </FormAccion>
       </div>
@@ -47,7 +47,7 @@ export function LoQueCambio({ novedades, desde, total, hoy }: { novedades: Noved
         {novedades.map((n) => (
           <li key={n.proceso} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-3">
             <div className="min-w-0 flex-1 basis-80">
-              <Link href={`/?ficha=${n.proceso}`} scroll={false} className="font-semibold text-[var(--marino)] hover:underline">
+              <Link href={`/convocatorias/${n.proceso}`} className="font-semibold text-[var(--marino)] hover:underline">
                 {n.titulo}
               </Link>
               <p className="mt-0.5 truncate text-xs text-[var(--suave)]">{n.nomenclatura}</p>
@@ -61,7 +61,7 @@ export function LoQueCambio({ novedades, desde, total, hoy }: { novedades: Noved
               ))}
               {n.mas > 0 && (
                 <li className="text-xs text-[var(--suave)]">
-                  <Link href={`/?ficha=${n.proceso}`} scroll={false} className="hover:underline">
+                  <Link href={`/convocatorias/${n.proceso}`} className="hover:underline">
                     y {n.mas} {n.mas === 1 ? 'cambio más' : 'cambios más'}
                   </Link>
                 </li>

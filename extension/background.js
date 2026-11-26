@@ -3,7 +3,12 @@
  * del SEACE no puede enviar datos a otro dominio, y la clave personal no debe quedar al alcance de la página.
  */
 chrome.runtime.onMessage.addListener((mensaje, _remitente, responder) => {
-  const RUTAS = { 'captura-ficha': '/api/cartera/captura-ficha', 'buena-pro': '/api/cartera/buena-pro', 'acciones-seace': '/api/cartera/acciones-seace' };
+  const RUTAS = {
+    'captura-ficha': '/api/cartera/captura-ficha',
+    'buena-pro': '/api/cartera/buena-pro',
+    'acciones-seace': '/api/cartera/acciones-seace',
+    'obra-oficial': '/api/repositorio/obra-oficial',
+  };
   const ruta = RUTAS[mensaje?.tipo];
   if (!ruta) return false;
   (async () => {

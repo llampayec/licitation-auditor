@@ -195,8 +195,7 @@ export async function FichaProceso({ id, cerrarHref, pestanaHref, pestana }: { i
             <div className="panel space-y-3 p-5">
               <p className="font-semibold text-[var(--marino)]">Todavía no se decide si se postula.</p>
               <p className="text-[var(--suave)]">
-                Al decidir postular se abren los pasos: coordinación con el postor, propuesta técnica, económica, control de calidad y envío, y después la buena pro y el
-                contrato.
+                Al postular se abren los pasos del expediente con su checklist.
               </p>
               <FormAccion accion={decidir} className="flex gap-2">
                 <input type="hidden" name="id" value={id} />

@@ -19,11 +19,20 @@ export function FormAccion({
   children,
   className,
   silencioso,
+  confirmacion,
   ...props
 }: Omit<React.FormHTMLAttributes<HTMLFormElement>, 'action'> & {
   accion: (form: FormData) => Promise<Resultado>;
   /** No dibuja el mensaje al final: lo coloca quien use <MensajeAccion /> donde quiera. */
   silencioso?: boolean;
+  /**
+   * Qué decir cuando sale bien y el servidor no dijo nada.
+   *
+   * Sin esto, guardar con éxito no se ve: la pantalla se rehace sola y quien apretó el botón no
+   * sabe si pasó algo. Un «Confirmado» de una línea es la diferencia entre confiar en la
+   * plataforma y apretar dos veces por las dudas.
+   */
+  confirmacion?: string;
 }) {
   const formulario = useRef<HTMLFormElement>(null);
   const enviado = useRef<FormData | null>(null);
@@ -43,7 +52,7 @@ export function FormAccion({
     <Estado.Provider value={estado}>
       <form {...props} ref={formulario} action={enviar} className={className}>
         {children}
-        {!silencioso && <MensajeAccion />}
+        {!silencioso && <MensajeAccion confirmacion={confirmacion} />}
       </form>
     </Estado.Provider>
   );
@@ -65,14 +74,15 @@ function devolverValores(form: HTMLFormElement, datos: FormData) {
 }
 
 /** El mensaje del último envío: rojo si falló, verde si el servidor tiene algo que confirmar. */
-export function MensajeAccion({ className }: { className?: string }) {
+export function MensajeAccion({ className, confirmacion }: { className?: string; confirmacion?: string }) {
   const estado = useContext(Estado);
   if (!estado) return null;
-  if (estado.ok && !estado.mensaje) return null;
+  const texto = estado.mensaje ?? (estado.ok ? confirmacion : null);
+  if (!texto) return null;
   const tono = estado.ok ? 'text-[var(--verde)]' : 'text-[var(--rojo)]';
   return (
     <p role={estado.ok ? 'status' : 'alert'} className={`text-xs ${tono} ${className ?? ''}`}>
-      {estado.mensaje}
+      {estado.ok ? `✓ ${texto}` : texto}
     </p>
   );
 }

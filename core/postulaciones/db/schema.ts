@@ -69,6 +69,8 @@ export interface Oportunidad {
 export interface PasoCatalogo {
   numero: number;
   nombre: string;
+  /** Etiqueta breve para el riel de etapas; el nombre largo es el que se lee en la etapa abierta. */
+  corto: string | null;
   responsable_propuesto: string | null;
   condicion: CondicionPaso;
   puntos_control: string; // JSON

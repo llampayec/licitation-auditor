@@ -55,6 +55,12 @@ describe('lo que cuenta como novedad', () => {
     expect(textos(p)).toEqual(['Presentación: 20/11 → 19/11']);
   });
 
+  it('una nota del Excel guardada donde iba la fecha se muestra tal cual, sin recortarla', () => {
+    const p = convocatoria();
+    anotar(p, 'hito.PRESENTACION', '2026-12-11 23:59', { anterior: 'NO SE INTEGRA', tipo: 'DIFERENCIA' });
+    expect(textos(p)).toEqual(['Presentación: NO SE INTEGRA → 11/12']);
+  });
+
   it('deja fuera el andamiaje: el alta, la importación y los pasos que arrancan', () => {
     const p = convocatoria();
     anotar(p, 'importacion', 'Excel CARRETERAS fila 73', { tipo: 'MIGRACION' });
@@ -134,5 +140,24 @@ describe('la marca de hasta dónde vi', () => {
     marcarVisto(db, U, '2026-11-18T10:00:00Z');
     expect(desdeCuando(db, U)).toBe('2026-11-18T10:00:00Z');
     expect(desdeCuando(db, 'u-willy')).not.toBe('2026-11-18T10:00:00Z');
+  });
+});
+
+describe('solo lo que detectó la extensión', () => {
+  it('deja fuera lo que escribió una persona en la plataforma', () => {
+    const id = convocatoria();
+    anotar(id, 'hito.PRESENTACION', '2026-11-27', { anterior: '2026-11-20' });
+    anotar(id, 'decision', 'PARTICIPAR', { anterior: 'EVALUANDO', tipo: 'EDICION' });
+
+    const todo = novedades(db, DESDE);
+    const soloSeace = novedades(db, DESDE, { soloSeace: true });
+    expect(todo[0]!.cambios.length).toBeGreaterThan(soloSeace[0]!.cambios.length);
+    expect(soloSeace[0]!.cambios.every((c) => !c.porPersona)).toBe(true);
+  });
+
+  it('una convocatoria que solo cambió por mano propia desaparece de la lista', () => {
+    const id = convocatoria();
+    anotar(id, 'decision', 'PARTICIPAR', { anterior: 'EVALUANDO', tipo: 'EDICION' });
+    expect(novedades(db, DESDE, { soloSeace: true })).toHaveLength(0);
   });
 });

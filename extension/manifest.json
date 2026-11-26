@@ -1,16 +1,32 @@
 {
   "manifest_version": 3,
   "name": "Maximize - Asistente de Cartera SEACE",
-  "version": "1.6.0",
-  "description": "Prepara la búsqueda en el SEACE y envía a la plataforma de GBO el cronograma de la ficha que la persona abrió.",
-  "permissions": ["storage"],
+  "version": "1.7.0",
+  "description": "Prepara la búsqueda en el SEACE, envía a la plataforma de GBO el cronograma de la ficha que la persona abrió, y contrasta las obras del repositorio contra Infobras e Invierte.pe.",
+  "permissions": [
+    "storage"
+  ],
   "host_permissions": [
     "http://localhost:3000/*",
     "https://licitaciones.gbo.pe/*"
   ],
-  "background": { "service_worker": "background.js" },
-  "icons": { "16": "icono-16.png", "48": "icono-48.png", "128": "icono-128.png" },
-  "action": { "default_icon": { "16": "icono-16.png", "48": "icono-48.png", "128": "icono-128.png" }, "default_popup": "popup.html", "default_title": "Asistente de Cartera Maximize" },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icono-16.png",
+    "48": "icono-48.png",
+    "128": "icono-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icono-16.png",
+      "48": "icono-48.png",
+      "128": "icono-128.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Asistente de Cartera Maximize"
+  },
   "content_scripts": [
     {
       "matches": [
@@ -19,7 +35,19 @@
         "https://prod2.seace.gob.pe/seacebus-uiwd-pub/fichaSeleccion/fichaSeleccion.xhtml*",
         "https://prodapp2.seace.gob.pe/seacebus-uiwd-pub/fichaSeleccion/fichaSeleccion.xhtml*"
       ],
-      "js": ["content.js"],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://infobras.contraloria.gob.pe/InfobrasWeb/Mapa/*",
+        "https://ofi5.mef.gob.pe/invierte/consultapublica/*"
+      ],
+      "js": [
+        "oficial.js"
+      ],
       "run_at": "document_idle"
     }
   ]

@@ -6,14 +6,14 @@ import { tonoPaso } from '@/core/postulaciones/engine/tiempos';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { Avatar } from './Avatar';
 import { SelectAuto } from './SelectAuto';
-import { DateAuto } from './DateAuto';
+import { Checklist } from './Checklist';
 import { detallePostulacion } from '@/core/postulaciones/db/consultas';
 import { responsablesActivos } from '@/core/postulaciones/db/repo';
 import { historialProceso } from '@/core/cartera/db/consultas';
 import { fechasDelPlan } from '@/core/cartera/ficha';
 import { describirCambio } from '@/components/cartera/FichaLateral';
 import { BotonSeace, NOMBRE_DECISION, fechaCorta, faltanTexto, fechaHora, fechaPeru, soles } from '@/components/cartera/ui';
-import { cambiarActividad, cambiarLimiteActividad, cambiarResponsable, nuevaActividad, corregirPaso, guardarPostulacion, moverPaso } from '@/app/(plataforma)/postulaciones/acciones';
+import { cambiarResponsable, corregirPaso, guardarPostulacion, moverPaso } from '@/app/(plataforma)/postulaciones/acciones';
 import { CampoMonto } from '@/components/ui/CampoMonto';
 import { FormAccion } from '@/components/FormAccion';
 
@@ -117,7 +117,33 @@ export async function FichaPostulacion({ procesoId, cerrarHref }: { procesoId: s
 }
 
 /** Los pasos de una propuesta, del primero hasta el cierre del contrato, con sus tareas y fechas. */
-export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: { procesoId: string; mostrarSiSeGana?: boolean }) {
+/**
+ * El cuerpo de la etapa: acordeón en la lista, abierto de par en par cuando se mira una sola.
+ *
+ * En la lista el acordeón evita una pared de checklists; en la página de la convocatoria el riel ya
+ * eligió qué etapa se mira, así que esconderla detrás de un «Detalle del paso» sería pedir un clic
+ * para ver lo único que la pantalla vino a mostrar.
+ */
+function Cuerpo({ abierto, enCurso, children }: { abierto: boolean; enCurso: boolean; children: React.ReactNode }) {
+  if (abierto) return <div className="mt-4 space-y-3 border-t border-[var(--borde)] pt-4 text-sm">{children}</div>;
+  return (
+    <details open={enCurso} className="group/det mt-3 border-t border-[var(--borde)] pt-3">
+      <summary className="cursor-pointer select-none text-sm text-[var(--acento)] hover:underline">Detalle del paso</summary>
+      <div className="mt-3 space-y-3 text-sm">{children}</div>
+    </details>
+  );
+}
+
+export async function PasosPostulacion({
+  procesoId,
+  mostrarSiSeGana = false,
+  soloPaso,
+}: {
+  procesoId: string;
+  mostrarSiSeGana?: boolean;
+  /** Dibuja una sola etapa, abierta y sin acordeón: es la vista de la convocatoria con su riel arriba. */
+  soloPaso?: number;
+}) {
   const base = db();
   const hoy = hoyLima();
   const cfg = leerConfiguracion(base);
@@ -146,6 +172,8 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
       p.paso.estado !== 'NO_APLICA' &&
       (p.paso.numero <= 7 || p.paso.estado !== 'PENDIENTE' || d.postulacion.situacion === 'GANADA' || conGanados),
   );
+  if (soloPaso !== undefined) d.pasos = d.pasos.filter((p) => p.paso.numero === soloPaso);
+  const sola = soloPaso !== undefined;
   const sel = 'rounded-full border border-[var(--borde)] bg-white px-3 py-1.5 text-sm outline-none focus:border-[var(--acento)]';
   const campo = 'rounded-xl border border-[var(--borde)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--acento)]';
 
@@ -156,13 +184,13 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
   const ganada = d.postulacion.situacion === 'GANADA';
   return (
         <div className="space-y-5">
-          <ol className="space-y-3">
+          <ol className={sola ? '' : 'space-y-3'}>
             {d.pasos.map((p) => {
               const e = ESTADO[p.paso.estado]!;
               const definido = p.responsable !== 'Por definir';
               const tono = TONO_DIAS[tonoPaso(p.dias, faltan)]!;
               return (
-                <li key={p.paso.numero} className={`panel p-4 ${p.paso.estado === 'NO_APLICA' || (p.paso.numero >= 8 && !ganada) ? 'opacity-60' : ''}`}>
+                <li key={p.paso.numero} className={`panel ${sola ? 'p-6' : 'p-4'} ${p.paso.estado === 'NO_APLICA' || (p.paso.numero >= 8 && !ganada) ? 'opacity-60' : ''}`}>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
@@ -206,12 +234,28 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                     </FormAccion>
                   </div>
 
+                  {sola &&
+                    (() => {
+                      const vivas = p.actividades.filter((a) => !a.no_aplica_en && !a.esTitulo);
+                      const hechas = vivas.filter((a) => a.hecha_en).length;
+                      if (vivas.length === 0) return null;
+                      return (
+                        <div className="mt-4 flex items-center gap-3">
+                          <span className="h-[5px] flex-1 overflow-hidden rounded-full bg-[var(--borde)]">
+                            <span
+                              className={`block h-full rounded-full ${hechas === vivas.length ? 'bg-[var(--verde)]' : 'bg-[var(--acento)]'}`}
+                              style={{ width: `${Math.round((hechas / vivas.length) * 100)}%` }}
+                            />
+                          </span>
+                          <span className="text-xs tabular-nums text-[var(--suave)]">
+                            {hechas} de {vivas.length}
+                          </span>
+                        </div>
+                      );
+                    })()}
+
                   {p.paso.estado !== 'NO_APLICA' && !(p.paso.numero >= 8 && !ganada) && (
-                    <details open={p.paso.estado === 'EN_CURSO'} className="group/det mt-3 border-t border-[var(--borde)] pt-3">
-                      <summary className="cursor-pointer select-none text-sm text-[var(--acento)] hover:underline">
-                        Detalle del paso
-                      </summary>
-                      <div className="mt-3 space-y-3 text-sm">
+                    <Cuerpo abierto={sola} enCurso={p.paso.estado === 'EN_CURSO'}>
                         {p.paso.numero === 6 && (
                           <div className="rounded-lg bg-[var(--acento-suave)] px-3 py-2 text-xs">
                             {revisionQc ? (
@@ -248,7 +292,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
 
                         <div>
                           {(() => {
-                            const vivas = p.actividades.filter((a) => !a.no_aplica_en);
+                            const vivas = p.actividades.filter((a) => !a.no_aplica_en && !a.esTitulo);
                             const hechas = vivas.filter((a) => a.hecha_en).length;
                             return (
                               <p className="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-sm">
@@ -261,99 +305,12 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                               </p>
                             );
                           })()}
-                          {p.actividades.length === 0 && (
-                            <p className="rounded-xl border border-dashed border-[var(--borde)] px-4 py-4 text-center text-xs text-[var(--suave)]">
-                              Este paso no tiene checklist estándar. Agregue abajo lo que haga falta.
-                            </p>
-                          )}
-                          <ul className="space-y-1.5">
-                            {p.actividades.map((a) => (
-                              <li key={a.id} className="group/act flex items-center gap-2 text-sm">
-                                <FormAccion accion={cambiarActividad}>
-                                  <input type="hidden" name="postulacion" value={d.postulacion.id} />
-                                  <input type="hidden" name="numero" value={p.paso.numero} />
-                                  <input type="hidden" name="id" value={a.id} />
-                                  <input type="hidden" name="accion" value={a.hecha_en ? 'PENDIENTE' : 'HECHA'} />
-                                  <button
-                                    className={`flex h-5 w-5 items-center justify-center rounded-md border text-[11px] ${a.hecha_en ? 'border-[var(--acento)] bg-[var(--marino)] text-white' : 'border-[var(--borde)] hover:border-[var(--acento)]'}`}
-                                    aria-label={a.hecha_en ? 'Desmarcar' : 'Marcar como hecha'}
-                                  >
-                                    {a.hecha_en ? '✓' : ''}
-                                  </button>
-                                </FormAccion>
-                                <span className={`flex-1 ${a.hecha_en || a.no_aplica_en ? 'text-[var(--suave)] line-through' : ''}`}>{a.nombre}</span>
-                                {a.opcional && !a.hecha_en && !a.no_aplica_en && (
-                                  <span className="rounded-full bg-[var(--fondo)] px-2 py-0.5 text-[11px] text-[var(--suave)]">si aplica</span>
-                                )}
-                                {a.delChecklist ? (
-                                  <FormAccion accion={cambiarActividad} className="opacity-0 transition group-hover/act:opacity-100 focus-within:opacity-100">
-                                    <input type="hidden" name="postulacion" value={d.postulacion.id} />
-                                    <input type="hidden" name="numero" value={p.paso.numero} />
-                                    <input type="hidden" name="id" value={a.id} />
-                                    <input type="hidden" name="accion" value={a.no_aplica_en ? 'APLICA' : 'NO_APLICA'} />
-                                    <button className="rounded-lg px-2 text-xs text-[var(--acento)] hover:bg-[var(--fondo)]">
-                                      {a.no_aplica_en ? 'Sí aplica' : 'No aplica'}
-                                    </button>
-                                  </FormAccion>
-                                ) : (
-                                  <FormAccion accion={cambiarLimiteActividad} className="flex items-center gap-1 text-xs text-[var(--suave)]">
-                                    <input type="hidden" name="postulacion" value={d.postulacion.id} />
-                                    <input type="hidden" name="numero" value={p.paso.numero} />
-                                    <input type="hidden" name="id" value={a.id} />
-                                    Límite
-                                    <DateAuto
-                                      name="fecha_limite"
-                                      defaultValue={a.fecha_limite ?? ''}
-                                      label={`Fecha límite de ${a.nombre}`}
-                                      className={`rounded-lg border px-2 py-0.5 text-xs outline-none focus:border-[var(--acento)] ${
-                                        !a.hecha_en && a.fecha_limite && a.fecha_limite < hoy
-                                          ? 'border-[var(--rojo)]/30 bg-[var(--rojo-suave)] text-[var(--rojo)]'
-                                          : 'border-[var(--borde)] bg-white text-[var(--texto)]'
-                                      }`}
-                                    />
-                                  </FormAccion>
-                                )}
-                                {a.hecha_en && (
-                                  <span className="text-xs text-[var(--suave)]">
-                                    {fechaHora(a.hecha_en)}
-                                    {a.hecha_por ? ` · ${a.hecha_por}` : ''}
-                                  </span>
-                                )}
-                                {!a.delChecklist && (
-                                  <FormAccion accion={cambiarActividad} className="opacity-0 transition group-hover/act:opacity-100 focus-within:opacity-100">
-                                    <input type="hidden" name="postulacion" value={d.postulacion.id} />
-                                    <input type="hidden" name="numero" value={p.paso.numero} />
-                                    <input type="hidden" name="id" value={a.id} />
-                                    <input type="hidden" name="accion" value="QUITAR" />
-                                    <button className="rounded-lg px-2 text-xs text-[var(--suave)] hover:bg-stone-100" aria-label="Quitar tarea">
-                                      ✕
-                                    </button>
-                                  </FormAccion>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                          <FormAccion accion={nuevaActividad} className="mt-2 flex flex-wrap gap-2">
-                            <input type="hidden" name="postulacion" value={d.postulacion.id} />
-                            <input type="hidden" name="numero" value={p.paso.numero} />
-                            <input
-                              name="nombre"
-                              required
-                              maxLength={160}
-                              placeholder="Agregar una actividad…"
-                              className="min-w-48 flex-1 rounded-lg border border-[var(--borde)] bg-white px-4 py-1.5 text-sm outline-none focus:border-[var(--acento)]"
-                            />
-                            <label className="flex items-center gap-2 text-xs text-[var(--suave)]">
-                              Fecha límite
-                              <input
-                                type="date"
-                                name="fecha_limite"
-                                required
-                                className="rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-sm text-[var(--texto)] outline-none focus:border-[var(--acento)]"
-                              />
-                            </label>
-                            <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-sm font-medium text-white hover:bg-[var(--marino-2)]">Agregar</button>
-                          </FormAccion>
+                          <Checklist
+                            items={p.actividades}
+                            postulacion={d.postulacion.id}
+                            numero={p.paso.numero}
+                            hoy={hoy}
+                          />
                         </div>
 
                         {(
@@ -377,8 +334,7 @@ export async function PasosPostulacion({ procesoId, mostrarSiSeGana = false }: {
                               </details>
                             ),
                         )}
-                      </div>
-                    </details>
+                    </Cuerpo>
                   )}
                 </li>
               );

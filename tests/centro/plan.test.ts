@@ -55,7 +55,7 @@ describe('plan contrarreloj', () => {
     expect(venc).toEqual({ 3: '2026-11-16', 4: '2026-11-18', 5: '2026-11-19', 6: '2026-11-20' });
     const a3 = c.acciones.find((a) => a.paso === 3)!;
     expect(a3.tipo).toBe('TERMINAR');
-    expect(a3.texto).toBe('Cerrar la coordinación con el cliente postor');
+    expect(a3.texto).toBe('Formalizar la coordinación con el cliente postor');
     expect(a3.urgencia).toBe('PRONTO');
     expect(c.acciones.find((a) => a.paso === 6)?.tipo).toBe('CALIDAD');
     expect(c.calendario.some((e) => e.tipo === 'PRESENTACION' && e.fecha === '2026-11-23')).toBe(true);

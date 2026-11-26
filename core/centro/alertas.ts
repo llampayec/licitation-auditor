@@ -48,8 +48,10 @@ export interface AlertaConvocatoria {
   detectadoEn: string;
 }
 
-/** «2026-11-24» o «2026-11-24 10:00» → «24/11». */
-const dia = (f: string | null): string => (f && f.length >= 10 ? `${f.slice(8, 10)}/${f.slice(5, 7)}` : 'sin fecha');
+/** «2026-11-24» → «24/11». Lo que no tenga forma de fecha se muestra tal cual: el Excel dejó notas
+ * como «NO SE INTEGRA» guardadas donde iba la fecha, y recortarlas produce texto sin sentido. */
+const ES_FECHA = /^\d{4}-\d{2}-\d{2}/;
+const dia = (f: string | null): string => (!f ? 'sin fecha' : ES_FECHA.test(f) ? `${f.slice(8, 10)}/${f.slice(5, 7)}` : f);
 
 const corrimientoDe = (antes: string | null, ahora: string | null): number | null => {
   if (!antes || !ahora || antes.length < 10 || ahora.length < 10) return null;

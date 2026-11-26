@@ -8,13 +8,14 @@ import { hoyLima } from '@/core/cartera/engine/deadlines';
 import { actividadHecha, confirmarFechasSeace, corregirFechaSeace, deshacerCierre, fijarFechaPaso, resolverVencida, terminarDesdeCentro } from '@/core/centro/plan';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { recalcular } from '@/core/cartera/engine/recalculo';
-import { agregarActividad, asignarResponsable, obtenerPostulacion } from '@/core/postulaciones/db/repo';
+import { actualizarPostulacion, agregarActividad, asignarResponsable, obtenerPostulacion } from '@/core/postulaciones/db/repo';
 import { ahoraISO } from '@/core/cartera/db/repo';
 import { marcarVisto } from '@/core/centro/novedades';
 import { cerrarAlertas } from '@/core/centro/alertas';
 import { postularOportunidad } from '@/core/postulaciones/engine/oportunidades';
+import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 import { guardarCandidato, quitarCandidato } from '@/core/repositorio/repo';
-import { cambiarExperienciaExigida, registrarCambioPostor } from '@/core/cartera/ficha';
+import { asignarResponsableConvocatoria, cambiarExperienciaExigida, registrarCambioPostor } from '@/core/cartera/ficha';
 import { buscarHoy } from '@/core/postulaciones/engine/diaria';
 import { accion, errorDeUso, SESION_VENCIDA, type Resultado } from '@/core/resultado';
 
@@ -159,6 +160,43 @@ export async function respuestaPresentacion(form: FormData): Promise<Resultado> 
   });
 }
 
+/**
+ * Lo único que la fila de resultados necesita: en qué terminó y, si ganó, por cuánto.
+ *
+ * Existe aparte de `guardarPostulacion` porque esa pide la ficha entera —cliente postor, modalidad,
+ * nota— y en la fila eso sobra: pedir seis campos para anotar uno es la razón por la que nadie
+ * anotó ninguno de los doce resultados pendientes.
+ */
+export async function anotarResultado(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const u = await usuario();
+    const d = z
+      .object({
+        postulacion: POS,
+        resultado: z.enum(['GANO', 'NO_GANO', 'DESCALIFICADO_ERROR_FORMAL', 'DESIERTO', 'NULO']),
+        monto_adjudicado: z
+          .string()
+          .optional()
+          .transform((v) => {
+            const limpio = (v ?? '').replace(/[^\d.]/g, '');
+            return limpio ? Number(limpio) : null;
+          }),
+      })
+      .parse(Object.fromEntries(form));
+    const base = db();
+    const post = obtenerPostulacion(base, d.postulacion);
+    if (!post) errorDeUso('Esa postulación ya no existe. Recargue la página.');
+    actualizarPostulacion(base, post.id, {
+      resultado: d.resultado,
+      resultado_fuente: 'MANUAL',
+      situacion: d.resultado === 'GANO' ? 'GANADA' : 'NO_GANADA',
+      ...(d.resultado === 'GANO' && d.monto_adjudicado != null ? { monto_adjudicado: d.monto_adjudicado } : {}),
+    });
+    sincronizarPostulacion(base, post.proceso_id, { autor: u });
+    refrescar();
+  });
+}
+
 const PRO = z.string().regex(/^PRO-\d{4,}$/);
 const monto = z
   .string()
@@ -237,5 +275,15 @@ export async function cerrarAlertaCambios(form: FormData): Promise<Resultado> {
     cerrarAlertas(db(), u, ids, ahoraISO());
     // La alerta vive en el layout, así que se refresca la plataforma entera.
     revalidatePath('/', 'layout');
+  });
+}
+
+/** Quién lleva la convocatoria, cambiado desde la tabla del centro sin abrir nada. */
+export async function responsableConvocatoria(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const u = await usuario();
+    const d = z.object({ id: PRO, responsable: z.string().max(64) }).parse(Object.fromEntries(form));
+    asignarResponsableConvocatoria(db(), d.id, d.responsable || null, u);
+    refrescar();
   });
 }

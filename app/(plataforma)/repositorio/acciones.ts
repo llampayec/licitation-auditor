@@ -1,6 +1,13 @@
 'use server';
 
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { escribirSectores } from '@/core/cartera/clasificacion';
+import { ejecutarVerificacion } from '@/core/repositorio/verificaciones';
+import { loQueDiceElPapel } from '@/core/repositorio/papel';
+import { candidatosDe } from '@/core/repositorio/candidatos';
+import { guardarOficial } from '@/core/repositorio/oficial';
+import { sello } from '@/core/repositorio/lecturaIA';
+import { CLAVES_MANUALES, ESTADOS_MANUALES, desmarcar, marcar } from '@/core/repositorio/comprobaciones';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { revalidatePath } from 'next/cache';
@@ -24,7 +31,20 @@ import { accion, errorDeUso, SESION_VENCIDA, type Resultado } from '@/core/resul
 async function usuario() {
   const s = await requerirSesion();
   if (!s) errorDeUso(SESION_VENCIDA);
-  return s.user.id;
+  return s!.user.id;
+}
+
+/**
+ * Quién firma una revisión hecha a mano.
+ *
+ * Se guarda el nombre y no el identificador: el reporte acredita quién revisó, y un UUID no
+ * acredita nada ante nadie. Además el reporte archivado es una copia congelada, de modo que el
+ * nombre tiene que quedar escrito en ella y no depender de una consulta posterior.
+ */
+async function quienRevisa() {
+  const s = await requerirSesion();
+  if (!s) errorDeUso(SESION_VENCIDA);
+  return s!.user.name?.trim() || s!.user.email || s!.user.id;
 }
 
 const texto = (max = 300) => z.string().trim().max(max).optional().transform((v) => v || null);
@@ -89,7 +109,8 @@ export async function guardarProfesional(form: FormData): Promise<Resultado> {
   return accion(async () => {
     const u = await usuario();
     const id = form.get('id');
-    const d = esquemaProfesional.parse(datos(form));
+    // Los sectores llegan como varias casillas con el mismo nombre; se normalizan al orden de la lista.
+    const d = { ...esquemaProfesional.parse(datos(form)), sectores: escribirSectores(form.getAll('sectores').map(String)) };
     let destino: string;
     if (typeof id === 'string' && id) {
       editarProfesional(db(), id, d);
@@ -155,6 +176,265 @@ export async function subirDocumento(form: FormData): Promise<Resultado> {
       }
     }
     crearDocumento(base, { ...d, fuente_id: fuenteId, pagina_hasta: d.pagina_hasta ?? d.pagina_desde }, u);
+    refrescar();
+  });
+}
+
+/**
+ * Ata un certificado a la obra que acredita y anota el periodo que certifica.
+ *
+ * Es el dato que ninguna extracción automática puede adivinar: un certificado dice "de enero a
+ * marzo" y el cargo registrado dice otra cosa, y solo quien tiene el papel delante sabe cuál
+ * manda. Sin esto la verificación no puede comparar fechas.
+ *
+ * El cargo tiene que ser del mismo profesional que el documento: así nadie acredita con la
+ * experiencia de otro.
+ */
+export async function atarCertificado(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    await usuario();
+    const d = z
+      .object({
+        documento: z.string().trim().min(1, 'Falta el documento'),
+        experiencia: texto(40),
+        periodo_desde: fecha,
+        periodo_hasta: fecha,
+      })
+      .parse(datos(form));
+    const base = db();
+    const doc = base
+      .prepare('SELECT profesional_id FROM rep_documentos WHERE id = ?')
+      .get(d.documento) as { profesional_id: string | null } | undefined;
+    if (!doc) errorDeUso('El documento ya no existe.');
+    if (d.experiencia) {
+      const cargo = base
+        .prepare('SELECT profesional_id FROM rep_experiencias WHERE id = ?')
+        .get(d.experiencia) as { profesional_id: string | null } | undefined;
+      if (!cargo || !doc!.profesional_id || cargo.profesional_id !== doc!.profesional_id) {
+        errorDeUso('Ese cargo es de otro profesional.');
+      }
+    }
+    if (d.periodo_desde && d.periodo_hasta && d.periodo_hasta < d.periodo_desde) {
+      errorDeUso('El periodo termina antes de empezar.');
+    }
+    // Escrito a mano queda confirmado: deja de ser una lectura de la plataforma y pasa a pesar.
+    base
+      .prepare(
+        `UPDATE rep_documentos SET experiencia_id = ?, periodo_desde = ?, periodo_hasta = ?,
+         periodo_origen = CASE WHEN ? IS NULL AND ? IS NULL THEN periodo_origen ELSE 'PERSONA' END WHERE id = ?`,
+      )
+      .run(d.experiencia, d.periodo_desde, d.periodo_hasta, d.periodo_desde, d.periodo_hasta, d.documento);
+    refrescar();
+  });
+}
+
+/**
+ * Corre la verificación de un profesional y la guarda con su fecha.
+ *
+ * Lleva a la hoja guardada y no a la de trabajo: lo que acaba de quedar registrado es eso, y es lo
+ * que la persona tiene que ver para saber qué se guardó.
+ */
+export async function ejecutarVerificacionProfesional(form: FormData): Promise<Resultado> {
+  let destino: string | null = null;
+  const r = await accion(async () => {
+    const u = await usuario();
+    const d = z
+      .object({ profesional: z.string().trim().min(3).max(40), documento: texto(40) })
+      .parse(datos(form));
+    const hecha = ejecutarVerificacion(db(), d.profesional, u, d.documento);
+    if (!hecha) errorDeUso('No se pudo verificar: el profesional o el certificado ya no existen.');
+    destino = `/repositorio/profesionales/${d.profesional}/verificacion/${hecha!.id}`;
+    refrescar();
+  });
+  if (destino) redirect(destino);
+  return r;
+}
+
+/**
+ * Archiva un certificado ya analizado como documento de un profesional, atado a su obra.
+ *
+ * El análisis propone y esto escribe: llega con el profesional y la obra que una persona confirmó,
+ * de modo que no vuelve a adivinar nada. El periodo que se guarda es el que dice el papel, no el de
+ * la obra, porque la diferencia entre los dos es justamente lo que hay que poder ver después.
+ */
+export async function archivarCertificado(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const u = await usuario();
+    const d = z
+      .object({
+        fuente: z.string().trim().min(3).max(40),
+        profesional: z.string().trim().min(3).max(40),
+        experiencia: texto(40),
+        titulo: z.string().trim().min(3, 'Escriba un título').max(200),
+        periodo_desde: fecha,
+        periodo_hasta: fecha,
+        paginas: numero,
+      })
+      .parse(datos(form));
+    const base = db();
+    if (!base.prepare('SELECT 1 FROM rep_profesionales WHERE id = ?').get(d.profesional)) {
+      errorDeUso('Ese profesional ya no está en el repositorio.');
+    }
+    if (d.experiencia) {
+      const cargo = base.prepare('SELECT profesional_id FROM rep_experiencias WHERE id = ?').get(d.experiencia) as
+        | { profesional_id: string | null }
+        | undefined;
+      if (!cargo || cargo.profesional_id !== d.profesional) errorDeUso('Esa obra es de otro profesional.');
+    }
+    const id = crearDocumento(
+      base,
+      {
+        tipo: 'Certificado de trabajo',
+        titulo: d.titulo,
+        profesional_id: d.profesional,
+        fuente_id: d.fuente,
+        pagina_desde: 1,
+        pagina_hasta: d.paginas ?? 1,
+      },
+      u,
+    );
+    base
+      .prepare('UPDATE rep_documentos SET experiencia_id = ?, periodo_desde = ?, periodo_hasta = ? WHERE id = ?')
+      .run(d.experiencia, d.periodo_desde, d.periodo_hasta, id);
+    refrescar();
+    redirect(`/repositorio/profesionales/${d.profesional}`);
+  });
+}
+
+/**
+ * Deja constancia de que una persona revisó a mano uno de los puntos que la plataforma no comprueba.
+ *
+ * «Con observación» pesa igual que «conforme»: quien revisa a veces encuentra algo que ninguna
+ * regla sabe mirar, y eso tiene que entrar al reporte en vez de quedarse fuera por no ser un sí.
+ */
+export async function marcarComprobacion(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const u = await quienRevisa();
+    const d = z
+      .object({
+        experiencia: z.string().trim().min(3).max(40),
+        clave: z.enum(CLAVES_MANUALES),
+        estado: z.string().trim(),
+        nota: texto(500),
+      })
+      .parse(datos(form));
+    const base = db();
+    if (d.estado === 'QUITAR') {
+      desmarcar(base, d.experiencia, d.clave);
+      refrescar();
+      return;
+    }
+    if (!(ESTADOS_MANUALES as readonly string[]).includes(d.estado)) errorDeUso('Estado no válido.');
+    if (!marcar(base, d.experiencia, d.clave, d.estado as (typeof ESTADOS_MANUALES)[number], d.nota, u)) {
+      errorDeUso('Esa obra ya no está en el repositorio.');
+    }
+    refrescar();
+  });
+}
+
+/**
+ * Da por buena una de las obras que el registro oficial propuso.
+ *
+ * El lote de búsqueda deja candidatos esperando; esto es el acto que los convierte en contraste.
+ * Importa quién lo hace y cuándo: el Acuerdo de Sala Plena 004-2026 no pregunta si el sistema
+ * encontró la obra, pregunta si lo que la oferta afirma corresponde a la realidad, y lo que
+ * sostiene esa respuesta es que una persona identificable miró y dijo que sí.
+ *
+ * Por eso guarda las dos cosas de una vez: el registro contrastado y la marca de quién lo
+ * confirmó. Los demás candidatos se quedan donde están, como constancia de lo que se descartó.
+ */
+export async function confirmarCandidato(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const u = await quienRevisa();
+    const d = z
+      .object({ experiencia: z.string().trim().min(3).max(40), candidato: z.string().trim().min(3).max(40) })
+      .parse(datos(form));
+    const base = db();
+    const c = candidatosDe(base, d.experiencia).find((x) => x.id === d.candidato);
+    if (!c) errorDeUso('Esa propuesta ya no está disponible; vuelva a buscar.');
+    const ok = guardarOficial(
+      base,
+      d.experiencia,
+      {
+        codigo: c!.codigo, cui: c!.cui, snip: c!.snip, nombre: c!.nombre, estado: c!.estado,
+        fecha_inicio: c!.fecha_inicio, fecha_fin: c!.fecha_fin, contratista: c!.contratista,
+        entidad: c!.entidad, fuente: c!.fuente,
+      },
+      u,
+    );
+    if (!ok) errorDeUso('Esa obra ya no está en el repositorio.');
+    marcar(base, d.experiencia, 'REGISTRO_OFICIAL', 'CONFORME', `Confirmada contra ${c!.fuente}: ${c!.nombre.slice(0, 160)}`, u);
+    refrescar();
+  });
+}
+
+/**
+ * Ninguna de las propuestas es la obra.
+ *
+ * Se borran para que no vuelvan a ofrecerse, y la obra queda marcada como mirada y sin encontrar.
+ * Decir «se buscó y no está» es información, y distinta de «nadie buscó»: la primera se puede
+ * sostener delante de un comité, la segunda no.
+ */
+export async function descartarCandidatos(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const u = await quienRevisa();
+    const d = z.object({ experiencia: z.string().trim().min(3).max(40), nota: texto(500) }).parse(datos(form));
+    const base = db();
+    base.prepare('DELETE FROM rep_oficial_candidatos WHERE experiencia_id = ?').run(d.experiencia);
+    if (!marcar(base, d.experiencia, 'REGISTRO_OFICIAL', 'OBSERVADA', d.nota || 'Se buscó en el registro y la obra no aparece', u)) {
+      errorDeUso('Esa obra ya no está en el repositorio.');
+    }
+    refrescar();
+  });
+}
+
+/**
+ * Adopta como periodo de la obra el que dice su certificado.
+ *
+ * Es el atajo para las obras que llegaron sin fechas y cuyo papel sí las trae: en vez de copiarlas
+ * a mano de la página, un clic. Solo funciona sobre una obra sin fechas propias —nunca pisa lo que
+ * GBO ya registró— y deja el periodo del papel como confirmado, porque adoptarlo es justamente el
+ * acto de darlo por bueno.
+ */
+export async function adoptarPeriodoDelPapel(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    await usuario();
+    const d = z
+      .object({ experiencia: z.string().trim().min(3).max(40), documento: z.string().trim().min(3).max(40) })
+      .parse(datos(form));
+    const base = db();
+    // El periodo del papel puede venir de la lectura y no estar copiado en el documento: se pide
+    // por el mismo camino que lo ven las reglas y la hoja, para que las tres digan lo mismo.
+    const doc = base
+      .prepare(
+        `SELECT d.experiencia_id, d.fuente_id, d.pagina_desde, d.pagina_hasta,
+                d.periodo_desde, d.periodo_hasta, d.periodo_origen, p.nombres
+           FROM rep_documentos d LEFT JOIN rep_profesionales p ON p.id = d.profesional_id
+          WHERE d.id = ?`,
+      )
+      .get(d.documento) as
+      | {
+          experiencia_id: string | null; fuente_id: string | null; pagina_desde: number | null; pagina_hasta: number | null;
+          periodo_desde: string | null; periodo_hasta: string | null; periodo_origen: string | null; nombres: string | null;
+        }
+      | undefined;
+    if (!doc) errorDeUso('Ese certificado ya no existe.');
+    if (doc!.experiencia_id !== d.experiencia) errorDeUso('Ese certificado no acredita esta obra.');
+    const papel = loQueDiceElPapel(base, doc!, sello(), doc!.nombres);
+    if (!papel.desde || !papel.hasta) errorDeUso('Ese certificado no tiene un periodo leído.');
+
+    const obra = base
+      .prepare('SELECT fecha_inicio, fecha_fin FROM rep_experiencias WHERE id = ?')
+      .get(d.experiencia) as { fecha_inicio: string | null; fecha_fin: string | null } | undefined;
+    if (!obra) errorDeUso('Esa obra ya no está en el repositorio.');
+    if (obra!.fecha_inicio && obra!.fecha_fin) errorDeUso('Esa obra ya tiene fechas registradas; corríjalas a mano si no cuadran.');
+
+    base
+      .prepare('UPDATE rep_experiencias SET fecha_inicio = ?, fecha_fin = ? WHERE id = ?')
+      .run(papel.desde, papel.hasta, d.experiencia);
+    base
+      .prepare("UPDATE rep_documentos SET periodo_desde = ?, periodo_hasta = ?, periodo_origen = 'PERSONA' WHERE id = ?")
+      .run(papel.desde, papel.hasta, d.documento);
     refrescar();
   });
 }

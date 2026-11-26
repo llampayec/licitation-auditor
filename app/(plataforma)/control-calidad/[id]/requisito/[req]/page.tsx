@@ -150,7 +150,7 @@ export default async function Detalle({ params, searchParams }: { params: Promis
               <input name="motivo" required minLength={5} placeholder="Motivo (obligatorio)" className="min-w-[16rem] flex-1 rounded border border-[var(--borde)] px-3 py-1.5 text-sm" />
               <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-sm text-white">Guardar corrección</button>
             </div>
-            <p className="text-xs text-[var(--suave)]">Toda corrección queda en la bitácora con su autor, el valor anterior y el motivo.</p>
+            <p className="text-xs text-[var(--suave)]">Queda en la bitácora con su autor y el motivo.</p>
           </FormAccion>
         </>
       )}

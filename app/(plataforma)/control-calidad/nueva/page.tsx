@@ -16,7 +16,7 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
       </Link>
       <h1 className="mb-4 mt-2 text-2xl font-semibold text-[var(--marino)]">Nueva revisión</h1>
       <FormularioNueva inicial={sp.postulacion} postulaciones={filas.map((f) => ({ id: f.id, titulo: `${f.nom}${f.entidad ? ` — ${f.entidad}` : ''}` }))} />
-      <p className="mt-3 text-sm text-[var(--suave)]">Formatos admitidos: PDF, DOCX, XLSX, JPG y PNG. Los escaneos se leen con reconocimiento de texto (Tesseract).</p>
+      <p className="mt-3 text-sm text-[var(--suave)]">Formatos admitidos: PDF, DOCX, XLSX, JPG y PNG.</p>
     </div>
   );
 }

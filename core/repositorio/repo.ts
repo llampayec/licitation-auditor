@@ -55,6 +55,8 @@ export interface Profesional {
   colegiatura: string | null;
   fecha_colegiatura: string | null;
   especialidad: string | null;
+  /** En qué tipo de obra ha trabajado: códigos de sector separados por coma. */
+  sectores: string | null;
   /** Datos para armar el plantel y poder llamar a la persona. */
   dni: string | null;
   correo: string | null;
@@ -86,6 +88,13 @@ export interface Documento {
   pagina_desde: number | null;
   pagina_hasta: number | null;
   vigencia_hasta: string | null;
+  /** La obra que este certificado acredita, cuando se pudo identificar. */
+  experiencia_id: string | null;
+  /** El periodo que dice el papel, que no siempre es el del cargo registrado. */
+  periodo_desde: string | null;
+  periodo_hasta: string | null;
+  /** 'OCR' si lo leyó la plataforma y nadie lo ha confirmado; 'PERSONA' si alguien lo escribió. */
+  periodo_origen: string | null;
   notas: string | null;
   creado_en: string;
 }
@@ -175,8 +184,8 @@ export function facturacionDe(db: DB, empresaId: string): number {
 export function crearProfesional(db: DB, d: Partial<Profesional> & { nombres: string }, usuario: string | null): string {
   const id = siguiente(db, 'rep_profesionales', 'PRF');
   db.prepare(
-    `INSERT INTO rep_profesionales (id, nombres, profesion, colegiatura, fecha_colegiatura, especialidad, dni, correo, telefono, cargo_habitual, notas, creado_en, creado_por)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO rep_profesionales (id, nombres, profesion, colegiatura, fecha_colegiatura, especialidad, sectores, dni, correo, telefono, cargo_habitual, notas, creado_en, creado_por)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
     id,
     d.nombres.trim(),
@@ -184,6 +193,7 @@ export function crearProfesional(db: DB, d: Partial<Profesional> & { nombres: st
     vacio(d.colegiatura),
     vacio(d.fecha_colegiatura),
     vacio(d.especialidad),
+    vacio(d.sectores),
     vacio(d.dni),
     vacio(d.correo),
     vacio(d.telefono),
@@ -198,13 +208,14 @@ export function crearProfesional(db: DB, d: Partial<Profesional> & { nombres: st
 export function editarProfesional(db: DB, id: string, d: Partial<Profesional>) {
   db.prepare(
     `UPDATE rep_profesionales SET nombres = COALESCE(?, nombres), profesion = ?, colegiatura = ?, fecha_colegiatura = ?, especialidad = ?,
-     dni = ?, correo = ?, telefono = ?, cargo_habitual = ?, disponible = COALESCE(?, disponible), notas = ? WHERE id = ?`,
+     sectores = ?, dni = ?, correo = ?, telefono = ?, cargo_habitual = ?, disponible = COALESCE(?, disponible), notas = ? WHERE id = ?`,
   ).run(
     vacio(d.nombres),
     vacio(d.profesion),
     vacio(d.colegiatura),
     vacio(d.fecha_colegiatura),
     vacio(d.especialidad),
+    vacio(d.sectores),
     vacio(d.dni),
     vacio(d.correo),
     vacio(d.telefono),

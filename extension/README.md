@@ -42,3 +42,55 @@ Si el SEACE cambia estos identificadores, la extensión dejará de llenar o de l
 En el Centro de control, «Ver si salió en el SEACE» abre el buscador con `#gbo=<nomenclatura>&modo=buenapro`. La búsqueda se prepara igual. Al abrir la ficha, en lugar del envío del cronograma aparece el recuadro «Resultado de la buena pro»: la extensión busca en la ficha el estado del proceso, documentos de otorgamiento y la tabla de resultados, muestra lo que encontró y sugiere una respuesta. La persona confirma con un botón (Ganamos · Otro ganó · Desierto o Nulo · Aún no sale) y el resultado queda registrado en la propuesta a su nombre. «Aún no sale» pospone el aviso al siguiente día hábil.
 
 Las señales de buena pro se buscan por texto (estado «Adjudicado», «Consentido», «Desierto», «Nulo»; documentos de otorgamiento; tablas con postor y monto). Si el SEACE cambia su ficha, el recuadro lo dirá como «No se encontró» y la persona decide igual.
+
+## Contraste de obras contra el registro oficial (versión 1.7)
+
+El reporte de verificación de un profesional enlaza a Infobras y a Invierte.pe llevando la obra en
+el fragmento de la dirección (`#gbo=…`, con el id de la experiencia, el nombre de la obra y el CUI
+si ya se conoce). `oficial.js` lo lee y actúa según el portal, porque los dos no permiten lo mismo.
+
+**Infobras.** No es una aplicación JSF: es ASP.NET MVC con un mapa Leaflet y una API JSON en su
+propio origen. Comprobado el 21/11/2026:
+
+```
+GET /infobrasweb/Mapa/busqueda/obrasnombre?term=<nombre>
+→ { Code, Description, Result: [ { Codigo, CodigoUnicoInversion, CodigoSnip,
+                                   CodigoEntidadPublica, CodigoEstadoObra, NombreObra } ] }
+```
+
+Confirmado un candidato, se pide el detalle, que es lo que vuelve comprobable el certificado:
+
+```
+GET /InfobrasWeb/Mapa/MapaEstadistico/Obra?codigo=<Codigo>
+→ Result: { CUI, NombreObra, Estado, FechaInicio, FechaFin, EmpresaContratista, EntidadNombre… }
+```
+
+Las fechas vienen como «9/09/2012 00:00:00» y se normalizan antes de enviarlas. Si el detalle falla,
+se guardan igual los códigos y la caja lo dice: el detalle es un extra, no un requisito.
+
+La extensión consulta sola con las palabras largas del nombre y ofrece hasta ocho candidatos.
+Una persona confirma cuál es la obra: el nombre que trae el certificado casi nunca coincide con el
+oficial, que está en mayúsculas y con la fórmula de la entidad. Confirmada una vez, la obra guarda
+su `Codigo` y no se vuelve a preguntar.
+
+Es un endpoint interno y sin documentar. Si cambia, la caja lo dice y señala el buscador de la
+propia página: se degrada a buscar a mano, que es lo que había antes.
+
+**Invierte.pe.** Pide un captcha, de modo que aquí la extensión asiste y no sustituye. Llena
+`#txtCodigoFiltro` con el CUI cuando ya se conoce —buscar por código deja un solo captcha en vez de
+una búsqueda por nombre— o `#txtNombreFiltro` si no, señala el campo del captcha con la flecha y
+deja que la persona lo resuelva y pulse Buscar. Después escribe en la caja el CUI que vio y eso se
+guarda. La tabla de resultados no se lee sola: está detrás del captcha y adivinar su estructura
+sería frágil.
+
+Campos comprobados el 21/11/2026: `#txtCodigoFiltro` (name `COD_UNICO`), `#txtNombreFiltro`
+(name `DES_NOMBRE`), `#txtCaptchaText`, `#btnBuscar`, `#btnLimpiar`.
+
+**Qué recibe la plataforma.** `POST /api/repositorio/obra-oficial` con la clave personal, y la
+respuesta vuelve a la caja del portal: enviar un dato y no ver nada de vuelta es lo que hace dudar
+de si se guardó. Cada fuente escribe lo que sabe sin pisar lo que sabía la otra, y queda registrada
+la fecha de la consulta, porque un reporte de verificación sin fecha no acredita nada.
+
+`oficial.js` repite la caja y la flecha de `content.js` en vez de compartirlas. Es a propósito por
+ahora: son portales distintos y no vale la pena tocar el lector del SEACE, que está comprobado
+contra fichas reales.

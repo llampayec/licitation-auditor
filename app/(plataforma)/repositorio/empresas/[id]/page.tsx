@@ -104,7 +104,7 @@ export default async function FichaEmpresa({ params }: { params: Promise<{ id: s
           <ul className="panel divide-y divide-[var(--borde)]">
             {postulaciones.map((p) => (
               <li key={p.proceso_id} className="flex items-baseline gap-4 px-5 py-2.5 text-sm">
-                <Link href={`/?ficha=${p.proceso_id}`} className="min-w-0 flex-1 truncate text-[var(--marino)] hover:underline">{p.nomenclatura ?? p.entidad}</Link>
+                <Link href={`/convocatorias/${p.proceso_id}`} className="min-w-0 flex-1 truncate text-[var(--marino)] hover:underline">{p.nomenclatura ?? p.entidad}</Link>
                 <span className="text-xs text-[var(--suave)]">{p.participacion_pct != null ? `${p.participacion_pct} %` : ''} · {p.estado === 'CONFIRMADO' ? 'confirmada' : p.estado === 'DESCARTADO' ? 'descartada' : 'por confirmar'}</span>
               </li>
             ))}

@@ -110,8 +110,7 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
         <section className="panel space-y-4 p-5">
           <h2 className="font-semibold">Cronograma</h2>
           <p className="-mt-3 text-xs text-[var(--suave)]">
-            Lo que se escriba aquí queda como dato cargado manualmente. La ficha del SEACE lo reemplaza en cuanto alguien la
-            revise: esa fuente tiene prioridad sobre lo escrito aquí.
+            La ficha del SEACE reemplaza estas fechas en cuanto alguien la revise.
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {[

@@ -40,9 +40,30 @@ export async function modoLector(): Promise<'nativo' | 'js'> {
   if (pedido === 'nativo' || pedido === 'js') return pedido;
   if (!modoCache) {
     const h = await herramientasDisponibles();
-    modoCache = h.pdftotext && h.pdftoppm && h.tesseract ? 'nativo' : 'js';
+    modoCache = h.pdftotext && h.pdftoppm && h.tesseract && (await idiomasInstalados()) ? 'nativo' : 'js';
   }
   return modoCache;
+}
+
+/**
+ * Si Tesseract tiene instalados los idiomas que se le van a pedir.
+ *
+ * Tener el programa no es tenerlo funcionando: un Tesseract sin `spa.traineddata` responde a
+ * `--version` y falla al reconocer, y como el reconocimiento falla página por página dentro de un
+ * try, el resultado es un PDF escaneado que vuelve vacío diciendo que se leyó bien. Eso es peor que
+ * un error, de modo que se comprueba antes y, si falta un idioma, se usa el lector en JavaScript,
+ * que trae los suyos.
+ */
+async function idiomasInstalados(): Promise<boolean> {
+  try {
+    const { stdout, stderr } = await exec('tesseract', ['--list-langs'], { timeout: 15_000 });
+    const hay = new Set(`${stdout}\n${stderr}`.split('\n').map((l) => l.trim()));
+    return idiomasOcr()
+      .split('+')
+      .every((i) => hay.has(i.trim()));
+  } catch {
+    return false;
+  }
 }
 
 const idiomasOcr = () => process.env.OCR_LANGS ?? 'spa+eng';
@@ -88,14 +109,44 @@ export async function ocrImagen(ruta: string): Promise<{ texto: string; confianz
   return { texto, confianza };
 }
 
-async function ocrPaginaPdf(ruta: string, pagina: number): Promise<{ texto: string; confianza: number | null }> {
+/**
+ * Debajo de esta confianza vale la pena probar la página al revés.
+ *
+ * Medido sobre un diploma de colegiatura escaneado boca abajo: 39,4 derecho contra 88,2 girado,
+ * con casi las mismas letras en los dos. El número de letras no distingue —la basura también
+ * tiene letras—, la confianza sí.
+ */
+const CONFIANZA_SOSPECHOSA = 75;
+
+/**
+ * Reconoce una sola página de un PDF.
+ *
+ * Importa que sea una y no todas: los expedientes de GBO tienen cientos de páginas, y leer el
+ * documento entero para quedarse con una convierte un trabajo de segundos en uno de horas.
+ */
+export async function reconocerPagina(ruta: string, pagina: number): Promise<{ texto: string; confianza: number | null }> {
   if ((await modoLector()) === 'js') return (await import('./lector_js')).ocrPaginaPdfJs(ruta, pagina);
   const dir = mkdtempSync(path.join(tmpdir(), 'qc-ocr-'));
   try {
     await exec('pdftoppm', ['-r', '300', '-f', String(pagina), '-l', String(pagina), '-png', ruta, path.join(dir, 'p')], { timeout: 120_000 });
     const png = readdirSync(dir).find((f) => f.endsWith('.png'));
     if (!png) return { texto: '', confianza: null };
-    return await ocrImagen(path.join(dir, png));
+    const derecha = await ocrImagen(path.join(dir, png));
+    if (derecha.confianza !== null && derecha.confianza >= CONFIANZA_SOSPECHOSA) return derecha;
+
+    // Hay escaneos boca abajo, y salen como texto plausible pero sin sentido: nadie nota el error
+    // mirando el resultado. No se usa el detector de orientación de Tesseract porque en la página
+    // real dijo 90° con 8,77 de confianza cuando estaba a 180°. Se prueban las dos y gana la que
+    // el propio reconocimiento considera más fiable.
+    try {
+      const girada = path.join(dir, 'girada.png');
+      const sharp = (await import('sharp')).default;
+      await sharp(path.join(dir, png)).rotate(180).toFile(girada);
+      const alReves = await ocrImagen(girada);
+      return (alReves.confianza ?? 0) > (derecha.confianza ?? 0) ? alReves : derecha;
+    } catch {
+      return derecha; // sin poder girar, vale lo que se leyó
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -122,7 +173,7 @@ async function paginasPdf(ruta: string, avance?: Avance): Promise<PaginaExtraida
     let confianza: number | null = null;
     if (texto.replace(/\s+/g, '').length < REGLAS.minimo_caracteres_pagina && proveedorOcr() !== 'none') {
       try {
-        const r = await ocrPaginaPdf(ruta, i + 1);
+        const r = await reconocerPagina(ruta, i + 1);
         if (r.texto.replace(/\s+/g, '').length > texto.replace(/\s+/g, '').length) {
           texto = r.texto;
           origen = 'ocr';

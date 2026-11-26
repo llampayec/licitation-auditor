@@ -52,7 +52,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
         <nav className="flex gap-1 rounded-xl bg-white p-1 text-sm shadow-sm ring-1 ring-[var(--borde)]">
           {(
             [
-              [false, 'Por decidir', porDecidir],
+              [false, 'Sin decidir', porDecidir],
               [true, 'Decididas', yaDecididas],
             ] as const
           ).map(([dec, texto, n]) => (

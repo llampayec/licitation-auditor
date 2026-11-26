@@ -5,7 +5,14 @@ import { z } from 'zod';
 import { requerirSesion } from '@/auth';
 import { db } from '@/lib/db';
 import { ahoraISO } from '@/core/cartera/db/repo';
-import { marcarNoAplica } from '@/core/postulaciones/checklist';
+import {
+  agregarItemChecklist,
+  desangrarActividad,
+  marcarNoAplica,
+  moverActividad,
+  renombrarActividad,
+  sangrarActividad, reordenarChecklist,
+} from '@/core/postulaciones/checklist';
 import {
   agregarActividad,
   cambiarFechaLimite,
@@ -165,6 +172,72 @@ export async function guardarPostulacion(form: FormData): Promise<Resultado> {
       ...(situacion ? { situacion } : {}),
     });
     sincronizarPostulacion(conexion, post.proceso_id, { autor: ctx.autor });
+    refrescar(post.proceso_id);
+  });
+}
+
+/**
+ * Editar el checklist de una convocatoria: renombrar, mover entre hermanos, sangrar y desangrar.
+ *
+ * Todo en una sola acción porque son la misma operación desde el punto de vista de quien la usa
+ * —acomodar la lista— y separarlas en cinco rutas solo agrega formularios sin agregar claridad.
+ */
+export async function acomodarActividad(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const d = base
+      .extend({ id: z.coerce.number().int().positive(), que: z.enum(['RENOMBRAR', 'ARRIBA', 'ABAJO', 'SANGRAR', 'DESANGRAR']), nombre: z.string().trim().max(200).optional() })
+      .parse(Object.fromEntries(form));
+    const { conexion: bd, post } = await contexto(d.postulacion);
+    const propia = bd
+      .prepare('SELECT 1 FROM actividades a JOIN pasos_postulacion pp ON pp.id = a.paso_id WHERE a.id = ? AND pp.postulacion_id = ?')
+      .get(d.id, post.id);
+    if (!propia) errorDeUso('Esa tarea es de otra postulación. Recargue la página.');
+    if (d.que === 'RENOMBRAR') {
+      if (!d.nombre) errorDeUso('Escriba el nombre de la tarea.');
+      renombrarActividad(bd, d.id, d.nombre);
+    } else if (d.que === 'ARRIBA' || d.que === 'ABAJO') {
+      moverActividad(bd, d.id, d.que);
+    } else if (d.que === 'SANGRAR') {
+      if (!sangrarActividad(bd, d.id)) errorDeUso('No se puede: el checklist tiene dos niveles y esta tarea ya está en el segundo, o es un título con tareas debajo.');
+    } else if (!desangrarActividad(bd, d.id)) {
+      errorDeUso('Esta tarea ya está en el primer nivel.');
+    }
+    refrescar(post.proceso_id);
+  });
+}
+
+/** Guarda el orden completo del checklist de un paso después de arrastrar. */
+export async function reordenarPasoChecklist(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const d = base.extend({ orden: z.string().min(2) }).parse(Object.fromEntries(form));
+    const lista = z
+      .array(z.object({ id: z.number().int().positive(), padre: z.number().int().positive().nullable() }))
+      .min(1)
+      .parse(JSON.parse(d.orden));
+    const { conexion: bd, post } = await contexto(d.postulacion);
+    const paso = bd.prepare('SELECT id FROM pasos_postulacion WHERE postulacion_id = ? AND numero = ?').get(d.postulacion, d.numero) as
+      | { id: number }
+      | undefined;
+    if (!paso) errorDeUso('Ese paso ya no existe. Recargue la página.');
+    try {
+      reordenarChecklist(bd, paso.id, lista);
+    } catch (e) {
+      errorDeUso(e instanceof Error ? e.message : 'No se pudo guardar el orden. Recargue la página.');
+    }
+    refrescar(post.proceso_id);
+  });
+}
+
+/** Agrega una tarea al checklist, suelta o colgada de un título. */
+export async function nuevaTareaChecklist(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const d = base
+      .extend({ nombre: z.string().trim().min(1, 'Escriba la tarea').max(200), padre: z.coerce.number().int().positive().optional() })
+      .parse(Object.fromEntries(form));
+    const { conexion: bd, post, ctx } = await contexto(d.postulacion);
+    const paso = bd.prepare('SELECT id FROM pasos_postulacion WHERE postulacion_id = ? AND numero = ?').get(d.postulacion, d.numero) as { id: number } | undefined;
+    if (!paso) errorDeUso('Ese paso ya no existe. Recargue la página.');
+    agregarItemChecklist(bd, paso.id, d.nombre, ahoraISO(), d.padre ?? null, ctx.autor);
     refrescar(post.proceso_id);
   });
 }

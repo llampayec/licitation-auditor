@@ -41,8 +41,15 @@ const NOMBRE_HITO: Record<string, string> = {
   BUENA_PRO: 'Buena pro',
 };
 
-/** «2026-11-13» o «2026-11-13 10:00» → «13/11». */
-const corta = (f: string | null): string => (f && f.length >= 10 ? `${f.slice(8, 10)}/${f.slice(5, 7)}` : (f ?? 'sin fecha'));
+/**
+ * «2026-11-13» o «2026-11-13 10:00» → «13/11».
+ *
+ * El Excel traía notas donde iba la fecha —«NO SE INTEGRA», «ESPERA RESULTADOS»— y esas notas
+ * quedaron guardadas como valor del hito. Recortar las posiciones de un texto que no es fecha
+ * producía cosas como «TE/ I», así que lo que no tenga forma de fecha se muestra tal cual vino.
+ */
+const ES_FECHA = /^\d{4}-\d{2}-\d{2}/;
+const corta = (f: string | null): string => (!f ? 'sin fecha' : ES_FECHA.test(f) ? `${f.slice(8, 10)}/${f.slice(5, 7)}` : f);
 
 const recorta = (t: string, n = 90): string => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
 
@@ -145,8 +152,17 @@ export function enPalabras(h: Fila, pasos?: Map<number, string>): { texto: strin
 }
 
 /** Lo que cambió después de `desde`, agrupado por convocatoria y de lo más reciente a lo más viejo. */
-export function novedades(db: DB, desde: string, opciones: { convocatorias?: number; porConvocatoria?: number } = {}): Novedad[] {
-  const { convocatorias = 6, porConvocatoria = 3 } = opciones;
+export function novedades(
+  db: DB,
+  desde: string,
+  opciones: {
+    convocatorias?: number;
+    porConvocatoria?: number;
+    /** Solo lo que detectó la extensión al leer el SEACE: fuera lo que escribió una persona acá. */
+    soloSeace?: boolean;
+  } = {},
+): Novedad[] {
+  const { convocatorias = 6, porConvocatoria = 3, soloSeace = false } = opciones;
   const filas = db
     .prepare(
       `SELECT h.id, h.proceso_id, h.campo, h.valor_anterior, h.valor_nuevo, h.tipo, h.fecha, h.autor,
@@ -163,6 +179,7 @@ export function novedades(db: DB, desde: string, opciones: { convocatorias?: num
   const porProceso = new Map<string, Novedad>();
   const vistos = new Set<string>();
   for (const f of filas) {
+    if (soloSeace && f.tipo === 'EDICION') continue;
     const dicho = enPalabras(f, pasos);
     if (!dicho) continue;
     // El mismo cambio contado dos veces (el sistema y la persona) se cuenta una.

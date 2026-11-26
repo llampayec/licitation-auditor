@@ -126,7 +126,21 @@ async function llamarClaude(p: Peticion, modelo: string): Promise<Cruda> {
   };
 }
 
-async function llamarGroq(p: Peticion, modelo: string): Promise<Cruda> {
+/**
+ * El contenido del mensaje del usuario: texto solo, o texto más una imagen.
+ *
+ * Con imagen el formato cambia de una cadena a una lista de partes, que es como lo piden tanto
+ * Groq como Anthropic en su estilo OpenAI.
+ */
+function contenidoUsuario(texto: string, imagen?: string) {
+  if (!imagen) return texto;
+  return [
+    { type: 'text', text: texto },
+    { type: 'image_url', image_url: { url: imagen } },
+  ];
+}
+
+async function llamarGroq(p: Peticion, modelo: string, imagen?: string): Promise<Cruda> {
   const clave = process.env.GROQ_API_KEY;
   if (!clave) throw new Error('Falta GROQ_API_KEY en el servidor');
   const r = await conReintentos(() =>
@@ -140,7 +154,7 @@ async function llamarGroq(p: Peticion, modelo: string): Promise<Cruda> {
         response_format: { type: 'json_object' },
         messages: [
           { role: 'system', content: p.sistema },
-          { role: 'user', content: p.usuario },
+          { role: 'user', content: contenidoUsuario(p.usuario, imagen) },
         ],
       }),
     }),
@@ -171,6 +185,8 @@ export async function pedir<T>(
   datos: unknown,
   esquema: ZodType<T>,
   verificar?: (v: T) => string | null,
+  /** Imagen en data URI, para las instrucciones que leen una página en vez de su texto. */
+  imagen?: string,
 ): Promise<ResultadoLlamada<T>> {
   let retro: string | undefined;
   let entrada = 0;
@@ -181,7 +197,7 @@ export async function pedir<T>(
       cfg.proveedor === 'claude'
         ? await llamarClaude(p, cfg.modelo)
         : cfg.proveedor === 'groq'
-          ? await llamarGroq(p, cfg.modelo)
+          ? await llamarGroq(p, cfg.modelo, imagen)
           : simular(id, datos);
     entrada += cruda.entrada;
     salida += cruda.salida;
