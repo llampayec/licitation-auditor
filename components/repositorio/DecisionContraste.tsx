@@ -22,24 +22,20 @@ const TONO: Record<Decision, string> = {
   OTRA_OBRA: 'text-[var(--acento)]',
 };
 
-const SUGERIDA: Record<Resultado, Decision> = {
-  CORRESPONDE: 'CORRESPONDE',
-  OBSERVACION: 'OBSERVACION',
-  OTRA_OBRA: 'OTRA_OBRA',
-};
-
 export function DecisionContraste({
   experiencia,
   candidato,
   sugerido,
   nota,
   confirmado,
+  hayRegistro,
 }: {
   experiencia: string;
-  candidato: string;
-  sugerido: Resultado;
+  candidato: string | null;
+  sugerido: Resultado | null;
   nota: string;
   confirmado: Confirmado | null;
+  hayRegistro: boolean;
 }) {
   if (confirmado) {
     const dia = confirmado.fecha.slice(0, 10).split('-').reverse().join('/');
@@ -51,12 +47,14 @@ export function DecisionContraste({
             {' · '}confirmado por {confirmado.autor ?? 'sin autor'} el {dia}
           </span>
         </p>
-        <Boton experiencia={experiencia} candidato={candidato} decision="DESHACER" nota="" texto="Deshacer" discreto />
+        <Boton experiencia={experiencia} candidato={null} decision="DESHACER" nota="" texto="Deshacer" discreto />
       </div>
     );
   }
 
-  const sugerida = SUGERIDA[sugerido];
+  // Sin registro al lado no hay nada que confirmar: primero hay que encontrar la obra.
+  if (!hayRegistro || !candidato) return null;
+  const sugerida = sugerido;
   return (
     <div data-no-imprimir className="flex flex-wrap items-center gap-2">
       <span className="text-xs text-[var(--suave)]">Confirmar:</span>
@@ -85,7 +83,7 @@ function Boton({
   discreto,
 }: {
   experiencia: string;
-  candidato: string;
+  candidato: string | null;
   decision: Decision | 'DESHACER';
   nota: string;
   texto: string;
@@ -100,7 +98,7 @@ function Boton({
   return (
     <FormAccion accion={decidirContraste}>
       <input type="hidden" name="experiencia" value={experiencia} />
-      <input type="hidden" name="candidato" value={candidato} />
+      {candidato && <input type="hidden" name="candidato" value={candidato} />}
       <input type="hidden" name="decision" value={decision} />
       {nota && <input type="hidden" name="nota" value={nota} />}
       <button type="submit" className={estilo}>

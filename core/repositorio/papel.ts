@@ -19,6 +19,8 @@ import { parecido } from './analisis';
  */
 export interface LoQueDiceElPapel {
   persona: string | null;
+  /** Quién emite el certificado: el consorcio, la constructora o la consultora que lo firma. */
+  empleador: string | null;
   obra: string | null;
   cargo: string | null;
   desde: string | null;
@@ -67,7 +69,7 @@ export function loQueDiceElPapel(db: DB, doc: DocumentoDelPapel, instruccion: st
   };
 
   const vacio: LoQueDiceElPapel = {
-    persona: null, obra: null, cargo: null,
+    persona: null, empleador: null, obra: null, cargo: null,
     desde: doc.periodo_desde, hasta: doc.periodo_hasta,
     periodoDe: procedencia(doc.periodo_desde, doc.periodo_hasta, false),
     pagina: null, sinLeer: [],
@@ -108,6 +110,7 @@ export function loQueDiceElPapel(db: DB, doc: DocumentoDelPapel, instruccion: st
   const hasta = doc.periodo_hasta ?? elegida.d.hasta;
   return {
     persona: elegida.d.persona,
+    empleador: elegida.d.empleador,
     obra: elegida.d.obra,
     cargo: elegida.d.cargo,
     desde,

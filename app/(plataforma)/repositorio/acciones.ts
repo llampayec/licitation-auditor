@@ -266,6 +266,8 @@ export async function archivarCertificado(form: FormData): Promise<Resultado> {
         fuente: z.string().trim().min(3).max(40),
         profesional: z.string().trim().min(3).max(40),
         experiencia: texto(40),
+        obra_leida: texto(600),
+        cargo_leido: texto(200),
         titulo: z.string().trim().min(3, 'Escriba un título').max(200),
         periodo_desde: fecha,
         periodo_hasta: fecha,
@@ -276,7 +278,13 @@ export async function archivarCertificado(form: FormData): Promise<Resultado> {
     if (!base.prepare('SELECT 1 FROM rep_profesionales WHERE id = ?').get(d.profesional)) {
       errorDeUso('Ese profesional ya no está en el repositorio.');
     }
-    if (d.experiencia) {
+    // Un certificado de una obra que la persona todavía no tenía registrada: la obra se crea con lo
+    // que dice el papel, sin fechas. Las fechas quedan en el certificado como lectura de máquina,
+    // para que alguien las confirme; la obra no hereda nada que nadie haya mirado.
+    if (d.experiencia === 'NUEVA') {
+      if (!d.obra_leida) errorDeUso('No se leyó la obra del certificado: elija una obra existente.');
+      d.experiencia = crearExperiencia(base, { profesional_id: d.profesional, objeto: d.obra_leida!, cargo: d.cargo_leido }, u);
+    } else if (d.experiencia) {
       const cargo = base.prepare('SELECT profesional_id FROM rep_experiencias WHERE id = ?').get(d.experiencia) as
         | { profesional_id: string | null }
         | undefined;
@@ -295,10 +303,14 @@ export async function archivarCertificado(form: FormData): Promise<Resultado> {
       u,
     );
     base
-      .prepare('UPDATE rep_documentos SET experiencia_id = ?, periodo_desde = ?, periodo_hasta = ? WHERE id = ?')
-      .run(d.experiencia, d.periodo_desde, d.periodo_hasta, id);
+      .prepare(
+        `UPDATE rep_documentos SET experiencia_id = ?, periodo_desde = ?, periodo_hasta = ?,
+           periodo_origen = CASE WHEN ? IS NULL AND ? IS NULL THEN NULL ELSE 'OCR' END
+         WHERE id = ?`,
+      )
+      .run(d.experiencia, d.periodo_desde, d.periodo_hasta, d.periodo_desde, d.periodo_hasta, id);
     refrescar();
-    redirect(`/repositorio/profesionales/${d.profesional}`);
+    redirect(`/repositorio/profesionales/${d.profesional}?t=certificados`);
   });
 }
 
@@ -468,7 +480,7 @@ export async function decidirContraste(form: FormData): Promise<Resultado> {
     const d = z
       .object({
         experiencia: z.string().trim().min(3).max(40),
-        candidato: z.string().trim().min(3).max(40),
+        candidato: z.string().trim().max(40).optional().transform((v) => v || null),
         decision: z.enum(['CORRESPONDE', 'OBSERVACION', 'OTRA_OBRA', 'DESHACER']),
         nota: texto(600),
       })
@@ -482,7 +494,7 @@ export async function decidirContraste(form: FormData): Promise<Resultado> {
       return;
     }
 
-    const c = candidatoPorId(base, d.candidato);
+    const c = d.candidato ? candidatoPorId(base, d.candidato) : null;
     if (!c) errorDeUso('Ese registro ya no está disponible.');
     const registro = `${c!.fuente} ${c!.codigo ?? ''}`.trim();
 

@@ -24,7 +24,13 @@ si corresponde.** Todo lo demás existe para servir a eso. El sistema muestra; l
 3. **Ponerlos lado a lado.** Obra, tramo, entidad, empresa y plazo, frente a frente.
 4. **Una persona confirma.** Corresponde, corresponde con observación, el registro es otra obra, o
    no está en el registro. Queda guardado quién lo confirmó y cuándo.
-5. **Resultado por oferta.** La tabla de sus certificados, cada uno con su estado y su página.
+5. **Resultado por persona y por propuesta.** El estado vive en el certificado, y se ve desde dos
+   lugares: el perfil de la persona (pestaña Certificados, donde también se sube uno nuevo) y la
+   propuesta en la que se presentó (Repositorio → Propuestas). Lo que se confirma en uno se ve en
+   el otro.
+
+**Dónde se trabaja.** Perfil → Certificados, o Repositorio → Propuestas → una propuesta. Las
+demás pantallas del repositorio son consulta.
 
 ## Cuándo está hecho
 
@@ -42,8 +48,8 @@ persona contra el registro oficial.** Al 26/11/2026: 17 de 71 certificados está
 ## Lo que sigue, en orden
 
 1. Aplicar `db/correcciones/2026-11-26-periodos-verificados.sql`.
-2. Que la confirmación sea un gesto en la pantalla de contraste y quede guardada
-   (`rep_comprobaciones` ya existe y está vacía); al confirmar, la obra recibe sus datos oficiales.
+2. ~~Que la confirmación sea un gesto y quede guardada.~~ Hecho el 26/11: botones en cada
+   certificado, con autor y fecha; el contraste sugerido vive en `rep_contraste`.
 3. Cubrir los 54 certificados restantes: buscar su registro con el nombre y el tramo del papel.
 4. Automatizar la búsqueda del paso 2 con la API de Claude. Es lo que hoy se hace a mano por lote.
 

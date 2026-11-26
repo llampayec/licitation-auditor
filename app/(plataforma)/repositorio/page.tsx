@@ -131,7 +131,7 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
         <a href="#personal" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Personal clave <span className="font-normal text-[var(--suave)]">{profesionales.length}</span></a>
         <a href="#ofertas" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Ofertas presentadas <span className="font-normal text-[var(--suave)]">{fuentes.length}</span></a>
         {q && <a href="#documentos" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Documentos que coinciden <span className="font-normal text-[var(--suave)]">{docsQ.length}</span></a>}
-        <Link href="/repositorio/contraste" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Contraste oficial <span className="font-normal text-[var(--suave)]">{contraste.contrastadas}/{contraste.total}</span></Link>
+        <Link href="/repositorio/contraste/certificados" className="font-medium text-[var(--marino)] hover:text-[var(--acento)]">Propuestas <span className="font-normal text-[var(--suave)]">{contraste.contrastadas}/{contraste.total}</span></Link>
       </nav>
 
       {/* ------------------------------------------------------------------ empresas */}
@@ -223,10 +223,7 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-lg font-semibold text-[var(--marino)]">Personal clave</h2>
           <p className="text-xs text-[var(--suave)]">
-            <Link href="/repositorio/certificados/analizar" className="text-[var(--acento)] hover:underline">
-              analizar un certificado nuevo
-            </Link>{' '}
-            ·{' '}
+            los certificados nuevos se suben desde el perfil de cada persona ·{' '}
             <Link href="/plantel" className="text-[var(--acento)] hover:underline">
               armar el plantel de un concurso
             </Link>
@@ -255,8 +252,8 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
           {contraste.total > contraste.contrastadas && (
             <span className="ml-2 text-xs text-[var(--suave)]">
               {contraste.total - contraste.contrastadas} obras sin contrastar contra el registro oficial{' '}
-              <Link href={sector ? `/repositorio/contraste?s=${sector}` : '/repositorio/contraste'} className="text-[var(--acento)] underline hover:no-underline">
-                contrastar
+              <Link href="/repositorio/contraste/certificados" className="text-[var(--acento)] underline hover:no-underline">
+                ver por propuesta
               </Link>
             </span>
           )}

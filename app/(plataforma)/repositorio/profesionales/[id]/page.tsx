@@ -16,6 +16,9 @@ import { listarVerificaciones } from '@/core/repositorio/verificaciones';
 import { ejecutarVerificacionProfesional } from '../../acciones';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { ACREDITAN, reparosDe } from '@/core/repositorio/verificacion';
+import { avance, contrastes } from '@/core/repositorio/contrasteCertificados';
+import { Avance, ListaContraste } from '@/components/repositorio/Contraste';
+import { AnalizarCertificado } from '@/components/repositorio/AnalizarCertificado';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,7 +33,7 @@ export default async function FichaProfesional({
 }) {
   const { id } = await params;
   const { t } = await searchParams;
-  const pestana = t === 'verificacion' ? 'verificacion' : 'datos';
+  const pestana = t === 'verificacion' ? 'verificacion' : t === 'datos' ? 'datos' : 'certificados';
   const base = db();
   const p = profesional(base, id);
   if (!p) notFound();
@@ -42,17 +45,38 @@ export default async function FichaProfesional({
   const verificaciones = listarVerificaciones(base, id);
   const bloquean = reparos.filter((r) => r.gravedad === 'BLOQUEA').length;
   const reporte = pestana === 'verificacion' ? reporteDe(base, id) : null;
+  const certificados = contrastes(base, { profesional: id });
+  const { confirmados, total } = avance(certificados);
 
   const barra = (
     <Pestanas
       base={`/repositorio/profesionales/${id}`}
       actual={pestana}
       pestanas={[
+        { id: 'certificados', texto: `Certificados ${confirmados}/${total}` },
         { id: 'datos', texto: 'Datos y documentos' },
         { id: 'verificacion', texto: 'Verificación', aviso: bloquean },
       ]}
     />
   );
+
+  if (pestana === 'certificados') {
+    return (
+      <div className="space-y-6">
+        <Volver href="/repositorio#personal">Profesionales</Volver>
+        <header className="space-y-1">
+          <h1 className="text-2xl font-semibold text-[var(--marino)]">{p!.nombres}</h1>
+          {p!.colegiatura && <p className="text-sm text-[var(--suave)]">{p!.colegiatura}</p>}
+        </header>
+        {barra}
+        <Avance lista={certificados} />
+        <Plegable titulo="Subir un certificado nuevo">
+          <AnalizarCertificado profesional={{ id, nombres: p!.nombres }} />
+        </Plegable>
+        <ListaContraste lista={certificados} conPersona={false} />
+      </div>
+    );
+  }
 
   if (pestana === 'verificacion' && reporte) {
     return (

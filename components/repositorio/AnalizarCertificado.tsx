@@ -30,10 +30,14 @@ interface Respuesta {
   error?: string;
 }
 
-export function AnalizarCertificado() {
+/**
+ * Con `profesional`, el certificado se sube desde el perfil de esa persona: no se pregunta de quién
+ * es, y si acredita una obra que todavía no tenía registrada, se puede crear ahí mismo.
+ */
+export function AnalizarCertificado({ profesional }: { profesional?: { id: string; nombres: string } } = {}) {
   const [cargando, setCargando] = useState(false);
   const [r, setR] = useState<Respuesta | null>(null);
-  const [persona, setPersona] = useState('');
+  const [persona, setPersona] = useState(profesional?.id ?? '');
   const [obra, setObra] = useState('');
 
   async function analizar(e: React.FormEvent<HTMLFormElement>) {
@@ -45,8 +49,8 @@ export function AnalizarCertificado() {
       const res = await fetch('/api/repositorio/analizar-certificado', { method: 'POST', body: datos });
       const j = (await res.json()) as Respuesta;
       setR(j);
-      setPersona(j.analisis?.personas[0]?.valor.id ?? '');
-      setObra(j.analisis?.obras[0]?.valor.id ?? '');
+      setPersona(profesional?.id ?? j.analisis?.personas[0]?.valor.id ?? '');
+      setObra(j.analisis?.obras[0]?.valor.id ?? (profesional ? 'NUEVA' : ''));
     } catch {
       setR({ error: 'No se pudo enviar el archivo.' });
     } finally {
@@ -137,13 +141,21 @@ export function AnalizarCertificado() {
             <input type="hidden" name="paginas" value={a.legibilidad.paginas} />
             <input type="hidden" name="periodo_desde" value={a.lectura.desde?.valor ?? ''} />
             <input type="hidden" name="periodo_hasta" value={a.lectura.hasta?.valor ?? ''} />
+            <input type="hidden" name="obra_leida" value={a.lectura.obra?.valor ?? ''} />
+            {profesional && <input type="hidden" name="profesional" value={profesional.id} />}
 
-            {a.personas.length === 0 ? (
+            {!profesional && a.personas.length === 0 ? (
               <p className="text-sm text-[var(--ambar)]">
                 Ninguna persona del repositorio se parece a la del certificado. Créela primero y vuelva a analizarlo.
               </p>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2">
+                {profesional ? (
+                  <p className={etiqueta}>
+                    De quién es
+                    <span className="mt-1 block text-sm font-medium text-[var(--marino)]">{profesional.nombres}</span>
+                  </p>
+                ) : (
                 <label className={etiqueta}>
                   ¿De quién es?
                   <select name="profesional" required value={persona} onChange={(e) => setPersona(e.target.value)} className={campo}>
@@ -154,9 +166,11 @@ export function AnalizarCertificado() {
                     ))}
                   </select>
                 </label>
+                )}
                 <label className={etiqueta}>
                   ¿Qué obra acredita?
                   <select name="experiencia" value={obra} onChange={(e) => setObra(e.target.value)} className={campo}>
+                    {profesional && a.lectura.obra && <option value="NUEVA">Es una obra nueva: {a.lectura.obra.valor.slice(0, 50)}</option>}
                     <option value="">Sin identificar</option>
                     {a.obras.map((c) => (
                       <option key={c.valor.id} value={c.valor.id}>
@@ -177,7 +191,7 @@ export function AnalizarCertificado() {
               </div>
             )}
 
-            {a.personas.length > 0 && (
+            {(profesional || a.personas.length > 0) && (
               <button type="submit" className="rounded-lg bg-[var(--marino)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--marino-2)]">
                 Archivar el certificado
               </button>
