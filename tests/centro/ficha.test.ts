@@ -137,7 +137,8 @@ describe('filtro de la cartera por fecha y monto', () => {
     const filas = [fila('a', '2026-11-18', 900_000), fila('b', '2026-11-25', 4_000_000), fila('c', null, 6_000_000), fila('d', '2026-12-20', 2_000_000)];
     const ids = (r: { id: string }[]) => r.map((x) => x.id);
     expect(ids(filtrarCartera(filas, { desde: '2026-11-16', hasta: '2026-11-30' }))).toEqual(['a', 'b']);
-    expect(ids(filtrarCartera(filas, { min: 1_000_000 }))).toEqual(['b', 'c', 'd']);
+    // Sin orden elegido, manda la fecha: la presentación más cercana primero y sin fecha al final.
+    expect(ids(filtrarCartera(filas, { min: 1_000_000 }))).toEqual(['b', 'd', 'c']);
     expect(ids(filtrarCartera(filas, { min: 1_000_000, max: 5_000_000, orden: 'monto' }))).toEqual(['b', 'd']);
     expect(ids(filtrarCartera(filas, { orden: 'monto' }))).toEqual(['c', 'b', 'd', 'a']);
   });

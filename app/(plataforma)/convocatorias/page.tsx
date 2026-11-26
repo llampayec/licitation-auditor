@@ -54,7 +54,6 @@ const VISTAS = [
  * que nadie miró se ve tan urgente como un expediente a dos días de entregarse. Sin decidir es su
  * propio filtro, a un clic, y nunca el que se abre solo.
  */
-const DECIDIDA = new Set<EstadoCartera>(['PREPARANDO', 'PRESENTADA', 'GANADA', 'NO_GANADA']);
 
 const ESTADOS_FILTRO = [
   { id: '', texto: 'En curso', incluye: (f: FilaCartera) => f.estado === 'PREPARANDO' || f.estado === 'PRESENTADA' },
@@ -109,7 +108,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
       (f) => vista.incluye(f.estado, f, hoy) && (enAcciones || estado.incluye(f)) && (!sector || f.sector === sector) && (!sp.l || f.linea === sp.l) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q))),
     ),
     filtro,
-  ).sort((a, b) => Number(DECIDIDA.has(b.estado)) - Number(DECIDIDA.has(a.estado)));
+  );
   const lineas = [...new Set(todas.map((f) => f.linea).filter(Boolean) as string[])].sort();
   // Los sectores que esta pestaña tiene de verdad: ofrecer «Hospitales» en una familia sin hospitales
   // es un filtro que siempre devuelve cero.

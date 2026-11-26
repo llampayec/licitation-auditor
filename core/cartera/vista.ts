@@ -290,6 +290,9 @@ export function filtrarCartera(filas: FilaCartera[], f: FiltroCartera): FilaCart
     if (f.max != null && (x.valorReferencial == null || x.valorReferencial > f.max)) return false;
     return true;
   });
-  if (f.orden === 'monto') return [...r].sort((a, b) => (b.valorReferencial ?? -1) - (a.valorReferencial ?? -1));
-  return r;
+  // El orden que se elige es el que se ve, sin reagrupar después: lo que no tiene el dato va al final.
+  const porMonto = (a: FilaCartera, b: FilaCartera) => (b.valorReferencial ?? -1) - (a.valorReferencial ?? -1);
+  const porFecha = (a: FilaCartera, b: FilaCartera) => (a.presentacion ?? '9999-99-99').localeCompare(b.presentacion ?? '9999-99-99');
+  if (f.orden === 'monto') return [...r].sort((a, b) => porMonto(a, b) || porFecha(a, b));
+  return [...r].sort((a, b) => porFecha(a, b) || porMonto(a, b));
 }

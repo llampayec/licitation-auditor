@@ -86,3 +86,18 @@ describe('qué le pasa a una convocatoria, y qué va primero', () => {
     expect(clasificar(h({ activa: false, presentacion: '2026-12-10' }), HOY)).toBeNull();
   });
 });
+
+import { filtrarCartera, type FilaCartera } from '@/core/cartera/vista';
+
+describe('el orden de la cartera es el que se elige', () => {
+  const f = (id: string, presentacion: string | null, valorReferencial: number | null) => ({ id, presentacion, valorReferencial }) as unknown as FilaCartera;
+  const filas = [f('a', '2026-12-10', 5_000_000), f('b', '2026-12-01', 39_000_000), f('c', null, 80_000_000), f('d', '2026-12-05', null)];
+
+  it('por monto: de mayor a menor, sin monto al final', () => {
+    expect(filtrarCartera(filas, { orden: 'monto' }).map((x) => x.id)).toEqual(['c', 'b', 'a', 'd']);
+  });
+
+  it('por fecha: la presentación más cercana primero, sin fecha al final', () => {
+    expect(filtrarCartera(filas, { orden: 'fecha' }).map((x) => x.id)).toEqual(['b', 'd', 'a', 'c']);
+  });
+});
