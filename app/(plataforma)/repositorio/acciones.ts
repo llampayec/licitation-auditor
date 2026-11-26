@@ -333,7 +333,7 @@ export async function marcarComprobacion(form: FormData): Promise<Resultado> {
       .parse(datos(form));
     const base = db();
     if (d.estado === 'QUITAR') {
-      desmarcar(base, d.experiencia, d.clave);
+      desmarcar(base, d.experiencia, d.clave, u);
       refrescar();
       return;
     }
@@ -488,7 +488,7 @@ export async function decidirContraste(form: FormData): Promise<Resultado> {
     const base = db();
 
     if (d.decision === 'DESHACER') {
-      desmarcar(base, d.experiencia, 'REGISTRO_OFICIAL');
+      desmarcar(base, d.experiencia, 'REGISTRO_OFICIAL', u);
       quitarOficial(base, d.experiencia);
       refrescar();
       return;

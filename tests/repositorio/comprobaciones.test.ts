@@ -114,3 +114,18 @@ describe('lo que la plataforma dice haber comprobado', () => {
     expect(c.detalle).toContain('computar');
   });
 });
+
+import { historialDe } from '@/core/repositorio/comprobaciones';
+
+describe('el historial de decisiones no se borra', () => {
+  it('cambiar o deshacer una marca deja las anteriores en el historial', () => {
+    const db2 = abrirBase(':memory:');
+    db2.prepare(`INSERT INTO rep_profesionales (id, nombres, creado_en) VALUES ('PRF-0001', 'Ana', '2026-11-26T00:00:00Z')`).run();
+    db2.prepare(`INSERT INTO rep_experiencias (id, profesional_id, objeto, creado_en) VALUES ('EXP-0001', 'PRF-0001', 'Obra', '2026-11-26T00:00:00Z')`).run();
+    marcar(db2, 'EXP-0001', 'REGISTRO_OFICIAL', 'CONFORME', null, 'Mónica');
+    marcar(db2, 'EXP-0001', 'REGISTRO_OFICIAL', 'OBSERVADA', 'Es otro tramo', 'Willy');
+    desmarcar(db2, 'EXP-0001', 'REGISTRO_OFICIAL', 'Willy');
+    const h = historialDe(db2, 'EXP-0001');
+    expect(h.map((x) => [x.estado, x.autor])).toEqual([['QUITADA', 'Willy'], ['OBSERVADA', 'Willy'], ['CONFORME', 'Mónica']]);
+  });
+});

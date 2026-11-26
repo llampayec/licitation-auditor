@@ -72,12 +72,43 @@ export function marcar(
      ON CONFLICT (experiencia_id, clave)
      DO UPDATE SET estado = excluded.estado, nota = excluded.nota, autor = excluded.autor, fecha = excluded.fecha`,
   ).run(siguienteId(db), experienciaId, clave, estado, nota?.trim() || null, autor, new Date().toISOString());
+  registrarEnHistorial(db, experienciaId, clave, estado, nota?.trim() || null, autor);
   return true;
 }
 
+/**
+ * Deja la marca en el historial, que nunca se edita ni se borra.
+ *
+ * La tabla de marcas guarda el estado actual y se reemplaza; esta guarda cada decisión. Sin ella,
+ * cambiar una confirmación borraba la anterior, y la pregunta «quién dijo qué y cuándo» quedaba sin
+ * respuesta justo en el producto que existe para responderla.
+ */
+function registrarEnHistorial(db: DB, experienciaId: string, clave: string, estado: string, nota: string | null, autor: string | null): void {
+  db.prepare(
+    `INSERT INTO rep_comprobaciones_historial (experiencia_id, clave, estado, nota, autor, fecha) VALUES (?, ?, ?, ?, ?, ?)`,
+  ).run(experienciaId, clave, estado, nota, autor, new Date().toISOString());
+}
+
+export interface MarcaHistorica {
+  clave: string;
+  estado: string;
+  nota: string | null;
+  autor: string | null;
+  fecha: string;
+}
+
+/** Todas las decisiones sobre una obra, de la más reciente a la más antigua. */
+export function historialDe(db: DB, experienciaId: string): MarcaHistorica[] {
+  return db
+    .prepare('SELECT clave, estado, nota, autor, fecha FROM rep_comprobaciones_historial WHERE experiencia_id = ? ORDER BY fecha DESC, id DESC')
+    .all(experienciaId) as MarcaHistorica[];
+}
+
 /** Quita la marca, para cuando se marcó por error. */
-export function desmarcar(db: DB, experienciaId: string, clave: ClaveManual): void {
-  db.prepare('DELETE FROM rep_comprobaciones WHERE experiencia_id = ? AND clave = ?').run(experienciaId, clave);
+export function desmarcar(db: DB, experienciaId: string, clave: ClaveManual, autor: string | null = null): void {
+  const habia = db.prepare('DELETE FROM rep_comprobaciones WHERE experiencia_id = ? AND clave = ?').run(experienciaId, clave).changes > 0;
+  // Deshacer también es una decisión: queda quién la deshizo y cuándo.
+  if (habia) registrarEnHistorial(db, experienciaId, clave, 'QUITADA', null, autor);
 }
 
 export function comprobacionesDe(db: DB, experienciaId: string): Comprobacion[] {

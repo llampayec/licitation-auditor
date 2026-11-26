@@ -1,5 +1,5 @@
 import type { DB } from '@/lib/db';
-import { comprobacionesDe } from './comprobaciones';
+import { comprobacionesDe, historialDe, type MarcaHistorica } from './comprobaciones';
 import { oficialDe, type FuenteOficial } from './oficial';
 import { loQueDiceElPapel } from './papel';
 import { sello } from './lecturaIA';
@@ -86,6 +86,8 @@ export interface Contraste {
   oficial: RegistroOficial | null;
   plazo: Plazo;
   confirmado: Confirmado | null;
+  /** Cada decisión sobre el registro oficial de esta obra, la más reciente primero. */
+  historial: MarcaHistorica[];
   estado: Estado;
 }
 
@@ -233,6 +235,7 @@ export function contrastes(db: DB, filtro: Filtro): Contraste[] {
       oficial,
       plazo: compararPlazo(periodos, oficial, resultado),
       confirmado,
+      historial: historialDe(db, e.id).filter((h) => h.clave === 'REGISTRO_OFICIAL'),
       estado,
     };
   });

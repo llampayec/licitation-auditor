@@ -228,6 +228,20 @@ function Tarjeta({ c, conPersona }: { c: Contraste; conPersona: boolean }) {
             {nota && <p className="text-[var(--suave)]">{nota}</p>}
           </div>
         )}
+        {c.historial.length > 1 && (
+          <details className="text-xs text-[var(--suave)]">
+            <summary className="cursor-pointer text-[var(--acento)]">Historial de decisiones · {c.historial.length}</summary>
+            <ul className="mt-1 space-y-0.5">
+              {c.historial.map((h, i) => (
+                <li key={i}>
+                  {h.fecha.slice(0, 10).split('-').reverse().join('/')} · {h.autor ?? 'sin autor'} ·{' '}
+                  {h.estado === 'CONFORME' ? 'corresponde' : h.estado === 'OBSERVADA' ? 'con observación u otra obra' : 'deshizo la decisión'}
+                  {h.nota && <span> — {h.nota}</span>}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
         <DecisionContraste
           experiencia={c.experiencia_id}
           candidato={c.sugerencia?.candidato_id ?? null}
