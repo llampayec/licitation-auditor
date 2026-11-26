@@ -47,6 +47,12 @@ UPDATE rep_documentos SET periodo_origen = 'PERSONA',
   WHERE id IN ('RDO-0063', 'RDO-0068', 'RDO-0070', 'RDO-0071', 'RDO-0074', 'RDO-0075', 'RDO-0076', 'RDO-0077', 'RDO-0114')
     AND periodo_origen = 'OCR';
 
+
+-- Colegiaturas: las 17 fechas y números se volvieron a leer en cada diploma el 26/11/2026 y coinciden.
+-- La diferencia de Porta (ficha 177995, diploma 177495) es de la oferta y sigue anotada.
+UPDATE rep_profesionales SET notas = COALESCE(notas || char(10), '') || 'Colegiatura verificada contra el diploma el 26/11/2026 (segunda lectura).'
+ WHERE fecha_colegiatura IS NOT NULL;
+
 COMMIT;
 
 -- Comprobación: debe listar 18 filas, ninguna con origen OCR.

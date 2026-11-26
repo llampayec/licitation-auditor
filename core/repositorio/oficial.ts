@@ -174,3 +174,20 @@ export function coberturaDeContraste(db: DB, sector?: string): { total: number; 
   const rel = sector ? filas.filter((f) => leerSectores(f.sectores).includes(sector)) : filas;
   return { total: rel.length, contrastadas: rel.filter((f) => f.hecha === 1).length };
 }
+
+/**
+ * Borra el registro oficial guardado en una obra.
+ *
+ * Es el deshacer de una confirmación: si alguien dio por buena una obra del registro por error,
+ * el dato oficial no puede quedarse pegado a la experiencia como si alguien lo hubiera verificado.
+ */
+export function quitarOficial(db: DB, experienciaId: string): void {
+  db.prepare(
+    `UPDATE rep_experiencias SET
+       oficial_codigo = NULL, oficial_cui = NULL, oficial_snip = NULL, oficial_nombre = NULL,
+       oficial_estado = NULL, oficial_fecha_inicio = NULL, oficial_fecha_fin = NULL,
+       oficial_contratista = NULL, oficial_entidad = NULL, oficial_fuente = NULL,
+       oficial_consultado_en = NULL, oficial_consultado_por = NULL
+     WHERE id = ?`,
+  ).run(experienciaId);
+}

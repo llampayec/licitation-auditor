@@ -5,7 +5,8 @@ import { escribirSectores } from '@/core/cartera/clasificacion';
 import { ejecutarVerificacion } from '@/core/repositorio/verificaciones';
 import { loQueDiceElPapel } from '@/core/repositorio/papel';
 import { candidatosDe } from '@/core/repositorio/candidatos';
-import { guardarOficial } from '@/core/repositorio/oficial';
+import { guardarOficial, quitarOficial } from '@/core/repositorio/oficial';
+import { candidatoPorId } from '@/core/repositorio/contrasteCertificados';
 import { sello } from '@/core/repositorio/lecturaIA';
 import { CLAVES_MANUALES, ESTADOS_MANUALES, desmarcar, marcar } from '@/core/repositorio/comprobaciones';
 import { tmpdir } from 'node:os';
@@ -448,5 +449,71 @@ export async function borrar(form: FormData): Promise<Resultado> {
     eliminar(db(), d.tabla, d.id);
     refrescar();
     if (d.volver) redirect(d.volver);
+  });
+}
+
+/**
+ * La decisión de una persona sobre un certificado frente al registro oficial.
+ *
+ * Es el paso que convierte el contraste en algo que se puede sostener: no que la plataforma haya
+ * encontrado una obra parecida, sino que alguien identificable miró el papel y el registro uno al
+ * lado del otro y dijo qué son. Se guarda quién y cuándo.
+ *
+ * Corresponde y con observación pegan el registro oficial a la obra; otra obra no, porque esa obra
+ * sigue sin su registro y no puede contar como contrastada. Deshacer borra las dos cosas.
+ */
+export async function decidirContraste(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const u = await quienRevisa();
+    const d = z
+      .object({
+        experiencia: z.string().trim().min(3).max(40),
+        candidato: z.string().trim().min(3).max(40),
+        decision: z.enum(['CORRESPONDE', 'OBSERVACION', 'OTRA_OBRA', 'DESHACER']),
+        nota: texto(600),
+      })
+      .parse(datos(form));
+    const base = db();
+
+    if (d.decision === 'DESHACER') {
+      desmarcar(base, d.experiencia, 'REGISTRO_OFICIAL');
+      quitarOficial(base, d.experiencia);
+      refrescar();
+      return;
+    }
+
+    const c = candidatoPorId(base, d.candidato);
+    if (!c) errorDeUso('Ese registro ya no está disponible.');
+    const registro = `${c!.fuente} ${c!.codigo ?? ''}`.trim();
+
+    if (d.decision === 'OTRA_OBRA') {
+      quitarOficial(base, d.experiencia);
+      const nota = `Registro descartado (${registro}): ${d.nota ?? 'es otra obra.'}`;
+      if (!marcar(base, d.experiencia, 'REGISTRO_OFICIAL', 'OBSERVADA', nota, u)) errorDeUso('Esa obra ya no está en el repositorio.');
+      refrescar();
+      return;
+    }
+
+    if (d.decision === 'OBSERVACION' && !d.nota) errorDeUso('Escriba cuál es la observación.');
+    const ok = guardarOficial(
+      base,
+      d.experiencia,
+      {
+        codigo: c!.codigo, cui: c!.cui, snip: c!.snip, nombre: c!.nombre, estado: c!.estado,
+        fecha_inicio: c!.fecha_inicio, fecha_fin: c!.fecha_fin, contratista: c!.contratista,
+        entidad: c!.entidad, fuente: c!.fuente,
+      },
+      u,
+    );
+    if (!ok) errorDeUso('Esa obra ya no está en el repositorio.');
+    marcar(
+      base,
+      d.experiencia,
+      'REGISTRO_OFICIAL',
+      d.decision === 'CORRESPONDE' ? 'CONFORME' : 'OBSERVADA',
+      d.decision === 'CORRESPONDE' ? `Corresponde a ${registro}: ${c!.nombre.slice(0, 160)}` : d.nota,
+      u,
+    );
+    refrescar();
   });
 }

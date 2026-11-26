@@ -1,4 +1,6 @@
 import type { DB } from '@/lib/db';
+import { comprobacionesDe } from './comprobaciones';
+import { oficialDe, type FuenteOficial } from './oficial';
 
 /**
  * Cada certificado frente al registro oficial de su obra.
@@ -73,6 +75,17 @@ const REVISADOS: Revisado[] = [
     },
     candidato_id: 'CAN-0003', resultado: 'OBSERVACION',
     nota: 'Misma obra. El certificado continúa 18 días después del cierre oficial. En supervisión es habitual por la recepción y la liquidación; si las bases computan solo el plazo de ejecución, esos días no suman.',
+  },
+  {
+    experiencia_id: 'EXP-0067', fuente_id: 'FTE-0002', pagina: 166,
+    certificado: {
+      emite: 'Consorcio Supervisor Patahuasi', cargo: 'Especialista en Hidrología y Drenaje Vial',
+      obra: 'Servicio de supervisión de la obra Rehabilitación y Mejoramiento de la Carretera Patahuasi – Yauri – Sicuani, Tramo: Negromayo – Yauri – San Genaro',
+      entidad: 'Ministerio de Transportes y Comunicaciones – Provías Nacional',
+      periodos: [{ desde: '2017-12-12', hasta: '2019-11-06' }],
+    },
+    candidato_id: 'CAN-0015', resultado: 'OBSERVACION',
+    nota: 'Misma obra y mismo tramo. El certificado empieza 10 días antes del inicio oficial. En supervisión es habitual por la entrega de terreno y la revisión del expediente; si las bases computan solo el plazo de ejecución, esos días no suman.',
   },
   {
     experiencia_id: 'EXP-0046', fuente_id: 'FTE-0002', pagina: 139,
@@ -230,11 +243,50 @@ export type Plazo =
   | { tipo: 'SIN_PLAZO' }
   | { tipo: 'NO_SE_COMPARA' };
 
+export type Decision = 'CORRESPONDE' | 'OBSERVACION' | 'OTRA_OBRA';
+
+/** Lo que una persona decidió sobre este certificado, con su nombre y el día. */
+export interface Confirmado {
+  decision: Decision;
+  autor: string | null;
+  fecha: string;
+  nota: string | null;
+}
+
 export interface Contraste extends Revisado {
   profesional_id: string;
   profesional: string;
   oficial: RegistroOficial | null;
   plazo: Plazo;
+  confirmado: Confirmado | null;
+}
+
+/**
+ * La decisión guardada, leída de lo que quedó en la base.
+ *
+ * Las tres decisiones se guardan con dos piezas que ya existían: la marca de revisión del registro
+ * oficial y el registro oficial pegado a la obra. Corresponde es marca conforme con registro;
+ * observación es marca observada con registro; otra obra es marca observada sin registro, porque
+ * esa obra sigue sin contrastar hasta que aparezca el suyo.
+ */
+export function decisionDe(db: DB, experienciaId: string): Confirmado | null {
+  const marca = comprobacionesDe(db, experienciaId).find((c) => c.clave === 'REGISTRO_OFICIAL');
+  if (!marca) return null;
+  const conRegistro = oficialDe(db, experienciaId) !== null;
+  const decision: Decision = !conRegistro ? 'OTRA_OBRA' : marca.estado === 'CONFORME' ? 'CORRESPONDE' : 'OBSERVACION';
+  return { decision, autor: marca.autor, fecha: marca.fecha, nota: marca.nota };
+}
+
+/** La propuesta del registro por su identificador, sea de la obra que sea: dos certificados pueden acreditar la misma obra. */
+export function candidatoPorId(db: DB, id: string): (RegistroOficial & { snip: string | null; fuente: FuenteOficial }) | null {
+  return (
+    (db
+      .prepare(
+        `SELECT codigo, cui, snip, nombre, entidad, estado, fecha_inicio, fecha_fin, contratista, ubicacion, fuente
+           FROM rep_oficial_candidatos WHERE id = ?`,
+      )
+      .get(id) as (RegistroOficial & { snip: string | null; fuente: FuenteOficial }) | undefined) ?? null
+  );
 }
 
 const dias = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
@@ -269,6 +321,7 @@ export function contrasteDeCertificados(db: DB): Contraste[] {
       profesional: p?.nombres ?? '',
       oficial,
       plazo: compararPlazo(r.certificado.periodos, oficial, r.resultado),
+      confirmado: decisionDe(db, r.experiencia_id),
     };
   });
 }

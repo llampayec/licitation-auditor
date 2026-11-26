@@ -1,5 +1,8 @@
 # Traspaso — LICITATION-AUDITOR
 
+> **Antes que nada, leer `docs/HILO.md`.** Fija qué sistema se está construyendo y en qué orden (26/11/2026). Si algo de este traspaso lo contradice, manda el hilo.
+
+
 **Fecha:** 19 de noviembre de 2026 · **Cliente:** GBO Ingenieros · **Consultora:** Maximize (Willy)
 **Para:** el sistema de IA que continúe el desarrollo.
 

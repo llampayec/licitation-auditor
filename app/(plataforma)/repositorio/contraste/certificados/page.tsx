@@ -3,6 +3,7 @@ import { db } from '@/lib/db';
 import { contrasteDeCertificados, type Contraste, type Plazo, type Resultado } from '@/core/repositorio/contrasteCertificados';
 import { PORTALES } from '@/core/repositorio/portales';
 import { Volver } from '@/components/repositorio/ui';
+import { DecisionContraste } from '@/components/repositorio/DecisionContraste';
 
 export const dynamic = 'force-dynamic';
 
@@ -135,11 +136,20 @@ function Tarjeta({ c, marca, tono }: { c: Contraste; marca: string; tono: string
         </section>
       </div>
 
-      <footer className="space-y-1 border-t border-[var(--borde)] bg-[var(--fondo)] px-5 py-3 text-sm">
-        <p className="font-medium">
-          <TextoPlazo plazo={c.plazo} />
-        </p>
-        <p className="text-[var(--suave)]">{c.nota}</p>
+      <footer className="space-y-3 border-t border-[var(--borde)] bg-[var(--fondo)] px-5 py-3 text-sm">
+        <div className="space-y-1">
+          <p className="font-medium">
+            <TextoPlazo plazo={c.plazo} />
+          </p>
+          <p className="text-[var(--suave)]">{c.nota}</p>
+        </div>
+        <DecisionContraste
+          experiencia={c.experiencia_id}
+          candidato={c.candidato_id}
+          sugerido={c.resultado}
+          nota={c.nota}
+          confirmado={c.confirmado}
+        />
       </footer>
     </article>
   );
@@ -148,6 +158,7 @@ function Tarjeta({ c, marca, tono }: { c: Contraste; marca: string; tono: string
 export default async function CertificadosContraOficial() {
   const todos = contrasteDeCertificados(db());
   const cuenta = (r: Resultado) => todos.filter((c) => c.resultado === r).length;
+  const confirmados = todos.filter((c) => c.confirmado).length;
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -168,7 +179,12 @@ export default async function CertificadosContraOficial() {
             </a>
           ))}
         </div>
-        <p className="text-xs text-[var(--suave)]">{todos.length} certificados del personal clave · oferta CP 04-2026, Gobierno Regional de Áncash.</p>
+        <p className="text-xs text-[var(--suave)]">
+          {todos.length} certificados del personal clave · oferta CP 04-2026, Gobierno Regional de Áncash ·{' '}
+          <span className="font-medium text-[var(--marino)]">
+            {confirmados} de {todos.length} confirmados por una persona
+          </span>
+        </p>
       </header>
 
       {GRUPOS.map((g) => {
