@@ -119,9 +119,9 @@ export default async function Revision({ params, searchParams }: { params: Promi
               <Chip tono={veredicto.veredicto === 'CUMPLE' ? 'verde' : veredicto.veredicto === 'NO CUMPLE' ? 'rojo' : 'ambar'}>
                 {veredicto.veredicto === 'PENDIENTE DE REVISIÓN' ? 'Por revisar' : veredicto.veredicto === 'CUMPLE' ? 'Cumple' : 'No cumple'}
               </Chip>
-              <Cifra n={veredicto.conteos.cumple} de={veredicto.conteos.total} texto="cumplen" color="var(--verde)" />
-              <Cifra n={veredicto.conteos.no_cumple} de={veredicto.conteos.total} texto="no cumplen" color="var(--rojo)" />
-              <Cifra n={veredicto.conteos.no_determinable} de={veredicto.conteos.total} texto="por revisar manualmente" color="var(--ambar)" />
+              <Cifra n={veredicto.conteos.cumple} de={veredicto.conteos.total} texto="admisión y calificación cumplen" color="var(--verde)" />
+              <Cifra n={veredicto.conteos.no_cumple} de={veredicto.conteos.total} texto="admisión y calificación no cumplen" color="var(--rojo)" />
+              <Cifra n={veredicto.conteos.no_determinable} de={veredicto.conteos.total} texto="admisión y calificación por revisar" color="var(--ambar)" />
               {puntaje && (
                 <div className="border-l border-[var(--borde)] pl-10">
                   <p className="text-3xl font-semibold leading-none tabular-nums text-[var(--marino)]">
@@ -361,6 +361,17 @@ function Resultados({ id, filtro, enMarcha }: { id: string; filtro?: string; enM
     );
   const v = json<Veredicto | null>(c.veredicto, null);
   const evs = new Map(evaluacionesDe(base, c.id).map((e) => [e.requisito, e]));
+  // Los botones cuentan lo mismo que muestra la lista: todos los requisitos, factores incluidos.
+  const n = { total: 0, cumple: 0, no_cumple: 0, no_determinable: 0 };
+  for (const r of reqs) {
+    const e = evs.get(r.codigo);
+    const est = e ? estadoEfectivo(e) : 'NO DETERMINABLE';
+    n.total++;
+    if (est === 'CUMPLE') n.cumple++;
+    else if (est === 'NO CUMPLE') n.no_cumple++;
+    else n.no_determinable++;
+  }
+  const bloquean = v?.eliminatorios_no_determinables.length ?? 0;
   const filas = reqs.filter((r) => {
     const e = evs.get(r.codigo);
     return !filtro || (e ? estadoEfectivo(e) === (filtro as Estado) : false);
@@ -369,13 +380,13 @@ function Resultados({ id, filtro, enMarcha }: { id: string; filtro?: string; enM
     <section className="space-y-4">
       {v && (
         <div className="panel flex flex-wrap items-center gap-3 p-4 text-sm">
-          <Link href={`/control-calidad/${id}?t=resultados`} className={`rounded-full px-3 py-1 ${!filtro ? 'bg-[var(--marino)] text-white' : 'bg-[var(--fondo)]'}`}>Todos ({v.conteos.total})</Link>
-          <Link href={`/control-calidad/${id}?t=resultados&f=CUMPLE`} className="rounded-full bg-[var(--verde-suave)] px-3 py-1 text-[var(--verde)]">Cumple ({v.conteos.cumple})</Link>
-          <Link href={`/control-calidad/${id}?t=resultados&f=NO CUMPLE`} className="rounded-full bg-[var(--rojo-suave)] px-3 py-1 text-[var(--rojo)]">No cumple ({v.conteos.no_cumple})</Link>
-          <Link href={`/control-calidad/${id}?t=resultados&f=NO DETERMINABLE`} className="rounded-full bg-[var(--ambar-suave)] px-3 py-1 text-[var(--ambar)]">No determinable ({v.conteos.no_determinable})</Link>
+          <Link href={`/control-calidad/${id}?t=resultados`} className={`rounded-full px-3 py-1 ${!filtro ? 'bg-[var(--marino)] text-white' : 'bg-[var(--fondo)]'}`}>Todos ({n.total})</Link>
+          <Link href={`/control-calidad/${id}?t=resultados&f=CUMPLE`} className="rounded-full bg-[var(--verde-suave)] px-3 py-1 text-[var(--verde)]">Cumple ({n.cumple})</Link>
+          <Link href={`/control-calidad/${id}?t=resultados&f=NO CUMPLE`} className="rounded-full bg-[var(--rojo-suave)] px-3 py-1 text-[var(--rojo)]">No cumple ({n.no_cumple})</Link>
+          <Link href={`/control-calidad/${id}?t=resultados&f=NO DETERMINABLE`} className="rounded-full bg-[var(--ambar-suave)] px-3 py-1 text-[var(--ambar)]">No determinable ({n.no_determinable})</Link>
           <span className="tabular ml-2 text-[var(--suave)]">
             {v.veredicto === 'PENDIENTE DE REVISIÓN'
-              ? `Falta revisar ${v.conteos.no_determinable} ${v.conteos.no_determinable === 1 ? 'requisito' : 'requisitos'} para dar el veredicto`
+              ? `Falta revisar ${bloquean} ${bloquean === 1 ? 'requisito eliminatorio' : 'requisitos eliminatorios'} para dar el veredicto`
               : `Cumplimiento ponderado ${pct(v.cumplimiento_pct)}`}
           </span>
           <BotonEnlace href={`/api/qc/revisiones/${id}/excel?corrida=${c.id}`} tono="primario" className="ml-auto">
