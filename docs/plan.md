@@ -53,7 +53,24 @@ Pendiente
   complementarios reales. Aprobado como trabajo posterior, acotado a las páginas 8 a 25.
 
 
+- **1.6 EN CURSO** — Los portales que no publican en el SEACE. El prompt nombra dieciséis
+  fuentes obligatorias y los datos abiertos del OECE cubren una.
+  Estado anterior: existía `oxi.ts`, que cubría solo OxI, y estaba muerto por tres razones a la
+  vez — exigía `ANTHROPIC_API_KEY` (vacía; el proveedor configurado es Groq), dependía de la
+  herramienta de búsqueda web de Claude, que Groq no tiene, y la corrida diaria nunca lo
+  llamaba. Cero oportunidades con fuente OXI en la base.
+  Construido el 2026-12-03: tabla `fuentes_web` (migración 040) con los nueve portales del
+  prompt; `core/postulaciones/engine/fuentesWeb.ts`, que **navega por nuestra cuenta y deja al
+  modelo solo la extracción**, de modo que sirve cualquier proveedor y la misma página da el
+  mismo resultado; la instrucción `lector_portal`; y el enganche en `run.ts`, al lado del
+  barrido del SEACE. Nueve pruebas, sin red ni modelo. Agregar un portal es agregar una fila.
+  Pendiente: correrlo contra los portales de verdad y ver qué devuelve cada uno; y retirar
+  `oxi.ts`, que queda superado pero sigue colgado de un botón de la interfaz.
+
 ## 2 · Indexar en una base general
+
+No empieza hasta que el detector encuentre también lo que no es del SEACE: una base unificada
+a la que le falta una clase entera de oportunidad nace incompleta.
 
 Pendiente
 - **2.1** Unificar `oportunidades` y `procesos` en una sola lista con identificador propio

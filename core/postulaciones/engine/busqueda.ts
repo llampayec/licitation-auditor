@@ -125,19 +125,24 @@ export interface OpcionesBusqueda {
  * 3/12/2026 dejaban fuera CP CON-SM-11-2026-CS-GRP-1 (convocada el 17/09) y LP-SM-34-2026-GRJ-1
  * (29/09), ambas en el radar de GBO. Con cuatro, la cobertura es siempre de al menos 90 días.
  */
-export const MESES_DE_BARRIDO = 4;
+export const DIAS_DE_BARRIDO = 90;
 
 /**
- * El prompt de GBO pide barrer «como mínimo los últimos 90 días» para encontrar convocatorias
- * publicadas antes pero con fecha de presentación todavía futura. Un barrido del mes en curso
- * las pierde: el 19/11/2026 el radar de GBO listaba siete procesos por encima del millón que
- * no teníamos por haber sido convocados antes del mes.
+ * Los meses que hacen falta para cubrir esos días, derivados de la fecha de corte y no fijados
+ * a mano. Contar meses calendario no alcanza: cuatro meses parados el 1 de mayo llegan solo
+ * hasta el 1 de febrero, que son 89 días. Se mide hacia atrás desde el corte y se toman los
+ * meses que caen dentro.
  */
 function mesesPorDefecto(hoy: string): string[] {
-  const [a, m] = hoy.slice(0, 7).split('-').map(Number) as [number, number];
-  return Array.from({ length: MESES_DE_BARRIDO }, (_, i) =>
-    new Date(Date.UTC(a, m - 1 - (MESES_DE_BARRIDO - 1 - i), 1)).toISOString().slice(0, 7),
-  );
+  const fin = new Date(`${hoy.slice(0, 10)}T00:00:00.000Z`);
+  const inicio = new Date(fin.getTime() - DIAS_DE_BARRIDO * 86_400_000);
+  const meses: string[] = [];
+  const cursor = new Date(Date.UTC(inicio.getUTCFullYear(), inicio.getUTCMonth(), 1));
+  while (cursor <= fin) {
+    meses.push(cursor.toISOString().slice(0, 7));
+    cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+  }
+  return meses;
 }
 
 /**

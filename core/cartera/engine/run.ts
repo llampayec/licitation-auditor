@@ -7,6 +7,7 @@ import { cicloDeVida, nomenclaturaSiguiente } from './lifecycle';
 import { recalcular, marcarRevision } from './recalculo';
 import { evaluarRevision } from './revision';
 import { buscarOportunidades } from '@/core/postulaciones/engine/busqueda';
+import { buscarEnFuentesWeb, type Lector } from '@/core/postulaciones/engine/fuentesWeb';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 import { ClienteOcds } from '../ocds/client';
 import { resolverNomenclatura } from '../ocds/resolver';
@@ -24,6 +25,8 @@ export interface OpcionesEjecucion {
   usuario?: string | null; // 'sistema' o id del usuario
   cliente?: ClienteOcds;
   enviarCorreo?: boolean;
+  /** Lector de los portales que no son SEACE. Se inyecta en las pruebas para no salir a la red. */
+  lectorWeb?: Lector;
 }
 
 export interface ResultadoEjecucion {
@@ -300,6 +303,21 @@ export async function ejecutarCarteraDiario(
       res.oportunidades_nuevas = hallazgo.nuevas;
     } catch (err) {
       res.errores.push(`Búsqueda de oportunidades: ${err instanceof Error ? err.message : String(err)}`);
+    }
+
+    // Los portales que no publican en el SEACE: OxI, banca multilateral, programas nacionales.
+    // El prompt de GBO nombra dieciséis fuentes obligatorias y los datos abiertos cubren una.
+    // Sin lector no se sale a internet: lo decide quien llama, no el motor. El script de la
+    // corrida diaria pasa el lector de verdad; las pruebas pasan uno de mentira o ninguno.
+    try {
+      if (opciones.lectorWeb) {
+        const web = await buscarEnFuentesWeb(db, opciones.lectorWeb, { ejecucionId });
+        res.oportunidades_revisadas += web.revisadas;
+        res.oportunidades_nuevas += web.nuevas;
+        for (const f of web.por_fuente) if (f.error) res.errores.push(`${f.fuente}: ${f.error}`);
+      }
+    } catch (err) {
+      res.errores.push(`Fuentes web: ${err instanceof Error ? err.message : String(err)}`);
     }
 
     // Cobertura

@@ -1,6 +1,7 @@
 #!/usr/bin/env tsx
 import { db } from '@/lib/db';
 import { ejecutarCarteraDiario } from '@/core/cartera/engine/run';
+import { lectorReal } from '@/core/postulaciones/engine/lectorWeb';
 
 async function main() {
   const args = process.argv.slice(2);
@@ -14,6 +15,9 @@ async function main() {
     const res = await ejecutarCarteraDiario(base, {
       modo,
       enviarCorreo: !args.includes('--sin-correo'),
+      // Los portales que no publican en el SEACE. Con --sin-web la corrida se queda en los
+      // datos abiertos y no sale a internet ni gasta llamadas al modelo.
+      ...(args.includes('--sin-web') ? {} : { lectorWeb: lectorReal() }),
     });
 
     console.log(`\n======================================================`);

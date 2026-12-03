@@ -26,6 +26,7 @@ const RUTAS: Record<string, string> = {
   failure_analyzer: 'analisis/failure_analyzer.md',
   personal_extractor: 'plantel/personal_extractor.md',
   certificate_reader: 'certificados/certificate_reader.md',
+  lector_portal: 'oportunidades/lector_portal.md',
 };
 
 export interface Instruccion {

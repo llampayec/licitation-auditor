@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { abrirBase } from '@/lib/db';
-import { MESES_DE_BARRIDO } from '@/core/postulaciones/engine/busqueda';
+import { DIAS_DE_BARRIDO } from '@/core/postulaciones/engine/busqueda';
 import { juzgar, sectorDe, rolDe, esLima } from '@/core/postulaciones/engine/criterio';
 
 const e = (x: Partial<Parameters<typeof juzgar>[0]>) => ({ objeto: null, entidad: null, categoria: null, valor: null, ...x });
@@ -120,9 +120,9 @@ describe('los criterios de ingesta no filtran por monto', () => {
 
 describe('el barrido alcanza los 90 días que pide el prompt', () => {
   // «BARRIDO DE CONVOCATORIAS ANTIGUAS CON OFERTA FUTURA: … Revisar como mínimo los últimos
-  // 90 días.» Barrer solo el mes en curso pierde las convocatorias viejas cuya fecha de
-  // presentación todavía no llegó, que es exactamente lo que el prompt manda buscar.
-  it('barre tres meses, no uno', () => {
-    expect(MESES_DE_BARRIDO).toBeGreaterThanOrEqual(3);
+  // 90 días.» Contar meses calendario no sirve: cuatro meses parados el 1 de mayo llegan al
+  // 1 de febrero, que son 89 días. Por eso la ventana se deriva de los días, no de los meses.
+  it('cubre noventa días', () => {
+    expect(DIAS_DE_BARRIDO).toBeGreaterThanOrEqual(90);
   });
 });
