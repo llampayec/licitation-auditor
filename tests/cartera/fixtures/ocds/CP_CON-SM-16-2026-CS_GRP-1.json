@@ -14,7 +14,7 @@
   "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
   "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
  ],
- "publishedDate": "2026-11-05T17:55:21.773532-05:00",
+ "publishedDate": "2026-12-02T13:20:35.139357-05:00",
  "publisher": {
   "name": "Organismo Supervisor de las Contrataciones del Estado"
  },
@@ -26,10 +26,10 @@
     "tag": [
      "compiled"
     ],
-    "id": "ocds-dgv273-seacev3-1253841-2026-10-31T11:43:02.617394-05:00",
-    "date": "2026-10-31T11:43:02.617381-05:00",
+    "id": "ocds-dgv273-seacev3-1253841-2026-11-22T10:08:53.447565-05:00",
+    "date": "2026-11-22T10:08:53.447532-05:00",
     "ocid": "ocds-dgv273-seacev3-1253841",
-    "publishedDate": "2026-10-31T11:43:02.617399-05:00",
+    "publishedDate": "2026-11-22T10:08:53.447573-05:00",
     "initiationType": "tender",
     "buyer": {
      "id": "PE-CONSUCODE-47",
@@ -76,8 +76,8 @@
        "id": "21380334",
        "position": "1",
        "description": "CONTRATACIÓN DE CONSULTORÍA DE OBRA PARA LA SUPERVISIÓN DE LA OBRA: ¿MEJORAMIENTO DE LA CARRETERA DEPARTAMENTAL EMP. PA - 102 ANTAPACA, - ANTAGASHA - GOLLARISQUIZGA -CHACAYAN - VILCABAMBA - TAPUC - EMP.PA 102 (YANAHUANCA) DE LA PROVINCIA DANIEL CARRI",
-       "statusDetails": "CONVOCADO",
-       "status": "active",
+       "statusDetails": "NULO",
+       "status": "unsuccessful",
        "classification": {
         "id": "8110151000336392",
         "description": "SUPERVISION DE OBRA DE CONSTRUCCION DE CARRETERAS CON PAVIMENTOS ASFALTICOS O CONCRETO",
@@ -114,7 +114,210 @@
        "language": "es"
       }
      ],
-     "hasTenderInformationProtectedByLaw": true
+     "hasTenderInformationProtectedByLaw": false,
+     "tenderers": [
+      {
+       "id": "PE-RUC-20604942480",
+       "name": "COLLANTES CORPORACION S.A.C"
+      },
+      {
+       "id": "PE-RUC-20600824822",
+       "name": "ANDICO - INGENIEROS S.R.L."
+      },
+      {
+       "id": "PE-RUC-99000027762",
+       "name": "CENTRO DE ESTUDIOS DE MATERIALES Y CONTROL DE OBRA SA"
+      },
+      {
+       "id": "PE-RUC-20604827401",
+       "name": "EMPRESA CONSTRUCTORA MESAJIL HNOS SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20602111041",
+       "name": "CONSULTORA GAV SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20104191232",
+       "name": "CONSULTORES DEL ORIENTE SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-10401015634",
+       "name": "GONZALES VERGARA JESUS ANTONIO"
+      },
+      {
+       "id": "PE-RUC-10224118100",
+       "name": "ROJAS NAUPAY PERCY"
+      },
+      {
+       "id": "PE-RUC-20101102549",
+       "name": "OFICINA DE INGENIERIA Y SERVICIOS TECNICOS S.A."
+      },
+      {
+       "id": "PE-RUC-20608354906",
+       "name": "L & R GGK COMPANY S.A.C."
+      },
+      {
+       "id": "PE-RUC-20609070537",
+       "name": "BELMONTE INGENIEROS S.R.L. - SUCURSAL PERÚ"
+      },
+      {
+       "id": "PE-RUC-99000003499",
+       "name": "CAL Y MAYOR Y ASOCIADOS SOCIEDAD CIVIL"
+      },
+      {
+       "id": "PE-RUC-10324057035",
+       "name": "BISBAL VILLANUEVA JORGE LUIS"
+      },
+      {
+       "id": "PE-RUC-20101988016",
+       "name": "BADALSA INGENIEROS CONSULTORES S.A."
+      },
+      {
+       "id": "PE-RUC-20513943998",
+       "name": "H Y C INGENIEROS CONSULTORES SOCIEDAD ANONIMA CERRADA - H Y C CONSULTORES S.A.C."
+      },
+      {
+       "id": "PE-RUC-10165700541",
+       "name": "FERNANDEZ IDROGO SEGUNDO GRIMANIEL"
+      },
+      {
+       "id": "PE-RUC-20553360910",
+       "name": "EUROCONSULT AMÉRICA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20137109612",
+       "name": "VM CONSULTORES DE INGENIERIA SOCIEDAD ANONIMA"
+      },
+      {
+       "id": "PE-RUC-20296847829",
+       "name": "AMC INGENIEROS SOCIEDAD ANONIMA CERRADA-AMC INGENIEROS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20106987581",
+       "name": "ASESORES TECNICOS ASOCIADOS S.A."
+      },
+      {
+       "id": "PE-RUC-20612325112",
+       "name": "INGENIEROS SUPERVISORES PERU S.A.C."
+      },
+      {
+       "id": "PE-RUC-20452709393",
+       "name": "WARI CONSULTORES E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20601626510",
+       "name": "CONSULGAL - CONSULTORES DE ENGENHARIA E GESTAO, S.A. - SUCURSAL DEL PERU"
+      },
+      {
+       "id": "PE-RUC-20493991117",
+       "name": "S & S CONSULTORES Y CONTRATISTAS GENERALES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20558235455",
+       "name": "GREMA SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA-GREMA S.R.L."
+      },
+      {
+       "id": "PE-RUC-20480470339",
+       "name": "RMG INGENIEROS E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-10294564662",
+       "name": "VALENZUELA SALAS ANTONIO"
+      },
+      {
+       "id": "PE-RUC-10180928672",
+       "name": "VELARDE SAGASTEGUI JUAN MARX"
+      },
+      {
+       "id": "PE-RUC-20561126934",
+       "name": "SIE AMERICA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20552088167",
+       "name": "CPS INFRAESTRUCTURAS MOVILIDAD Y MEDIO AMBIENTE S.L. SUCURSAL PERÚ"
+      },
+      {
+       "id": "PE-RUC-10722885339",
+       "name": "ORELLANA PONCE YOJAN MARCOS"
+      },
+      {
+       "id": "PE-RUC-20609562049",
+       "name": "TORMENTO S.A."
+      },
+      {
+       "id": "PE-RUC-10455850857",
+       "name": "MARCELO SOLANO HENRY WILDER"
+      },
+      {
+       "id": "PE-RUC-20600506928",
+       "name": "TRAZAS INGENIERIA S.L. SUCURSAL DEL PERU"
+      },
+      {
+       "id": "PE-RUC-10062352529",
+       "name": "RIOS PADILLA ANA BERTHA"
+      },
+      {
+       "id": "PE-RUC-20610553614",
+       "name": "ANGI CONSTRUCTORA Y CONSULTORES SOCIEDAD ANÓNIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20573333081",
+       "name": "PROYECTOS SERVICIOS INNOVADORES & CONSTRUCCIONES DE VANGUARDIA EMPRESA INDIVIDUAL DE RESPONSABILIDAD"
+      },
+      {
+       "id": "PE-RUC-20610499784",
+       "name": "CAOLLANKAY S.A.C"
+      },
+      {
+       "id": "PE-RUC-20603155611",
+       "name": "HHC CONTRATISTAS GENERALES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20601253241",
+       "name": "QUADRANTE META ENGINEERING, S.A. SUCURSAL DE PERU"
+      },
+      {
+       "id": "PE-RUC-20117264883",
+       "name": "KUKOVA INGENIEROS S.A.C."
+      },
+      {
+       "id": "PE-RUC-10408417479",
+       "name": "BRAVO MONDOÑEDO JOAN CARLO"
+      },
+      {
+       "id": "PE-RUC-20602671110",
+       "name": "C & M CONSULTORES S.A.S SUCURSAL PERU"
+      },
+      {
+       "id": "PE-RUC-20524399491",
+       "name": "DIALL S.A.C"
+      },
+      {
+       "id": "PE-RUC-20392462105",
+       "name": "KAZUKI CONSULTORIA Y CONSTRUCCION S.A.C"
+      },
+      {
+       "id": "PE-RUC-10238484303",
+       "name": "YABAR BECERRA WALTER"
+      },
+      {
+       "id": "PE-RUC-10404313598",
+       "name": "HUERTAS JARA ALEXANDER PRIMITIVO"
+      },
+      {
+       "id": "PE-RUC-20610835016",
+       "name": "R10 S.A.C."
+      },
+      {
+       "id": "PE-RUC-20511668094",
+       "name": "PROMOCION Y GESTION PROMOGEST SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-10449366412",
+       "name": "FLORES QUINTOS FREDY"
+      }
+     ],
+     "numberOfTenderers": 50
     },
     "parties": [
      {
@@ -146,6 +349,806 @@
        "buyer",
        "procuringEntity"
       ]
+     },
+     {
+      "id": "PE-RUC-20604942480",
+      "name": "COLLANTES CORPORACION S.A.C",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20604942480",
+       "legalName": "COLLANTES CORPORACION S.A.C"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600824822",
+      "name": "ANDICO - INGENIEROS S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600824822",
+       "legalName": "ANDICO - INGENIEROS S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-99000027762",
+      "name": "CENTRO DE ESTUDIOS DE MATERIALES Y CONTROL DE OBRA SA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "99000027762",
+       "legalName": "CENTRO DE ESTUDIOS DE MATERIALES Y CONTROL DE OBRA SA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20604827401",
+      "name": "EMPRESA CONSTRUCTORA MESAJIL HNOS SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20604827401",
+       "legalName": "EMPRESA CONSTRUCTORA MESAJIL HNOS SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20602111041",
+      "name": "CONSULTORA GAV SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20602111041",
+       "legalName": "CONSULTORA GAV SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20104191232",
+      "name": "CONSULTORES DEL ORIENTE SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20104191232",
+       "legalName": "CONSULTORES DEL ORIENTE SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10401015634",
+      "name": "GONZALES VERGARA JESUS ANTONIO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10401015634",
+       "legalName": "GONZALES VERGARA JESUS ANTONIO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10224118100",
+      "name": "ROJAS NAUPAY PERCY",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10224118100",
+       "legalName": "ROJAS NAUPAY PERCY"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20101102549",
+      "name": "OFICINA DE INGENIERIA Y SERVICIOS TECNICOS S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20101102549",
+       "legalName": "OFICINA DE INGENIERIA Y SERVICIOS TECNICOS S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20608354906",
+      "name": "L & R GGK COMPANY S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20608354906",
+       "legalName": "L & R GGK COMPANY S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20609070537",
+      "name": "BELMONTE INGENIEROS S.R.L. - SUCURSAL PERÚ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20609070537",
+       "legalName": "BELMONTE INGENIEROS S.R.L. - SUCURSAL PERÚ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-99000003499",
+      "name": "CAL Y MAYOR Y ASOCIADOS SOCIEDAD CIVIL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "99000003499",
+       "legalName": "CAL Y MAYOR Y ASOCIADOS SOCIEDAD CIVIL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10324057035",
+      "name": "BISBAL VILLANUEVA JORGE LUIS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10324057035",
+       "legalName": "BISBAL VILLANUEVA JORGE LUIS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20101988016",
+      "name": "BADALSA INGENIEROS CONSULTORES S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20101988016",
+       "legalName": "BADALSA INGENIEROS CONSULTORES S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20513943998",
+      "name": "H Y C INGENIEROS CONSULTORES SOCIEDAD ANONIMA CERRADA - H Y C CONSULTORES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20513943998",
+       "legalName": "H Y C INGENIEROS CONSULTORES SOCIEDAD ANONIMA CERRADA - H Y C CONSULTORES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10165700541",
+      "name": "FERNANDEZ IDROGO SEGUNDO GRIMANIEL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10165700541",
+       "legalName": "FERNANDEZ IDROGO SEGUNDO GRIMANIEL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20553360910",
+      "name": "EUROCONSULT AMÉRICA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20553360910",
+       "legalName": "EUROCONSULT AMÉRICA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20137109612",
+      "name": "VM CONSULTORES DE INGENIERIA SOCIEDAD ANONIMA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20137109612",
+       "legalName": "VM CONSULTORES DE INGENIERIA SOCIEDAD ANONIMA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20296847829",
+      "name": "AMC INGENIEROS SOCIEDAD ANONIMA CERRADA-AMC INGENIEROS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20296847829",
+       "legalName": "AMC INGENIEROS SOCIEDAD ANONIMA CERRADA-AMC INGENIEROS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20106987581",
+      "name": "ASESORES TECNICOS ASOCIADOS S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20106987581",
+       "legalName": "ASESORES TECNICOS ASOCIADOS S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20612325112",
+      "name": "INGENIEROS SUPERVISORES PERU S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20612325112",
+       "legalName": "INGENIEROS SUPERVISORES PERU S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20452709393",
+      "name": "WARI CONSULTORES E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20452709393",
+       "legalName": "WARI CONSULTORES E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20601626510",
+      "name": "CONSULGAL - CONSULTORES DE ENGENHARIA E GESTAO, S.A. - SUCURSAL DEL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20601626510",
+       "legalName": "CONSULGAL - CONSULTORES DE ENGENHARIA E GESTAO, S.A. - SUCURSAL DEL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20493991117",
+      "name": "S & S CONSULTORES Y CONTRATISTAS GENERALES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20493991117",
+       "legalName": "S & S CONSULTORES Y CONTRATISTAS GENERALES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20558235455",
+      "name": "GREMA SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA-GREMA S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20558235455",
+       "legalName": "GREMA SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA-GREMA S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20480470339",
+      "name": "RMG INGENIEROS E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20480470339",
+       "legalName": "RMG INGENIEROS E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10294564662",
+      "name": "VALENZUELA SALAS ANTONIO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10294564662",
+       "legalName": "VALENZUELA SALAS ANTONIO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10180928672",
+      "name": "VELARDE SAGASTEGUI JUAN MARX",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10180928672",
+       "legalName": "VELARDE SAGASTEGUI JUAN MARX"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20561126934",
+      "name": "SIE AMERICA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20561126934",
+       "legalName": "SIE AMERICA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20552088167",
+      "name": "CPS INFRAESTRUCTURAS MOVILIDAD Y MEDIO AMBIENTE S.L. SUCURSAL PERÚ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20552088167",
+       "legalName": "CPS INFRAESTRUCTURAS MOVILIDAD Y MEDIO AMBIENTE S.L. SUCURSAL PERÚ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10722885339",
+      "name": "ORELLANA PONCE YOJAN MARCOS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10722885339",
+       "legalName": "ORELLANA PONCE YOJAN MARCOS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20609562049",
+      "name": "TORMENTO S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20609562049",
+       "legalName": "TORMENTO S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10455850857",
+      "name": "MARCELO SOLANO HENRY WILDER",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10455850857",
+       "legalName": "MARCELO SOLANO HENRY WILDER"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600506928",
+      "name": "TRAZAS INGENIERIA S.L. SUCURSAL DEL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600506928",
+       "legalName": "TRAZAS INGENIERIA S.L. SUCURSAL DEL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10062352529",
+      "name": "RIOS PADILLA ANA BERTHA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10062352529",
+       "legalName": "RIOS PADILLA ANA BERTHA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20610553614",
+      "name": "ANGI CONSTRUCTORA Y CONSULTORES SOCIEDAD ANÓNIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20610553614",
+       "legalName": "ANGI CONSTRUCTORA Y CONSULTORES SOCIEDAD ANÓNIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20573333081",
+      "name": "PROYECTOS SERVICIOS INNOVADORES & CONSTRUCCIONES DE VANGUARDIA EMPRESA INDIVIDUAL DE RESPONSABILIDAD",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20573333081",
+       "legalName": "PROYECTOS SERVICIOS INNOVADORES & CONSTRUCCIONES DE VANGUARDIA EMPRESA INDIVIDUAL DE RESPONSABILIDAD"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20610499784",
+      "name": "CAOLLANKAY S.A.C",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20610499784",
+       "legalName": "CAOLLANKAY S.A.C"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20603155611",
+      "name": "HHC CONTRATISTAS GENERALES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20603155611",
+       "legalName": "HHC CONTRATISTAS GENERALES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20601253241",
+      "name": "QUADRANTE META ENGINEERING, S.A. SUCURSAL DE PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20601253241",
+       "legalName": "QUADRANTE META ENGINEERING, S.A. SUCURSAL DE PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20117264883",
+      "name": "KUKOVA INGENIEROS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20117264883",
+       "legalName": "KUKOVA INGENIEROS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10408417479",
+      "name": "BRAVO MONDOÑEDO JOAN CARLO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10408417479",
+       "legalName": "BRAVO MONDOÑEDO JOAN CARLO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20602671110",
+      "name": "C & M CONSULTORES S.A.S SUCURSAL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20602671110",
+       "legalName": "C & M CONSULTORES S.A.S SUCURSAL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20524399491",
+      "name": "DIALL S.A.C",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20524399491",
+       "legalName": "DIALL S.A.C"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20392462105",
+      "name": "KAZUKI CONSULTORIA Y CONSTRUCCION S.A.C",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20392462105",
+       "legalName": "KAZUKI CONSULTORIA Y CONSTRUCCION S.A.C"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10238484303",
+      "name": "YABAR BECERRA WALTER",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10238484303",
+       "legalName": "YABAR BECERRA WALTER"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10404313598",
+      "name": "HUERTAS JARA ALEXANDER PRIMITIVO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10404313598",
+       "legalName": "HUERTAS JARA ALEXANDER PRIMITIVO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20610835016",
+      "name": "R10 S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20610835016",
+       "legalName": "R10 S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20511668094",
+      "name": "PROMOCION Y GESTION PROMOGEST SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20511668094",
+       "legalName": "PROMOCION Y GESTION PROMOGEST SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10449366412",
+      "name": "FLORES QUINTOS FREDY",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10449366412",
+       "legalName": "FLORES QUINTOS FREDY"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
      }
     ],
     "sources": [
@@ -165,6 +1168,21 @@
    },
    "ocid": "ocds-dgv273-seacev3-1253841",
    "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1253841-2026-11-22T10:08:53.447565-05:00",
+     "date": "2026-11-22T10:08:53.447532-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1253841-2026-11-22T10:08:53.447565-05:00",
+      "tender": {
+       "id": "1253841",
+       "title": "CP CON-SM-16-2026-CS/GRP-1"
+      }
+     }
+    },
     {
      "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1253841-2026-10-31T11:43:02.617394-05:00",
      "date": "2026-10-31T11:43:02.617381-05:00",

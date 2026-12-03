@@ -14,7 +14,7 @@
   "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
   "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
  ],
- "publishedDate": "2026-11-05T17:56:09.354749-05:00",
+ "publishedDate": "2026-12-02T13:21:31.046713-05:00",
  "publisher": {
   "name": "Organismo Supervisor de las Contrataciones del Estado"
  },
@@ -26,10 +26,10 @@
     "tag": [
      "compiled"
     ],
-    "id": "ocds-dgv273-seacev3-1261757-2026-11-05T10:21:58.784060-05:00",
-    "date": "2026-11-05T10:21:58.784047-05:00",
+    "id": "ocds-dgv273-seacev3-1261757-2026-11-16T10:14:11.010991-05:00",
+    "date": "2026-11-16T10:14:11.010975-05:00",
     "ocid": "ocds-dgv273-seacev3-1261757",
-    "publishedDate": "2026-11-05T10:21:58.784065-05:00",
+    "publishedDate": "2026-11-16T10:14:11.010997-05:00",
     "initiationType": "tender",
     "buyer": {
      "id": "PE-CONSUCODE-10564",
@@ -55,10 +55,10 @@
       "services"
      ],
      "value": {
-      "amount": 0,
+      "amount": 351250,
       "currency": "PEN",
       "currencyName": "Soles",
-      "amount_PEN": 0
+      "amount_PEN": 351250
      },
      "tenderPeriod": {
       "startDate": "2026-10-28T00:00:00-05:00",
@@ -74,8 +74,8 @@
        "id": "21401186",
        "position": "1",
        "description": "CONTRATACION DEL SERVICIO DE INSTRUMENTACION GEOTECNIA PARA LA REPRESA SEGÚN TERMINOS DE REFERENCIA PARA LA OBRA: \"AMPLIACION DEL SERVICIO DE AGUA PARA RIEGO MEDIANTE LA CONSTRUCCION DE LA REPRESA SAPANCCOTA DEL DISTRITO DE PUCARA - PROVINCIA DE LAMP",
-       "statusDetails": "CONVOCADO",
-       "status": "active",
+       "statusDetails": "CONSENTIDO",
+       "status": "complete",
        "classification": {
         "id": "9315150700371334",
         "description": "SERVICIO DE ELABORACION DE MANUAL DE GEOTECNIA",
@@ -90,7 +90,7 @@
        ],
        "quantity": 1,
        "totalValue": {
-        "amount": 0,
+        "amount": 351250,
         "currency": "PEN",
         "currencyName": "Soles"
        },
@@ -109,10 +109,85 @@
        "format": "pdf",
        "documentType": "biddingDocuments",
        "title": "Bases Administrativas",
+       "language": "es",
+       "dateModified": "2026-11-06T12:48:29-05:00"
+      },
+      {
+       "id": "24831474986156178",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=5d68f0f0-bc91-405c-b324-66f12a30f8fe",
+       "datePublished": "2026-11-06T12:48:29-05:00",
+       "dateModified": "2026-11-06T12:48:29-05:00",
+       "format": "pdf",
+       "documentType": "clarifications",
+       "title": "Pliego de absolución de consultas y observaciones",
+       "language": "es"
+      },
+      {
+       "id": "24831474986156219",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=63711272-c9b5-4172-bb32-3a198d90293f",
+       "datePublished": "2026-11-06T12:48:29-05:00",
+       "dateModified": "2026-11-06T12:48:29-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Integradas",
+       "language": "es"
+      },
+      {
+       "id": "24831474986163396",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=9f1e5a26-0bcc-4b82-b371-74d1341af001",
+       "datePublished": "2026-11-12T20:08:21-05:00",
+       "format": "zip",
+       "documentType": "biddingDocuments",
+       "title": "Documentos de Presentación de Propuestas",
+       "language": "es"
+      },
+      {
+       "id": "24831474986163397",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=39d4648b-6938-441b-8b6e-66d9e39682dd",
+       "datePublished": "2026-11-12T20:08:22-05:00",
+       "format": "zip",
+       "documentType": "evaluationReports",
+       "title": "Documentos de Calificación y Evaluación",
+       "language": "es"
+      },
+      {
+       "id": "24831474986163398",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=37a89a92-9e69-4b17-9f73-7328fb015817",
+       "datePublished": "2026-11-12T20:08:22-05:00",
+       "format": "zip",
+       "documentType": "awardNotice",
+       "title": "Documentos de Otorgamiento de Buena Pro",
        "language": "es"
       }
      ],
-     "hasTenderInformationProtectedByLaw": true
+     "hasTenderInformationProtectedByLaw": false,
+     "tenderers": [
+      {
+       "id": "PE-RUC-20613035398",
+       "name": "OCAMPER S.A.C."
+      },
+      {
+       "id": "PE-RUC-20608174631",
+       "name": "ESTUDIO JURIDICO ZAVALETA DIAZ ASESORIA Y CONSULTORIA EMPRESARIAL S.A.C."
+      },
+      {
+       "id": "PE-RUC-20494253683",
+       "name": "GEOINGENIERIA  E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20521579600",
+       "name": "TELMO INGENIEROS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20494918910",
+       "name": "INGEOTECON CONTRATISTAS Y EJECUTORES E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20613202634",
+       "name": "EBC INGENIERIA S.A.C."
+      }
+     ],
+     "numberOfTenderers": 6
     },
     "parties": [
      {
@@ -141,6 +216,103 @@
        "buyer",
        "procuringEntity"
       ]
+     },
+     {
+      "id": "PE-RUC-20613035398",
+      "name": "OCAMPER S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20613035398",
+       "legalName": "OCAMPER S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20608174631",
+      "name": "ESTUDIO JURIDICO ZAVALETA DIAZ ASESORIA Y CONSULTORIA EMPRESARIAL S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20608174631",
+       "legalName": "ESTUDIO JURIDICO ZAVALETA DIAZ ASESORIA Y CONSULTORIA EMPRESARIAL S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20494253683",
+      "name": "GEOINGENIERIA  E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20494253683",
+       "legalName": "GEOINGENIERIA  E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20521579600",
+      "name": "TELMO INGENIEROS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20521579600",
+       "legalName": "TELMO INGENIEROS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20494918910",
+      "name": "INGEOTECON CONTRATISTAS Y EJECUTORES E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20494918910",
+       "legalName": "INGEOTECON CONTRATISTAS Y EJECUTORES E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20613202634",
+      "name": "EBC INGENIERIA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20613202634",
+       "legalName": "EBC INGENIERIA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer",
+       "supplier"
+      ]
      }
     ],
     "sources": [
@@ -156,10 +328,228 @@
       "añoInicioConvocatoria",
       "mesInicioConvocatoria"
      ]
-    }
+    },
+    "awards": [
+     {
+      "id": "1261757-20613202634",
+      "value": {
+       "amount": 350000,
+       "currency": "PEN",
+       "currencyName": "Soles"
+      },
+      "items": [
+       {
+        "id": "21401186",
+        "position": "1",
+        "description": "CONTRATACION DEL SERVICIO DE INSTRUMENTACION GEOTECNIA PARA LA REPRESA SEGÚN TERMINOS DE REFERENCIA PARA LA OBRA: \"AMPLIACION DEL SERVICIO DE AGUA PARA RIEGO MEDIANTE LA CONSTRUCCION DE LA REPRESA SAPANCCOTA DEL DISTRITO DE PUCARA - PROVINCIA DE LAMP",
+        "statusDetails": "CONSENTIDO",
+        "status": "active",
+        "classification": {
+         "id": "9315150700371334",
+         "description": "SERVICIO DE ELABORACION DE MANUAL DE GEOTECNIA",
+         "scheme": "CUBSO"
+        },
+        "additionalClassifications": [
+         {
+          "id": "93151507",
+          "description": "Servicios o procedimientos administrativos",
+          "scheme": "UNSPSC"
+         }
+        ],
+        "quantity": 1,
+        "totalValue": {
+         "amount": 350000,
+         "currency": "PEN",
+         "currencyName": "Soles"
+        },
+        "unit": {
+         "id": "36",
+         "name": "Servicio",
+         "scheme": "PE-SEACE3-UnidadMedida"
+        }
+       }
+      ],
+      "date": "2026-11-12T00:00:00-05:00",
+      "suppliers": [
+       {
+        "id": "PE-RUC-20613202634",
+        "name": "EBC INGENIERIA S.A.C."
+       }
+      ]
+     }
+    ]
    },
    "ocid": "ocds-dgv273-seacev3-1261757",
    "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-16T10:14:11.010991-05:00",
+     "date": "2026-11-16T10:14:11.010975-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-16T10:14:11.010991-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-15T10:06:20.731913-05:00",
+     "date": "2026-11-15T10:06:20.731899-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-15T10:06:20.731913-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-14T10:15:18.235986-05:00",
+     "date": "2026-11-14T10:15:18.235974-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-14T10:15:18.235986-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-13T10:22:32.635898-05:00",
+     "date": "2026-11-13T10:22:32.635885-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-13T10:22:32.635898-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-12T10:25:19.935094-05:00",
+     "date": "2026-11-12T10:25:19.935081-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-12T10:25:19.935094-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-11T10:21:57.403788-05:00",
+     "date": "2026-11-11T10:21:57.403767-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-11T10:21:57.403788-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-10T10:11:19.453129-05:00",
+     "date": "2026-11-10T10:11:19.453116-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-10T10:11:19.453129-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-09T10:01:01.776003-05:00",
+     "date": "2026-11-09T10:01:01.775990-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-09T10:01:01.776003-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-08T10:10:58.632176-05:00",
+     "date": "2026-11-08T10:10:58.632164-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-08T10:10:58.632176-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-07T10:23:38.769358-05:00",
+     "date": "2026-11-07T10:23:38.769345-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-07T10:23:38.769358-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-06T10:18:55.340244-05:00",
+     "date": "2026-11-06T10:18:55.340233-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261757-2026-11-06T10:18:55.340244-05:00",
+      "tender": {
+       "id": "1261757",
+       "title": "CP-ABR-12-2026-PRORRIDRE/DEC-1"
+      }
+     }
+    },
     {
      "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261757-2026-11-05T10:21:58.784060-05:00",
      "date": "2026-11-05T10:21:58.784047-05:00",

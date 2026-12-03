@@ -14,7 +14,7 @@
   "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
   "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
  ],
- "publishedDate": "2026-11-05T17:56:06.180088-05:00",
+ "publishedDate": "2026-12-02T13:21:27.872060-05:00",
  "publisher": {
   "name": "Organismo Supervisor de las Contrataciones del Estado"
  },
@@ -26,10 +26,10 @@
     "tag": [
      "compiled"
     ],
-    "id": "ocds-dgv273-seacev3-1225518-2026-11-05T10:21:30.500215-05:00",
-    "date": "2026-11-05T10:21:30.500202-05:00",
+    "id": "ocds-dgv273-seacev3-1225518-2026-11-19T10:24:07.101721-05:00",
+    "date": "2026-11-19T10:24:07.101707-05:00",
     "ocid": "ocds-dgv273-seacev3-1225518",
-    "publishedDate": "2026-11-05T10:21:30.500220-05:00",
+    "publishedDate": "2026-11-19T10:24:07.101727-05:00",
     "initiationType": "tender",
     "buyer": {
      "id": "PE-CONSUCODE-10015",
@@ -55,10 +55,10 @@
       "services"
      ],
      "value": {
-      "amount": 0,
+      "amount": 402835,
       "currency": "PEN",
       "currencyName": "Soles",
-      "amount_PEN": 0
+      "amount_PEN": 402835
      },
      "tenderPeriod": {
       "startDate": "2026-06-16T00:00:00-05:00",
@@ -74,8 +74,8 @@
        "id": "21307707",
        "position": "1",
        "description": "SERVICIO DE CONSULTORIA DE INVESTIGACIONES GEOLOGICO-GEOTECNICAS Y GEOFISICAS PARA LA PRESA, CANTERAS LA LINEA DE CONDUCCION",
-       "statusDetails": "CONVOCADO",
-       "status": "active",
+       "statusDetails": "CONSENTIDO",
+       "status": "complete",
        "classification": {
         "id": "8115170300230078",
         "description": "SERVICIO DE ESTUDIO E INVESTIGACION GEOLOGICA",
@@ -90,7 +90,7 @@
        ],
        "quantity": 1,
        "totalValue": {
-        "amount": 0,
+        "amount": 402835,
         "currency": "PEN",
         "currencyName": "Soles"
        },
@@ -141,9 +141,95 @@
        "documentType": "biddingDocuments",
        "title": "Bases Integradas",
        "language": "es"
+      },
+      {
+       "id": "24831474986155453",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=ab11d9bd-115f-44c4-82c4-b6ad5be49b72",
+       "datePublished": "2026-11-05T18:58:30-05:00",
+       "format": "zip",
+       "documentType": "biddingDocuments",
+       "title": "Documentos de Presentación de Propuestas",
+       "language": "es"
+      },
+      {
+       "id": "24831474986155454",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=6eadf6c2-bbaa-4b8d-b0a0-4c412f6fba8d",
+       "datePublished": "2026-11-05T18:58:30-05:00",
+       "format": "zip",
+       "documentType": "evaluationReports",
+       "title": "Documentos de Calificación y Evaluación",
+       "language": "es"
+      },
+      {
+       "id": "24831474986155455",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=c5c44354-3c48-44ad-8fc8-e11d141d14aa",
+       "datePublished": "2026-11-05T18:58:31-05:00",
+       "format": "zip",
+       "documentType": "awardNotice",
+       "title": "Documentos de Otorgamiento de Buena Pro",
+       "language": "es"
       }
      ],
-     "hasTenderInformationProtectedByLaw": true
+     "hasTenderInformationProtectedByLaw": false,
+     "tenderers": [
+      {
+       "id": "PE-RUC-20600236645",
+       "name": "ASET INGENIERIA S.R.L."
+      },
+      {
+       "id": "PE-RUC-10071086408",
+       "name": "ROMERO HERNANDEZ CARLOS OSVINO"
+      },
+      {
+       "id": "PE-RUC-20543729737",
+       "name": "HIDROCONSUL & INVERSIONES MULTIPLES S.A.C - HIDROIM S.A.C."
+      },
+      {
+       "id": "PE-RUC-20553113581",
+       "name": "CORPORACION CONS & PROYECT SERVICIOS DE INGENIERIA E.I.R.L. - CORCOPROSERIN E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20451501276",
+       "name": "MULTISERVICIOS JC & G E.I.R.L"
+      },
+      {
+       "id": "PE-RUC-20600542011",
+       "name": "C&C ESTUDIOS DE MECANICA DE SUELOS SOCIEDAD ANONIMA CERRADA."
+      },
+      {
+       "id": "PE-RUC-10411561149",
+       "name": "MONTESINOS ALVAREZ WILDER"
+      },
+      {
+       "id": "PE-RUC-20523603664",
+       "name": "PRZ INGENIEROS S.A.C"
+      },
+      {
+       "id": "PE-RUC-20448121349",
+       "name": "SOCIEDAD PERUANA DE BIOTECNOLOGIA SOCIEDAD ANONIMA"
+      },
+      {
+       "id": "PE-RUC-20608737023",
+       "name": "CASAGRANDE CONSULTORIA Y CONSTRUCCION S.A.C."
+      },
+      {
+       "id": "PE-RUC-20561181447",
+       "name": "ROYAL CONSTRUYE EIRL"
+      },
+      {
+       "id": "PE-RUC-20605680110",
+       "name": "J & I CELIZ CONSULTORIA Y CONSTRUCCION E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20494918910",
+       "name": "INGEOTECON CONTRATISTAS Y EJECUTORES E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20608468251",
+       "name": "GBO INGENIEROS CONSULTORES SOCIEDAD ANONIMA CERRADA"
+      }
+     ],
+     "numberOfTenderers": 14
     },
     "parties": [
      {
@@ -176,6 +262,231 @@
        "buyer",
        "procuringEntity"
       ]
+     },
+     {
+      "id": "PE-RUC-20600236645",
+      "name": "ASET INGENIERIA S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600236645",
+       "legalName": "ASET INGENIERIA S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10071086408",
+      "name": "ROMERO HERNANDEZ CARLOS OSVINO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10071086408",
+       "legalName": "ROMERO HERNANDEZ CARLOS OSVINO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20543729737",
+      "name": "HIDROCONSUL & INVERSIONES MULTIPLES S.A.C - HIDROIM S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20543729737",
+       "legalName": "HIDROCONSUL & INVERSIONES MULTIPLES S.A.C - HIDROIM S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20553113581",
+      "name": "CORPORACION CONS & PROYECT SERVICIOS DE INGENIERIA E.I.R.L. - CORCOPROSERIN E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20553113581",
+       "legalName": "CORPORACION CONS & PROYECT SERVICIOS DE INGENIERIA E.I.R.L. - CORCOPROSERIN E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20451501276",
+      "name": "MULTISERVICIOS JC & G E.I.R.L",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20451501276",
+       "legalName": "MULTISERVICIOS JC & G E.I.R.L"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600542011",
+      "name": "C&C ESTUDIOS DE MECANICA DE SUELOS SOCIEDAD ANONIMA CERRADA.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600542011",
+       "legalName": "C&C ESTUDIOS DE MECANICA DE SUELOS SOCIEDAD ANONIMA CERRADA."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10411561149",
+      "name": "MONTESINOS ALVAREZ WILDER",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10411561149",
+       "legalName": "MONTESINOS ALVAREZ WILDER"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20523603664",
+      "name": "PRZ INGENIEROS S.A.C",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20523603664",
+       "legalName": "PRZ INGENIEROS S.A.C"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20448121349",
+      "name": "SOCIEDAD PERUANA DE BIOTECNOLOGIA SOCIEDAD ANONIMA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20448121349",
+       "legalName": "SOCIEDAD PERUANA DE BIOTECNOLOGIA SOCIEDAD ANONIMA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20608737023",
+      "name": "CASAGRANDE CONSULTORIA Y CONSTRUCCION S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20608737023",
+       "legalName": "CASAGRANDE CONSULTORIA Y CONSTRUCCION S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20561181447",
+      "name": "ROYAL CONSTRUYE EIRL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20561181447",
+       "legalName": "ROYAL CONSTRUYE EIRL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20605680110",
+      "name": "J & I CELIZ CONSULTORIA Y CONSTRUCCION E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20605680110",
+       "legalName": "J & I CELIZ CONSULTORIA Y CONSTRUCCION E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20494918910",
+      "name": "INGEOTECON CONTRATISTAS Y EJECUTORES E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20494918910",
+       "legalName": "INGEOTECON CONTRATISTAS Y EJECUTORES E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer",
+       "supplier"
+      ]
+     },
+     {
+      "id": "PE-RUC-20608468251",
+      "name": "GBO INGENIEROS CONSULTORES SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20608468251",
+       "legalName": "GBO INGENIEROS CONSULTORES SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
      }
     ],
     "sources": [
@@ -191,10 +502,123 @@
       "añoInicioConvocatoria",
       "mesInicioConvocatoria"
      ]
-    }
+    },
+    "awards": [
+     {
+      "id": "1225518-20494918910",
+      "value": {
+       "amount": 420000,
+       "currency": "PEN",
+       "currencyName": "Soles"
+      },
+      "items": [
+       {
+        "id": "21307707",
+        "position": "1",
+        "description": "SERVICIO DE CONSULTORIA DE INVESTIGACIONES GEOLOGICO-GEOTECNICAS Y GEOFISICAS PARA LA PRESA, CANTERAS LA LINEA DE CONDUCCION",
+        "statusDetails": "CONSENTIDO",
+        "status": "active",
+        "classification": {
+         "id": "8115170300230078",
+         "description": "SERVICIO DE ESTUDIO E INVESTIGACION GEOLOGICA",
+         "scheme": "CUBSO"
+        },
+        "additionalClassifications": [
+         {
+          "id": "81151703",
+          "description": "Estudios geológicos",
+          "scheme": "UNSPSC"
+         }
+        ],
+        "quantity": 1,
+        "totalValue": {
+         "amount": 420000,
+         "currency": "PEN",
+         "currencyName": "Soles"
+        },
+        "unit": {
+         "id": "36",
+         "name": "Servicio",
+         "scheme": "PE-SEACE3-UnidadMedida"
+        }
+       }
+      ],
+      "date": "2026-11-05T00:00:00-05:00",
+      "suppliers": [
+       {
+        "id": "PE-RUC-20494918910",
+        "name": "INGEOTECON CONTRATISTAS Y EJECUTORES E.I.R.L."
+       }
+      ]
+     }
+    ]
    },
    "ocid": "ocds-dgv273-seacev3-1225518",
    "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-11-19T10:24:07.101721-05:00",
+     "date": "2026-11-19T10:24:07.101707-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-11-19T10:24:07.101721-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-11-18T10:22:36.572905-05:00",
+     "date": "2026-11-18T10:22:36.572892-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-11-18T10:22:36.572905-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-11-07T10:23:11.080860-05:00",
+     "date": "2026-11-07T10:23:11.080847-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-11-07T10:23:11.080860-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-11-06T10:18:28.069923-05:00",
+     "date": "2026-11-06T10:18:28.069911-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1225518-2026-11-06T10:18:28.069923-05:00",
+      "tender": {
+       "id": "1225518",
+       "title": "CP-ABR-2-2025-MIDAGRI-PSI-3"
+      }
+     }
+    },
     {
      "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1225518-2026-11-05T10:21:30.500215-05:00",
      "date": "2026-11-05T10:21:30.500202-05:00",

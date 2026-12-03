@@ -14,7 +14,7 @@
   "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
   "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
  ],
- "publishedDate": "2026-11-05T17:56:03.200651-05:00",
+ "publishedDate": "2026-12-02T13:21:24.698240-05:00",
  "publisher": {
   "name": "Organismo Supervisor de las Contrataciones del Estado"
  },
@@ -26,10 +26,10 @@
     "tag": [
      "compiled"
     ],
-    "id": "ocds-dgv273-seacev3-1249943-2026-11-05T10:21:03.795002-05:00",
-    "date": "2026-11-05T10:21:03.794989-05:00",
+    "id": "ocds-dgv273-seacev3-1249943-2026-11-08T10:10:27.775899-05:00",
+    "date": "2026-11-08T10:10:27.775886-05:00",
     "ocid": "ocds-dgv273-seacev3-1249943",
-    "publishedDate": "2026-11-05T10:21:03.795007-05:00",
+    "publishedDate": "2026-11-08T10:10:27.775904-05:00",
     "initiationType": "tender",
     "buyer": {
      "id": "PE-CONSUCODE-41",
@@ -74,8 +74,8 @@
        "id": "21386954",
        "position": "1",
        "description": "CONTRATACION DEL SERVICIO DE CONSULTORIA DE OBRA PARA LA ELABORACION DEL EXPEDIENTE TECNICO DEL PROYECTO: MEJORAMIENTO Y AMPLIACION DEL SERVICIO DE PROVISIÓN DE AGUA PARA RIEGO EN REPRESA RIO CONSAC - ZONA CALICANTO DISTRITO DE SAN JOSE DE QUERO DE",
-       "statusDetails": "CONVOCADO",
-       "status": "active",
+       "statusDetails": "NULO",
+       "status": "unsuccessful",
        "classification": {
         "id": "8110150700226838",
         "description": "ELABORACION DE EXPEDIENTE TECNICO DE OBRA PARA CONSTRUCCION DE REPRESAS",
@@ -109,10 +109,110 @@
        "format": "pdf",
        "documentType": "biddingDocuments",
        "title": "Bases Administrativas",
+       "language": "es",
+       "dateModified": "2026-11-05T23:19:28-05:00"
+      },
+      {
+       "id": "24831474986155802",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=b8e1d32d-02a0-4594-ba67-dae56f9f5680",
+       "datePublished": "2026-11-05T23:19:27-05:00",
+       "dateModified": "2026-11-05T23:19:28-05:00",
+       "format": "pdf",
+       "documentType": "clarifications",
+       "title": "Pliego de absolución de consultas y observaciones",
+       "language": "es"
+      },
+      {
+       "id": "24831474986155803",
+       "url": "https://prod1.seace.gob.pe/SeaceWeb-PRO/SdescargarArchivoAlfresco?fileCode=ff6605b9-9b07-4023-b22f-35125677ef4f",
+       "datePublished": "2026-11-05T23:19:28-05:00",
+       "dateModified": "2026-11-05T23:19:28-05:00",
+       "format": "pdf",
+       "documentType": "biddingDocuments",
+       "title": "Bases Integradas",
        "language": "es"
       }
      ],
-     "hasTenderInformationProtectedByLaw": true
+     "hasTenderInformationProtectedByLaw": false,
+     "tenderers": [
+      {
+       "id": "PE-RUC-20455328871",
+       "name": "HZP CONSULTORES E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-10401861764",
+       "name": "CARRION CUSTODIO ERICK FRANKO"
+      },
+      {
+       "id": "PE-RUC-20612043923",
+       "name": "CONTRATACIONES Y CONSTRUCCIONES GENERALES E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20569064792",
+       "name": "CONSTRUCCION MEDIO AMBIENTE Y DESARROLLO SOSTENIBLE EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20390756012",
+       "name": "INTEGRAL S.A. SUCURSAL PERU"
+      },
+      {
+       "id": "PE-RUC-10101206764",
+       "name": "ZAVALA RUTTI ULIANOV EMERSON"
+      },
+      {
+       "id": "PE-RUC-10200429546",
+       "name": "ACEVEDO TORRES EDGARDO ALCIDO"
+      },
+      {
+       "id": "PE-RUC-10207382758",
+       "name": "CAHUANA HIDALGO MAURINO SILVESTRE"
+      },
+      {
+       "id": "PE-RUC-20603215495",
+       "name": "EARTH RESOURCES ENVIRONMENTAL TECHNOLOGIES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20155236389",
+       "name": "HC & ASOCIADOS S.R.L."
+      },
+      {
+       "id": "PE-RUC-20552233787",
+       "name": "TEC-CUATRO S.A.C."
+      },
+      {
+       "id": "PE-RUC-20610553614",
+       "name": "ANGI CONSTRUCTORA Y CONSULTORES SOCIEDAD ANÓNIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20106987581",
+       "name": "ASESORES TECNICOS ASOCIADOS S.A."
+      },
+      {
+       "id": "PE-RUC-20117264883",
+       "name": "KUKOVA INGENIEROS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20612325112",
+       "name": "INGENIEROS SUPERVISORES PERU S.A.C."
+      },
+      {
+       "id": "PE-RUC-10065920919",
+       "name": "PALOMINO LOLI SIMON"
+      },
+      {
+       "id": "PE-RUC-20609562049",
+       "name": "TORMENTO S.A."
+      },
+      {
+       "id": "PE-RUC-20100163391",
+       "name": "CES CONSULTING ENGINEERS SALZGITTER GMBH SUCURSAL DEL PERU"
+      },
+      {
+       "id": "PE-RUC-20600366948",
+       "name": "DOHWA ENGINEERING CO. LTD. SUCURSAL DEL PERU"
+      }
+     ],
+     "numberOfTenderers": 19
     },
     "parties": [
      {
@@ -145,6 +245,310 @@
        "buyer",
        "procuringEntity"
       ]
+     },
+     {
+      "id": "PE-RUC-20455328871",
+      "name": "HZP CONSULTORES E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20455328871",
+       "legalName": "HZP CONSULTORES E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10401861764",
+      "name": "CARRION CUSTODIO ERICK FRANKO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10401861764",
+       "legalName": "CARRION CUSTODIO ERICK FRANKO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20612043923",
+      "name": "CONTRATACIONES Y CONSTRUCCIONES GENERALES E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20612043923",
+       "legalName": "CONTRATACIONES Y CONSTRUCCIONES GENERALES E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20569064792",
+      "name": "CONSTRUCCION MEDIO AMBIENTE Y DESARROLLO SOSTENIBLE EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20569064792",
+       "legalName": "CONSTRUCCION MEDIO AMBIENTE Y DESARROLLO SOSTENIBLE EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20390756012",
+      "name": "INTEGRAL S.A. SUCURSAL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20390756012",
+       "legalName": "INTEGRAL S.A. SUCURSAL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10101206764",
+      "name": "ZAVALA RUTTI ULIANOV EMERSON",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10101206764",
+       "legalName": "ZAVALA RUTTI ULIANOV EMERSON"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10200429546",
+      "name": "ACEVEDO TORRES EDGARDO ALCIDO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10200429546",
+       "legalName": "ACEVEDO TORRES EDGARDO ALCIDO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10207382758",
+      "name": "CAHUANA HIDALGO MAURINO SILVESTRE",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10207382758",
+       "legalName": "CAHUANA HIDALGO MAURINO SILVESTRE"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20603215495",
+      "name": "EARTH RESOURCES ENVIRONMENTAL TECHNOLOGIES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20603215495",
+       "legalName": "EARTH RESOURCES ENVIRONMENTAL TECHNOLOGIES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20155236389",
+      "name": "HC & ASOCIADOS S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20155236389",
+       "legalName": "HC & ASOCIADOS S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20552233787",
+      "name": "TEC-CUATRO S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20552233787",
+       "legalName": "TEC-CUATRO S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20610553614",
+      "name": "ANGI CONSTRUCTORA Y CONSULTORES SOCIEDAD ANÓNIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20610553614",
+       "legalName": "ANGI CONSTRUCTORA Y CONSULTORES SOCIEDAD ANÓNIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20106987581",
+      "name": "ASESORES TECNICOS ASOCIADOS S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20106987581",
+       "legalName": "ASESORES TECNICOS ASOCIADOS S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20117264883",
+      "name": "KUKOVA INGENIEROS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20117264883",
+       "legalName": "KUKOVA INGENIEROS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20612325112",
+      "name": "INGENIEROS SUPERVISORES PERU S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20612325112",
+       "legalName": "INGENIEROS SUPERVISORES PERU S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10065920919",
+      "name": "PALOMINO LOLI SIMON",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10065920919",
+       "legalName": "PALOMINO LOLI SIMON"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20609562049",
+      "name": "TORMENTO S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20609562049",
+       "legalName": "TORMENTO S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20100163391",
+      "name": "CES CONSULTING ENGINEERS SALZGITTER GMBH SUCURSAL DEL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20100163391",
+       "legalName": "CES CONSULTING ENGINEERS SALZGITTER GMBH SUCURSAL DEL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600366948",
+      "name": "DOHWA ENGINEERING CO. LTD. SUCURSAL DEL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600366948",
+       "legalName": "DOHWA ENGINEERING CO. LTD. SUCURSAL DEL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
      }
     ],
     "sources": [
@@ -164,6 +568,51 @@
    },
    "ocid": "ocds-dgv273-seacev3-1249943",
    "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1249943-2026-11-08T10:10:27.775899-05:00",
+     "date": "2026-11-08T10:10:27.775886-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1249943-2026-11-08T10:10:27.775899-05:00",
+      "tender": {
+       "id": "1249943",
+       "title": "CP CON-SM-13-2026-GRJ-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1249943-2026-11-07T10:22:43.965292-05:00",
+     "date": "2026-11-07T10:22:43.965278-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1249943-2026-11-07T10:22:43.965292-05:00",
+      "tender": {
+       "id": "1249943",
+       "title": "CP CON-SM-13-2026-GRJ-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1249943-2026-11-06T10:18:02.123847-05:00",
+     "date": "2026-11-06T10:18:02.123835-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1249943-2026-11-06T10:18:02.123847-05:00",
+      "tender": {
+       "id": "1249943",
+       "title": "CP CON-SM-13-2026-GRJ-1"
+      }
+     }
+    },
     {
      "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1249943-2026-11-05T10:21:03.795002-05:00",
      "date": "2026-11-05T10:21:03.794989-05:00",

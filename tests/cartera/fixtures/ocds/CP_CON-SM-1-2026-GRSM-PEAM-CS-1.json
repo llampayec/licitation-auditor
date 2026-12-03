@@ -14,7 +14,7 @@
   "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
   "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
  ],
- "publishedDate": "2026-11-05T17:55:24.024364-05:00",
+ "publishedDate": "2026-12-02T13:20:38.004975-05:00",
  "publisher": {
   "name": "Organismo Supervisor de las Contrataciones del Estado"
  },
@@ -26,10 +26,10 @@
     "tag": [
      "compiled"
     ],
-    "id": "ocds-dgv273-seacev3-1261614-2026-11-05T10:21:42.803287-05:00",
-    "date": "2026-11-05T10:21:42.803274-05:00",
+    "id": "ocds-dgv273-seacev3-1261614-2026-11-14T10:15:04.125854-05:00",
+    "date": "2026-11-14T10:15:04.125841-05:00",
     "ocid": "ocds-dgv273-seacev3-1261614",
-    "publishedDate": "2026-11-05T10:21:42.803292-05:00",
+    "publishedDate": "2026-11-14T10:15:04.125859-05:00",
     "initiationType": "tender",
     "buyer": {
      "id": "PE-CONSUCODE-10368",
@@ -74,8 +74,8 @@
        "id": "21401005",
        "position": "1",
        "description": "CONTRATACIÓN DEL SERVICIO DE CONSULTORÍA DE OBRA PARA LA SUPERVISIÓN DE LA EJECUCIÓN DEL PROYECTO DE INVERSIÓN DENOMINADO: ¿MEJORAMIENTO DEL CAMINO VECINAL EMP. BOCA RÍO SORITOR ¿ PTE. SOBRE BOCA RÍO SORITOR, EN LA LOCALIDAD DE SAN FERNANDO, DISTRITO",
-       "statusDetails": "CONVOCADO",
-       "status": "active",
+       "statusDetails": "NULO",
+       "status": "unsuccessful",
        "classification": {
         "id": "8110151000349110",
         "description": "SUPERVISION DE OBRA DE CONSTRUCCION DE CAMINOS VECINALES",
@@ -112,7 +112,66 @@
        "language": "es"
       }
      ],
-     "hasTenderInformationProtectedByLaw": true
+     "hasTenderInformationProtectedByLaw": false,
+     "tenderers": [
+      {
+       "id": "PE-RUC-20296847829",
+       "name": "AMC INGENIEROS SOCIEDAD ANONIMA CERRADA-AMC INGENIEROS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20605139109",
+       "name": "CONSTRUCTORA URBANUZ PERU S.R.L."
+      },
+      {
+       "id": "PE-RUC-20613596471",
+       "name": "MESIAS INGENIERIA Y CONSTRUCCION S.A."
+      },
+      {
+       "id": "PE-RUC-20493991117",
+       "name": "S & S CONSULTORES Y CONTRATISTAS GENERALES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20450252418",
+       "name": "GARCAM EIRL"
+      },
+      {
+       "id": "PE-RUC-20452435323",
+       "name": "CONSTRUCTORA INGENIEROS M.P.C. E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-10188760606",
+       "name": "VALDIVIESO GRADOS RAUL WILFREDO"
+      },
+      {
+       "id": "PE-RUC-20531921225",
+       "name": "V & S CONSULTORIA Y CONSTRUCCIONES S.A.C."
+      },
+      {
+       "id": "PE-RUC-10062352529",
+       "name": "RIOS PADILLA ANA BERTHA"
+      },
+      {
+       "id": "PE-RUC-20600824822",
+       "name": "ANDICO - INGENIEROS S.R.L."
+      },
+      {
+       "id": "PE-RUC-10467989184",
+       "name": "SEVAN RIOS PAUL KEVIN"
+      },
+      {
+       "id": "PE-RUC-10738038717",
+       "name": "BARBOZA HUANGAL GESLEY"
+      },
+      {
+       "id": "PE-RUC-10294564662",
+       "name": "VALENZUELA SALAS ANTONIO"
+      },
+      {
+       "id": "PE-RUC-10267222849",
+       "name": "BUSTAMANTE MARRUFO LUCIO"
+      }
+     ],
+     "numberOfTenderers": 14
     },
     "parties": [
      {
@@ -144,6 +203,230 @@
        "buyer",
        "procuringEntity"
       ]
+     },
+     {
+      "id": "PE-RUC-20296847829",
+      "name": "AMC INGENIEROS SOCIEDAD ANONIMA CERRADA-AMC INGENIEROS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20296847829",
+       "legalName": "AMC INGENIEROS SOCIEDAD ANONIMA CERRADA-AMC INGENIEROS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20605139109",
+      "name": "CONSTRUCTORA URBANUZ PERU S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20605139109",
+       "legalName": "CONSTRUCTORA URBANUZ PERU S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20613596471",
+      "name": "MESIAS INGENIERIA Y CONSTRUCCION S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20613596471",
+       "legalName": "MESIAS INGENIERIA Y CONSTRUCCION S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20493991117",
+      "name": "S & S CONSULTORES Y CONTRATISTAS GENERALES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20493991117",
+       "legalName": "S & S CONSULTORES Y CONTRATISTAS GENERALES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20450252418",
+      "name": "GARCAM EIRL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20450252418",
+       "legalName": "GARCAM EIRL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20452435323",
+      "name": "CONSTRUCTORA INGENIEROS M.P.C. E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20452435323",
+       "legalName": "CONSTRUCTORA INGENIEROS M.P.C. E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10188760606",
+      "name": "VALDIVIESO GRADOS RAUL WILFREDO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10188760606",
+       "legalName": "VALDIVIESO GRADOS RAUL WILFREDO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20531921225",
+      "name": "V & S CONSULTORIA Y CONSTRUCCIONES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20531921225",
+       "legalName": "V & S CONSULTORIA Y CONSTRUCCIONES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10062352529",
+      "name": "RIOS PADILLA ANA BERTHA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10062352529",
+       "legalName": "RIOS PADILLA ANA BERTHA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600824822",
+      "name": "ANDICO - INGENIEROS S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600824822",
+       "legalName": "ANDICO - INGENIEROS S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10467989184",
+      "name": "SEVAN RIOS PAUL KEVIN",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10467989184",
+       "legalName": "SEVAN RIOS PAUL KEVIN"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10738038717",
+      "name": "BARBOZA HUANGAL GESLEY",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10738038717",
+       "legalName": "BARBOZA HUANGAL GESLEY"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10294564662",
+      "name": "VALENZUELA SALAS ANTONIO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10294564662",
+       "legalName": "VALENZUELA SALAS ANTONIO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10267222849",
+      "name": "BUSTAMANTE MARRUFO LUCIO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10267222849",
+       "legalName": "BUSTAMANTE MARRUFO LUCIO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
      }
     ],
     "sources": [
@@ -163,6 +446,126 @@
    },
    "ocid": "ocds-dgv273-seacev3-1261614",
    "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261614-2026-11-14T10:15:04.125854-05:00",
+     "date": "2026-11-14T10:15:04.125841-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261614-2026-11-14T10:15:04.125854-05:00",
+      "tender": {
+       "id": "1261614",
+       "title": "CP CON-SM-1-2026-GRSM-PEAM-CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261614-2026-11-13T10:22:17.364868-05:00",
+     "date": "2026-11-13T10:22:17.364856-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261614-2026-11-13T10:22:17.364868-05:00",
+      "tender": {
+       "id": "1261614",
+       "title": "CP CON-SM-1-2026-GRSM-PEAM-CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261614-2026-11-12T10:25:04.752111-05:00",
+     "date": "2026-11-12T10:25:04.752098-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261614-2026-11-12T10:25:04.752111-05:00",
+      "tender": {
+       "id": "1261614",
+       "title": "CP CON-SM-1-2026-GRSM-PEAM-CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261614-2026-11-11T10:21:41.820366-05:00",
+     "date": "2026-11-11T10:21:41.820354-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261614-2026-11-11T10:21:41.820366-05:00",
+      "tender": {
+       "id": "1261614",
+       "title": "CP CON-SM-1-2026-GRSM-PEAM-CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261614-2026-11-10T10:11:15.277878-05:00",
+     "date": "2026-11-10T10:11:15.277865-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261614-2026-11-10T10:11:15.277878-05:00",
+      "tender": {
+       "id": "1261614",
+       "title": "CP CON-SM-1-2026-GRSM-PEAM-CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261614-2026-11-09T10:00:54.026977-05:00",
+     "date": "2026-11-09T10:00:54.026965-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261614-2026-11-09T10:00:54.026977-05:00",
+      "tender": {
+       "id": "1261614",
+       "title": "CP CON-SM-1-2026-GRSM-PEAM-CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261614-2026-11-08T10:10:43.907561-05:00",
+     "date": "2026-11-08T10:10:43.907531-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261614-2026-11-08T10:10:43.907561-05:00",
+      "tender": {
+       "id": "1261614",
+       "title": "CP CON-SM-1-2026-GRSM-PEAM-CS-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261614-2026-11-06T10:18:41.654910-05:00",
+     "date": "2026-11-06T10:18:41.654897-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1261614-2026-11-06T10:18:41.654910-05:00",
+      "tender": {
+       "id": "1261614",
+       "title": "CP CON-SM-1-2026-GRSM-PEAM-CS-1"
+      }
+     }
+    },
     {
      "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1261614-2026-11-05T10:21:42.803287-05:00",
      "date": "2026-11-05T10:21:42.803274-05:00",

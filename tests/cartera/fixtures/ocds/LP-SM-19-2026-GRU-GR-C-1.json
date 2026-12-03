@@ -14,7 +14,7 @@
   "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
   "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
  ],
- "publishedDate": "2026-11-05T17:56:27.852130-05:00",
+ "publishedDate": "2026-12-02T13:21:51.732537-05:00",
  "publisher": {
   "name": "Organismo Supervisor de las Contrataciones del Estado"
  },
@@ -26,10 +26,10 @@
     "tag": [
      "compiled"
     ],
-    "id": "ocds-dgv273-seacev3-1238385-2026-10-22T10:47:05.799582-05:00",
-    "date": "2026-10-22T10:47:05.799567-05:00",
+    "id": "ocds-dgv273-seacev3-1238385-2026-11-18T10:23:00.161743-05:00",
+    "date": "2026-11-18T10:23:00.161730-05:00",
     "ocid": "ocds-dgv273-seacev3-1238385",
-    "publishedDate": "2026-10-22T10:47:05.799587-05:00",
+    "publishedDate": "2026-11-18T10:23:00.161749-05:00",
     "initiationType": "tender",
     "buyer": {
      "id": "PE-CONSUCODE-53",
@@ -39,7 +39,12 @@
      "budget": {
       "description": "Fondos Públicos",
       "project": "MEJORAMIENTO DEL SERVICIO DE EDUCACIÓN INICIAL EN I.E. 364 MIS PRIMERAS HUELLITAS   DISTRITO DE CALLERIA DE LA PROVINCIA DE CORONEL PORTILLO DEL DEPARTAMENTO DE UCAYALI",
-      "projectID": "2616452"
+      "projectID": "2616452",
+      "amount": {
+       "amount": 5869139.93,
+       "currency": "PEN",
+       "currencyName": "Soles"
+      }
      }
     },
     "tender": {
@@ -77,7 +82,7 @@
        "id": "21341543",
        "position": "1",
        "description": "CONTRATACIÓN PARA LA EJECUCIÓN DE LA OBRA: ¿MEJORAMIENTO DEL SERVICIO DE EDUCACIÓN INICIAL EN I.E. 364 MIS PRIMERAS HUELLITAS DISTRITO DE CALLERIA DE LA PROVINCIA DE CORONEL PORTILLO DEL DEPARTAMENTO DE UCAYALI¿ CUI N°2616452",
-       "statusDetails": "CONSENTIDO",
+       "statusDetails": "CONTRATADO",
        "status": "complete",
        "classification": {
         "id": "7212140600359845",
@@ -848,7 +853,7 @@
         "id": "21341543",
         "position": "1",
         "description": "CONTRATACIÓN PARA LA EJECUCIÓN DE LA OBRA: ¿MEJORAMIENTO DEL SERVICIO DE EDUCACIÓN INICIAL EN I.E. 364 MIS PRIMERAS HUELLITAS DISTRITO DE CALLERIA DE LA PROVINCIA DE CORONEL PORTILLO DEL DEPARTAMENTO DE UCAYALI¿ CUI N°2616452",
-        "statusDetails": "CONSENTIDO",
+        "statusDetails": "CONTRATADO",
         "status": "active",
         "classification": {
          "id": "7212140600359845",
@@ -883,10 +888,115 @@
        }
       ]
      }
+    ],
+    "contracts": [
+     {
+      "id": "2436673",
+      "awardID": "1238385-1833055",
+      "title": "CONTRATO DE EJECUCION DE OBRA N° 281-2026-GRU-GGR-GRA",
+      "description": "CONTRATACIÓN PARA LA EJECUCIÓN DE LA OBRA: ¿MEJORAMIENTO DEL SERVICIO DE EDUCACIÓN INICIAL EN I.E. 364 MIS PRIMERAS HUELLITAS DISTRITO DE CALLERÍA DE LA PROVINCIA DE CORONEL PORTILLO DEL DEPARTAMENTO DE UCAYALI¿ -  CUI N° 2616452",
+      "period": {
+       "startDate": "2026-11-12T00:00:00-05:00",
+       "endDate": "2027-06-10T00:00:00-05:00",
+       "durationInDays": 210
+      },
+      "value": {
+       "amount": 5198299.26,
+       "currency": "PEN",
+       "currencyName": "Soles"
+      },
+      "dateSigned": "2026-11-11T00:00:00-05:00",
+      "items": [
+       {
+        "id": "21341543",
+        "position": "1",
+        "description": "CONTRATACIÓN PARA LA EJECUCIÓN DE LA OBRA: ¿MEJORAMIENTO DEL SERVICIO DE EDUCACIÓN INICIAL EN I.E. 364 MIS PRIMERAS HUELLITAS DISTRITO DE CALLERIA DE LA PROVINCIA DE CORONEL PORTILLO DEL DEPARTAMENTO DE UCAYALI¿ CUI N°2616452",
+        "statusDetails": "Contratado",
+        "status": "active",
+        "classification": {
+         "id": "7212140600359845",
+         "description": "AMPLIACION DE INFRAESTRUCTURA DE CENTROS EDUCATIVOS",
+         "scheme": "CUBSO"
+        },
+        "additionalClassifications": [
+         {
+          "id": "72121406",
+          "description": "Servicios de construcción de escuelas",
+          "scheme": "UNSPSC"
+         }
+        ],
+        "quantity": 1,
+        "totalValue": {
+         "amount": 5198299.26,
+         "currency": "PEN",
+         "currencyName": "Soles"
+        },
+        "unit": {
+         "id": "40",
+         "name": "Unidad",
+         "scheme": "PE-SEACE3-UnidadMedida"
+        }
+       }
+      ],
+      "documents": [
+       {
+        "id": "153243669",
+        "documentType": "contractSigned",
+        "title": "Archivos del contrato",
+        "url": "https://prod4.seace.gob.pe:9000/api/con/documentos/descargar/153243669",
+        "datePublished": "2026-11-16T10:08:16-05:00",
+        "format": "application/pdf",
+        "language": "es"
+       },
+       {
+        "id": "153243670",
+        "documentType": "contractSigned",
+        "title": "Archivos del contrato",
+        "url": "https://prod4.seace.gob.pe:9000/api/con/documentos/descargar/153243670",
+        "datePublished": "2026-11-16T10:08:14-05:00",
+        "format": "application/pdf",
+        "language": "es"
+       }
+      ]
+     }
     ]
    },
    "ocid": "ocds-dgv273-seacev3-1238385",
    "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238385-2026-11-18T10:23:00.161743-05:00",
+     "date": "2026-11-18T10:23:00.161730-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award",
+      "contract"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238385-2026-11-18T10:23:00.161743-05:00",
+      "tender": {
+       "id": "1238385",
+       "title": "LP-SM-19-2026-GRU-GR-C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238385-2026-11-17T10:12:57.085597-05:00",
+     "date": "2026-11-17T10:12:57.085581-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award",
+      "contract"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1238385-2026-11-17T10:12:57.085597-05:00",
+      "tender": {
+       "id": "1238385",
+       "title": "LP-SM-19-2026-GRU-GR-C-1"
+      }
+     }
+    },
     {
      "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1238385-2026-10-22T10:47:05.799582-05:00",
      "date": "2026-10-22T10:47:05.799567-05:00",

@@ -14,7 +14,7 @@
   "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
   "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
  ],
- "publishedDate": "2026-11-05T17:56:24.845786-05:00",
+ "publishedDate": "2026-12-02T13:21:47.828637-05:00",
  "publisher": {
   "name": "Organismo Supervisor de las Contrataciones del Estado"
  },
@@ -26,10 +26,10 @@
     "tag": [
      "compiled"
     ],
-    "id": "ocds-dgv273-seacev3-1217326-2026-10-31T11:40:22.835507-05:00",
-    "date": "2026-10-31T11:40:22.835495-05:00",
+    "id": "ocds-dgv273-seacev3-1217326-2026-11-19T10:23:27.601977-05:00",
+    "date": "2026-11-19T10:23:27.601965-05:00",
     "ocid": "ocds-dgv273-seacev3-1217326",
-    "publishedDate": "2026-10-31T11:40:22.835512-05:00",
+    "publishedDate": "2026-11-19T10:23:27.601982-05:00",
     "initiationType": "tender",
     "buyer": {
      "id": "PE-CONSUCODE-201245",
@@ -715,6 +715,40 @@
    },
    "ocid": "ocds-dgv273-seacev3-1217326",
    "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1217326-2026-11-19T10:23:27.601977-05:00",
+     "date": "2026-11-19T10:23:27.601965-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award",
+      "contract"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1217326-2026-11-19T10:23:27.601977-05:00",
+      "tender": {
+       "id": "1217326",
+       "title": "LP-SM-1-2026-UNAAT-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1217326-2026-11-18T10:22:04.023348-05:00",
+     "date": "2026-11-18T10:22:04.023334-05:00",
+     "tag": [
+      "planning",
+      "tender",
+      "award",
+      "contract"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1217326-2026-11-18T10:22:04.023348-05:00",
+      "tender": {
+       "id": "1217326",
+       "title": "LP-SM-1-2026-UNAAT-1"
+      }
+     }
+    },
     {
      "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1217326-2026-10-31T11:40:22.835507-05:00",
      "date": "2026-10-31T11:40:22.835495-05:00",

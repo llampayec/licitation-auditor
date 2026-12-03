@@ -14,7 +14,7 @@
   "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
   "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
  ],
- "publishedDate": "2026-11-05T17:56:13.588071-05:00",
+ "publishedDate": "2026-12-02T13:21:35.145380-05:00",
  "publisher": {
   "name": "Organismo Supervisor de las Contrataciones del Estado"
  },
@@ -26,10 +26,10 @@
     "tag": [
      "compiled"
     ],
-    "id": "ocds-dgv273-seacev3-1212670-2026-10-14T10:23:41.694483-05:00",
-    "date": "2026-10-14T10:23:41.694470-05:00",
+    "id": "ocds-dgv273-seacev3-1212670-2026-12-01T10:19:39.954876-05:00",
+    "date": "2026-12-01T10:19:39.954861-05:00",
     "ocid": "ocds-dgv273-seacev3-1212670",
-    "publishedDate": "2026-10-14T10:23:41.694488-05:00",
+    "publishedDate": "2026-12-01T10:19:39.954882-05:00",
     "initiationType": "tender",
     "buyer": {
      "id": "PE-CONSUCODE-10231",
@@ -77,8 +77,8 @@
        "id": "21268696",
        "position": "1",
        "description": "MEJORAMIENTO DEL CAMINO VECINAL: EMP. PE-\\n5NA ¿ MISHQUIPATA ¿ MONOPATA, DISTRITO DE HUANCABAMBA, PROVINCIA DE\\nOXAPAMPA, DEPARTAMENTO DE PASCO",
-       "statusDetails": "CONVOCADO",
-       "status": "active",
+       "statusDetails": "CANCELADO",
+       "status": "cancelled",
        "classification": {
         "id": "7214100100233029",
         "description": "CONSTRUCCION DE CARRETERA",
@@ -150,7 +150,1054 @@
        "language": "es"
       }
      ],
-     "hasTenderInformationProtectedByLaw": true
+     "hasTenderInformationProtectedByLaw": false,
+     "tenderers": [
+      {
+       "id": "PE-RUC-1831665",
+       "name": "CONSORCIO MISHQUIPATA"
+      },
+      {
+       "id": "PE-RUC-1831810",
+       "name": "CONSORCIO OXAPAMPA HUANCABAMBA"
+      },
+      {
+       "id": "PE-RUC-1831827",
+       "name": "CONSORCIO HUANCABAMBA"
+      },
+      {
+       "id": "PE-RUC-1831638",
+       "name": "CONSORCIO EJECUTOR MISHQUIPATA"
+      },
+      {
+       "id": "PE-RUC-1831780",
+       "name": "CONSORCIO VIAL PERU"
+      },
+      {
+       "id": "PE-RUC-1831549",
+       "name": "CONSORCIO OXAPAMPA"
+      },
+      {
+       "id": "PE-RUC-1831815",
+       "name": "CONSORCIO E Y R S.A. - CROMOS"
+      },
+      {
+       "id": "PE-RUC-1831730",
+       "name": "CONSORCIO VIAL OXAPAMPA V"
+      },
+      {
+       "id": "PE-RUC-1831589",
+       "name": "CONSORCIO S&C MONOPATA"
+      },
+      {
+       "id": "PE-RUC-QDdFypRFXS",
+       "name": "GYNJdAziIR"
+      },
+      {
+       "id": "PE-RUC-cbUDYtDEko",
+       "name": "aUZEDkFELo"
+      },
+      {
+       "id": "PE-RUC-bRyPrdUNMk",
+       "name": "kcPdNKQlGs"
+      },
+      {
+       "id": "PE-RUC-ZFqbqmEhuR",
+       "name": "gDsDDrpZxq"
+      },
+      {
+       "id": "PE-RUC-aCoItqzuAz",
+       "name": "yiMSgsHVWk"
+      },
+      {
+       "id": "PE-RUC-tIQlArOLBn",
+       "name": "iRWLtzGQWW"
+      },
+      {
+       "id": "PE-RUC-bdUsMzpfRE",
+       "name": "aEwUpINmcJ"
+      },
+      {
+       "id": "PE-RUC-YfMHaBYpgI",
+       "name": "OqHJEXmhYY"
+      },
+      {
+       "id": "PE-RUC-fjoJZmGQTH",
+       "name": "YWpPLnkXUC"
+      },
+      {
+       "id": "PE-RUC-lCdUZfIhjn",
+       "name": "lTcTWnRSbL"
+      },
+      {
+       "id": "PE-RUC-YWTVTkWtvs",
+       "name": "cfjeIrwfpi"
+      },
+      {
+       "id": "PE-RUC-ZocRBZdKTh",
+       "name": "HaIHgSrjKa"
+      },
+      {
+       "id": "PE-RUC-Nlvcdxtwho",
+       "name": "GCKYMHYrKT"
+      },
+      {
+       "id": "PE-RUC-TadbafviGQ",
+       "name": "xhselttAgZ"
+      },
+      {
+       "id": "PE-RUC-qgZlLHXMZS",
+       "name": "jjBdQqqyfd"
+      },
+      {
+       "id": "PE-RUC-ShzvVWWyld",
+       "name": "bfNlycObww"
+      },
+      {
+       "id": "PE-RUC-zeYjPWMefD",
+       "name": "bvqPkKhqUo"
+      },
+      {
+       "id": "PE-RUC-aOudlydqhU",
+       "name": "WrQKAsepWc"
+      },
+      {
+       "id": "PE-RUC-djxfoNzGNi",
+       "name": "huUAjTpbQg"
+      },
+      {
+       "id": "PE-RUC-LiYBisfPuc",
+       "name": "cAWaDZpTIz"
+      },
+      {
+       "id": "PE-RUC-IcafBRDUAe",
+       "name": "rvgECZlMSH"
+      },
+      {
+       "id": "PE-RUC-AvZHQbytDH",
+       "name": "sSxBVLfusR"
+      },
+      {
+       "id": "PE-RUC-klbHPDboIZ",
+       "name": "LPwxBodvAH"
+      },
+      {
+       "id": "PE-RUC-FaqHLyNEvG",
+       "name": "ueXViqQcJh"
+      },
+      {
+       "id": "PE-RUC-wYbqpUJkNH",
+       "name": "MIcfkmWERG"
+      },
+      {
+       "id": "PE-RUC-PZPvwkjETn",
+       "name": "HehCqNRKVn"
+      },
+      {
+       "id": "PE-RUC-crhZPvdaPt",
+       "name": "HzVWwtrllF"
+      },
+      {
+       "id": "PE-RUC-wGRkMaTfYW",
+       "name": "uTBppXHIjf"
+      },
+      {
+       "id": "PE-RUC-bSmThQKGcf",
+       "name": "wLUhJjdQpS"
+      },
+      {
+       "id": "PE-RUC-wLgqepaIPh",
+       "name": "optGUmaaNV"
+      },
+      {
+       "id": "PE-RUC-CSsJVHnJZO",
+       "name": "sYYEzJSMPr"
+      },
+      {
+       "id": "PE-RUC-vhONlIzMIT",
+       "name": "whGsDCVJEN"
+      },
+      {
+       "id": "PE-RUC-wASuirndPT",
+       "name": "zJkhttazYz"
+      },
+      {
+       "id": "PE-RUC-HVDmwrMfHZ",
+       "name": "HysUPSlFlc"
+      },
+      {
+       "id": "PE-RUC-OBBwwWzpgp",
+       "name": "rdNCGSahrQ"
+      },
+      {
+       "id": "PE-RUC-LIpqkjlBRV",
+       "name": "aKvWsJdCCs"
+      },
+      {
+       "id": "PE-RUC-UVSUbwHcUq",
+       "name": "nVWwkRCZxa"
+      },
+      {
+       "id": "PE-RUC-HMYJyoHOqt",
+       "name": "qNbULVwRwt"
+      },
+      {
+       "id": "PE-RUC-jdsuGKmYNG",
+       "name": "dUvFZSiFcp"
+      },
+      {
+       "id": "PE-RUC-FmaDgkMldD",
+       "name": "WPvDUezEIW"
+      },
+      {
+       "id": "PE-RUC-LQCadnghJm",
+       "name": "OlGATunHcT"
+      },
+      {
+       "id": "PE-RUC-zcBLcHaANA",
+       "name": "FDqogFxTmq"
+      },
+      {
+       "id": "PE-RUC-cwLylzinne",
+       "name": "rRvAPDEXxd"
+      },
+      {
+       "id": "PE-RUC-GunSSzeZiQ",
+       "name": "OVmipRAFvC"
+      },
+      {
+       "id": "PE-RUC-VHEHkUPuis",
+       "name": "JoVYPjoJYT"
+      },
+      {
+       "id": "PE-RUC-hZiIichztM",
+       "name": "vZkKkBzHmZ"
+      },
+      {
+       "id": "PE-RUC-vfHlPGSGma",
+       "name": "xCoRqaVwUp"
+      },
+      {
+       "id": "PE-RUC-iBKEKQgJme",
+       "name": "CIuYigSblc"
+      },
+      {
+       "id": "PE-RUC-IAItUaxotu",
+       "name": "CITlYTwhUw"
+      },
+      {
+       "id": "PE-RUC-JDpvVQEGCj",
+       "name": "nBjwFVjEay"
+      },
+      {
+       "id": "PE-RUC-dNcluTaNge",
+       "name": "oQPaGQRico"
+      },
+      {
+       "id": "PE-RUC-KmwQTMLyoW",
+       "name": "EjalrsHTPe"
+      },
+      {
+       "id": "PE-RUC-zebrFRjMQk",
+       "name": "FWKSkuUfla"
+      },
+      {
+       "id": "PE-RUC-SfGldgxAtV",
+       "name": "OsAMvTZcfG"
+      },
+      {
+       "id": "PE-RUC-xoDJniYMeL",
+       "name": "JKfwXqtHjG"
+      },
+      {
+       "id": "PE-RUC-HMlFOtLlzC",
+       "name": "UQWBrdArwm"
+      },
+      {
+       "id": "PE-RUC-pcthLGgCnK",
+       "name": "oydRuOdaSd"
+      },
+      {
+       "id": "PE-RUC-MATrSgUCoG",
+       "name": "rcryLTeyUR"
+      },
+      {
+       "id": "PE-RUC-usuZVgAqEJ",
+       "name": "JjXLGnWgyk"
+      },
+      {
+       "id": "PE-RUC-HorvBJGswe",
+       "name": "ICNIdbNKVv"
+      },
+      {
+       "id": "PE-RUC-uXstbFSxhD",
+       "name": "gFhWrRunAD"
+      },
+      {
+       "id": "PE-RUC-bTmcRghtLC",
+       "name": "ydyKaAMBzu"
+      },
+      {
+       "id": "PE-RUC-hcXfRTFlxJ",
+       "name": "LWufzLNXMM"
+      },
+      {
+       "id": "PE-RUC-QZaglSsReM",
+       "name": "qidMuRvxuD"
+      },
+      {
+       "id": "PE-RUC-xEYmvKfhHE",
+       "name": "aRenBAadEN"
+      },
+      {
+       "id": "PE-RUC-EajXazjXPw",
+       "name": "SZNtVgxjhn"
+      },
+      {
+       "id": "PE-RUC-YptuGKyLwL",
+       "name": "QMRwVQomlD"
+      },
+      {
+       "id": "PE-RUC-jfiCXnvKtZ",
+       "name": "oRltXOoniZ"
+      },
+      {
+       "id": "PE-RUC-qBdWkJZLJl",
+       "name": "OMHiOJtGZx"
+      },
+      {
+       "id": "PE-RUC-oGOfmuJbzJ",
+       "name": "chSUMfsmjW"
+      },
+      {
+       "id": "PE-RUC-KhPxAtwmpr",
+       "name": "IDQhhLfHAT"
+      },
+      {
+       "id": "PE-RUC-rKQDlaBjXe",
+       "name": "ZIxiyzTKzL"
+      },
+      {
+       "id": "PE-RUC-jYTjmYkiOs",
+       "name": "WXLlPdyHec"
+      },
+      {
+       "id": "PE-RUC-HqFheDBOjY",
+       "name": "odMMvfidsX"
+      },
+      {
+       "id": "PE-RUC-dOSFyYUClu",
+       "name": "xFpYdmNjgG"
+      },
+      {
+       "id": "PE-RUC-aMSfTfeLFF",
+       "name": "QuaqWQxWjN"
+      },
+      {
+       "id": "PE-RUC-gbtWBihyWB",
+       "name": "TKcnobwaJi"
+      },
+      {
+       "id": "PE-RUC-ggjNBzQVXq",
+       "name": "AyRviEOUkT"
+      },
+      {
+       "id": "PE-RUC-NPgZgvGVnS",
+       "name": "DHlXfafmTH"
+      },
+      {
+       "id": "PE-RUC-NMjFEyvQDb",
+       "name": "SobqwiertU"
+      },
+      {
+       "id": "PE-RUC-hUCZIypdsi",
+       "name": "XNENJFAvUZ"
+      },
+      {
+       "id": "PE-RUC-CCGfyisBRW",
+       "name": "hNCIQKYuNw"
+      },
+      {
+       "id": "PE-RUC-pfzwdhQMyU",
+       "name": "ozgYlTFJkd"
+      },
+      {
+       "id": "PE-RUC-RZzFAGioHZ",
+       "name": "KWapsrSbhQ"
+      },
+      {
+       "id": "PE-RUC-oOfrYGMhBZ",
+       "name": "vuacZVPOFE"
+      },
+      {
+       "id": "PE-RUC-uWxkyweFhU",
+       "name": "NDuesVKAYt"
+      },
+      {
+       "id": "PE-RUC-EGBDocLXFb",
+       "name": "MCBnnCZWdS"
+      },
+      {
+       "id": "PE-RUC-dtYHczTUWF",
+       "name": "lyykxKorRL"
+      },
+      {
+       "id": "PE-RUC-mdXwIfGJEC",
+       "name": "MfbBYeEKof"
+      },
+      {
+       "id": "PE-RUC-ScXUILjTyu",
+       "name": "oPMlarvHOM"
+      },
+      {
+       "id": "PE-RUC-hmdMXtSlao",
+       "name": "bTrMdmsSQA"
+      },
+      {
+       "id": "PE-RUC-WNnocFvLoa",
+       "name": "LaZdLiRprT"
+      },
+      {
+       "id": "PE-RUC-YBkGliLqxp",
+       "name": "DgcYfhDvLZ"
+      },
+      {
+       "id": "PE-RUC-WgTxKwSAjB",
+       "name": "tCYbSBvWmj"
+      },
+      {
+       "id": "PE-RUC-TSGElkPNXy",
+       "name": "afYRugbuoW"
+      },
+      {
+       "id": "PE-RUC-jctDqWYSEP",
+       "name": "PNvKoneXEg"
+      },
+      {
+       "id": "PE-RUC-GFtvreXVep",
+       "name": "fNstWlPbwe"
+      },
+      {
+       "id": "PE-RUC-YqriNvwKiR",
+       "name": "AgvqfAMIDJ"
+      },
+      {
+       "id": "PE-RUC-GcFJtxGlMN",
+       "name": "VnHpKMkfnk"
+      },
+      {
+       "id": "PE-RUC-WSmxZzCudm",
+       "name": "zGgNmLSfOy"
+      },
+      {
+       "id": "PE-RUC-FWWDRKezuD",
+       "name": "UVxkgcoEYm"
+      },
+      {
+       "id": "PE-RUC-WdNbzRKIsc",
+       "name": "HhvmBxOEJu"
+      },
+      {
+       "id": "PE-RUC-zanjflHWGN",
+       "name": "FZLsKvRpZa"
+      },
+      {
+       "id": "PE-RUC-BZvUhYaROl",
+       "name": "pYXmxwOalx"
+      },
+      {
+       "id": "PE-RUC-bPLLoeaivH",
+       "name": "aIHzLVsBNy"
+      },
+      {
+       "id": "PE-RUC-rPBxgqDAQk",
+       "name": "WsdguNnxzf"
+      },
+      {
+       "id": "PE-RUC-fbwFOZKXkf",
+       "name": "sbxjwhxZlS"
+      },
+      {
+       "id": "PE-RUC-POLDExdrHA",
+       "name": "fgqaUHTtcK"
+      },
+      {
+       "id": "PE-RUC-TDiFjmIeYH",
+       "name": "iIVBWwYxSy"
+      },
+      {
+       "id": "PE-RUC-VdDaxCldTN",
+       "name": "WcgtQqRDQc"
+      },
+      {
+       "id": "PE-RUC-GLBncyBuCs",
+       "name": "ItikFbKJXK"
+      },
+      {
+       "id": "PE-RUC-ymtwdrpeUD",
+       "name": "VFjIkxRQkd"
+      },
+      {
+       "id": "PE-RUC-RkAAOrbFaC",
+       "name": "pkHKrYziwL"
+      },
+      {
+       "id": "PE-RUC-dViBmhOJpF",
+       "name": "uaOMGvXlvK"
+      },
+      {
+       "id": "PE-RUC-cRPqSXVgsW",
+       "name": "ejpRpRYluz"
+      },
+      {
+       "id": "PE-RUC-WZkpZlSybS",
+       "name": "fHQGzsZPlo"
+      },
+      {
+       "id": "PE-RUC-uBGCiDpxhd",
+       "name": "HQfRzVngoZ"
+      },
+      {
+       "id": "PE-RUC-ZajvLezFOt",
+       "name": "CARuhqwdod"
+      },
+      {
+       "id": "PE-RUC-tzLSQRIbsb",
+       "name": "OtWsbdfbbt"
+      },
+      {
+       "id": "PE-RUC-WoYMQNnouF",
+       "name": "oRoFNpnPRH"
+      },
+      {
+       "id": "PE-RUC-AIlDWVNIVI",
+       "name": "QaszRxhhFm"
+      },
+      {
+       "id": "PE-RUC-shZqeKpdoF",
+       "name": "kYukkwFCdV"
+      },
+      {
+       "id": "PE-RUC-yNvpoqlZaO",
+       "name": "wdJoqavZvt"
+      },
+      {
+       "id": "PE-RUC-cunjsgNLOA",
+       "name": "ZRyOAmcuiT"
+      },
+      {
+       "id": "PE-RUC-FgxftYrCqk",
+       "name": "perRvNNxsa"
+      },
+      {
+       "id": "PE-RUC-WWSxZOgATi",
+       "name": "CRmEkkmGeN"
+      },
+      {
+       "id": "PE-RUC-20131694548",
+       "name": "E.Y R.S.A.CONTRATISTAS GENERALES"
+      },
+      {
+       "id": "PE-RUC-20503276713",
+       "name": "URBANIZADORA CONSTRUCTORA SANTA LUCIA S.A.C"
+      },
+      {
+       "id": "PE-RUC-20119756821",
+       "name": "J.ALVA CENTURION CONTRATISTAS SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20489536979",
+       "name": "CONSTRUCTORA Y CONSULTORA 'FISA' SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20523386469",
+       "name": "ALTAVISTA INVERSIONES GLOBALES SOCIEDAD ANONIMA CERRADA - AIG S.A.C."
+      },
+      {
+       "id": "PE-RUC-20523013603",
+       "name": "DESIAL S.A.C."
+      },
+      {
+       "id": "PE-RUC-20541261401",
+       "name": "HCV INGENIERIA SAC"
+      },
+      {
+       "id": "PE-RUC-20607384453",
+       "name": "GADIEL INFRAESTRUCTURA Y CONSTRUCCION SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20489528283",
+       "name": "MCC GROUP S.A.C."
+      },
+      {
+       "id": "PE-RUC-20542319462",
+       "name": "JHOELMA CONSTRUCTORES Y SERVICIOS GENERALES E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20490235613",
+       "name": "ABC IMPERIO CONSULTORES SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA - ABC IMPERIO CONSULTORES SRL"
+      },
+      {
+       "id": "PE-RUC-20603550677",
+       "name": "VCP CONSULTORES Y EJECUTORES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20556808768",
+       "name": "GRUPO E Y CM CONTRATISTAS GENERALES S.R.L."
+      },
+      {
+       "id": "PE-RUC-20603194676",
+       "name": "GREBO CONSTRUCCIÓN Y SERVICIOS S.A.C. - GREBO S.A.C."
+      },
+      {
+       "id": "PE-RUC-20601234417",
+       "name": "OBRACIV CIA. LTDA.SUCURSAL DEL PERU"
+      },
+      {
+       "id": "PE-RUC-20552908903",
+       "name": "CORPORACION LINARES CONTRATISTAS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20408114943",
+       "name": "GLOBALCON CONSTRUCTORES Y CONSULTORES S.R.L."
+      },
+      {
+       "id": "PE-RUC-20541769537",
+       "name": "CONSTRUCTORA GERED S.A.C."
+      },
+      {
+       "id": "PE-RUC-20534179571",
+       "name": "EMPRESA CONSTRUCTORA CONSULTORA SERVICIOS GENERALES LOPEZ SAC"
+      },
+      {
+       "id": "PE-RUC-20495903932",
+       "name": "E.I.G.R. CONTRATISTAS SRL"
+      },
+      {
+       "id": "PE-RUC-20557585495",
+       "name": "H & B CONSULTING GROUP S.A.C."
+      },
+      {
+       "id": "PE-RUC-20479764728",
+       "name": "ARQUIPROYECT SRL"
+      },
+      {
+       "id": "PE-RUC-20525883168",
+       "name": "M Y Ñ  SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20527760071",
+       "name": "ANKA E.I.R.L"
+      },
+      {
+       "id": "PE-RUC-20529885190",
+       "name": "MERCOM CONSTRUCTORA E INMOBILIARIA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20557574884",
+       "name": "CONSTRUCTORA LINARES PERU S.A.C"
+      },
+      {
+       "id": "PE-RUC-20412126913",
+       "name": "AUREUM CONSTRUCTORES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20573333081",
+       "name": "PROYECTOS SERVICIOS INNOVADORES & CONSTRUCCIONES DE VANGUARDIA EMPRESA INDIVIDUAL DE RESPONSABILIDAD"
+      },
+      {
+       "id": "PE-RUC-20136583311",
+       "name": "CONSTRUCCIONES E INSTALACIONES TECNICAS S.R.L CONINTEC S.R.L"
+      },
+      {
+       "id": "PE-RUC-20254802361",
+       "name": "EMP DE MAQ PESADA SANTA CATALINA SCRLTDA"
+      },
+      {
+       "id": "PE-RUC-20148020966",
+       "name": "CONSTRUCTORA DURAN S.A."
+      },
+      {
+       "id": "PE-RUC-20613870149",
+       "name": "NESO CONSTRUCTION GROUP SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20556939196",
+       "name": "GRUPO COVASA S.A. DE C.V. SUCURSAL PERU"
+      },
+      {
+       "id": "PE-RUC-20531670982",
+       "name": "INVERSIONES HAREB S.A.C."
+      },
+      {
+       "id": "PE-RUC-20546099220",
+       "name": "GRUPO MONTERRICO S.A.C"
+      },
+      {
+       "id": "PE-RUC-20484034762",
+       "name": "EMPRESA CONSTRUCCIONES Y SERVICIOS MULTIPLES H.L.V. S.R.L."
+      },
+      {
+       "id": "PE-RUC-20611994347",
+       "name": "PATUJA CONSTRUCTORES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20610627740",
+       "name": "CONSTRUCCION Y CONSERVACION DEL NORTE S.A.C."
+      },
+      {
+       "id": "PE-RUC-20600163796",
+       "name": "REEMP ASOCIADOS SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20607444618",
+       "name": "BONI BROTHERS RBC S.R.L."
+      },
+      {
+       "id": "PE-RUC-20603089236",
+       "name": "GAROTH GRUPO EMPRESARIAL SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20566555574",
+       "name": "CONSTRUCCIONES BARCADA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20608773879",
+       "name": "CHINA SHANDONG INTERNATIONAL ECONOMIC & TECHNICAL COOPERATION GROUP LTD SUCURSAL DE PERÚ"
+      },
+      {
+       "id": "PE-RUC-20437554804",
+       "name": "R-CIS INGENIEROS SAC"
+      },
+      {
+       "id": "PE-RUC-20298049822",
+       "name": "3T CONTRATISTAS GENERALES S.R.L."
+      },
+      {
+       "id": "PE-RUC-20445653234",
+       "name": "CONSTRUCTORA ORVASA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20601879965",
+       "name": "EMPRESA DE SERVICIOS GENERALES SANSAJUL S.A.C."
+      },
+      {
+       "id": "PE-RUC-20602267491",
+       "name": "INGECOL SUCURSAL DE PERU"
+      },
+      {
+       "id": "PE-RUC-20538194272",
+       "name": "P.G. PROYECTISTAS E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20508326433",
+       "name": "CONSTRUCTORA & CONTRATISTAS GENERALES SUSAN E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20526351950",
+       "name": "EMR GRUPO CONSTRUCTOR S.A.C."
+      },
+      {
+       "id": "PE-RUC-20407893248",
+       "name": "CONSTRUCTORA ROKE E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20453537537",
+       "name": "ANGELES MINERIA Y CONSTRUCCION S.A.C."
+      },
+      {
+       "id": "PE-RUC-20489465184",
+       "name": "HELICONIAS DEL HUALLAGA PERU SAC"
+      },
+      {
+       "id": "PE-RUC-20529186429",
+       "name": "ZZ CONSTRUCTORA SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20505096721",
+       "name": "CORPORACION CROMOS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20607197785",
+       "name": "CONSTRUCTORA KAO SIMISHI S.A.C."
+      },
+      {
+       "id": "PE-RUC-20542448513",
+       "name": "GRUPO CONSTRUCTORA ADAF SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20568168799",
+       "name": "HVC INMOBILIARIA Y CONSTRUCTORA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20605238468",
+       "name": "GRANDES XTRUCTURAS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20525074057",
+       "name": "G & A CONSULTORES Y CONTRATISTAS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20533974415",
+       "name": "CORPORACION PERUINSA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20523790324",
+       "name": "VM INGENIEROS CONTRATISTAS GENERALES SOCIEDAD ANONIMA CERRADA - VM ING S.A.C."
+      },
+      {
+       "id": "PE-RUC-20552390025",
+       "name": "ROKA CONSTRUCCIONES SOCIEDAD ANONIMA CERRADA-ROKA CONSTRUCCIONES SAC"
+      },
+      {
+       "id": "PE-RUC-20528932321",
+       "name": "CONSTRUCTORA NOR ORIENTAL Y SERVICIOS SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20541243250",
+       "name": "INVERSIONES Y SERVICIOS SANTA MARTHA E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20530821731",
+       "name": "CORPORACION DE SERVICIOS E INGENIERIA & ACTIVIDADES LOGISTICAS S.A. - CSIALSA"
+      },
+      {
+       "id": "PE-RUC-20487047512",
+       "name": "CONSTRUCTORA E INVERSIONES LANSER E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20101884407",
+       "name": "CONVIALES PERU S.A.C."
+      },
+      {
+       "id": "PE-RUC-20544771478",
+       "name": "LCL CONTRATISTAS S.A.C."
+      },
+      {
+       "id": "PE-RUC-20451481224",
+       "name": "BUSSINES PRINTERTEX E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20542286785",
+       "name": "INMOBILIARIA Y CONSTRUCTORA VERGARA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20510874022",
+       "name": "SABINA CONTRATISTAS GENERALES SAC"
+      },
+      {
+       "id": "PE-RUC-20605088229",
+       "name": "CONSTRUCTORA R & S CONTRATISTAS S.A."
+      },
+      {
+       "id": "PE-RUC-20606016027",
+       "name": "GRUPO ROMA CONSTRUCTORES SOCIEDAD ANÓNIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20542216906",
+       "name": "MANUEL JESUS ECOS VASQUEZ S.A.C."
+      },
+      {
+       "id": "PE-RUC-20534002646",
+       "name": "W_F CONSULTORES Y CONSTRUCTORES S.R.L."
+      },
+      {
+       "id": "PE-RUC-20608274988",
+       "name": "R & B INGENIEROS INTEGRALES & MULTISERVICIOS E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20503003156",
+       "name": "MAYO CONTRATISTAS GENERALES SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20602328717",
+       "name": "TNT MINERIA & CONSTRUCCION E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20524234069",
+       "name": "ATARJEA CONTRATISTAS GENERALES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20604861579",
+       "name": "JL PRADERA CONSTRUCTORES Y CONSULTORES E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20604827401",
+       "name": "EMPRESA CONSTRUCTORA MESAJIL HNOS SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20407412592",
+       "name": "CONSTRUCTORA NEPAL S.A.C. CONSULTORES Y CONTRATISTAS GENERALES"
+      },
+      {
+       "id": "PE-RUC-20569064792",
+       "name": "CONSTRUCCION MEDIO AMBIENTE Y DESARROLLO SOSTENIBLE EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20526412258",
+       "name": "CONSTRUCCIONES Y SERVICIOS GENERALES KAHORY S.A.C."
+      },
+      {
+       "id": "PE-RUC-20505789092",
+       "name": "DITRANSERVA SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20602052282",
+       "name": "INVERTIR CONSTRUCTORES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20560121769",
+       "name": "MULTISERVICIOS DONOMAR EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA"
+      },
+      {
+       "id": "PE-RUC-20489585325",
+       "name": "CONSTRUCTORA Y MULTISERVICIOS VALCER SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20487017281",
+       "name": "TRACTOSERVICON SOCIEDAD ANONIMA CERRADA - TRACTOSERVICON S.A.C."
+      },
+      {
+       "id": "PE-RUC-20529399503",
+       "name": "MULTISERVICIOS VALLE VERDE E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20489665604",
+       "name": "H& G ZAFIRO SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20542513439",
+       "name": "CRISAMYR SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20502155637",
+       "name": "CONSTRUCTORA COSTA ANDINA S.A.C"
+      },
+      {
+       "id": "PE-RUC-20489544998",
+       "name": "'E & S' SOCIEDAD ANONIMA"
+      },
+      {
+       "id": "PE-RUC-20547282559",
+       "name": "ARO CONSTRUCTORA Y MINEROS EIRL"
+      },
+      {
+       "id": "PE-RUC-20568073658",
+       "name": "ECAN INGENIERIA SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA - ECAN INGENIERIA S.R.L."
+      },
+      {
+       "id": "PE-RUC-20600902025",
+       "name": "FIXER INGENIERIA Y CONSTRUCCION SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20517520587",
+       "name": "ZVE INGENIERIA Y CONSTRUCCION E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20533983163",
+       "name": "CONSULTORA Y CONSTRUCTORA SANTA ANA S.R.L."
+      },
+      {
+       "id": "PE-RUC-20545202043",
+       "name": "BENITO  ROGGIO  E  HIJOS SA SUCURSAL DEL PERU"
+      },
+      {
+       "id": "PE-RUC-20378395152",
+       "name": "CONSTRUCCIONES CIVILES Y PORTUARIAS S.A"
+      },
+      {
+       "id": "PE-RUC-20602340547",
+       "name": "GRUPO CONSTRUCTOR & CONSULTOR ASOCIADOS S.A.C. - G.C. & C.A. S.A.C."
+      },
+      {
+       "id": "PE-RUC-20557038338",
+       "name": "C & R EJECUTORES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20443107593",
+       "name": "AMC INGENIEROS S.R.LTDA."
+      },
+      {
+       "id": "PE-RUC-20604169730",
+       "name": "LAFAR INGENIERÍA GLOBAL S.A.C."
+      },
+      {
+       "id": "PE-RUC-10103454731",
+       "name": "ARISMENDI CANO NOELIA"
+      },
+      {
+       "id": "PE-RUC-20452440912",
+       "name": "CONTRATISTAS Y CONSULTORES MENDOZA SRL"
+      },
+      {
+       "id": "PE-RUC-20454936010",
+       "name": "COORPORATION JOMESA SOCIEDAD ANONIMA CERRADA - JOMESA S.A.C."
+      },
+      {
+       "id": "PE-RUC-20393438941",
+       "name": "BLUE HORIZON S.A.C."
+      },
+      {
+       "id": "PE-RUC-10283152079",
+       "name": "SERNA DUEÑAS REYNALDO WILBER"
+      },
+      {
+       "id": "PE-RUC-20541777980",
+       "name": "GRUPO 3A CONSULTORIA & CONSTRUCCIONES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20495675611",
+       "name": "JF CONSTRUCTORES SAC"
+      },
+      {
+       "id": "PE-RUC-20534474572",
+       "name": "JC CAMILA INVERSIONES E.I.R.L."
+      },
+      {
+       "id": "PE-RUC-20515430505",
+       "name": "CONSTRUCTORA PAFARI SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA - CONSTRUCTORA PAFARI S.R.L."
+      },
+      {
+       "id": "PE-RUC-20601099188",
+       "name": "GEOCENTRICA DEL PERU SOCIEDAD ANONIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20604727775",
+       "name": "CONSULTORES Y CONSTRUCTORA YANACHAGA SOCIEDAD ANÓNIMA CERRADA"
+      },
+      {
+       "id": "PE-RUC-20389018181",
+       "name": "GRUPO PLAZA S.A."
+      },
+      {
+       "id": "PE-RUC-20602623336",
+       "name": "BUSINESS CORPORATE NATIONAL S.A.C."
+      },
+      {
+       "id": "PE-RUC-20489409276",
+       "name": "CORAL CONTRATISTAS GENERALES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20531607784",
+       "name": "SERVICIOS DEL ACERO S.A.C."
+      },
+      {
+       "id": "PE-RUC-20571505488",
+       "name": "GRUPO CONSTRUCTOR HAZ Y HNOS LA S.R.L."
+      },
+      {
+       "id": "PE-RUC-20534144432",
+       "name": "TAME INVERSIONES S.A.C."
+      },
+      {
+       "id": "PE-RUC-20556295281",
+       "name": "TABLEROS Y PUENTES S.A. SUCURSAL DEL PERU"
+      },
+      {
+       "id": "PE-RUC-10266854892",
+       "name": "LLANOS CALUA LUIS EDILBERTO"
+      }
+     ],
+     "numberOfTenderers": 135
     },
     "parties": [
      {
@@ -179,6 +1226,4188 @@
        "buyer",
        "procuringEntity"
       ]
+     },
+     {
+      "id": "PE-RUC-1831665",
+      "name": "CONSORCIO MISHQUIPATA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1831665",
+       "legalName": "CONSORCIO MISHQUIPATA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-1831810",
+      "name": "CONSORCIO OXAPAMPA HUANCABAMBA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1831810",
+       "legalName": "CONSORCIO OXAPAMPA HUANCABAMBA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-1831827",
+      "name": "CONSORCIO HUANCABAMBA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1831827",
+       "legalName": "CONSORCIO HUANCABAMBA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-1831638",
+      "name": "CONSORCIO EJECUTOR MISHQUIPATA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1831638",
+       "legalName": "CONSORCIO EJECUTOR MISHQUIPATA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-1831780",
+      "name": "CONSORCIO VIAL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1831780",
+       "legalName": "CONSORCIO VIAL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-1831549",
+      "name": "CONSORCIO OXAPAMPA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1831549",
+       "legalName": "CONSORCIO OXAPAMPA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-1831815",
+      "name": "CONSORCIO E Y R S.A. - CROMOS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1831815",
+       "legalName": "CONSORCIO E Y R S.A. - CROMOS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-1831730",
+      "name": "CONSORCIO VIAL OXAPAMPA V",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1831730",
+       "legalName": "CONSORCIO VIAL OXAPAMPA V"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-1831589",
+      "name": "CONSORCIO S&C MONOPATA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "1831589",
+       "legalName": "CONSORCIO S&C MONOPATA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-QDdFypRFXS",
+      "name": "GYNJdAziIR",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "QDdFypRFXS",
+       "legalName": "GYNJdAziIR"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-cbUDYtDEko",
+      "name": "aUZEDkFELo",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "cbUDYtDEko",
+       "legalName": "aUZEDkFELo"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-bRyPrdUNMk",
+      "name": "kcPdNKQlGs",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "bRyPrdUNMk",
+       "legalName": "kcPdNKQlGs"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-ZFqbqmEhuR",
+      "name": "gDsDDrpZxq",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "ZFqbqmEhuR",
+       "legalName": "gDsDDrpZxq"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-aCoItqzuAz",
+      "name": "yiMSgsHVWk",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "aCoItqzuAz",
+       "legalName": "yiMSgsHVWk"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-tIQlArOLBn",
+      "name": "iRWLtzGQWW",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "tIQlArOLBn",
+       "legalName": "iRWLtzGQWW"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-bdUsMzpfRE",
+      "name": "aEwUpINmcJ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "bdUsMzpfRE",
+       "legalName": "aEwUpINmcJ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-YfMHaBYpgI",
+      "name": "OqHJEXmhYY",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "YfMHaBYpgI",
+       "legalName": "OqHJEXmhYY"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-fjoJZmGQTH",
+      "name": "YWpPLnkXUC",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "fjoJZmGQTH",
+       "legalName": "YWpPLnkXUC"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-lCdUZfIhjn",
+      "name": "lTcTWnRSbL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "lCdUZfIhjn",
+       "legalName": "lTcTWnRSbL"
+      },
+      "address": {
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-YWTVTkWtvs",
+      "name": "cfjeIrwfpi",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "YWTVTkWtvs",
+       "legalName": "cfjeIrwfpi"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-ZocRBZdKTh",
+      "name": "HaIHgSrjKa",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "ZocRBZdKTh",
+       "legalName": "HaIHgSrjKa"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-Nlvcdxtwho",
+      "name": "GCKYMHYrKT",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "Nlvcdxtwho",
+       "legalName": "GCKYMHYrKT"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-TadbafviGQ",
+      "name": "xhselttAgZ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "TadbafviGQ",
+       "legalName": "xhselttAgZ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-qgZlLHXMZS",
+      "name": "jjBdQqqyfd",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "qgZlLHXMZS",
+       "legalName": "jjBdQqqyfd"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-ShzvVWWyld",
+      "name": "bfNlycObww",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "ShzvVWWyld",
+       "legalName": "bfNlycObww"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-zeYjPWMefD",
+      "name": "bvqPkKhqUo",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "zeYjPWMefD",
+       "legalName": "bvqPkKhqUo"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-aOudlydqhU",
+      "name": "WrQKAsepWc",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "aOudlydqhU",
+       "legalName": "WrQKAsepWc"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-djxfoNzGNi",
+      "name": "huUAjTpbQg",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "djxfoNzGNi",
+       "legalName": "huUAjTpbQg"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-LiYBisfPuc",
+      "name": "cAWaDZpTIz",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "LiYBisfPuc",
+       "legalName": "cAWaDZpTIz"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-IcafBRDUAe",
+      "name": "rvgECZlMSH",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "IcafBRDUAe",
+       "legalName": "rvgECZlMSH"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-AvZHQbytDH",
+      "name": "sSxBVLfusR",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "AvZHQbytDH",
+       "legalName": "sSxBVLfusR"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-klbHPDboIZ",
+      "name": "LPwxBodvAH",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "klbHPDboIZ",
+       "legalName": "LPwxBodvAH"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-FaqHLyNEvG",
+      "name": "ueXViqQcJh",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "FaqHLyNEvG",
+       "legalName": "ueXViqQcJh"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-wYbqpUJkNH",
+      "name": "MIcfkmWERG",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "wYbqpUJkNH",
+       "legalName": "MIcfkmWERG"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-PZPvwkjETn",
+      "name": "HehCqNRKVn",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "PZPvwkjETn",
+       "legalName": "HehCqNRKVn"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-crhZPvdaPt",
+      "name": "HzVWwtrllF",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "crhZPvdaPt",
+       "legalName": "HzVWwtrllF"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-wGRkMaTfYW",
+      "name": "uTBppXHIjf",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "wGRkMaTfYW",
+       "legalName": "uTBppXHIjf"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-bSmThQKGcf",
+      "name": "wLUhJjdQpS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "bSmThQKGcf",
+       "legalName": "wLUhJjdQpS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-wLgqepaIPh",
+      "name": "optGUmaaNV",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "wLgqepaIPh",
+       "legalName": "optGUmaaNV"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-CSsJVHnJZO",
+      "name": "sYYEzJSMPr",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "CSsJVHnJZO",
+       "legalName": "sYYEzJSMPr"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-vhONlIzMIT",
+      "name": "whGsDCVJEN",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "vhONlIzMIT",
+       "legalName": "whGsDCVJEN"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-wASuirndPT",
+      "name": "zJkhttazYz",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "wASuirndPT",
+       "legalName": "zJkhttazYz"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-HVDmwrMfHZ",
+      "name": "HysUPSlFlc",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "HVDmwrMfHZ",
+       "legalName": "HysUPSlFlc"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-OBBwwWzpgp",
+      "name": "rdNCGSahrQ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "OBBwwWzpgp",
+       "legalName": "rdNCGSahrQ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-LIpqkjlBRV",
+      "name": "aKvWsJdCCs",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "LIpqkjlBRV",
+       "legalName": "aKvWsJdCCs"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-UVSUbwHcUq",
+      "name": "nVWwkRCZxa",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "UVSUbwHcUq",
+       "legalName": "nVWwkRCZxa"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-HMYJyoHOqt",
+      "name": "qNbULVwRwt",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "HMYJyoHOqt",
+       "legalName": "qNbULVwRwt"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-jdsuGKmYNG",
+      "name": "dUvFZSiFcp",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "jdsuGKmYNG",
+       "legalName": "dUvFZSiFcp"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-FmaDgkMldD",
+      "name": "WPvDUezEIW",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "FmaDgkMldD",
+       "legalName": "WPvDUezEIW"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-LQCadnghJm",
+      "name": "OlGATunHcT",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "LQCadnghJm",
+       "legalName": "OlGATunHcT"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-zcBLcHaANA",
+      "name": "FDqogFxTmq",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "zcBLcHaANA",
+       "legalName": "FDqogFxTmq"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-cwLylzinne",
+      "name": "rRvAPDEXxd",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "cwLylzinne",
+       "legalName": "rRvAPDEXxd"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-GunSSzeZiQ",
+      "name": "OVmipRAFvC",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "GunSSzeZiQ",
+       "legalName": "OVmipRAFvC"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-VHEHkUPuis",
+      "name": "JoVYPjoJYT",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "VHEHkUPuis",
+       "legalName": "JoVYPjoJYT"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-hZiIichztM",
+      "name": "vZkKkBzHmZ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "hZiIichztM",
+       "legalName": "vZkKkBzHmZ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-vfHlPGSGma",
+      "name": "xCoRqaVwUp",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "vfHlPGSGma",
+       "legalName": "xCoRqaVwUp"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-iBKEKQgJme",
+      "name": "CIuYigSblc",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "iBKEKQgJme",
+       "legalName": "CIuYigSblc"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-IAItUaxotu",
+      "name": "CITlYTwhUw",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "IAItUaxotu",
+       "legalName": "CITlYTwhUw"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-JDpvVQEGCj",
+      "name": "nBjwFVjEay",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "JDpvVQEGCj",
+       "legalName": "nBjwFVjEay"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-dNcluTaNge",
+      "name": "oQPaGQRico",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "dNcluTaNge",
+       "legalName": "oQPaGQRico"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-KmwQTMLyoW",
+      "name": "EjalrsHTPe",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "KmwQTMLyoW",
+       "legalName": "EjalrsHTPe"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-zebrFRjMQk",
+      "name": "FWKSkuUfla",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "zebrFRjMQk",
+       "legalName": "FWKSkuUfla"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-SfGldgxAtV",
+      "name": "OsAMvTZcfG",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "SfGldgxAtV",
+       "legalName": "OsAMvTZcfG"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-xoDJniYMeL",
+      "name": "JKfwXqtHjG",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "xoDJniYMeL",
+       "legalName": "JKfwXqtHjG"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-HMlFOtLlzC",
+      "name": "UQWBrdArwm",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "HMlFOtLlzC",
+       "legalName": "UQWBrdArwm"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-pcthLGgCnK",
+      "name": "oydRuOdaSd",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "pcthLGgCnK",
+       "legalName": "oydRuOdaSd"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-MATrSgUCoG",
+      "name": "rcryLTeyUR",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "MATrSgUCoG",
+       "legalName": "rcryLTeyUR"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-usuZVgAqEJ",
+      "name": "JjXLGnWgyk",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "usuZVgAqEJ",
+       "legalName": "JjXLGnWgyk"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-HorvBJGswe",
+      "name": "ICNIdbNKVv",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "HorvBJGswe",
+       "legalName": "ICNIdbNKVv"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-uXstbFSxhD",
+      "name": "gFhWrRunAD",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "uXstbFSxhD",
+       "legalName": "gFhWrRunAD"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-bTmcRghtLC",
+      "name": "ydyKaAMBzu",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "bTmcRghtLC",
+       "legalName": "ydyKaAMBzu"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-hcXfRTFlxJ",
+      "name": "LWufzLNXMM",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "hcXfRTFlxJ",
+       "legalName": "LWufzLNXMM"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-QZaglSsReM",
+      "name": "qidMuRvxuD",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "QZaglSsReM",
+       "legalName": "qidMuRvxuD"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-xEYmvKfhHE",
+      "name": "aRenBAadEN",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "xEYmvKfhHE",
+       "legalName": "aRenBAadEN"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-EajXazjXPw",
+      "name": "SZNtVgxjhn",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "EajXazjXPw",
+       "legalName": "SZNtVgxjhn"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-YptuGKyLwL",
+      "name": "QMRwVQomlD",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "YptuGKyLwL",
+       "legalName": "QMRwVQomlD"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-jfiCXnvKtZ",
+      "name": "oRltXOoniZ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "jfiCXnvKtZ",
+       "legalName": "oRltXOoniZ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-qBdWkJZLJl",
+      "name": "OMHiOJtGZx",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "qBdWkJZLJl",
+       "legalName": "OMHiOJtGZx"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-oGOfmuJbzJ",
+      "name": "chSUMfsmjW",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "oGOfmuJbzJ",
+       "legalName": "chSUMfsmjW"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-KhPxAtwmpr",
+      "name": "IDQhhLfHAT",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "KhPxAtwmpr",
+       "legalName": "IDQhhLfHAT"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-rKQDlaBjXe",
+      "name": "ZIxiyzTKzL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "rKQDlaBjXe",
+       "legalName": "ZIxiyzTKzL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-jYTjmYkiOs",
+      "name": "WXLlPdyHec",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "jYTjmYkiOs",
+       "legalName": "WXLlPdyHec"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-HqFheDBOjY",
+      "name": "odMMvfidsX",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "HqFheDBOjY",
+       "legalName": "odMMvfidsX"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-dOSFyYUClu",
+      "name": "xFpYdmNjgG",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "dOSFyYUClu",
+       "legalName": "xFpYdmNjgG"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-aMSfTfeLFF",
+      "name": "QuaqWQxWjN",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "aMSfTfeLFF",
+       "legalName": "QuaqWQxWjN"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-gbtWBihyWB",
+      "name": "TKcnobwaJi",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "gbtWBihyWB",
+       "legalName": "TKcnobwaJi"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-ggjNBzQVXq",
+      "name": "AyRviEOUkT",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "ggjNBzQVXq",
+       "legalName": "AyRviEOUkT"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-NPgZgvGVnS",
+      "name": "DHlXfafmTH",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "NPgZgvGVnS",
+       "legalName": "DHlXfafmTH"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-NMjFEyvQDb",
+      "name": "SobqwiertU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "NMjFEyvQDb",
+       "legalName": "SobqwiertU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-hUCZIypdsi",
+      "name": "XNENJFAvUZ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "hUCZIypdsi",
+       "legalName": "XNENJFAvUZ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-CCGfyisBRW",
+      "name": "hNCIQKYuNw",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "CCGfyisBRW",
+       "legalName": "hNCIQKYuNw"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-pfzwdhQMyU",
+      "name": "ozgYlTFJkd",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "pfzwdhQMyU",
+       "legalName": "ozgYlTFJkd"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-RZzFAGioHZ",
+      "name": "KWapsrSbhQ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "RZzFAGioHZ",
+       "legalName": "KWapsrSbhQ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-oOfrYGMhBZ",
+      "name": "vuacZVPOFE",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "oOfrYGMhBZ",
+       "legalName": "vuacZVPOFE"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-uWxkyweFhU",
+      "name": "NDuesVKAYt",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "uWxkyweFhU",
+       "legalName": "NDuesVKAYt"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-EGBDocLXFb",
+      "name": "MCBnnCZWdS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "EGBDocLXFb",
+       "legalName": "MCBnnCZWdS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-dtYHczTUWF",
+      "name": "lyykxKorRL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "dtYHczTUWF",
+       "legalName": "lyykxKorRL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-mdXwIfGJEC",
+      "name": "MfbBYeEKof",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "mdXwIfGJEC",
+       "legalName": "MfbBYeEKof"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-ScXUILjTyu",
+      "name": "oPMlarvHOM",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "ScXUILjTyu",
+       "legalName": "oPMlarvHOM"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-hmdMXtSlao",
+      "name": "bTrMdmsSQA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "hmdMXtSlao",
+       "legalName": "bTrMdmsSQA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-WNnocFvLoa",
+      "name": "LaZdLiRprT",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "WNnocFvLoa",
+       "legalName": "LaZdLiRprT"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-YBkGliLqxp",
+      "name": "DgcYfhDvLZ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "YBkGliLqxp",
+       "legalName": "DgcYfhDvLZ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-WgTxKwSAjB",
+      "name": "tCYbSBvWmj",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "WgTxKwSAjB",
+       "legalName": "tCYbSBvWmj"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-TSGElkPNXy",
+      "name": "afYRugbuoW",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "TSGElkPNXy",
+       "legalName": "afYRugbuoW"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-jctDqWYSEP",
+      "name": "PNvKoneXEg",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "jctDqWYSEP",
+       "legalName": "PNvKoneXEg"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-GFtvreXVep",
+      "name": "fNstWlPbwe",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "GFtvreXVep",
+       "legalName": "fNstWlPbwe"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-YqriNvwKiR",
+      "name": "AgvqfAMIDJ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "YqriNvwKiR",
+       "legalName": "AgvqfAMIDJ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-GcFJtxGlMN",
+      "name": "VnHpKMkfnk",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "GcFJtxGlMN",
+       "legalName": "VnHpKMkfnk"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-WSmxZzCudm",
+      "name": "zGgNmLSfOy",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "WSmxZzCudm",
+       "legalName": "zGgNmLSfOy"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-FWWDRKezuD",
+      "name": "UVxkgcoEYm",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "FWWDRKezuD",
+       "legalName": "UVxkgcoEYm"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-WdNbzRKIsc",
+      "name": "HhvmBxOEJu",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "WdNbzRKIsc",
+       "legalName": "HhvmBxOEJu"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-zanjflHWGN",
+      "name": "FZLsKvRpZa",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "zanjflHWGN",
+       "legalName": "FZLsKvRpZa"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-BZvUhYaROl",
+      "name": "pYXmxwOalx",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "BZvUhYaROl",
+       "legalName": "pYXmxwOalx"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-bPLLoeaivH",
+      "name": "aIHzLVsBNy",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "bPLLoeaivH",
+       "legalName": "aIHzLVsBNy"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-rPBxgqDAQk",
+      "name": "WsdguNnxzf",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "rPBxgqDAQk",
+       "legalName": "WsdguNnxzf"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-fbwFOZKXkf",
+      "name": "sbxjwhxZlS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "fbwFOZKXkf",
+       "legalName": "sbxjwhxZlS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-POLDExdrHA",
+      "name": "fgqaUHTtcK",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "POLDExdrHA",
+       "legalName": "fgqaUHTtcK"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-TDiFjmIeYH",
+      "name": "iIVBWwYxSy",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "TDiFjmIeYH",
+       "legalName": "iIVBWwYxSy"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-VdDaxCldTN",
+      "name": "WcgtQqRDQc",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "VdDaxCldTN",
+       "legalName": "WcgtQqRDQc"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-GLBncyBuCs",
+      "name": "ItikFbKJXK",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "GLBncyBuCs",
+       "legalName": "ItikFbKJXK"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-ymtwdrpeUD",
+      "name": "VFjIkxRQkd",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "ymtwdrpeUD",
+       "legalName": "VFjIkxRQkd"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-RkAAOrbFaC",
+      "name": "pkHKrYziwL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "RkAAOrbFaC",
+       "legalName": "pkHKrYziwL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-dViBmhOJpF",
+      "name": "uaOMGvXlvK",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "dViBmhOJpF",
+       "legalName": "uaOMGvXlvK"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-cRPqSXVgsW",
+      "name": "ejpRpRYluz",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "cRPqSXVgsW",
+       "legalName": "ejpRpRYluz"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-WZkpZlSybS",
+      "name": "fHQGzsZPlo",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "WZkpZlSybS",
+       "legalName": "fHQGzsZPlo"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-uBGCiDpxhd",
+      "name": "HQfRzVngoZ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "uBGCiDpxhd",
+       "legalName": "HQfRzVngoZ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-ZajvLezFOt",
+      "name": "CARuhqwdod",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "ZajvLezFOt",
+       "legalName": "CARuhqwdod"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-tzLSQRIbsb",
+      "name": "OtWsbdfbbt",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "tzLSQRIbsb",
+       "legalName": "OtWsbdfbbt"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-WoYMQNnouF",
+      "name": "oRoFNpnPRH",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "WoYMQNnouF",
+       "legalName": "oRoFNpnPRH"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-AIlDWVNIVI",
+      "name": "QaszRxhhFm",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "AIlDWVNIVI",
+       "legalName": "QaszRxhhFm"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-shZqeKpdoF",
+      "name": "kYukkwFCdV",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "shZqeKpdoF",
+       "legalName": "kYukkwFCdV"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-yNvpoqlZaO",
+      "name": "wdJoqavZvt",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "yNvpoqlZaO",
+       "legalName": "wdJoqavZvt"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-cunjsgNLOA",
+      "name": "ZRyOAmcuiT",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "cunjsgNLOA",
+       "legalName": "ZRyOAmcuiT"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-FgxftYrCqk",
+      "name": "perRvNNxsa",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "FgxftYrCqk",
+       "legalName": "perRvNNxsa"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-WWSxZOgATi",
+      "name": "CRmEkkmGeN",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "WWSxZOgATi",
+       "legalName": "CRmEkkmGeN"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20131694548",
+      "name": "E.Y R.S.A.CONTRATISTAS GENERALES",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20131694548",
+       "legalName": "E.Y R.S.A.CONTRATISTAS GENERALES"
+      },
+      "address": {
+       "countryName": "PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20503276713",
+      "name": "URBANIZADORA CONSTRUCTORA SANTA LUCIA S.A.C",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20503276713",
+       "legalName": "URBANIZADORA CONSTRUCTORA SANTA LUCIA S.A.C"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20119756821",
+      "name": "J.ALVA CENTURION CONTRATISTAS SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20119756821",
+       "legalName": "J.ALVA CENTURION CONTRATISTAS SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20489536979",
+      "name": "CONSTRUCTORA Y CONSULTORA 'FISA' SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20489536979",
+       "legalName": "CONSTRUCTORA Y CONSULTORA 'FISA' SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20523386469",
+      "name": "ALTAVISTA INVERSIONES GLOBALES SOCIEDAD ANONIMA CERRADA - AIG S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20523386469",
+       "legalName": "ALTAVISTA INVERSIONES GLOBALES SOCIEDAD ANONIMA CERRADA - AIG S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20523013603",
+      "name": "DESIAL S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20523013603",
+       "legalName": "DESIAL S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20541261401",
+      "name": "HCV INGENIERIA SAC",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20541261401",
+       "legalName": "HCV INGENIERIA SAC"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20607384453",
+      "name": "GADIEL INFRAESTRUCTURA Y CONSTRUCCION SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20607384453",
+       "legalName": "GADIEL INFRAESTRUCTURA Y CONSTRUCCION SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20489528283",
+      "name": "MCC GROUP S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20489528283",
+       "legalName": "MCC GROUP S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20542319462",
+      "name": "JHOELMA CONSTRUCTORES Y SERVICIOS GENERALES E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20542319462",
+       "legalName": "JHOELMA CONSTRUCTORES Y SERVICIOS GENERALES E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20490235613",
+      "name": "ABC IMPERIO CONSULTORES SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA - ABC IMPERIO CONSULTORES SRL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20490235613",
+       "legalName": "ABC IMPERIO CONSULTORES SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA - ABC IMPERIO CONSULTORES SRL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20603550677",
+      "name": "VCP CONSULTORES Y EJECUTORES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20603550677",
+       "legalName": "VCP CONSULTORES Y EJECUTORES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20556808768",
+      "name": "GRUPO E Y CM CONTRATISTAS GENERALES S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20556808768",
+       "legalName": "GRUPO E Y CM CONTRATISTAS GENERALES S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20603194676",
+      "name": "GREBO CONSTRUCCIÓN Y SERVICIOS S.A.C. - GREBO S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20603194676",
+       "legalName": "GREBO CONSTRUCCIÓN Y SERVICIOS S.A.C. - GREBO S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20601234417",
+      "name": "OBRACIV CIA. LTDA.SUCURSAL DEL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20601234417",
+       "legalName": "OBRACIV CIA. LTDA.SUCURSAL DEL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20552908903",
+      "name": "CORPORACION LINARES CONTRATISTAS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20552908903",
+       "legalName": "CORPORACION LINARES CONTRATISTAS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20408114943",
+      "name": "GLOBALCON CONSTRUCTORES Y CONSULTORES S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20408114943",
+       "legalName": "GLOBALCON CONSTRUCTORES Y CONSULTORES S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20541769537",
+      "name": "CONSTRUCTORA GERED S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20541769537",
+       "legalName": "CONSTRUCTORA GERED S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20534179571",
+      "name": "EMPRESA CONSTRUCTORA CONSULTORA SERVICIOS GENERALES LOPEZ SAC",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20534179571",
+       "legalName": "EMPRESA CONSTRUCTORA CONSULTORA SERVICIOS GENERALES LOPEZ SAC"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20495903932",
+      "name": "E.I.G.R. CONTRATISTAS SRL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20495903932",
+       "legalName": "E.I.G.R. CONTRATISTAS SRL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20557585495",
+      "name": "H & B CONSULTING GROUP S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20557585495",
+       "legalName": "H & B CONSULTING GROUP S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20479764728",
+      "name": "ARQUIPROYECT SRL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20479764728",
+       "legalName": "ARQUIPROYECT SRL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20525883168",
+      "name": "M Y Ñ  SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20525883168",
+       "legalName": "M Y Ñ  SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20527760071",
+      "name": "ANKA E.I.R.L",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20527760071",
+       "legalName": "ANKA E.I.R.L"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20529885190",
+      "name": "MERCOM CONSTRUCTORA E INMOBILIARIA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20529885190",
+       "legalName": "MERCOM CONSTRUCTORA E INMOBILIARIA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20557574884",
+      "name": "CONSTRUCTORA LINARES PERU S.A.C",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20557574884",
+       "legalName": "CONSTRUCTORA LINARES PERU S.A.C"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20412126913",
+      "name": "AUREUM CONSTRUCTORES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20412126913",
+       "legalName": "AUREUM CONSTRUCTORES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20573333081",
+      "name": "PROYECTOS SERVICIOS INNOVADORES & CONSTRUCCIONES DE VANGUARDIA EMPRESA INDIVIDUAL DE RESPONSABILIDAD",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20573333081",
+       "legalName": "PROYECTOS SERVICIOS INNOVADORES & CONSTRUCCIONES DE VANGUARDIA EMPRESA INDIVIDUAL DE RESPONSABILIDAD"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20136583311",
+      "name": "CONSTRUCCIONES E INSTALACIONES TECNICAS S.R.L CONINTEC S.R.L",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20136583311",
+       "legalName": "CONSTRUCCIONES E INSTALACIONES TECNICAS S.R.L CONINTEC S.R.L"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20254802361",
+      "name": "EMP DE MAQ PESADA SANTA CATALINA SCRLTDA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20254802361",
+       "legalName": "EMP DE MAQ PESADA SANTA CATALINA SCRLTDA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20148020966",
+      "name": "CONSTRUCTORA DURAN S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20148020966",
+       "legalName": "CONSTRUCTORA DURAN S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20613870149",
+      "name": "NESO CONSTRUCTION GROUP SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20613870149",
+       "legalName": "NESO CONSTRUCTION GROUP SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20556939196",
+      "name": "GRUPO COVASA S.A. DE C.V. SUCURSAL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20556939196",
+       "legalName": "GRUPO COVASA S.A. DE C.V. SUCURSAL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20531670982",
+      "name": "INVERSIONES HAREB S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20531670982",
+       "legalName": "INVERSIONES HAREB S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20546099220",
+      "name": "GRUPO MONTERRICO S.A.C",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20546099220",
+       "legalName": "GRUPO MONTERRICO S.A.C"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20484034762",
+      "name": "EMPRESA CONSTRUCCIONES Y SERVICIOS MULTIPLES H.L.V. S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20484034762",
+       "legalName": "EMPRESA CONSTRUCCIONES Y SERVICIOS MULTIPLES H.L.V. S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20611994347",
+      "name": "PATUJA CONSTRUCTORES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20611994347",
+       "legalName": "PATUJA CONSTRUCTORES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20610627740",
+      "name": "CONSTRUCCION Y CONSERVACION DEL NORTE S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20610627740",
+       "legalName": "CONSTRUCCION Y CONSERVACION DEL NORTE S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600163796",
+      "name": "REEMP ASOCIADOS SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600163796",
+       "legalName": "REEMP ASOCIADOS SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20607444618",
+      "name": "BONI BROTHERS RBC S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20607444618",
+       "legalName": "BONI BROTHERS RBC S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20603089236",
+      "name": "GAROTH GRUPO EMPRESARIAL SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20603089236",
+       "legalName": "GAROTH GRUPO EMPRESARIAL SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20566555574",
+      "name": "CONSTRUCCIONES BARCADA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20566555574",
+       "legalName": "CONSTRUCCIONES BARCADA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20608773879",
+      "name": "CHINA SHANDONG INTERNATIONAL ECONOMIC & TECHNICAL COOPERATION GROUP LTD SUCURSAL DE PERÚ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20608773879",
+       "legalName": "CHINA SHANDONG INTERNATIONAL ECONOMIC & TECHNICAL COOPERATION GROUP LTD SUCURSAL DE PERÚ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20437554804",
+      "name": "R-CIS INGENIEROS SAC",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20437554804",
+       "legalName": "R-CIS INGENIEROS SAC"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20298049822",
+      "name": "3T CONTRATISTAS GENERALES S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20298049822",
+       "legalName": "3T CONTRATISTAS GENERALES S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20445653234",
+      "name": "CONSTRUCTORA ORVASA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20445653234",
+       "legalName": "CONSTRUCTORA ORVASA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20601879965",
+      "name": "EMPRESA DE SERVICIOS GENERALES SANSAJUL S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20601879965",
+       "legalName": "EMPRESA DE SERVICIOS GENERALES SANSAJUL S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20602267491",
+      "name": "INGECOL SUCURSAL DE PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20602267491",
+       "legalName": "INGECOL SUCURSAL DE PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20538194272",
+      "name": "P.G. PROYECTISTAS E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20538194272",
+       "legalName": "P.G. PROYECTISTAS E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20508326433",
+      "name": "CONSTRUCTORA & CONTRATISTAS GENERALES SUSAN E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20508326433",
+       "legalName": "CONSTRUCTORA & CONTRATISTAS GENERALES SUSAN E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20526351950",
+      "name": "EMR GRUPO CONSTRUCTOR S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20526351950",
+       "legalName": "EMR GRUPO CONSTRUCTOR S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20407893248",
+      "name": "CONSTRUCTORA ROKE E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20407893248",
+       "legalName": "CONSTRUCTORA ROKE E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20453537537",
+      "name": "ANGELES MINERIA Y CONSTRUCCION S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20453537537",
+       "legalName": "ANGELES MINERIA Y CONSTRUCCION S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20489465184",
+      "name": "HELICONIAS DEL HUALLAGA PERU SAC",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20489465184",
+       "legalName": "HELICONIAS DEL HUALLAGA PERU SAC"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20529186429",
+      "name": "ZZ CONSTRUCTORA SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20529186429",
+       "legalName": "ZZ CONSTRUCTORA SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20505096721",
+      "name": "CORPORACION CROMOS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20505096721",
+       "legalName": "CORPORACION CROMOS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20607197785",
+      "name": "CONSTRUCTORA KAO SIMISHI S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20607197785",
+       "legalName": "CONSTRUCTORA KAO SIMISHI S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20542448513",
+      "name": "GRUPO CONSTRUCTORA ADAF SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20542448513",
+       "legalName": "GRUPO CONSTRUCTORA ADAF SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20568168799",
+      "name": "HVC INMOBILIARIA Y CONSTRUCTORA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20568168799",
+       "legalName": "HVC INMOBILIARIA Y CONSTRUCTORA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20605238468",
+      "name": "GRANDES XTRUCTURAS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20605238468",
+       "legalName": "GRANDES XTRUCTURAS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20525074057",
+      "name": "G & A CONSULTORES Y CONTRATISTAS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20525074057",
+       "legalName": "G & A CONSULTORES Y CONTRATISTAS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20533974415",
+      "name": "CORPORACION PERUINSA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20533974415",
+       "legalName": "CORPORACION PERUINSA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20523790324",
+      "name": "VM INGENIEROS CONTRATISTAS GENERALES SOCIEDAD ANONIMA CERRADA - VM ING S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20523790324",
+       "legalName": "VM INGENIEROS CONTRATISTAS GENERALES SOCIEDAD ANONIMA CERRADA - VM ING S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20552390025",
+      "name": "ROKA CONSTRUCCIONES SOCIEDAD ANONIMA CERRADA-ROKA CONSTRUCCIONES SAC",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20552390025",
+       "legalName": "ROKA CONSTRUCCIONES SOCIEDAD ANONIMA CERRADA-ROKA CONSTRUCCIONES SAC"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20528932321",
+      "name": "CONSTRUCTORA NOR ORIENTAL Y SERVICIOS SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20528932321",
+       "legalName": "CONSTRUCTORA NOR ORIENTAL Y SERVICIOS SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20541243250",
+      "name": "INVERSIONES Y SERVICIOS SANTA MARTHA E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20541243250",
+       "legalName": "INVERSIONES Y SERVICIOS SANTA MARTHA E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20530821731",
+      "name": "CORPORACION DE SERVICIOS E INGENIERIA & ACTIVIDADES LOGISTICAS S.A. - CSIALSA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20530821731",
+       "legalName": "CORPORACION DE SERVICIOS E INGENIERIA & ACTIVIDADES LOGISTICAS S.A. - CSIALSA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20487047512",
+      "name": "CONSTRUCTORA E INVERSIONES LANSER E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20487047512",
+       "legalName": "CONSTRUCTORA E INVERSIONES LANSER E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20101884407",
+      "name": "CONVIALES PERU S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20101884407",
+       "legalName": "CONVIALES PERU S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20544771478",
+      "name": "LCL CONTRATISTAS S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20544771478",
+       "legalName": "LCL CONTRATISTAS S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20451481224",
+      "name": "BUSSINES PRINTERTEX E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20451481224",
+       "legalName": "BUSSINES PRINTERTEX E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20542286785",
+      "name": "INMOBILIARIA Y CONSTRUCTORA VERGARA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20542286785",
+       "legalName": "INMOBILIARIA Y CONSTRUCTORA VERGARA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20510874022",
+      "name": "SABINA CONTRATISTAS GENERALES SAC",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20510874022",
+       "legalName": "SABINA CONTRATISTAS GENERALES SAC"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20605088229",
+      "name": "CONSTRUCTORA R & S CONTRATISTAS S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20605088229",
+       "legalName": "CONSTRUCTORA R & S CONTRATISTAS S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20606016027",
+      "name": "GRUPO ROMA CONSTRUCTORES SOCIEDAD ANÓNIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20606016027",
+       "legalName": "GRUPO ROMA CONSTRUCTORES SOCIEDAD ANÓNIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20542216906",
+      "name": "MANUEL JESUS ECOS VASQUEZ S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20542216906",
+       "legalName": "MANUEL JESUS ECOS VASQUEZ S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20534002646",
+      "name": "W_F CONSULTORES Y CONSTRUCTORES S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20534002646",
+       "legalName": "W_F CONSULTORES Y CONSTRUCTORES S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20608274988",
+      "name": "R & B INGENIEROS INTEGRALES & MULTISERVICIOS E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20608274988",
+       "legalName": "R & B INGENIEROS INTEGRALES & MULTISERVICIOS E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20503003156",
+      "name": "MAYO CONTRATISTAS GENERALES SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20503003156",
+       "legalName": "MAYO CONTRATISTAS GENERALES SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20602328717",
+      "name": "TNT MINERIA & CONSTRUCCION E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20602328717",
+       "legalName": "TNT MINERIA & CONSTRUCCION E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20524234069",
+      "name": "ATARJEA CONTRATISTAS GENERALES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20524234069",
+       "legalName": "ATARJEA CONTRATISTAS GENERALES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20604861579",
+      "name": "JL PRADERA CONSTRUCTORES Y CONSULTORES E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20604861579",
+       "legalName": "JL PRADERA CONSTRUCTORES Y CONSULTORES E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20604827401",
+      "name": "EMPRESA CONSTRUCTORA MESAJIL HNOS SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20604827401",
+       "legalName": "EMPRESA CONSTRUCTORA MESAJIL HNOS SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20407412592",
+      "name": "CONSTRUCTORA NEPAL S.A.C. CONSULTORES Y CONTRATISTAS GENERALES",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20407412592",
+       "legalName": "CONSTRUCTORA NEPAL S.A.C. CONSULTORES Y CONTRATISTAS GENERALES"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20569064792",
+      "name": "CONSTRUCCION MEDIO AMBIENTE Y DESARROLLO SOSTENIBLE EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20569064792",
+       "legalName": "CONSTRUCCION MEDIO AMBIENTE Y DESARROLLO SOSTENIBLE EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20526412258",
+      "name": "CONSTRUCCIONES Y SERVICIOS GENERALES KAHORY S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20526412258",
+       "legalName": "CONSTRUCCIONES Y SERVICIOS GENERALES KAHORY S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20505789092",
+      "name": "DITRANSERVA SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20505789092",
+       "legalName": "DITRANSERVA SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20602052282",
+      "name": "INVERTIR CONSTRUCTORES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20602052282",
+       "legalName": "INVERTIR CONSTRUCTORES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20560121769",
+      "name": "MULTISERVICIOS DONOMAR EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20560121769",
+       "legalName": "MULTISERVICIOS DONOMAR EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20489585325",
+      "name": "CONSTRUCTORA Y MULTISERVICIOS VALCER SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20489585325",
+       "legalName": "CONSTRUCTORA Y MULTISERVICIOS VALCER SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20487017281",
+      "name": "TRACTOSERVICON SOCIEDAD ANONIMA CERRADA - TRACTOSERVICON S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20487017281",
+       "legalName": "TRACTOSERVICON SOCIEDAD ANONIMA CERRADA - TRACTOSERVICON S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20529399503",
+      "name": "MULTISERVICIOS VALLE VERDE E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20529399503",
+       "legalName": "MULTISERVICIOS VALLE VERDE E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20489665604",
+      "name": "H& G ZAFIRO SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20489665604",
+       "legalName": "H& G ZAFIRO SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20542513439",
+      "name": "CRISAMYR SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20542513439",
+       "legalName": "CRISAMYR SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20502155637",
+      "name": "CONSTRUCTORA COSTA ANDINA S.A.C",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20502155637",
+       "legalName": "CONSTRUCTORA COSTA ANDINA S.A.C"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20489544998",
+      "name": "'E & S' SOCIEDAD ANONIMA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20489544998",
+       "legalName": "'E & S' SOCIEDAD ANONIMA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20547282559",
+      "name": "ARO CONSTRUCTORA Y MINEROS EIRL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20547282559",
+       "legalName": "ARO CONSTRUCTORA Y MINEROS EIRL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20568073658",
+      "name": "ECAN INGENIERIA SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA - ECAN INGENIERIA S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20568073658",
+       "legalName": "ECAN INGENIERIA SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA - ECAN INGENIERIA S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20600902025",
+      "name": "FIXER INGENIERIA Y CONSTRUCCION SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20600902025",
+       "legalName": "FIXER INGENIERIA Y CONSTRUCCION SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20517520587",
+      "name": "ZVE INGENIERIA Y CONSTRUCCION E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20517520587",
+       "legalName": "ZVE INGENIERIA Y CONSTRUCCION E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20533983163",
+      "name": "CONSULTORA Y CONSTRUCTORA SANTA ANA S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20533983163",
+       "legalName": "CONSULTORA Y CONSTRUCTORA SANTA ANA S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20545202043",
+      "name": "BENITO  ROGGIO  E  HIJOS SA SUCURSAL DEL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20545202043",
+       "legalName": "BENITO  ROGGIO  E  HIJOS SA SUCURSAL DEL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20378395152",
+      "name": "CONSTRUCCIONES CIVILES Y PORTUARIAS S.A",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20378395152",
+       "legalName": "CONSTRUCCIONES CIVILES Y PORTUARIAS S.A"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20602340547",
+      "name": "GRUPO CONSTRUCTOR & CONSULTOR ASOCIADOS S.A.C. - G.C. & C.A. S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20602340547",
+       "legalName": "GRUPO CONSTRUCTOR & CONSULTOR ASOCIADOS S.A.C. - G.C. & C.A. S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20557038338",
+      "name": "C & R EJECUTORES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20557038338",
+       "legalName": "C & R EJECUTORES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20443107593",
+      "name": "AMC INGENIEROS S.R.LTDA.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20443107593",
+       "legalName": "AMC INGENIEROS S.R.LTDA."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20604169730",
+      "name": "LAFAR INGENIERÍA GLOBAL S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20604169730",
+       "legalName": "LAFAR INGENIERÍA GLOBAL S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10103454731",
+      "name": "ARISMENDI CANO NOELIA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10103454731",
+       "legalName": "ARISMENDI CANO NOELIA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20452440912",
+      "name": "CONTRATISTAS Y CONSULTORES MENDOZA SRL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20452440912",
+       "legalName": "CONTRATISTAS Y CONSULTORES MENDOZA SRL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20454936010",
+      "name": "COORPORATION JOMESA SOCIEDAD ANONIMA CERRADA - JOMESA S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20454936010",
+       "legalName": "COORPORATION JOMESA SOCIEDAD ANONIMA CERRADA - JOMESA S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20393438941",
+      "name": "BLUE HORIZON S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20393438941",
+       "legalName": "BLUE HORIZON S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10283152079",
+      "name": "SERNA DUEÑAS REYNALDO WILBER",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10283152079",
+       "legalName": "SERNA DUEÑAS REYNALDO WILBER"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20541777980",
+      "name": "GRUPO 3A CONSULTORIA & CONSTRUCCIONES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20541777980",
+       "legalName": "GRUPO 3A CONSULTORIA & CONSTRUCCIONES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20495675611",
+      "name": "JF CONSTRUCTORES SAC",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20495675611",
+       "legalName": "JF CONSTRUCTORES SAC"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20534474572",
+      "name": "JC CAMILA INVERSIONES E.I.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20534474572",
+       "legalName": "JC CAMILA INVERSIONES E.I.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20515430505",
+      "name": "CONSTRUCTORA PAFARI SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA - CONSTRUCTORA PAFARI S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20515430505",
+       "legalName": "CONSTRUCTORA PAFARI SOCIEDAD COMERCIAL DE RESPONSABILIDAD LIMITADA - CONSTRUCTORA PAFARI S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20601099188",
+      "name": "GEOCENTRICA DEL PERU SOCIEDAD ANONIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20601099188",
+       "legalName": "GEOCENTRICA DEL PERU SOCIEDAD ANONIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20604727775",
+      "name": "CONSULTORES Y CONSTRUCTORA YANACHAGA SOCIEDAD ANÓNIMA CERRADA",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20604727775",
+       "legalName": "CONSULTORES Y CONSTRUCTORA YANACHAGA SOCIEDAD ANÓNIMA CERRADA"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20389018181",
+      "name": "GRUPO PLAZA S.A.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20389018181",
+       "legalName": "GRUPO PLAZA S.A."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20602623336",
+      "name": "BUSINESS CORPORATE NATIONAL S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20602623336",
+       "legalName": "BUSINESS CORPORATE NATIONAL S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20489409276",
+      "name": "CORAL CONTRATISTAS GENERALES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20489409276",
+       "legalName": "CORAL CONTRATISTAS GENERALES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20531607784",
+      "name": "SERVICIOS DEL ACERO S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20531607784",
+       "legalName": "SERVICIOS DEL ACERO S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20571505488",
+      "name": "GRUPO CONSTRUCTOR HAZ Y HNOS LA S.R.L.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20571505488",
+       "legalName": "GRUPO CONSTRUCTOR HAZ Y HNOS LA S.R.L."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20534144432",
+      "name": "TAME INVERSIONES S.A.C.",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20534144432",
+       "legalName": "TAME INVERSIONES S.A.C."
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-20556295281",
+      "name": "TABLEROS Y PUENTES S.A. SUCURSAL DEL PERU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "20556295281",
+       "legalName": "TABLEROS Y PUENTES S.A. SUCURSAL DEL PERU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-10266854892",
+      "name": "LLANOS CALUA LUIS EDILBERTO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "10266854892",
+       "legalName": "LLANOS CALUA LUIS EDILBERTO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
      }
     ],
     "sources": [
@@ -198,6 +5427,66 @@
    },
    "ocid": "ocds-dgv273-seacev3-1212670",
    "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1212670-2026-12-01T10:19:39.954876-05:00",
+     "date": "2026-12-01T10:19:39.954861-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1212670-2026-12-01T10:19:39.954876-05:00",
+      "tender": {
+       "id": "1212670",
+       "title": "LP-SM-1-2026-MTC/21-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1212670-2026-11-29T11:29:00.851742-05:00",
+     "date": "2026-11-29T11:29:00.851724-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1212670-2026-11-29T11:29:00.851742-05:00",
+      "tender": {
+       "id": "1212670",
+       "title": "LP-SM-1-2026-MTC/21-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1212670-2026-11-28T11:06:17.817568-05:00",
+     "date": "2026-11-28T11:06:17.817532-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1212670-2026-11-28T11:06:17.817568-05:00",
+      "tender": {
+       "id": "1212670",
+       "title": "LP-SM-1-2026-MTC/21-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1212670-2026-11-22T10:09:04.711184-05:00",
+     "date": "2026-11-22T10:09:04.711170-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1212670-2026-11-22T10:09:04.711184-05:00",
+      "tender": {
+       "id": "1212670",
+       "title": "LP-SM-1-2026-MTC/21-1"
+      }
+     }
+    },
     {
      "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1212670-2026-10-14T10:23:41.694483-05:00",
      "date": "2026-10-14T10:23:41.694470-05:00",

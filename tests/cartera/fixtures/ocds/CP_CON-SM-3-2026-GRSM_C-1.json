@@ -14,7 +14,7 @@
   "https://devops11.oece.gob.pe/bitbucket/projects/PROYEC/repos/ocds_itemtotalvalue_extension/raw/extension.json",
   "https://gitlab.com/dncp-opendata/ocds_statusdetails_extension/-/raw/master/extension.json"
  ],
- "publishedDate": "2026-11-05T17:55:12.556415-05:00",
+ "publishedDate": "2026-12-02T13:20:21.516199-05:00",
  "publisher": {
   "name": "Organismo Supervisor de las Contrataciones del Estado"
  },
@@ -26,10 +26,10 @@
     "tag": [
      "compiled"
     ],
-    "id": "ocds-dgv273-seacev3-1248188-2026-10-31T11:41:44.734065-05:00",
-    "date": "2026-10-31T11:41:44.734052-05:00",
+    "id": "ocds-dgv273-seacev3-1248188-2026-11-26T10:19:57.473876-05:00",
+    "date": "2026-11-26T10:19:57.473860-05:00",
     "ocid": "ocds-dgv273-seacev3-1248188",
-    "publishedDate": "2026-10-31T11:41:44.734072-05:00",
+    "publishedDate": "2026-11-26T10:19:57.473881-05:00",
     "initiationType": "tender",
     "buyer": {
      "id": "PE-CONSUCODE-50",
@@ -135,7 +135,234 @@
        "language": "es"
       }
      ],
-     "hasTenderInformationProtectedByLaw": true
+     "hasTenderInformationProtectedByLaw": false,
+     "tenderers": [
+      {
+       "id": "PE-RUC-DltdUIEaQY",
+       "name": "uricpgEJym"
+      },
+      {
+       "id": "PE-RUC-IamoTYJSZV",
+       "name": "LPYNsEdNmQ"
+      },
+      {
+       "id": "PE-RUC-BzTOieKken",
+       "name": "mOxpdRqHCI"
+      },
+      {
+       "id": "PE-RUC-juVGzhkEpk",
+       "name": "HrzBNAlTof"
+      },
+      {
+       "id": "PE-RUC-ZzwABuTGUH",
+       "name": "APNXQfjnYX"
+      },
+      {
+       "id": "PE-RUC-lITnfIoCNU",
+       "name": "byttojvSwG"
+      },
+      {
+       "id": "PE-RUC-uFoIWRZHZD",
+       "name": "mgvwIAuQSJ"
+      },
+      {
+       "id": "PE-RUC-EnpEtwWlgS",
+       "name": "OmdyiUnENY"
+      },
+      {
+       "id": "PE-RUC-ORYiuLxTKl",
+       "name": "tNsopcQotE"
+      },
+      {
+       "id": "PE-RUC-ciWQbLbWEd",
+       "name": "dYgiWyzvLp"
+      },
+      {
+       "id": "PE-RUC-URZNBFKXGc",
+       "name": "LqCJycVrkS"
+      },
+      {
+       "id": "PE-RUC-AXzTJBtDmw",
+       "name": "xzJcmalVnL"
+      },
+      {
+       "id": "PE-RUC-rBrQnhsygr",
+       "name": "QyibRAhYXo"
+      },
+      {
+       "id": "PE-RUC-FXuqjmXIPS",
+       "name": "PAyFQZsbJl"
+      },
+      {
+       "id": "PE-RUC-UazHpjNGCY",
+       "name": "WUQKgYWCeB"
+      },
+      {
+       "id": "PE-RUC-GlNpMAfsnx",
+       "name": "zhVNFtOcyc"
+      },
+      {
+       "id": "PE-RUC-HAYTGGuKHm",
+       "name": "jnOGXeAMAO"
+      },
+      {
+       "id": "PE-RUC-SzQQFWfrhv",
+       "name": "DMymDuGRLs"
+      },
+      {
+       "id": "PE-RUC-MIsZdzIJjW",
+       "name": "SgcEJybgyq"
+      },
+      {
+       "id": "PE-RUC-NSfBdOTkPp",
+       "name": "oQznstVbGx"
+      },
+      {
+       "id": "PE-RUC-RXGhyXFFnq",
+       "name": "DhSGfsPnAP"
+      },
+      {
+       "id": "PE-RUC-YGpTbVSzVY",
+       "name": "EDpeRjLTXw"
+      },
+      {
+       "id": "PE-RUC-YreWDPFpmy",
+       "name": "btomJulrUD"
+      },
+      {
+       "id": "PE-RUC-bNLzUFZGkv",
+       "name": "JOWWNdtqQx"
+      },
+      {
+       "id": "PE-RUC-sWzOFMpwvg",
+       "name": "zZcrFyZTMb"
+      },
+      {
+       "id": "PE-RUC-VIOMMaVJnK",
+       "name": "GcTMhmMGpo"
+      },
+      {
+       "id": "PE-RUC-lWvnlshmoI",
+       "name": "liMrCBsIry"
+      },
+      {
+       "id": "PE-RUC-kVNnVOFldM",
+       "name": "afsBEaOxae"
+      },
+      {
+       "id": "PE-RUC-FuSKcXMsFb",
+       "name": "amniqijBAp"
+      },
+      {
+       "id": "PE-RUC-gAVUXBdtEx",
+       "name": "cfvAiZdfhP"
+      },
+      {
+       "id": "PE-RUC-qcbseYDPmV",
+       "name": "aOkamdqtvs"
+      },
+      {
+       "id": "PE-RUC-YLPpVaPPUs",
+       "name": "CNPtgApKik"
+      },
+      {
+       "id": "PE-RUC-PrehPHwuMq",
+       "name": "xAsqVozfQU"
+      },
+      {
+       "id": "PE-RUC-RZNjWUOGnT",
+       "name": "pUUxULUBoC"
+      },
+      {
+       "id": "PE-RUC-tPSMNOtsSp",
+       "name": "PCUBEhbRTN"
+      },
+      {
+       "id": "PE-RUC-OnTqBhEFZi",
+       "name": "WYEXdDanBP"
+      },
+      {
+       "id": "PE-RUC-lAGmzkRJQO",
+       "name": "KURjDgyEld"
+      },
+      {
+       "id": "PE-RUC-XTCftFBlkr",
+       "name": "vUpzExCPKS"
+      },
+      {
+       "id": "PE-RUC-UqhDxlkTpF",
+       "name": "hiHHYhKuPO"
+      },
+      {
+       "id": "PE-RUC-LFZrCiVFxi",
+       "name": "AOeiiTDxhI"
+      },
+      {
+       "id": "PE-RUC-aVpvrBIMxY",
+       "name": "LVicdZGoiW"
+      },
+      {
+       "id": "PE-RUC-AkSEBWjNXF",
+       "name": "AjKpxYBusg"
+      },
+      {
+       "id": "PE-RUC-nOxoNQsuHq",
+       "name": "teYQuQSEcK"
+      },
+      {
+       "id": "PE-RUC-mOckjASlTw",
+       "name": "BUhGnnilcs"
+      },
+      {
+       "id": "PE-RUC-aKRnkVlcjg",
+       "name": "seJQfgyiqK"
+      },
+      {
+       "id": "PE-RUC-AfQyMhAfrY",
+       "name": "oLORkrNMvE"
+      },
+      {
+       "id": "PE-RUC-XmeOVIpxNE",
+       "name": "BDdzjdMYNV"
+      },
+      {
+       "id": "PE-RUC-oUmDEUxHBv",
+       "name": "drGlPWsGbW"
+      },
+      {
+       "id": "PE-RUC-nkUNtXHDUf",
+       "name": "STWdEBpvaO"
+      },
+      {
+       "id": "PE-RUC-dHHBQVbbYQ",
+       "name": "uBLdGiaXUO"
+      },
+      {
+       "id": "PE-RUC-pCiFwJcchg",
+       "name": "lKdkDzMezR"
+      },
+      {
+       "id": "PE-RUC-iZkLojVxVS",
+       "name": "MGIaTAYFbK"
+      },
+      {
+       "id": "PE-RUC-aEmhZiCVrx",
+       "name": "FriFZPWexh"
+      },
+      {
+       "id": "PE-RUC-fruxZfymZQ",
+       "name": "QwxINGwNKl"
+      },
+      {
+       "id": "PE-RUC-sYJjXoYXsI",
+       "name": "PBknKxbtoF"
+      },
+      {
+       "id": "PE-RUC-SGqyEqtYkg",
+       "name": "uCcXkLlRBB"
+      }
+     ],
+     "numberOfTenderers": 28
     },
     "parties": [
      {
@@ -168,6 +395,902 @@
        "buyer",
        "procuringEntity"
       ]
+     },
+     {
+      "id": "PE-RUC-DltdUIEaQY",
+      "name": "uricpgEJym",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "DltdUIEaQY",
+       "legalName": "uricpgEJym"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-IamoTYJSZV",
+      "name": "LPYNsEdNmQ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "IamoTYJSZV",
+       "legalName": "LPYNsEdNmQ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-BzTOieKken",
+      "name": "mOxpdRqHCI",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "BzTOieKken",
+       "legalName": "mOxpdRqHCI"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-juVGzhkEpk",
+      "name": "HrzBNAlTof",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "juVGzhkEpk",
+       "legalName": "HrzBNAlTof"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-ZzwABuTGUH",
+      "name": "APNXQfjnYX",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "ZzwABuTGUH",
+       "legalName": "APNXQfjnYX"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-lITnfIoCNU",
+      "name": "byttojvSwG",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "lITnfIoCNU",
+       "legalName": "byttojvSwG"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-uFoIWRZHZD",
+      "name": "mgvwIAuQSJ",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "uFoIWRZHZD",
+       "legalName": "mgvwIAuQSJ"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-EnpEtwWlgS",
+      "name": "OmdyiUnENY",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "EnpEtwWlgS",
+       "legalName": "OmdyiUnENY"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-ORYiuLxTKl",
+      "name": "tNsopcQotE",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "ORYiuLxTKl",
+       "legalName": "tNsopcQotE"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-ciWQbLbWEd",
+      "name": "dYgiWyzvLp",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "ciWQbLbWEd",
+       "legalName": "dYgiWyzvLp"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-URZNBFKXGc",
+      "name": "LqCJycVrkS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "URZNBFKXGc",
+       "legalName": "LqCJycVrkS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-AXzTJBtDmw",
+      "name": "xzJcmalVnL",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "AXzTJBtDmw",
+       "legalName": "xzJcmalVnL"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-rBrQnhsygr",
+      "name": "QyibRAhYXo",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "rBrQnhsygr",
+       "legalName": "QyibRAhYXo"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-FXuqjmXIPS",
+      "name": "PAyFQZsbJl",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "FXuqjmXIPS",
+       "legalName": "PAyFQZsbJl"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-UazHpjNGCY",
+      "name": "WUQKgYWCeB",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "UazHpjNGCY",
+       "legalName": "WUQKgYWCeB"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-GlNpMAfsnx",
+      "name": "zhVNFtOcyc",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "GlNpMAfsnx",
+       "legalName": "zhVNFtOcyc"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-HAYTGGuKHm",
+      "name": "jnOGXeAMAO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "HAYTGGuKHm",
+       "legalName": "jnOGXeAMAO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-SzQQFWfrhv",
+      "name": "DMymDuGRLs",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "SzQQFWfrhv",
+       "legalName": "DMymDuGRLs"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-MIsZdzIJjW",
+      "name": "SgcEJybgyq",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "MIsZdzIJjW",
+       "legalName": "SgcEJybgyq"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-NSfBdOTkPp",
+      "name": "oQznstVbGx",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "NSfBdOTkPp",
+       "legalName": "oQznstVbGx"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-RXGhyXFFnq",
+      "name": "DhSGfsPnAP",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "RXGhyXFFnq",
+       "legalName": "DhSGfsPnAP"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-YGpTbVSzVY",
+      "name": "EDpeRjLTXw",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "YGpTbVSzVY",
+       "legalName": "EDpeRjLTXw"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-YreWDPFpmy",
+      "name": "btomJulrUD",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "YreWDPFpmy",
+       "legalName": "btomJulrUD"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-bNLzUFZGkv",
+      "name": "JOWWNdtqQx",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "bNLzUFZGkv",
+       "legalName": "JOWWNdtqQx"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-sWzOFMpwvg",
+      "name": "zZcrFyZTMb",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "sWzOFMpwvg",
+       "legalName": "zZcrFyZTMb"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-VIOMMaVJnK",
+      "name": "GcTMhmMGpo",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "VIOMMaVJnK",
+       "legalName": "GcTMhmMGpo"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-lWvnlshmoI",
+      "name": "liMrCBsIry",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "lWvnlshmoI",
+       "legalName": "liMrCBsIry"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-kVNnVOFldM",
+      "name": "afsBEaOxae",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "kVNnVOFldM",
+       "legalName": "afsBEaOxae"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-FuSKcXMsFb",
+      "name": "amniqijBAp",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "FuSKcXMsFb",
+       "legalName": "amniqijBAp"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-gAVUXBdtEx",
+      "name": "cfvAiZdfhP",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "gAVUXBdtEx",
+       "legalName": "cfvAiZdfhP"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-qcbseYDPmV",
+      "name": "aOkamdqtvs",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "qcbseYDPmV",
+       "legalName": "aOkamdqtvs"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-YLPpVaPPUs",
+      "name": "CNPtgApKik",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "YLPpVaPPUs",
+       "legalName": "CNPtgApKik"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-PrehPHwuMq",
+      "name": "xAsqVozfQU",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "PrehPHwuMq",
+       "legalName": "xAsqVozfQU"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-RZNjWUOGnT",
+      "name": "pUUxULUBoC",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "RZNjWUOGnT",
+       "legalName": "pUUxULUBoC"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-tPSMNOtsSp",
+      "name": "PCUBEhbRTN",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "tPSMNOtsSp",
+       "legalName": "PCUBEhbRTN"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-OnTqBhEFZi",
+      "name": "WYEXdDanBP",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "OnTqBhEFZi",
+       "legalName": "WYEXdDanBP"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-lAGmzkRJQO",
+      "name": "KURjDgyEld",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "lAGmzkRJQO",
+       "legalName": "KURjDgyEld"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-XTCftFBlkr",
+      "name": "vUpzExCPKS",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "XTCftFBlkr",
+       "legalName": "vUpzExCPKS"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-UqhDxlkTpF",
+      "name": "hiHHYhKuPO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "UqhDxlkTpF",
+       "legalName": "hiHHYhKuPO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-LFZrCiVFxi",
+      "name": "AOeiiTDxhI",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "LFZrCiVFxi",
+       "legalName": "AOeiiTDxhI"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-aVpvrBIMxY",
+      "name": "LVicdZGoiW",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "aVpvrBIMxY",
+       "legalName": "LVicdZGoiW"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-AkSEBWjNXF",
+      "name": "AjKpxYBusg",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "AkSEBWjNXF",
+       "legalName": "AjKpxYBusg"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-nOxoNQsuHq",
+      "name": "teYQuQSEcK",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "nOxoNQsuHq",
+       "legalName": "teYQuQSEcK"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-mOckjASlTw",
+      "name": "BUhGnnilcs",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "mOckjASlTw",
+       "legalName": "BUhGnnilcs"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-aKRnkVlcjg",
+      "name": "seJQfgyiqK",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "aKRnkVlcjg",
+       "legalName": "seJQfgyiqK"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-AfQyMhAfrY",
+      "name": "oLORkrNMvE",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "AfQyMhAfrY",
+       "legalName": "oLORkrNMvE"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-XmeOVIpxNE",
+      "name": "BDdzjdMYNV",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "XmeOVIpxNE",
+       "legalName": "BDdzjdMYNV"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-oUmDEUxHBv",
+      "name": "drGlPWsGbW",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "oUmDEUxHBv",
+       "legalName": "drGlPWsGbW"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-nkUNtXHDUf",
+      "name": "STWdEBpvaO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "nkUNtXHDUf",
+       "legalName": "STWdEBpvaO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-dHHBQVbbYQ",
+      "name": "uBLdGiaXUO",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "dHHBQVbbYQ",
+       "legalName": "uBLdGiaXUO"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-pCiFwJcchg",
+      "name": "lKdkDzMezR",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "pCiFwJcchg",
+       "legalName": "lKdkDzMezR"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-iZkLojVxVS",
+      "name": "MGIaTAYFbK",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "iZkLojVxVS",
+       "legalName": "MGIaTAYFbK"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-aEmhZiCVrx",
+      "name": "FriFZPWexh",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "aEmhZiCVrx",
+       "legalName": "FriFZPWexh"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-fruxZfymZQ",
+      "name": "QwxINGwNKl",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "fruxZfymZQ",
+       "legalName": "QwxINGwNKl"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-sYJjXoYXsI",
+      "name": "PBknKxbtoF",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "sYJjXoYXsI",
+       "legalName": "PBknKxbtoF"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
+     },
+     {
+      "id": "PE-RUC-SGqyEqtYkg",
+      "name": "uCcXkLlRBB",
+      "identifier": {
+       "scheme": "PE-RUC",
+       "id": "SGqyEqtYkg",
+       "legalName": "uCcXkLlRBB"
+      },
+      "contactPoint": {
+       "email": "Ver datos en Ficha del Proveedor",
+       "telephone": "Ver dato en ficha del proveedor"
+      },
+      "roles": [
+       "tenderer"
+      ]
      }
     ],
     "sources": [
@@ -187,6 +1310,66 @@
    },
    "ocid": "ocds-dgv273-seacev3-1248188",
    "releases": [
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1248188-2026-11-26T10:19:57.473876-05:00",
+     "date": "2026-11-26T10:19:57.473860-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1248188-2026-11-26T10:19:57.473876-05:00",
+      "tender": {
+       "id": "1248188",
+       "title": "CP CON-SM-3-2026-GRSM/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1248188-2026-11-25T10:20:14.576226-05:00",
+     "date": "2026-11-25T10:20:14.576211-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1248188-2026-11-25T10:20:14.576226-05:00",
+      "tender": {
+       "id": "1248188",
+       "title": "CP CON-SM-3-2026-GRSM/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1248188-2026-11-11T10:21:07.563613-05:00",
+     "date": "2026-11-11T10:21:07.563600-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1248188-2026-11-11T10:21:07.563613-05:00",
+      "tender": {
+       "id": "1248188",
+       "title": "CP CON-SM-3-2026-GRSM/C-1"
+      }
+     }
+    },
+    {
+     "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1248188-2026-11-10T10:10:53.505832-05:00",
+     "date": "2026-11-10T10:10:53.505820-05:00",
+     "tag": [
+      "planning",
+      "tender"
+     ],
+     "details": {
+      "id": "ocds-dgv273-seacev3-1248188-2026-11-10T10:10:53.505832-05:00",
+      "tender": {
+       "id": "1248188",
+       "title": "CP CON-SM-3-2026-GRSM/C-1"
+      }
+     }
+    },
     {
      "url": "https://contratacionesabiertas.oece.gob.pe/api/v1/release/ocds-dgv273-seacev3-1248188-2026-10-31T11:41:44.734065-05:00",
      "date": "2026-10-31T11:41:44.734052-05:00",
