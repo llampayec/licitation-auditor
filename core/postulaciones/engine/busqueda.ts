@@ -111,13 +111,21 @@ export interface OpcionesBusqueda {
   ahora?: string;
   ejecucionId?: string | null;
   categorias?: ('services' | 'works' | 'goods')[];
+  /** Tope de páginas por mes y categoría. Sin tope por defecto: ver buscarOportunidades. */
   paginaMaxima?: number;
   /** Meses a barrer, en formato AAAA-MM. Por defecto, el mes de `ahora` y los dos anteriores. */
   meses?: string[];
 }
 
-/** Cuántos meses hacia atrás barre cada corrida. */
-export const MESES_DE_BARRIDO = 3;
+/**
+ * Cuántos meses calendario barre cada corrida: el en curso y los tres anteriores.
+ *
+ * La API filtra por el mes de inicio de la convocatoria (tenderPeriod.startDate). Tres meses
+ * calendario cubren entre 62 y 92 días según el día del mes, y el prompt pide como mínimo 90: el
+ * 3/12/2026 dejaban fuera CP CON-SM-11-2026-CS-GRP-1 (convocada el 17/09) y LP-SM-34-2026-GRJ-1
+ * (29/09), ambas en el radar de GBO. Con cuatro, la cobertura es siempre de al menos 90 días.
+ */
+export const MESES_DE_BARRIDO = 4;
 
 /**
  * El prompt de GBO pide barrer «como mínimo los últimos 90 días» para encontrar convocatorias
@@ -149,7 +157,11 @@ export async function buscarOportunidades(
   const hoy = ahora.slice(0, 10);
   const criterios = criteriosActivos(db);
   const categorias = opciones.categorias ?? (['services', 'works'] as const).slice();
-  const paginaMaxima = opciones.paginaMaxima ?? 40;
+  // Sin tope por defecto. La API ordena cada mes por la última actualización del proceso, de la
+  // más antigua a la más reciente, así que cortar en la página 40 descartaba siempre lo más vivo:
+  // el 3/12/2026 servicios de octubre tenía 58 páginas y noviembre 49, y tres procesos del radar
+  // de GBO estaban en las páginas 45, 46 y 49.
+  const paginaMaxima = opciones.paginaMaxima ?? Number.POSITIVE_INFINITY;
   const out: ResultadoBusqueda = { revisadas: 0, nuevas: 0, oportunidades: [] };
   if (criterios.length === 0) return out;
 

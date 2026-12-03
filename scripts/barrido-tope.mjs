@@ -25,7 +25,7 @@ for (const mes of meses) {
       if (!r.ok) { console.log(`${mes} ${category.padEnd(9)} HTTP ${r.status}`); continue; }
       const j = await r.json();
       const n = j.pagination?.num_pages ?? 0;
-      const total = j.pagination?.count ?? n * 50;
+      const total = j.pagination?.total_results ?? n * 50;
       const malo = n > TOPE;
       if (malo) trunca = true;
       console.log(
