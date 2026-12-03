@@ -140,6 +140,40 @@ describe('aplicación de la fuente', () => {
     expect(hitosDe(db, id).find((x) => x.tipo === 'CONSULTAS')?.fecha).toBe('2026-11-10');
   });
 
+  it('los datos abiertos tampoco sobrescriben una fecha migrada del Excel: avisan y la cuentan', () => {
+    // El hueco que costó 53 fechas el 02/12/2026: la guarda cubría la ficha y no lo migrado.
+    const id = proceso();
+    db.prepare(`INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, 'INTEGRACION', '2026-11-13', 'MIGRACION', 'MANUAL', 'sistema')`).run(id);
+    const r = aplicarFuente(db, id, { fuente: 'SEACE', campos: {}, hitos: [{ tipo: 'INTEGRACION', fecha: '2026-08-12' }] }, { autor: 'sistema', hoy: '2026-12-02' });
+    expect(hitosDe(db, id).find((x) => x.tipo === 'INTEGRACION')?.fecha).toBe('2026-11-13');
+    expect(r.diferencias).toBe(1);
+    expect(r.avisos).toHaveLength(1);
+    expect(r.avisos[0]).toContain('el registro del equipo');
+  });
+
+  it('un monto en cero no borra el valor referencial que ya existía', () => {
+    const id = proceso();
+    db.prepare('UPDATE procesos SET valor_referencial = 3902255.55 WHERE id = ?').run(id);
+    aplicarFuente(db, id, { fuente: 'SEACE', campos: { valor_referencial: 0 }, hitos: [] }, { autor: 'sistema', hoy: '2026-12-02' });
+    expect(obtenerProceso(db, id)?.valor_referencial).toBe(3902255.55);
+  });
+
+  it('el objeto que escribió el equipo no se pisa con el texto del portal', () => {
+    const id = proceso();
+    db.prepare('UPDATE procesos SET objeto = ? WHERE id = ?').run('Supervisión de la obra "Carretera Carpa"', id);
+    const r = aplicarFuente(db, id, { fuente: 'SEACE', campos: { objeto: 'Supervisión de la obra ¿Carretera Carpa¿' }, hitos: [] }, { autor: 'sistema', hoy: '2026-12-02' });
+    expect(obtenerProceso(db, id)?.objeto).toBe('Supervisión de la obra "Carretera Carpa"');
+    // Tampoco avisa: difieren por construcción y el aviso diario enterraría a los que sí importan.
+    expect(r.avisos).toHaveLength(0);
+  });
+
+  it('pero sí rellena el objeto cuando está vacío', () => {
+    const id = proceso();
+    db.prepare('UPDATE procesos SET objeto = NULL WHERE id = ?').run(id);
+    aplicarFuente(db, id, { fuente: 'SEACE', campos: { objeto: 'Texto del portal' }, hitos: [] }, { autor: 'sistema', hoy: '2026-12-02' });
+    expect(obtenerProceso(db, id)?.objeto).toBe('Texto del portal');
+  });
+
   it('un dato ausente en la fuente no borra el último confirmado', () => {
     const id = proceso();
     aplicarFuente(db, id, ficha('2026-11-20'), { autor: usuario, hoy: '2026-11-05' });

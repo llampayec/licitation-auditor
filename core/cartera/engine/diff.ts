@@ -53,6 +53,15 @@ const etiqueta = (h: { fecha: string | null; hora?: string | null; valor_texto?:
 const AUTOMATICAS: ReadonlySet<FuenteHito> = new Set(['SEACE', 'FICHA_SEACE']);
 
 /**
+ * Campos de texto que la fuente solo rellena cuando están vacíos.
+ *
+ * `objeto` y `tipo` los cura el equipo: el objeto en castellano legible y el tipo como la categoría
+ * de negocio de GBO. Lo que publica el portal es otra cosa —texto con la codificación rota y el
+ * nombre del procedimiento— y pisarlo degrada el dato en lugar de mejorarlo.
+ */
+const SOLO_RELLENA: ReadonlySet<string> = new Set(['objeto', 'tipo']);
+
+/**
  * Compara los datos de la fuente con la base y aplica las diferencias, todo en una transacción.
  * Solo toca campos de la fuente y hitos; nunca campos del equipo. Idempotente: con los mismos
  * datos, una segunda llamada no produce cambios ni historial nuevo.
@@ -70,6 +79,20 @@ export function aplicarFuente(db: DB, procesoId: string, datos: DatosFuente, ctx
       if (!(CAMPOS_SEACE as readonly string[]).includes(campo)) continue;
       if (valor === undefined || valor === null) continue; // un dato ausente en la fuente no borra el confirmado
       const anterior = proceso[campo as CampoSeace];
+
+      // Un monto en cero no es un monto: es el portal sin el dato. Nunca borra uno que ya existe.
+      // El 02/12/2026 esto puso en cero dos valores referenciales de millones de soles.
+      if (campo === 'valor_referencial' && Number(valor) === 0 && anterior !== null && anterior !== undefined) continue;
+
+      // Texto que el equipo ya escribió: la fuente lo rellena si falta, y si difiere avisa en vez de
+      // pisarlo. El objeto del portal llega con la codificación rota («¿» donde van las comillas) y
+      // su «tipo» es el tipo de procedimiento, no la categoría con la que GBO clasifica su cartera.
+      //
+      // Y no avisa: estos dos campos difieren de la fuente por construcción, no por un error que
+      // alguien deba resolver. Avisar generaba 143 avisos diarios sobre casi todos los procesos y
+      // enterraba los 60 que sí importan. Una cola que nadie abre no protege nada.
+      if (SOLO_RELLENA.has(campo) && anterior !== null && anterior !== undefined && String(anterior).trim() !== '') continue;
+
       if (distinto(anterior, valor)) {
         actualizar[campo] = valor;
         registrarHistorial(db, { ejecucion_id: ctx.ejecucion_id, autor: ctx.autor, proceso_id: procesoId, campo, valor_anterior: anterior, valor_nuevo: valor, tipo: 'CAMBIO' });
@@ -98,10 +121,22 @@ export function aplicarFuente(db: DB, procesoId: string, datos: DatosFuente, ctx
 
       const cambia = distinto(previo.fecha, nuevo.fecha) || distinto(previo.hora, nuevo.hora ?? previo.hora) || distinto(previo.valor_texto, nuevo.valor_texto ?? previo.valor_texto);
 
-      // La ficha manda sobre el cronograma; los datos abiertos solo confirman lo ocurrido.
-      // Si los datos abiertos contradicen una fecha tomada de la ficha, se avisa y no se sobrescribe.
-      if (previo.fuente === 'FICHA_SEACE' && datos.fuente === 'SEACE') {
-        if (cambia) r.avisos.push(`${nuevo.tipo}: la ficha dice ${etiqueta(previo)} y los datos abiertos ${etiqueta(nuevo)}`);
+      // Los datos abiertos confirman lo que ya ocurrió; nunca pisan una fecha de otra procedencia.
+      //
+      // La ficha sí manda sobre una fecha migrada del Excel o escrita a mano, porque la trajo una
+      // persona que miró la fuente autoritativa. Los datos abiertos no: van detrás del cronograma
+      // vivo, llegan con hasta 36 horas de retraso y no publican la presentación de ofertas. Cuando
+      // contradicen algo que puso una persona, lo que corresponde es avisar y dejar que ella decida.
+      //
+      // Caso real: la primera corrida diaria (02/12/2026) reemplazó 53 fechas del equipo sin
+      // preguntar, 22 de ellas con saltos de más de treinta días y una de más de un año. El dato
+      // viejo no era necesariamente el equivocado, y el sistema no tenía cómo saberlo.
+      if (datos.fuente === 'SEACE' && previo.fuente !== 'SEACE') {
+        if (cambia) {
+          const quien = previo.fuente === 'FICHA_SEACE' ? 'la ficha' : 'el registro del equipo';
+          r.avisos.push(`${nuevo.tipo}: ${quien} dice ${etiqueta(previo)} y los datos abiertos ${etiqueta(nuevo)}`);
+          if (!AUTOMATICAS.has(previo.fuente)) r.diferencias++;
+        }
         continue;
       }
 
