@@ -7,6 +7,8 @@ elevaciones. Nada entra ni sale de esta lista sin que Willy lo decida.
 
 Actualizado: 2026-12-03
 
+Estado: criterio comprometido en e1b692b. 589 pruebas en 52 archivos, todas pasando.
+
 ---
 
 ## 1 · Detectar oportunidades — mismo resultado que el prompt
@@ -23,15 +25,41 @@ Hecho
 Pendiente
 - **1.1** Correr `npm test` y `npx tsx scripts/criterio-ver.ts` tras el fallback de sector.
 - **1.2** Commit de `criterio.ts`, sus pruebas, `scripts/criterio-*` y `docs/criterio/prompt_gbo.md`.
-- **1.3 BLOQUEANTE** — ¿los Concursos Públicos Abreviados publican bases con TDR al momento
-  de convocar? Se contesta con una corrida de `scripts/bases-cronograma-prueba.mjs` sobre uno
-  de los 214. De esto depende todo el punto siguiente.
-- **1.4** Si 1.3 es sí: extraer del TDR el valor referencial y la experiencia exigida al postor.
-  Entra marcado como dato extraído, con su página, en estado por confirmar — nunca al mismo
-  nivel que un dato publicado por la fuente.
-- **1.5** Cobertura de las 14 secciones del prompt. Hoy cubrimos sectores y umbrales. Faltan
-  multilaterales y OxI/APP (BID, Banco Mundial, CAF, KfW, UNOPS, UNGM), que no están en OCDS
-  y hoy los trae Mónica a mano.
+- **1.3 RESUELTO (2026-12-03)** — Sí publican. CP-ABR-2-2026-MDSRO/CS-1 publicó «Bases
+  Administrativas» el mismo día de la convocatoria, como PDF directo, y el monto está en el
+  punto 1.4 del Capítulo I, página 19 de 107: «CUANTÍA DE LA CONTRATACIÓN … S/ 111,145.08».
+  Pero el PDF es un escaneo (Epson Scan 2, 58 MB, sin capa de texto: pdftotext saca 462
+  caracteres de 107 páginas y son los sellos de foliación). El escaneo es limpio y legible,
+  así que el OCR lo leerá bien. Falta instalar el idioma español de Tesseract: las pruebas
+  reportan «Failed loading language 'spa'».
+- **1.4** Extracción del monto desde las bases. Dos cosas que cambian el diseño respecto de
+  lo estimado el 2026-12-02:
+  · El vocabulario cambió con la ley nueva. Bajo la Ley 32069 y el DS 009-2025-EF el campo se
+    llama «cuantía de la contratación»; el documento del MTC que leímos ayer, de régimen
+    anterior, decía «valor referencial». Anclar en un solo término pierde el otro régimen.
+  · Las bases mandan. Nota al pie 8 de las bases: si la cuantía de las bases contradice a la
+    de la ficha del SEACE, prima la de las bases. No es una fuente de reemplazo, es la fuente
+    que legalmente gana.
+  · El monto vive en el Capítulo I, temprano. Conviene reconocer por páginas hasta encontrar
+    el ancla, no procesar las 107.
+  · Entra marcado como dato extraído, con su página, en estado por confirmar.
+- **1.4b** Resultado del primer caso: S/ 111,145.08, por debajo del piso de S/ 200,000, o sea
+  FUERA del seguimiento comercial. No todos los 214 abreviados son oportunidades perdidas;
+  parte son supervisiones municipales chicas. La proporción no se sabe sin leerlos.
+- **1.5 HECHO (2026-12-03)** — Vocabulario de sectores ampliado sobre las redacciones reales
+  que se perdían: movilidad urbana, vías locales, calles, avenidas, pavimento, asfalto, berma,
+  peatonal, vehicular y trocha para Carreteras; «I.E» para Colegios; «sub estación» separado,
+  eléctrico, electromecánico, energético, alumbrado, luminaria, red secundaria y transmisión
+  para Energía; biomédico para Salud. Resultado medido sobre las 440: **111 → 61 sin sector**.
+  Los 61 que quedan son obras que de verdad no caen en los seis sectores de GBO —complejos y
+  campos deportivos, espacios públicos, mercados municipales, centros culturales, defensas
+  ribereñas— y según el prompt van a la sección 9, obras en general. Que queden sin sector es
+  el resultado correcto, no un hueco.
+  Queda anotado en el código que el orden de la lista decide los casos de frontera: una
+  subestación eléctrica dentro de un campus universitario cae en Educación porque Educación
+  va antes que Energía. Si GBO lo quiere al revés, se cambia el orden de la lista y nada más.
+- **1.6** Cobertura de las 14 secciones del prompt. Faltan multilaterales y OxI/APP (BID,
+  Banco Mundial, CAF, KfW, UNOPS, UNGM), que no están en OCDS y hoy los trae Mónica a mano.
 
 Medición de referencia (2026-12-03)
 - 440 detectadas en 22 días hábiles = 20 por día hábil.

@@ -66,4 +66,34 @@ describe('el criterio de GBO', () => {
   it('marca que lo de Lima es una inferencia del nombre de la entidad', () => {
     expect(esLima('MUNICIPALIDAD PROVINCIAL DE LIMA').inferida).toBe(true);
   });
+
+  // Vocabulario medido el 2026-12-03 sobre las 440 detectadas: 111 objetos no activaban
+  // ninguna palabra. Cada caso de abajo es una redacción real que se perdía.
+  it('las obras viales urbanas son carreteras, aunque no digan carretera', () => {
+    expect(sectorDe('CREACION DEL SERVICIO DE MOVILIDAD URBANA EN SECTOR 24')).toBe('CARRETERAS Y TRANSPORTE');
+    expect(sectorDe('MOVILIDAD URBANA EN VIAS LOCALES DEL A.H. PUEBLO LIBRE')).toBe('CARRETERAS Y TRANSPORTE');
+    expect(sectorDe('MEJORAMIENTO DE LAS CALLES EN EL AA.HH. 3 DE SETIEMBRE')).toBe('CARRETERAS Y TRANSPORTE');
+    expect(sectorDe('AMPLIACION DEL SERVICIO DE MOVILIDAD URBANA EN AV. AVIACION')).toBe('CARRETERAS Y TRANSPORTE');
+  });
+
+  it('una institución educativa se nombra I.E. y así hay que reconocerla', () => {
+    expect(sectorDe('CREACION DE LA I.E.I. DIVINO NINO')).toBe('COLEGIOS Y EDUCACION');
+    expect(sectorDe('SALDO DE OBRA REHABILITACION DE LA I.E 14136 - PELINGARA')).toBe('COLEGIOS Y EDUCACION');
+  });
+
+  it('las bases escriben «sub estación» separado, y eso sigue siendo energía', () => {
+    expect(sectorDe('CONSTRUCCION DE SUB ESTACIONES ELECTRICAS Y RED SECUNDARIA')).toBe('ENERGIA Y OTRAS INFRAESTRUCTURAS');
+    expect(sectorDe('MANTENIMIENTO DE EQUIPOS ELECTROMECANICOS')).toBe('ENERGIA Y OTRAS INFRAESTRUCTURAS');
+  });
+
+  it('el mantenimiento de equipos biomédicos es salud', () => {
+    expect(sectorDe('SUPERVISION DEL MANTENIMIENTO DE EQUIPOS BIOMEDICOS')).toBe('HOSPITALES Y SALUD');
+  });
+
+  // Hay obras que de verdad no caen en ninguno de los seis sectores de GBO. Según el prompt
+  // van a la sección 9, obras en general. Que queden sin sector es el resultado correcto.
+  it('lo que no es ninguno de los seis sectores se queda sin sector', () => {
+    expect(sectorDe('CREACION DEL COMPLEJO DEPORTIVO MUNICIPAL')).toBeNull();
+    expect(sectorDe('MEJORAMIENTO DE LOS SERVICIOS DE COMERCIALIZACION EN EL MERCADO MUNICIPAL')).toBeNull();
+  });
 });
