@@ -99,8 +99,11 @@ describe('criterios cargados por la migración', () => {
     const cs = criteriosActivos(db);
     expect(cs).toHaveLength(3);
     expect(cs.map((c) => c.nombre)).toContain('Suelos y afines');
-    // Los procedimientos abreviados llevan piso de S/ 1 000 000 (verificacion_busqueda.md §4).
-    expect(cs.find((c) => c.nombre.includes('abreviados'))?.valor_min).toBe(1_000_000);
+    // Los abreviados llevaban piso de S/ 1 000 000 (verificacion_busqueda.md §4). Se quitó el
+    // 2026-12-03: descartaba al ingresar, sin dejar rastro, todo abreviado con monto publicado
+    // por debajo del millón, y con eso la banda complementaria entera y la regla de Lima.
+    // Los umbrales de GBO son una decisión de prioridad y viven en juzgar(), no en la ingesta.
+    expect(cs.find((c) => c.nombre.includes('abreviados'))?.valor_min).toBeNull();
   });
 
   it('los criterios cargados aceptan un concurso de consultoría típico de la cartera', () => {
