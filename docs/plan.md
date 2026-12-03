@@ -1,6 +1,7 @@
 # Plan de trabajo — LICITATION-AUDITOR
 
-Única lista vigente. Reemplaza al tablero de 75 ítems, que es de la etapa de interfaz
+Única lista vigente. La arquitectura de fuentes está en `docs/arquitectura/escalera_de_fuentes.md`:
+antes de construir una fuente o un lector nuevo, se decide contra ese documento. Reemplaza al tablero de 75 ítems, que es de la etapa de interfaz
 y quedó fuera de alcance. Se ordena por los tres puntos que fijó el cliente el 2026-12-02:
 detectar oportunidades, indexarlas en una base general, detectar cambios en fechas y
 elevaciones. Nada entra ni sale de esta lista sin que Willy lo decida.
@@ -32,39 +33,25 @@ Pendiente
   caracteres de 107 páginas y son los sellos de foliación). El escaneo es limpio y legible,
   así que el OCR lo leerá bien. Falta instalar el idioma español de Tesseract: las pruebas
   reportan «Failed loading language 'spa'».
-- **1.4** Extracción del monto desde las bases. Dos cosas que cambian el diseño respecto de
-  lo estimado el 2026-12-02:
-  · El vocabulario cambió con la ley nueva. Bajo la Ley 32069 y el DS 009-2025-EF el campo se
-    llama «cuantía de la contratación»; el documento del MTC que leímos ayer, de régimen
-    anterior, decía «valor referencial». Anclar en un solo término pierde el otro régimen.
-  · Las bases mandan. Nota al pie 8 de las bases: si la cuantía de las bases contradice a la
-    de la ficha del SEACE, prima la de las bases. No es una fuente de reemplazo, es la fuente
-    que legalmente gana.
-  · El monto vive en el Capítulo I, temprano. Conviene reconocer por páginas hasta encontrar
-    el ancla, no procesar las 107.
-  · Entra marcado como dato extraído, con su página, en estado por confirmar.
-- **1.4b** Resultado del primer caso: S/ 111,145.08, por debajo del piso de S/ 200,000, o sea
-  FUERA del seguimiento comercial. No todos los 214 abreviados son oportunidades perdidas;
-  parte son supervisiones municipales chicas. La proporción no se sabe sin leerlos.
-- **1.5 HECHO (2026-12-03)** — Vocabulario de sectores ampliado sobre las redacciones reales
-  que se perdían: movilidad urbana, vías locales, calles, avenidas, pavimento, asfalto, berma,
-  peatonal, vehicular y trocha para Carreteras; «I.E» para Colegios; «sub estación» separado,
-  eléctrico, electromecánico, energético, alumbrado, luminaria, red secundaria y transmisión
-  para Energía; biomédico para Salud. Resultado medido sobre las 440: **111 → 61 sin sector**.
-  Los 61 que quedan son obras que de verdad no caen en los seis sectores de GBO —complejos y
-  campos deportivos, espacios públicos, mercados municipales, centros culturales, defensas
-  ribereñas— y según el prompt van a la sección 9, obras en general. Que queden sin sector es
-  el resultado correcto, no un hueco.
-  Queda anotado en el código que el orden de la lista decide los casos de frontera: una
-  subestación eléctrica dentro de un campus universitario cae en Educación porque Educación
-  va antes que Energía. Si GBO lo quiere al revés, se cambia el orden de la lista y nada más.
-- **1.6** Cobertura de las 14 secciones del prompt. Faltan multilaterales y OxI/APP (BID,
-  Banco Mundial, CAF, KfW, UNOPS, UNGM), que no están en OCDS y hoy los trae Mónica a mano.
+- **1.4 EN CURSO** — Extracción del monto desde las bases. Hecho el núcleo:
+  `core/postulaciones/engine/montoBases.ts`, función pura con 9 pruebas sobre el texto real de
+  los dos documentos. Corrección respecto de lo anotado más temprano hoy: **los dos usan
+  «cuantía de la contratación»**, con la misma frase declarativa «asciende a la suma de». Lo
+  que decía «valor referencial» era el TDR, no las bases, y ahí aparece solo como título de
+  tabla. El lugar correcto a leer son las bases, que además son el documento que se publica el
+  día de la convocatoria. «Valor referencial» queda como ancla secundaria para documentos
+  viejos, y lo que sale de un título de tabla se marca como no firme.
+  Falta la parte que baja el PDF y le pasa las páginas: texto si hay capa, OCR si no, cortando
+  en cuanto aparezca el ancla. Corre en la Mac, porque el contenedor no alcanza la red del
+  OECE y el OCR vive ahí.
+- **1.4b MEDIDO (2026-12-03)** — Muestra de 15 de los 214 abreviados sin monto. Los 15
+  publicaron documento. El extractor leyó 13, con 12 lecturas firmes, sobre documentos que no
+  lo diseñaron. Comercialmente es flojo: **3 de 13 pasan los S/ 200,000 y ninguno los
+  S/ 900,000**, con mediana de S/ 144,997. Extrapolado a los 214, unos cincuenta
+  complementarios y nada para el radar principal. Leer las bases sirve para **limpiar**, no
+  para encontrar: convierte 214 REVISAR permanentes en unos 160 FUERA fundamentados y unos 50
+  complementarios reales. Aprobado como trabajo posterior, acotado a las páginas 8 a 25.
 
-Medición de referencia (2026-12-03)
-- 440 detectadas en 22 días hábiles = 20 por día hábil.
-- 280 sin monto publicado, de las cuales 214 son Concurso Público Abreviado.
-- De las 160 con monto, 1 sola es abreviada y 98 son Licitación Pública (obra).
 
 ## 2 · Indexar en una base general
 
@@ -101,6 +88,30 @@ Pendiente
   ≤72 h URGENTE, 4–7 días PRÓXIMO, >7 días PLANIFICAR.
 - **3.3** Elevaciones y pronunciamientos del OECE: sin verificar si gob.pe se puede barrer.
   Rechaza los pedidos desde el contenedor; hay que probarlo desde la Mac.
+
+## Defecto encontrado el 2026-12-03 con el radar de Johvany
+
+El radar del 19/11 es la primera vez que tenemos el resultado real del prompt para comparar.
+Lista 38 códigos del SEACE. Nuestra detección automática tenía 14; otros 7 estaban en la
+cartera importada del Excel de Mónica; 17 no estaban en ninguna parte. La detección
+reproducía el **37%** de lo que él ve. De los montos que compartimos, 18 de 19 coinciden al
+céntimo (difiere CP CON-SM-1-2026-GRL/UELS/CS-1: radar 2,311,691.38 contra nuestro
+2,499,125.80, sin resolver).
+
+Dos defectos lo explican entero.
+
+1. **Piso de monto al ingresar.** El criterio de abreviados tenía `valor_min = 1,000,000`:
+   todo abreviado con monto publicado por debajo del millón se descartaba sin dejar rastro.
+   Los diez abreviados que faltaban están todos por debajo del millón. Borraba la banda
+   complementaria (200k–900k) y la regla de Lima (cualquier monto). Y explica por qué los 214
+   abreviados detectados venían todos sin monto: eran los únicos que sobrevivían al filtro.
+   Corregido en `db/migrations/039_sin_piso_de_monto.sql`, con prueba que lo guarda.
+2. **Barrido de un solo mes.** El prompt pide «como mínimo los últimos 90 días». El barrido
+   traía el mes en curso. Los siete procesos restantes, todos por encima del millón, pasan el
+   filtro y quedaron fuera por la ventana. Corregido: `MESES_DE_BARRIDO = 3`.
+
+Pendiente de medir: volver a correr la detección y recontar contra el radar. Mientras no suba
+ese 37%, la detección no es fiel al criterio y la fase 2 espera.
 
 ## Hechos establecidos que no hay que volver a discutir
 

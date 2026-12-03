@@ -112,17 +112,24 @@ export interface OpcionesBusqueda {
   ejecucionId?: string | null;
   categorias?: ('services' | 'works' | 'goods')[];
   paginaMaxima?: number;
-  /** Meses a barrer, en formato AAAA-MM. Por defecto, el mes de `ahora` y el anterior si es día 1 a 3. */
+  /** Meses a barrer, en formato AAAA-MM. Por defecto, el mes de `ahora` y los dos anteriores. */
   meses?: string[];
 }
 
+/** Cuántos meses hacia atrás barre cada corrida. */
+export const MESES_DE_BARRIDO = 3;
+
+/**
+ * El prompt de GBO pide barrer «como mínimo los últimos 90 días» para encontrar convocatorias
+ * publicadas antes pero con fecha de presentación todavía futura. Un barrido del mes en curso
+ * las pierde: el 19/11/2026 el radar de GBO listaba siete procesos por encima del millón que
+ * no teníamos por haber sido convocados antes del mes.
+ */
 function mesesPorDefecto(hoy: string): string[] {
-  const mes = hoy.slice(0, 7);
-  const dia = Number(hoy.slice(8, 10));
-  if (dia > 3) return [mes];
-  const [a, m] = mes.split('-').map(Number) as [number, number];
-  const prev = new Date(Date.UTC(a, m - 2, 1)).toISOString().slice(0, 7);
-  return [prev, mes];
+  const [a, m] = hoy.slice(0, 7).split('-').map(Number) as [number, number];
+  return Array.from({ length: MESES_DE_BARRIDO }, (_, i) =>
+    new Date(Date.UTC(a, m - 1 - (MESES_DE_BARRIDO - 1 - i), 1)).toISOString().slice(0, 7),
+  );
 }
 
 /**

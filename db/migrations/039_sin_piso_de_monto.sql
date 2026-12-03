@@ -1,0 +1,18 @@
+-- Quita el piso de monto en los criterios de búsqueda.
+--
+-- El criterio «Consultoría de obra (procedimientos abreviados)» tenía valor_min = 1,000,000:
+-- todo abreviado que publicara un monto por debajo del millón se descartaba al ingresar, y no
+-- quedaba rastro de él en ninguna tabla.
+--
+-- Eso contradice el criterio de GBO en dos puntos. Borra entera la banda complementaria, que
+-- el prompt define entre S/ 200,000 y S/ 900,000. Y borra la regla de Lima, donde entra
+-- cualquier monto: el radar del 19/11/2026 lista CP-ABR-4-2026-INVERMET-1 por S/ 114,524.47
+-- con la nota «Lima Metropolitana, sin mínimo», y nosotros lo descartábamos.
+--
+-- También explica por qué los 214 abreviados detectados venían todos sin monto: eran los
+-- únicos que sobrevivían, porque el filtro solo rechazaba cuando el monto estaba publicado.
+--
+-- La separación correcta ya existe en el código y hay que respetarla: cumple() decide qué se
+-- ingesta y juzgar() decide a qué radar va y con qué prioridad. Un umbral aplicado al ingresar
+-- destruye información que después no se puede recuperar; aplicado al juzgar, solo ordena.
+UPDATE criterios_busqueda SET valor_min = NULL WHERE valor_min IS NOT NULL;

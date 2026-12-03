@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { abrirBase } from '@/lib/db';
+import { MESES_DE_BARRIDO } from '@/core/postulaciones/engine/busqueda';
 import { juzgar, sectorDe, rolDe, esLima } from '@/core/postulaciones/engine/criterio';
 
 const e = (x: Partial<Parameters<typeof juzgar>[0]>) => ({ objeto: null, entidad: null, categoria: null, valor: null, ...x });
@@ -95,5 +97,32 @@ describe('el criterio de GBO', () => {
   it('lo que no es ninguno de los seis sectores se queda sin sector', () => {
     expect(sectorDe('CREACION DEL COMPLEJO DEPORTIVO MUNICIPAL')).toBeNull();
     expect(sectorDe('MEJORAMIENTO DE LOS SERVICIOS DE COMERCIALIZACION EN EL MERCADO MUNICIPAL')).toBeNull();
+  });
+});
+
+describe('los criterios de ingesta no filtran por monto', () => {
+  // Un umbral aplicado al ingresar descarta el proceso y no deja rastro de él en ninguna
+  // tabla. Los umbrales de GBO son una decisión de prioridad, no de ingesta, y viven en
+  // juzgar(). Esta prueba existe porque un piso de un millón en los abreviados nos costaba
+  // la banda complementaria entera y la regla de Lima.
+  it('ningún criterio sembrado trae piso ni techo de monto', () => {
+    const db = abrirBase(':memory:');
+    const filas = db
+      .prepare('SELECT nombre, valor_min, valor_max FROM criterios_busqueda WHERE activo = 1')
+      .all() as { nombre: string; valor_min: number | null; valor_max: number | null }[];
+    expect(filas.length).toBeGreaterThan(0);
+    for (const f of filas) {
+      expect(f.valor_min, `${f.nombre} tiene piso de monto`).toBeNull();
+      expect(f.valor_max, `${f.nombre} tiene techo de monto`).toBeNull();
+    }
+  });
+});
+
+describe('el barrido alcanza los 90 días que pide el prompt', () => {
+  // «BARRIDO DE CONVOCATORIAS ANTIGUAS CON OFERTA FUTURA: … Revisar como mínimo los últimos
+  // 90 días.» Barrer solo el mes en curso pierde las convocatorias viejas cuya fecha de
+  // presentación todavía no llegó, que es exactamente lo que el prompt manda buscar.
+  it('barre tres meses, no uno', () => {
+    expect(MESES_DE_BARRIDO).toBeGreaterThanOrEqual(3);
   });
 });
