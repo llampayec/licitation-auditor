@@ -110,8 +110,26 @@ Dos defectos lo explican entero.
    traía el mes en curso. Los siete procesos restantes, todos por encima del millón, pasan el
    filtro y quedaron fuera por la ventana. Corregido: `MESES_DE_BARRIDO = 3`.
 
-Pendiente de medir: volver a correr la detección y recontar contra el radar. Mientras no suba
-ese 37%, la detección no es fiel al criterio y la fase 2 espera.
+**Medido tras corregir (2026-12-03, corrida EJEC-20261203-1545-IUYD):**
+
+- Oportunidades: **440 → 1.290**. Octubre 629, noviembre 627, diciembre 34.
+- Abreviados con monto publicado: **1 → 588**. El piso descartaba 587 procesos cuyo monto los
+  datos abiertos ya publicaban, sin leer ningún PDF.
+- Cobertura del radar del 19/11: la detección pasa de **37% a 61%**; con la cartera importada,
+  79%.
+
+Quedan ocho de los 38 sin aparecer. Dos pertenecen a entidades de las que no tenemos ni un
+solo proceso (GRP-PECHP y GR-CUSCO-GRTC); los otros seis son de entidades que sí cubrimos, así
+que se perdieron uno a uno, por palabra del objeto o por quedar antes de octubre.
+
+Dos montos discrepan con el radar y hay que resolverlos leyendo las bases, que legalmente
+priman: CP CON-SM-1-2026-GRL/UELS/CS-1 (radar 2.311.691,38 contra nuestro 2.499.125,80) y
+CP-ABR-1-2026-MDP/C-1 (132.531,89 contra 270.943,40).
+
+**Hallazgo para la fase 2:** el número final de la nomenclatura es el número de convocatoria.
+`CP-ABR-11-2026-MDL/CH-1` y `CP-ABR-11-2026-MDL/CH-2` son el mismo procedimiento reconvocado,
+con el mismo monto. La base unificada tiene que indexar por la raíz, no por la nomenclatura
+completa, o contará dos veces lo que es uno y perderá el hilo entre convocatorias.
 
 ## Hechos establecidos que no hay que volver a discutir
 
