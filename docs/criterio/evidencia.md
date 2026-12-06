@@ -35,6 +35,8 @@ Verificado por última vez: 2026-12-04.
 | Convocatorias en el radar principal, con el umbral real de GBO | **294** de 1 216 | 2026-12-05 |
 | Supervisiones del radar principal correctamente clasificadas | **52 de 52** | 2026-12-04 |
 | Obras de GBO cuya supervisión el sistema ya detectó | **2 de 9** con CUI legible | 2026-12-04 |
+| Radar principal con prueba publicada de cierre (muestra) | **~250 de 546** filas; un piso | 2026-12-05 |
+| Falsas alarmas de cierre en convocatorias con presentación futura | **0 de 9** | 2026-12-05 |
 
 ---
 
@@ -226,6 +228,58 @@ cartera, para que al abrir una ficha se vea que hubo dos llamadas.
 
 **Cómo repetirlo:** `npm test -- nomenclatura busqueda` y
 `npx tsx scripts/consolidar-reconvocatorias.ts --ensayo`.
+
+---
+
+## 6 · Qué dice el registro OCDS sobre si una convocatoria ya cerró (2026-12-05)
+
+La fecha de presentación no está en los datos abiertos, así que la pregunta era si el registro
+publica algún hecho posterior al cierre: buena pro, contrato, informe de evaluación o de desierto,
+acta de presentación de propuestas. La regla vive en `core/postulaciones/engine/cierre.ts`, con
+pruebas sobre registros reales. Se midió en dos frentes.
+
+**Contra la cartera de GBO**, donde la presentación se conoce (88 procesos con `ocid`; las fechas
+son del Excel de Mónica salvo 9 confirmadas en la ficha):
+
+| presentación | procesos | con señal de cierre |
+|---|---:|---:|
+| todavía futura | 9 | **0** |
+| hace 0 a 15 días | 15 | 2 |
+| hace más de 15 días | 64 | 16 (25%) |
+
+- **Cero falsas alarmas**: ninguna convocatoria con presentación futura trae señal. La muestra es
+  chica (9), pero es lo que importa: una falsa alarma escondería algo vivo.
+- **La señal llega tarde o no llega.** En los 48 presentados sin señal, el registro se detiene en
+  bases, absolución y bases integradas, con el último documento *anterior* a la presentación. 17
+  de ellos ya están cerrados según la cartera (6 cancelados, 10 nulos, 1 desierto) y el OCDS no lo
+  refleja. Cuando la señal aparece, lo hace con mediana de 11 días tras la presentación, p75 43,
+  p90 84 (n=18).
+
+Conclusión: **con señal, cerrada es un hecho; sin señal, no se sabe**. La ausencia no prueba que
+siga abierta.
+
+**Sobre el radar principal** (546 sin decidir; 10 al azar por tramo de 15 días, semilla fija):
+
+| días desde la convocatoria | en el radar | con señal en la muestra |
+|---|---:|---:|
+| 0–14 | 38 | 1 de 10 |
+| 15–29 | 69 | 1 de 10 |
+| 30–44 | 81 | 0 de 10 |
+| 45–59 | 82 | 3 de 10 |
+| 60–74 | 98 | 9 de 10 |
+| 75–89 | 120 | 7 de 10 |
+| 90–104 | 58 | 7 de 10 |
+
+Extrapolado, **unas 250 de las 546 ya traen prueba publicada de cierre** (filas del radar principal,
+clasificador `tramoDe()`, consultoría y obras juntas, al 2026-12-05). Con 10 por tramo el margen es
+amplio: tómese como «cerca de la mitad», no como 249. Y es un piso: lo que no tiene señal puede
+haber cerrado igual. El corte coincide con lo que la cartera dice del ciclo (mediana 46 días de la
+convocatoria a la presentación): hasta los 45 días casi nada trae señal; desde los 60, casi todo.
+
+Una primera corrida del sondeo tomaba las primeras filas de cada tramo en el orden de la base, y el
+tramo «más de 60 días» salió todo entre 61 y 66: sesgado. Ésta es la corregida.
+
+**Cómo repetirlo:** `npm test -- cierre` y `npx tsx scripts/cierre-sondeo.ts [por_tramo]`.
 
 ---
 

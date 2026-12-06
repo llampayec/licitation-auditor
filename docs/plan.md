@@ -17,9 +17,11 @@ en 58 archivos, todas pasando. `CLAUDE.md` resume el estado y manda junto con es
 
 Las secciones de abajo son el registro por objetivo; este es el orden de trabajo vigente.
 
-1. **Correr `npx tsx scripts/cierre-sondeo.ts`** (escrito, nunca corrido; no cambia datos).
-   Decide con evidencia si la vigencia se marca por señal de cierre en el OCDS en vez de por
-   antigüedad. Planteo: `docs/criterio/problema_vigencia.md`.
+1. **HECHO (2026-12-05) — sondeo de cierre.** Resultado en `docs/criterio/evidencia.md` §6:
+   con señal en el OCDS, cerrada es un hecho (0 falsas alarmas en 9); sin señal no se sabe (25%
+   de lo ya presentado en la cartera la trae). ~250 de 546 del radar principal ya tienen prueba
+   de cierre. Regla en `core/postulaciones/engine/cierre.ts`, con pruebas.
+   **Decisión pendiente de Willy:** qué estado lleva lo que no tiene señal (ver paso 2).
 2. **Unificar la clasificación** en un solo módulo que guarde tramo + rol + sector + vigencia.
    Hoy `umbral.ts` → `tramoDe()` es lo que se guarda y no exceptúa entidades nacionales;
    `criterio.ts` → `juzgar()` sí, y calcula rol y sector, pero sólo lo usa un script. Medido el

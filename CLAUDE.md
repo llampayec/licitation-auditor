@@ -83,12 +83,14 @@ consultoría, y si incluye cerradas. Un número sin eso no se compara con otro.
 
 ## Lo siguiente, en orden
 
-1. **Correr `npx tsx scripts/cierre-sondeo.ts`** (escrito el 2026-12-05, nunca corrido). Lee una
-   muestra del radar principal por antigüedad y cuenta cuántas traen señal dura de cierre en el
-   OCDS: `awards`, `contracts`, documentos `awardNotice` / `evaluationReports` o título «Presentación
-   de propuestas». **`numberOfTenderers` es una trampa**: son participantes registrados y aparece
-   antes del cierre. Objetivo: decidir con evidencia si la vigencia se marca por señal de cierre en
-   vez de por antigüedad. No cambia datos.
+1. **Hecho el 2026-12-05: sondeo de cierre** (`docs/criterio/evidencia.md` §6). Regla en
+   `core/postulaciones/engine/cierre.ts`: `awards`, `contracts`, `awardNotice`,
+   `evaluationReports` o título «Presentación de propuestas». **`numberOfTenderers` es una
+   trampa**: son participantes registrados y aparece antes del cierre. Con señal, cerrada es un
+   hecho (0 falsas alarmas en 9). Sin señal **no se sabe**: el OCDS suele dejar de publicar antes de
+   la presentación, y 17 procesos cancelados, nulos o desiertos de la cartera no muestran nada.
+   ~250 de 546 del radar principal ya traen prueba de cierre. Falta que Willy decida el estado de
+   lo que no tiene señal.
 2. **Unificar la clasificación** en un solo módulo que guarde tramo + rol + sector + vigencia, con
    pruebas, y recalcular (`scripts/tramo-recalcular.ts`).
 3. Mostrar el radar como lo pide el prompt: por sector, consultoría primero, vivas primero.
