@@ -3,6 +3,7 @@ import { ClienteOcds } from '@/core/cartera/ocds/client';
 import { buscarOportunidades, ubicadorDe } from './busqueda';
 import { buscarOxi } from './oxi';
 import { mantenerClasificacion } from './reclasificacion';
+import { incorporarRadar, type Incorporacion } from './incorporacion';
 
 /**
  * Búsqueda diaria de oportunidades: convocatorias del SEACE (datos abiertos del OECE, con los criterios de GBO)
@@ -14,6 +15,8 @@ export interface UltimaBusqueda {
   en: string;
   seace: { revisadas: number; nuevas: number; error?: string };
   oxi: { revisadas: number; nuevas: number; error?: string; omitida?: string };
+  /** Lo que entró a la cartera desde el radar principal y lo que se cerró sin GBO. */
+  cartera?: Incorporacion & { error?: string };
 }
 
 const CLAVE = 'busqueda_ultima';
@@ -46,6 +49,13 @@ export function buscarHoy(db: DB, opciones: { cliente?: ClienteOcds } = {}): Pro
       r.oxi = { revisadas: o.revisadas, nuevas: o.nuevas, ...(o.omitida ? { omitida: o.omitida } : {}) };
     } catch (e) {
       r.oxi.error = e instanceof Error ? e.message : String(e);
+    }
+    // Después de las dos búsquedas y de la reclasificación: entra a la cartera lo que hoy es radar
+    // principal, con las señales de cierre ya anotadas.
+    try {
+      r.cartera = incorporarRadar(db, new Date(Date.now() - 5 * 3600_000).toISOString().slice(0, 10));
+    } catch (e) {
+      r.cartera = { nuevas: 0, enlazadas: 0, cerradas: 0, error: e instanceof Error ? e.message : String(e) };
     }
     db.prepare(`INSERT OR REPLACE INTO configuracion (clave, valor) VALUES (?, ?)`).run(CLAVE, JSON.stringify(r));
     return r;

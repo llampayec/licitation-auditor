@@ -136,11 +136,11 @@ export default async function Postulaciones({ searchParams }: { searchParams: Pr
       )}
       {filas.length === 0 && !historial && (
         <p className="panel px-6 py-12 text-center text-sm text-[var(--suave)]">
-          Todavía no hay postulaciones en marcha. Las convocatorias esperando decisión están en{' '}
-          <Link href="/oportunidades" className="text-[var(--acento)] underline">
-            Oportunidades
+          Todavía no hay postulaciones en marcha. Las convocatorias por evaluar están en la{' '}
+          <Link href="/convocatorias?v=todas&e=porevaluar" className="text-[var(--acento)] underline">
+            cartera
           </Link>
-          : al marcar «Postular», la licitación aparece aquí con sus 12 pasos.
+          : al marcarlas GO aparecen aquí.
         </p>
       )}
 

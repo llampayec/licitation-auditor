@@ -3,12 +3,14 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { auth } from '@/auth';
-import { procesoPorNomenclatura } from '@/core/cartera/db/repo';
+import { buscarProceso } from '@/core/cartera/db/repo';
 import { usuarioDeClave } from '@/core/cartera/db/claves';
 import { NOMBRE_CATEGORIA, estadoSeace, registrarAcciones } from '@/core/cartera/acciones_seace';
 
 const esquema = z.object({
   nomenclatura: z.string().trim().min(5).max(120),
+  // La entidad de la fila del buscador: desempata cuando dos entidades usan la misma nomenclatura.
+  entidad: z.string().max(300).nullish(),
   acciones: z
     .array(
       z.object({
@@ -33,8 +35,14 @@ export async function POST(req: Request) {
 
   const p = esquema.safeParse(await req.json().catch(() => null));
   if (!p.success) return NextResponse.json({ error: 'Los datos enviados no tienen el formato esperado.' }, { status: 400 });
-  const proceso = procesoPorNomenclatura(base, p.data.nomenclatura);
-  if (!proceso) return NextResponse.json({ error: `No hay en la cartera ningún proceso con la nomenclatura «${p.data.nomenclatura}».` }, { status: 404 });
+  const busqueda = buscarProceso(base, p.data.nomenclatura, p.data.entidad);
+  if (busqueda.tipo === 'NINGUNO') return NextResponse.json({ error: `No hay en la cartera ningún proceso con la nomenclatura «${p.data.nomenclatura}».` }, { status: 404 });
+  if (busqueda.tipo === 'VARIOS')
+    return NextResponse.json(
+      { error: `La nomenclatura «${p.data.nomenclatura}» la usan varias entidades (${busqueda.entidades.join('; ')}). Abra la ficha desde la fila del buscador para que la extensión sepa cuál es.` },
+      { status: 409 },
+    );
+  const proceso = busqueda.proceso;
 
   const r = registrarAcciones(base, proceso.id, p.data.acciones, usuario);
   const e = estadoSeace(base, proceso.id);

@@ -1,6 +1,5 @@
 import type { DB } from '@/lib/db';
 import { procesosElevados, NOMBRE_CATEGORIA, type CategoriaAccion } from '@/core/cartera/acciones_seace';
-import { condicionVista } from '@/core/postulaciones/engine/radar';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 
 /**
@@ -11,7 +10,7 @@ import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
  *   1. CUÁNTO VENCE      las presentaciones de los próximos 7, 14 o 30 días: la cifra, el gráfico por
  *                        fecha y la tabla de procesos salen de la misma lista, con el mismo filtro.
  *   2. CUÁNTO PREPARAMOS las propuestas en preparación y la suma de sus montos.
- *   3. CUÁNTO ENTRÓ      lo detectado hoy en el radar principal.
+ *   3. CUÁNTO ENTRÓ      lo que el radar principal trajo hoy a la cartera.
  *   4. QUÉ AVISÓ EL SEACE elevaciones, bases integradas, buena pro, lo que detiene un proceso y las
  *                        fechas que se movieron. Nada más: el resto era ruido.
  *
@@ -52,12 +51,12 @@ export const RANGOS: readonly { dias: Rango; nombre: string }[] = [
 /** 14 días si no se pidió otra cosa: es lo que Willy marcó en el boceto. */
 export const rangoDe = (v: string | undefined): Rango => (v === '7' ? 7 : v === '30' ? 30 : 14);
 
-/** Dónde está cada proceso de la tabla: en la cartera, preparándose o por decidir, o recién detectado. */
-export type EstadoProceso = 'EN_PREPARACION' | 'EN_EVALUACION' | 'DETECTADA';
+/** Qué dijo GBO de cada proceso de la tabla. Desde el 6/12 todo es cartera: no hay «detectada» aparte. */
+export type EstadoProceso = 'EN_PREPARACION' | 'EN_REVISION' | 'POR_EVALUAR';
 export const NOMBRE_ESTADO: Record<EstadoProceso, string> = {
-  EN_PREPARACION: 'En preparación',
-  EN_EVALUACION: 'En evaluación',
-  DETECTADA: 'Detectada en el radar',
+  EN_PREPARACION: 'GO · en preparación',
+  EN_REVISION: 'REVISAR',
+  POR_EVALUAR: 'Por evaluar',
 };
 
 export interface FilaProceso {
@@ -79,7 +78,6 @@ export interface FilaProceso {
   /** Elevada al OECE sin pronunciamiento: la fecha puede moverse. */
   elevadaEl: string | null;
   href: string;
-  origen: 'CARTERA' | 'RADAR';
 }
 
 export interface Presentaciones {
@@ -89,19 +87,16 @@ export interface Presentaciones {
   filas: FilaProceso[];
   /** Lo que no puede estar en el gráfico porque no tiene fecha de presentación. */
   sinFecha: {
-    /** Activas de la cartera, sin presentar y sin fecha. */
-    cartera: number;
-    /** Del radar principal, del SEACE: la fecha se sabe al leer la ficha. */
-    radar: number;
-    /** Del radar principal, de Obras por Impuestos: no tienen ficha en el SEACE que la dé. */
-    oxi: number;
+    /** Del SEACE: la fecha se sabe al leer la ficha. */
+    seace: number;
+    /** Manuales y de Obras por Impuestos: no tienen ficha en el SEACE que la dé. */
+    otras: number;
   };
 }
 
 /**
- * Las presentaciones de hoy a `hoy + rango`: de la cartera, lo abierto que todavía no se presentó;
- * del radar principal, lo que tiene la fecha leída de la ficha. Una presentada ya no vence, y lo
- * detectado sin ficha leída no tiene fecha que mostrar.
+ * Las presentaciones de hoy a `hoy + rango`: lo abierto de la cartera que todavía no se presentó,
+ * con lo que el radar principal trajo solo. Una presentada ya no vence.
  */
 export function presentaciones(db: DB, hoy: string, rango: Rango = 14): Presentaciones {
   const hasta = sumarDias(hoy, rango);
@@ -130,7 +125,7 @@ export function presentaciones(db: DB, hoy: string, rango: Rango = 14): Presenta
       entidad: p.entidad,
       monto: montoDe(p.valor_referencial),
       moneda: p.moneda,
-      estado: p.situacion === 'EN_PREPARACION' || p.decision === 'PARTICIPAR' ? 'EN_PREPARACION' : 'EN_EVALUACION',
+      estado: p.situacion === 'EN_PREPARACION' || p.decision === 'PARTICIPAR' ? 'EN_PREPARACION' : p.decision === 'EVALUANDO' ? 'EN_REVISION' : 'POR_EVALUAR',
       fecha: p.fecha,
       hora: p.hora,
       dias: diasEntre(hoy, p.fecha),
@@ -138,57 +133,24 @@ export function presentaciones(db: DB, hoy: string, rango: Rango = 14): Presenta
       revisadaEn: p.ultima_revision_ficha,
       elevadaEl: elevadas.get(p.id) ?? null,
       href: `/convocatorias/${p.id}`,
-      origen: 'CARTERA',
     }));
 
-  const radar = db
-    .prepare(
-      `SELECT o.id, o.nomenclatura, o.objeto, o.entidad, o.valor_referencial, o.moneda, o.presentacion, o.presentacion_hora, o.ficha_leida_en
-       FROM oportunidades o
-       WHERE ${condicionVista('radar')} AND o.proceso_id IS NULL AND o.presentacion BETWEEN ? AND ?`,
-    )
-    .all(hoy, hasta) as {
-    id: string; nomenclatura: string | null; objeto: string | null; entidad: string | null; valor_referencial: number | null; moneda: string | null;
-    presentacion: string; presentacion_hora: string | null; ficha_leida_en: string | null;
-  }[];
-  for (const o of radar) {
-    filas.push({
-      clave: o.id,
-      titulo: tituloConvocatoria(o.objeto, 120) ?? o.nomenclatura ?? o.id,
-      nomenclatura: o.nomenclatura,
-      entidad: o.entidad,
-      monto: montoDe(o.valor_referencial),
-      moneda: o.moneda,
-      estado: 'DETECTADA',
-      fecha: o.presentacion,
-      hora: o.presentacion_hora,
-      dias: diasEntre(hoy, o.presentacion),
-      confirmada: true,
-      revisadaEn: o.ficha_leida_en,
-      elevadaEl: null,
-      href: `/oportunidades?id=${o.id}`,
-      origen: 'RADAR',
-    });
-  }
-
   // Por fecha; el mismo día, primero lo que se prepara y después el monto mayor.
-  const PESO: Record<EstadoProceso, number> = { EN_PREPARACION: 0, EN_EVALUACION: 1, DETECTADA: 2 };
+  const PESO: Record<EstadoProceso, number> = { EN_PREPARACION: 0, EN_REVISION: 1, POR_EVALUAR: 2 };
   filas.sort((a, b) => a.fecha.localeCompare(b.fecha) || PESO[a.estado] - PESO[b.estado] || (b.monto ?? 0) - (a.monto ?? 0));
 
   const n = (sql: string) => (db.prepare(sql).get() as { n: number }).n;
+  const sinFecha = `SELECT COUNT(*) n FROM procesos p LEFT JOIN postulaciones po ON po.proceso_id = p.id
+         WHERE ${ABIERTA} AND ${NO_PRESENTADA}
+           AND NOT EXISTS (SELECT 1 FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION' AND h.fecha GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*')`;
   return {
     rango,
     desde: hoy,
     hasta,
     filas,
     sinFecha: {
-      cartera: n(
-        `SELECT COUNT(*) n FROM procesos p LEFT JOIN postulaciones po ON po.proceso_id = p.id
-         WHERE ${ABIERTA} AND ${NO_PRESENTADA}
-           AND NOT EXISTS (SELECT 1 FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION' AND h.fecha GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*')`,
-      ),
-      radar: n(`SELECT COUNT(*) n FROM oportunidades o WHERE ${condicionVista('radar', 'o', { soloSeace: true })} AND o.presentacion IS NULL`),
-      oxi: n(`SELECT COUNT(*) n FROM oportunidades o WHERE ${condicionVista('radar')} AND COALESCE(o.fuente, 'SEACE') <> 'SEACE' AND o.presentacion IS NULL`),
+      seace: n(`${sinFecha} AND p.origen = 'SEACE' AND p.nomenclatura IS NOT NULL AND COALESCE(p.familia, '') <> 'OXI'`),
+      otras: n(`${sinFecha} AND NOT (p.origen = 'SEACE' AND p.nomenclatura IS NOT NULL AND COALESCE(p.familia, '') <> 'OXI')`),
     },
   };
 }
@@ -241,12 +203,18 @@ export interface Detectadas {
   semana: number;
 }
 
-/** Lo que entró al radar principal hoy, ayer y en los últimos siete días (hoy incluido). */
+/**
+ * Lo que el radar trajo a la cartera hoy, ayer y en los últimos siete días (hoy incluido).
+ *
+ * Cuenta procesos, no detecciones: la misma convocatoria vista dos veces es una. El día es el de su
+ * primera detección (día de Lima), el mismo que usa la cartera al filtrar (`procesosDetectados`).
+ */
 export function detectadas(db: DB, hoy: string): Detectadas {
   const r = db
     .prepare(
       `SELECT COALESCE(SUM(d = @hoy), 0) hoy, COALESCE(SUM(d = @ayer), 0) ayer, COUNT(*) semana
-       FROM (SELECT date(o.detectada_en, '-5 hours') d FROM oportunidades o WHERE ${condicionVista('radar')}) WHERE d >= @semana`,
+       FROM (SELECT date(MIN(o.detectada_en), '-5 hours') d FROM oportunidades o WHERE o.proceso_id IS NOT NULL GROUP BY o.proceso_id)
+       WHERE d >= @semana`,
     )
     .get({ hoy, ayer: sumarDias(hoy, -1), semana: sumarDias(hoy, -6) }) as Detectadas;
   return r;

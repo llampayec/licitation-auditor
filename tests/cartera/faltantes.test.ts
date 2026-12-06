@@ -56,8 +56,8 @@ describe('qué le falta a una convocatoria', () => {
     const p = convocatoria();
     const v = veredictoDe(db, p, HOY);
     expect(v.faltantes[0]!.clave).toBe('DECIDIR');
-    expect(v.siguiente!.accion).toBe('Decidir si se postula');
-    expect(v.texto).toBe('Decidir si se postula, elegir con quién se presenta, asignar responsable y una cosa más.');
+    expect(v.siguiente!.accion).toBe('Evaluar');
+    expect(v.texto).toBe('Decir GO, REVISAR o NO GO, elegir con quién se presenta, asignar responsable y una cosa más.');
   });
 
   it('encadena hasta tres y resume el resto', () => {

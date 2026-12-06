@@ -11,7 +11,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       await signIn('credentials', {
         email: form.get('email'),
         password: form.get('password'),
-        redirectTo: '/oportunidades',
+        redirectTo: '/',
       });
     } catch (e) {
       if (e instanceof AuthError) redirect('/login?error=1');

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { auth } from '@/auth';
-import { procesoPorNomenclatura, ahoraISO, escribirSistema, registrarHistorial } from '@/core/cartera/db/repo';
+import { buscarProceso, ahoraISO, escribirSistema, registrarHistorial } from '@/core/cartera/db/repo';
 import { usuarioDeClave } from '@/core/cartera/db/claves';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
@@ -71,7 +71,16 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'No se reconoció ninguna etapa con fecha en el cronograma enviado.', etapas_no_reconocidas: analisis.desconocidas }, { status: 422 });
   }
 
-  const proceso = procesoPorNomenclatura(base, nomenclatura);
+  const enCartera = buscarProceso(base, nomenclatura, contexto?.entidad ?? null);
+  if (enCartera.tipo === 'VARIOS') {
+    return NextResponse.json(
+      {
+        error: `La nomenclatura «${nomenclatura}» la usan varias entidades (${enCartera.entidades.join('; ')}). Abra la ficha desde la fila del buscador para que la extensión sepa cuál es.`,
+      },
+      { status: 409 },
+    );
+  }
+  const proceso = enCartera.tipo === 'UNO' ? enCartera.proceso : undefined;
   if (!proceso) {
     // No es de la cartera: puede ser una oportunidad detectada de la cola de fichas (paso 4).
     const busqueda = oportunidadParaFicha(base, nomenclatura, contexto?.entidad ?? null);

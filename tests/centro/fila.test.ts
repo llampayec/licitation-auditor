@@ -40,6 +40,12 @@ function presentada(buenaPro: string, resultado: string | null): string {
 
 const deLaCartera = (id: string) => filasCartera(db, HOY, SIN_FERIADOS).find((f) => f.id === id)!;
 
+/** Alguien la marcó REVISAR: desde ahí pide cosas. Una «Por evaluar» no pide nada. */
+const enRevision = (id: string) => {
+  db.prepare("UPDATE procesos SET decision = 'EVALUANDO' WHERE id = ?").run(id);
+  return id;
+};
+
 describe('la fila de decidir', () => {
   it('toma las que no tienen decisión y todavía no vencen', () => {
     convocatoria({ presentacion: '2026-12-10' });
@@ -86,7 +92,7 @@ describe('qué convocatorias piden una acción inmediata', () => {
   });
 
   it('una abierta que nadie miró hoy pide que se revise la ficha', () => {
-    const id = convocatoria({ presentacion: '2026-12-10' });
+    const id = enRevision(convocatoria({ presentacion: '2026-12-10' }));
     expect(accionInmediata(deLaCartera(id), HOY)!.clave).toBe('REVISAR');
   });
 
@@ -97,8 +103,17 @@ describe('qué convocatorias piden una acción inmediata', () => {
   });
 
   it('una ya vencida no pide revisar la ficha: pide decidir qué pasó con ella', () => {
-    const id = convocatoria({ presentacion: '2026-11-18' });
+    const id = enRevision(convocatoria({ presentacion: '2026-11-18' }));
     expect(accionInmediata(deLaCartera(id), HOY)!.clave).toBe('VENCIO');
+  });
+
+  it('una «Por evaluar» no pide nada: ni mirar la ficha, ni decidir antes de que venza, ni el cronograma', () => {
+    const abierta = convocatoria({ presentacion: '2026-12-10' });
+    const vencida = convocatoria({ presentacion: '2026-11-18' });
+    db.prepare("UPDATE procesos SET cambio_cronograma_en = '2026-11-19' WHERE id = ?").run(abierta);
+    expect(accionInmediata(deLaCartera(abierta), HOY)).toBeNull();
+    expect(accionInmediata(deLaCartera(vencida), HOY)).toBeNull();
+    expect(deLaCartera(vencida).incidencia).toContain('Pasa sola al histórico');
   });
 
   it('ninguna acción da por hecho que se postula: solo dice qué pasó y qué mirar', () => {
@@ -111,13 +126,13 @@ describe('qué convocatorias piden una acción inmediata', () => {
 
 describe('el tablero y la cartera no se contradicen', () => {
   it('una vencida a la que además le movieron el cronograma cuenta como vencida, no como cronograma', () => {
-    const id = convocatoria({ presentacion: '2026-11-18' });
+    const id = enRevision(convocatoria({ presentacion: '2026-11-18' }));
     db.prepare("UPDATE procesos SET cambio_cronograma_en = '2026-11-19' WHERE id = ?").run(id);
     expect(accionInmediata(deLaCartera(id), HOY)!.clave).toBe('VENCIO');
   });
 
   it('con el cronograma movido y la fecha por delante, sí es cosa del cronograma', () => {
-    const id = convocatoria({ presentacion: '2026-12-10' });
+    const id = enRevision(convocatoria({ presentacion: '2026-12-10' }));
     db.prepare("UPDATE procesos SET cambio_cronograma_en = '2026-11-19' WHERE id = ?").run(id);
     expect(accionInmediata(deLaCartera(id), HOY)!.clave).toBe('CRONOGRAMA');
   });

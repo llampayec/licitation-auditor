@@ -1,11 +1,14 @@
 /**
- * Tareas que corren solas mientras la plataforma está encendida: el respaldo diario de la base y la búsqueda
- * diaria de oportunidades (SEACE y Obras por Impuestos). Se revisa cada 15 minutos si ya toca.
+ * Tareas que corren solas mientras la plataforma está encendida: el respaldo diario de la base, la búsqueda
+ * diaria de oportunidades (SEACE y Obras por Impuestos) y el paso del radar principal a la cartera. Se revisa
+ * cada 15 minutos si ya toca.
  */
 export async function register() {
   if (process.env.NEXT_RUNTIME !== 'nodejs') return;
   const { db } = await import('@/lib/db');
   const { buscarHoy, tocaBuscar } = await import('@/core/postulaciones/engine/diaria');
+  const { incorporarRadar } = await import('@/core/postulaciones/engine/incorporacion');
+  const { hoyLima } = await import('@/core/cartera/engine/deadlines');
   const { diaLima, respaldar } = await import('@/core/mantenimiento/respaldo');
 
   let ultimoRespaldo = '';
@@ -20,6 +23,15 @@ export async function register() {
       } catch (e) {
         console.error('Respaldo diario: falló.', e);
       }
+    }
+    // El radar principal entra a la cartera también fuera de la búsqueda: lo que se registró a mano
+    // o se reclasificó entra en el cuarto de hora, y al encender la plataforma entra lo pendiente.
+    // Va después del respaldo, que así queda hecho antes del primer cambio del día.
+    try {
+      const c = incorporarRadar(base, hoyLima());
+      if (c.nuevas || c.enlazadas || c.cerradas) console.log(`Cartera: ${c.nuevas} entraron del radar principal, ${c.enlazadas} enlazadas, ${c.cerradas} cerradas sin GBO.`);
+    } catch (e) {
+      console.error('Paso del radar a la cartera:', e);
     }
     if (process.env.BUSQUEDA_DIARIA === 'no' || !tocaBuscar(base)) return;
     try {

@@ -4,15 +4,12 @@ import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { diasHabiles, hoyLima } from '@/core/cartera/engine/deadlines';
 import { contextoDecision } from '@/core/postulaciones/db/consultas';
 import { obtenerOportunidad } from '@/core/postulaciones/db/repo';
-import { MOTIVOS_DESCARTE } from '@/core/postulaciones/db/schema';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
-import { valoresFiltro } from '@/core/cartera/db/consultas';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { BotonSeace, fechaCorta, soles } from '@/components/cartera/ui';
-import { decidirOportunidad } from '@/app/(plataforma)/oportunidades/acciones';
+import { llevarACartera } from '@/app/(plataforma)/oportunidades/acciones';
 import { FormAccion } from '@/components/FormAccion';
 
-const LINEAS_BASE = ['Hospitales', 'Carreteras', 'Colegios', 'Agua y saneamiento', 'Servicios de suelos y afines'];
 const RESULTADO: Record<string, string> = {
   GANO: 'Ganó el cliente', NO_GANO: 'No ganó', DESCALIFICADO_ERROR_FORMAL: 'Descalificada por error formal', DESIERTO: 'Desierto', NULO: 'Nulo',
 };
@@ -21,9 +18,8 @@ const SITUACION: Record<string, string> = {
 };
 
 const CATEGORIA: Record<string, string> = { services: 'Servicios', works: 'Obras', goods: 'Bienes', consultingServices: 'Consultoría' };
-const campo = 'rounded-lg border border-[var(--borde)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--acento)]';
 
-export async function FichaOportunidad({ id, cerrarHref, faltaLinea }: { id: string; cerrarHref: string; faltaLinea?: boolean }) {
+export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarHref: string }) {
   const base = db();
   const o = obtenerOportunidad(base, id);
   if (!o) return null;
@@ -31,7 +27,6 @@ export async function FichaOportunidad({ id, cerrarHref, faltaLinea }: { id: str
   const cfg = leerConfiguracion(base);
   const ctx = contextoDecision(base, o, hoy, cfg.feriadosSet);
   const faltan = o.presentacion && o.presentacion >= hoy ? diasHabiles(hoy, o.presentacion, cfg.feriadosSet) : null;
-  const lineas = [...new Set([...LINEAS_BASE, ...valoresFiltro(base).lineas])].sort();
   const pendiente = o.estado === 'NUEVA';
   const otrasEnSemana = ctx.semana.filter((s) => s.nomenclatura !== o.nomenclatura);
   const mismoDia = otrasEnSemana.filter((s) => s.fecha === o.presentacion).length;
@@ -145,40 +140,30 @@ export async function FichaOportunidad({ id, cerrarHref, faltaLinea }: { id: str
           </section>
 
           {pendiente && (
-            <section className="panel space-y-4 p-5">
-              <h3 className="text-sm font-semibold text-[var(--marino)]">Decisión</h3>
-              <FormAccion accion={decidirOportunidad} className="space-y-3">
+            <section className="panel space-y-3 p-5">
+              <h3 className="text-sm font-semibold text-[var(--marino)]">Fuera del radar principal</h3>
+              <p className="text-sm text-[var(--suave)]">
+                No entró sola a la cartera por su monto, su lugar o porque falta el dato. Si a GBO le interesa, llévela: entra «Por evaluar» y ahí se decide GO, REVISAR o NO GO.
+              </p>
+              <FormAccion accion={llevarACartera}>
                 <input type="hidden" name="id" value={o.id} />
-                <input type="hidden" name="volver" value={cerrarHref} />
-                <textarea name="nota" rows={2} maxLength={500} placeholder="Nota de la decisión (opcional)" className={`${campo} w-full`} />
-                {faltaLinea && <p className="text-sm text-[var(--rojo)]">Elija la línea antes de postular.</p>}
-                <div className="flex flex-wrap items-center gap-2">
-                  {o.linea_sugerida ? (
-                    <input type="hidden" name="linea" value={o.linea_sugerida} />
-                  ) : (
-                    <select name="linea" defaultValue="" className={campo} aria-label="Línea">
-                      <option value="">Línea (obligatoria para postular)…</option>
-                      {lineas.map((l) => <option key={l}>{l}</option>)}
-                    </select>
-                  )}
-                  <BotonEnvio name="accion" value="POSTULAR" enCurso="Pasando…" className="rounded-lg bg-[var(--marino)] px-5 py-2 text-sm font-medium text-white hover:bg-[var(--marino-2)]">Postular</BotonEnvio>
-                  {o.estado === 'NUEVA' && (
-                    <BotonEnvio name="accion" value="EVALUANDO" enCurso="Guardando…" className="rounded-lg border border-[var(--borde)] bg-white px-4 py-2 text-sm hover:bg-[var(--acento-suave)]">Seguir evaluando</BotonEnvio>
-                  )}
-                </div>
-                <div className="flex flex-wrap items-center gap-2 border-t border-[var(--borde)] pt-3">
-                  <select name="motivo" defaultValue="" className={campo} aria-label="Motivo del descarte">
-                    <option value="">Motivo del descarte…</option>
-                    {MOTIVOS_DESCARTE.map((m) => <option key={m}>{m}</option>)}
-                  </select>
-                  <BotonEnvio name="accion" value="DESCARTAR" enCurso="Descartando…" className="rounded-lg px-4 py-2 text-sm text-[var(--rojo)] hover:bg-[var(--rojo-suave)]">Descartar</BotonEnvio>
-                </div>
+                <BotonEnvio enCurso="Llevando…" className="rounded-lg bg-[var(--marino)] px-5 py-2 text-sm font-medium text-white hover:bg-[var(--marino-2)]">
+                  Llevar a la cartera
+                </BotonEnvio>
               </FormAccion>
             </section>
           )}
           {!pendiente && (
             <p className="text-sm text-[var(--suave)]">
-              {o.estado === 'EN_CARTERA' ? 'Esta convocatoria está en la cartera.' : `Descartada · ${o.motivo_descarte ?? ''}`}
+              {o.estado === 'EN_CARTERA' && o.proceso_id ? (
+                <Link href={`/convocatorias/${o.proceso_id}`} className="text-[var(--acento)] hover:underline">
+                  Está en la cartera: {o.proceso_id} →
+                </Link>
+              ) : o.estado === 'EN_CARTERA' ? (
+                'Está en la cartera.'
+              ) : (
+                `Descartada · ${o.motivo_descarte ?? ''}`
+              )}
               {o.nota ? ` · ${o.nota}` : ''}
             </p>
           )}

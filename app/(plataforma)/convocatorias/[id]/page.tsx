@@ -159,28 +159,46 @@ export default async function ConvocatoriaPagina({
             <PasosPostulacion procesoId={id} soloPaso={abierta ?? undefined} />
           ) : (
             <section id="decidir" className="panel space-y-3 p-6">
-              <h2 className="font-semibold text-[var(--marino)]">Todavía no se decidió si se postula</h2>
+              <h2 className="font-semibold text-[var(--marino)]">
+                {p.decision === 'DESCARTADO' ? 'NO GO' : p.decision === 'EVALUANDO' ? 'En revisión' : 'Por evaluar'}
+              </h2>
               <p className="text-sm text-[var(--suave)]">
-                Al postular se abren los pasos del expediente con su checklist.
+                {p.decision === 'DESCARTADO'
+                  ? 'GBO decidió no presentarse. Si cambia de idea, márquela GO o REVISAR.'
+                  : 'GO abre la preparación de la propuesta con su checklist. REVISAR la marca como que alguien la está mirando. Nadie está obligado a evaluarla: si GBO no la toma, pasa sola al histórico cuando se cierra.'}
               </p>
               <FormAccion accion={decidir} className="flex flex-wrap gap-2 pt-1">
                 <input type="hidden" name="id" value={id} />
-                <BotonEnvio
-                  name="decision"
-                  value="PARTICIPAR"
-                  enCurso="Guardando…"
-                  className="rounded-full bg-[var(--marino)] px-5 py-2 text-sm font-medium text-white hover:opacity-90"
-                >
-                  Postular
-                </BotonEnvio>
-                <BotonEnvio
-                  name="decision"
-                  value="DESCARTADO"
-                  enCurso="Guardando…"
-                  className="rounded-full border border-[var(--borde)] bg-white px-5 py-2 text-sm font-medium text-[var(--marino)] hover:bg-[var(--fondo)]"
-                >
-                  Descartar
-                </BotonEnvio>
+                {(
+                  [
+                    ['PARTICIPAR', 'GO'],
+                    ['EVALUANDO', 'REVISAR'],
+                    ['DESCARTADO', 'NO GO'],
+                  ] as const
+                ).map(([valor, texto]) => {
+                  // La decisión vigente se muestra marcada y no se vuelve a enviar.
+                  if (p.decision === valor)
+                    return (
+                      <span key={valor} className="rounded-full bg-[var(--fondo)] px-5 py-2 text-sm font-medium text-[var(--suave)] ring-1 ring-inset ring-[var(--borde)]">
+                        {texto} ✓
+                      </span>
+                    );
+                  return (
+                    <BotonEnvio
+                      key={valor}
+                      name="decision"
+                      value={valor}
+                      enCurso="Guardando…"
+                      className={`rounded-full px-5 py-2 text-sm font-medium ${
+                        valor === 'PARTICIPAR'
+                          ? 'bg-[var(--marino)] text-white hover:opacity-90'
+                          : 'border border-[var(--borde)] bg-white text-[var(--marino)] hover:bg-[var(--fondo)]'
+                      }`}
+                    >
+                      {texto}
+                    </BotonEnvio>
+                  );
+                })}
               </FormAccion>
             </section>
           )}
@@ -207,7 +225,7 @@ export default async function ConvocatoriaPagina({
                     ? 'El SEACE movió el cronograma y las fechas nuevas todavía no se confirmaron.'
                     : revision.ultima
                       ? `Estas fechas son las de la última revisión, del ${fechaHora(revision.ultima)}. El cronograma vigente solo está en el SEACE.`
-                      : 'Nadie abrió todavía la ficha del SEACE. Estas fechas vienen del Excel y pueden estar vencidas.'}
+                      : `Nadie abrió todavía la ficha del SEACE. Estas fechas vienen ${p.creado_por === 'sistema' && !p.origen_migracion ? 'de los datos abiertos' : 'del Excel o de quien la registró'} y pueden no ser las vigentes: la presentación sólo está en la ficha.`}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-2">
                                       <a

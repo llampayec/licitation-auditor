@@ -205,7 +205,7 @@ export function veredictoDe(db: DB, procesoId: string, hoy: string, elevados?: M
   // sirve. Antes se preguntaba si se presentó; Willy lo sacó (2026-12-06) por ruido.
   if (decidida && paso) return { ...vacio, advertencias };
 
-  if (!decidida) fs.push({ clave: 'DECIDIR', frase: 'decidir si se postula', accion: 'Decidir si se postula', token: 'Decidir', bloquea: true });
+  if (!decidida) fs.push({ clave: 'DECIDIR', frase: 'decir GO, REVISAR o NO GO', accion: 'Evaluar', token: 'Evaluar', bloquea: true });
 
   if (resumenPostor(db, p.id).candidatos.length === 0) {
     fs.push({ clave: 'POSTOR', frase: 'elegir con quién se presenta', accion: 'Elegir la empresa', token: 'Postor', bloquea: true });

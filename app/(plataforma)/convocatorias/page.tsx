@@ -4,10 +4,10 @@ import { db } from '@/lib/db';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { hoyLima, sumarDias } from '@/core/cartera/engine/deadlines';
 import { dia } from '@/core/formato/fecha';
-import { ACTIVOS, NOMBRE_ESTADO, accionInmediata, filasCartera, filtrarCartera, type EstadoCartera, type FilaCartera } from '@/core/cartera/vista';
+import { ACTIVOS, NOMBRE_ESTADO, accionInmediata, filasCartera, filtrarCartera, procesosDetectados, type EstadoCartera, type FilaCartera } from '@/core/cartera/vista';
 import { NOMBRE_SECTOR } from '@/core/cartera/clasificacion';
 import { PestanasConvocatorias } from '@/components/centro/PestanasConvocatorias';
-import { FichaOportunidad } from '@/components/oportunidades/FichaOportunidad';
+import { DETECTADAS, esDetectada } from '@/core/postulaciones/db/consultas';
 import { AccionesInmediatas } from '@/components/cartera/AccionesInmediatas';
 import { millones } from '@/components/repositorio/ui';
 import { BotonEnvio } from '@/components/BotonEnvio';
@@ -49,23 +49,22 @@ const VISTAS = [
 /**
  * El estado, que dejó de ser pestaña y pasó a ser un filtro a la vista.
  *
- * Por omisión se muestra lo decidido. De 105 convocatorias, 91 están sin decidir: si entran en la
- * misma lista, las catorce que de verdad se están trabajando quedan sepultadas y una convocatoria
- * que nadie miró se ve tan urgente como un expediente a dos días de entregarse. Sin decidir es su
- * propio filtro, a un clic, y nunca el que se abre solo.
+ * Desde que la cartera recibe todo el radar principal (2026-12-06) hay una sola lista y se abre
+ * entera: lo que GBO prepara y lo que llegó del radar, ordenados por la fecha de presentación. Lo
+ * que se trabaja se distingue por la columna Estado (GO, REVISAR) y se aísla a un clic.
  */
-
 const ESTADOS_FILTRO = [
-  { id: '', texto: 'En curso', incluye: (f: FilaCartera) => f.estado === 'PREPARANDO' || f.estado === 'PRESENTADA' },
-  { id: 'preparando', texto: 'Preparando', incluye: (f: FilaCartera) => f.estado === 'PREPARANDO' },
+  { id: '', texto: 'Abiertas', incluye: (f: FilaCartera) => ACTIVOS.has(f.estado) || f.venciendo !== null },
+  { id: 'porevaluar', texto: NOMBRE_ESTADO.POR_REVISAR, incluye: (f: FilaCartera) => f.estado === 'POR_REVISAR' },
+  { id: 'revisar', texto: NOMBRE_ESTADO.EVALUANDO, incluye: (f: FilaCartera) => f.estado === 'EVALUANDO' },
+  { id: 'go', texto: 'GO', incluye: (f: FilaCartera) => f.estado === 'PREPARANDO' },
   { id: 'presentadas', texto: 'Presentadas', incluye: (f: FilaCartera) => f.estado === 'PRESENTADA' },
-  { id: 'sindecidir', texto: 'Sin decidir', incluye: (f: FilaCartera) => f.estado === 'EVALUANDO' || f.estado === 'POR_REVISAR' },
-  { id: 'cerradas', texto: 'Cerradas', incluye: (f: FilaCartera) => !ACTIVOS.has(f.estado) },
+  { id: 'cerradas', texto: 'NO GO y cerradas', incluye: (f: FilaCartera) => !ACTIVOS.has(f.estado) && f.venciendo === null },
   { id: 'todas', texto: 'Todas', incluye: () => true },
 ] as const;
 
 
-export default async function Convocatorias({ searchParams }: { searchParams: Promise<{ v?: string; q?: string; ficha?: string; op?: string; id?: string; t?: string; importado?: string; l?: string; fd?: string; fh?: string; mmin?: string; mmax?: string; o?: string; e?: string; s?: string; a?: string }> }) {
+export default async function Convocatorias({ searchParams }: { searchParams: Promise<{ v?: string; q?: string; ficha?: string; id?: string; d?: string; t?: string; importado?: string; l?: string; fd?: string; fh?: string; mmin?: string; mmax?: string; o?: string; e?: string; s?: string; a?: string }> }) {
   const sp = await searchParams;
   // El cajón lateral de una convocatoria quedó atrás: ahora tiene página propia. Los enlaces viejos
   // —?id= y ?ficha=— siguen funcionando, pero llevan ahí.
@@ -74,14 +73,12 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
   const base = db();
   const hoy = hoyLima();
   const cfg = leerConfiguracion(base);
-  // Una sola cartera: lo que viene del Excel de GBO y lo que encontró el barrido, en la misma lista.
-  //
-  // Estuvieron separadas en dos pantallas por un motivo razonable —algo que nadie miró todavía no
-  // puede verse tan importante como un expediente en marcha— pero la separación era justo lo que
-  // GBO pedía no tener. Lo que resuelve el motivo no es partir la lista, son el umbral y el orden:
-  // `filasCartera` sólo trae lo detectado que está en el radar principal de GBO, y el filtro de
-  // estado abre en lo que se está trabajando, con lo nuevo a un clic en «Sin decidir».
+  // Una sola cartera: lo que viene del Excel de GBO y lo que el radar principal trajo solo
+  // (`incorporacion.ts`) son procesos por igual.
   const todas = filasCartera(base, hoy, cfg.feriadosSet);
+  // Desde el Centro de control: «detectadas hoy» lleva a esas convocatorias dentro de la cartera.
+  const detectada = esDetectada(sp.d) ? sp.d : null;
+  const detectadas = detectada ? procesosDetectados(base, hoy, detectada) : null;
   // Sin pestaña pedida se abre en lo que hay que hacer, no en la lista completa: entrar a la cartera
   // y ver 105 filas obliga a buscar; entrar y ver lo que vence hoy, no.
   const vista = VISTAS.find((v) => v.id === sp.v) ?? VISTAS[0];
@@ -98,6 +95,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     min: millonesA(sp.mmin),
     max: millonesA(sp.mmax),
     orden: sp.o === 'monto' ? ('monto' as const) : ('fecha' as const),
+    hoy,
   };
   const estado = ESTADOS_FILTRO.find((e) => e.id === sp.e) ?? ESTADOS_FILTRO[0];
   const sector = sp.s ?? '';
@@ -105,12 +103,12 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
   // quien hizo clic en «anotar el resultado» aterriza sobre una tarjeta de cronograma.
   const MOTIVOS_VALIDOS = ['CRONOGRAMA', 'VENCIO', 'RESULTADO', 'ELEVADO', 'REVISAR'] as const;
   const motivo = (MOTIVOS_VALIDOS as readonly string[]).includes(sp.a ?? '') ? (sp.a as (typeof MOTIVOS_VALIDOS)[number]) : null;
-  const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q || sp.e || sector);
+  const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q || sp.e || sector || detectada);
   // Los filtros finos se abren solos cuando hay alguno puesto: si no, el operador no sabría por qué ve menos filas.
   const avanzado = !!(sp.l || sp.mmin || sp.mmax);
   const filas = filtrarCartera(
     todas.filter(
-      (f) => vista.incluye(f.estado, f, hoy) && (enAcciones || estado.incluye(f)) && (!sector || f.sector === sector) && (!sp.l || f.linea === sp.l) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q))),
+      (f) => vista.incluye(f.estado, f, hoy) && (enAcciones || estado.incluye(f)) && (!detectadas || detectadas.has(f.id)) && (!sector || f.sector === sector) && (!sp.l || f.linea === sp.l) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q))),
     ),
     filtro,
   );
@@ -127,15 +125,13 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     if (sp.v) p.set('v', sp.v);
     if (sp.q) p.set('q', sp.q);
     if (sp.l) p.set('l', sp.l);
-    for (const k of ['fd', 'fh', 'mmin', 'mmax', 'o', 'e', 's', 'a'] as const) if (sp[k]) p.set(k, sp[k]!);
+    for (const k of ['fd', 'fh', 'mmin', 'mmax', 'o', 'e', 's', 'a', 'd'] as const) if (sp[k]) p.set(k, sp[k]!);
     for (const [k, v] of Object.entries(extra)) if (v) p.set(k, v);
     for (const [k, v] of Object.entries(extra)) if (v === '') p.delete(k);
     const s = p.toString();
     return s ? `/convocatorias?${s}` : '/convocatorias';
   };
-  // Una convocatoria tiene página propia: el cajón lateral sobrevive solo para las oportunidades,
-  // que todavía no la tienen.
-  const abrir = (f: FilaCartera) => (f.tipo === 'OPORTUNIDAD' ? href({ op: f.id }) : `/convocatorias/${f.id}`);
+  const abrir = (f: FilaCartera) => `/convocatorias/${f.id}`;
 
   return (
     <div className="space-y-4">
@@ -220,6 +216,16 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
               );
             })}
           </div>
+
+          {detectada && (
+            <Link
+              href={href({ d: '' })}
+              className="whitespace-nowrap rounded-full bg-[var(--acento-suave)] px-3 py-1 text-[var(--acento)] hover:opacity-80"
+              title="Quitar este filtro"
+            >
+              {DETECTADAS.find((x) => x.clave === detectada)?.nombre} ✕
+            </Link>
+          )}
 
           {sectores.length > 1 && (
             <div className="flex flex-wrap items-center gap-1">
@@ -449,7 +455,6 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
       </div>
       )}
 
-      {sp.op && <FichaOportunidad id={sp.op} cerrarHref={href({})} />}
     </div>
   );
 }

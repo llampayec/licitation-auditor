@@ -52,7 +52,7 @@ export function GraficoPresentaciones({ filas, desde, dias, feriados }: { filas:
       <figcaption className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--suave)]">
         <span className="font-medium">N.º de propuestas</span>
         <span className="ml-auto flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: NUESTRA }} />En preparación</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: CONTEXTO }} />En evaluación o del radar</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: CONTEXTO }} />Por evaluar o en revisión</span>
       </figcaption>
       <div className="flex">
         <div className="relative mr-2 w-4 shrink-0 text-right text-[10px] text-[var(--suave)] tabular-nums" style={{ height: ALTO }}>
@@ -92,7 +92,7 @@ export function GraficoPresentaciones({ filas, desde, dias, feriados }: { filas:
                     >
                       <b className="font-semibold">{dia}</b> · {total} {total === 1 ? 'presentación' : 'presentaciones'}
                       <br />
-                      {c.nuestras} en preparación · {c.otras} en evaluación o del radar
+                      {c.nuestras} en preparación · {c.otras} por evaluar o en revisión
                     </span>
                   )}
                   {/* La cuenta escrita debajo de cada columna, como en el boceto. */}

@@ -81,8 +81,8 @@ describe('qué hacer hoy', () => {
   it('cada tarea trae su veredicto y el botón que corresponde', () => {
     convocatoria('2026-11-23');
     const t = queHacerHoy(db, HOY, feriados()).tareas[0]!;
-    expect(t.veredicto.texto).toContain('Decidir si se postula');
-    expect(t.veredicto.siguiente!.accion).toBe('Decidir si se postula');
+    expect(t.veredicto.texto).toContain('Decir GO, REVISAR o NO GO');
+    expect(t.veredicto.siguiente!.accion).toBe('Evaluar');
     expect(t.faltan).not.toBeNull();
   });
 });

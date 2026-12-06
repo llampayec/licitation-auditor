@@ -3,13 +3,15 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { auth } from '@/auth';
-import { ahoraISO, procesoPorNomenclatura, registrarHistorial } from '@/core/cartera/db/repo';
+import { ahoraISO, buscarProceso, registrarHistorial } from '@/core/cartera/db/repo';
 import { usuarioDeClave } from '@/core/cartera/db/claves';
 import { actualizarPostulacion, postulacionDe } from '@/core/postulaciones/db/repo';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 
 const esquema = z.object({
   nomenclatura: z.string().trim().min(5).max(120),
+  // La entidad de la fila del buscador: desempata cuando dos entidades usan la misma nomenclatura.
+  entidad: z.string().max(300).nullish(),
   decision: z.enum(['GANAMOS', 'NO_GANAMOS', 'DESIERTO', 'NULO', 'AUN_NO']),
   estado_ficha: z.string().max(120).nullish(),
   ganador: z.string().max(300).nullish(),
@@ -33,8 +35,14 @@ export async function POST(req: Request) {
   const p = esquema.safeParse(await req.json().catch(() => null));
   if (!p.success) return NextResponse.json({ error: 'Los datos enviados no tienen el formato esperado.' }, { status: 400 });
   const d = p.data;
-  const proceso = procesoPorNomenclatura(base, d.nomenclatura);
-  if (!proceso) return NextResponse.json({ error: `No hay en la cartera ningún proceso con la nomenclatura «${d.nomenclatura}».` }, { status: 404 });
+  const busqueda = buscarProceso(base, d.nomenclatura, d.entidad);
+  if (busqueda.tipo === 'NINGUNO') return NextResponse.json({ error: `No hay en la cartera ningún proceso con la nomenclatura «${d.nomenclatura}».` }, { status: 404 });
+  if (busqueda.tipo === 'VARIOS')
+    return NextResponse.json(
+      { error: `La nomenclatura «${d.nomenclatura}» la usan varias entidades (${busqueda.entidades.join('; ')}). Abra la ficha desde la fila del buscador para que la extensión sepa cuál es.` },
+      { status: 409 },
+    );
+  const proceso = busqueda.proceso;
   const post = postulacionDe(base, proceso.id);
   if (!post) return NextResponse.json({ error: 'Esta convocatoria no tiene una propuesta registrada en la plataforma.' }, { status: 404 });
 

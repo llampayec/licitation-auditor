@@ -1,5 +1,4 @@
 import type { DB } from '@/lib/db';
-import { condicionVista } from './radar';
 
 /**
  * Las fichas del SEACE que una persona tiene que abrir hoy (paso 4 de docs/estado.md, decidido por
@@ -7,7 +6,8 @@ import { condicionVista } from './radar';
  *
  * La presentación de ofertas sólo está en la ficha, y la ficha sólo la puede abrir una persona: el
  * reCAPTCHA del SEACE no se automatiza. Así que la pregunta no es cómo leer todas, sino cuáles leer
- * hoy. Entran las del radar principal sin decidir y sin señal publicada de cierre (radar.ts); la
+ * hoy. Desde que el radar principal entra solo a la cartera (2026-12-06), la cola sale de la
+ * cartera: las convocatorias del SEACE abiertas que GBO no descartó ni presentó todavía. La
  * consultoría va antes que la obra, porque es de lo que vive GBO; dentro de cada una manda la
  * urgencia del prompt, y a igual urgencia el monto mayor:
  *
@@ -40,6 +40,7 @@ const ORDEN: Urgencia[] = ['URGENTE', 'PROXIMO', 'SIN_LEER', 'PLANIFICAR', 'SIN_
 const RELECTURA: Record<Exclude<Urgencia, 'SIN_LEER'>, number> = { URGENTE: 1, PROXIMO: 3, PLANIFICAR: 7, SIN_FECHA: 7 };
 
 export interface FichaPorLeer {
+  /** El proceso de la cartera (PRO-xxxx). */
   id: string;
   nomenclatura: string | null;
   entidad: string | null;
@@ -52,6 +53,7 @@ export interface FichaPorLeer {
   integracion: string | null;
   presentacion: string | null;
   presentacion_hora: string | null;
+  /** La última vez que alguien abrió su ficha con la extensión. */
   ficha_leida_en: string | null;
   urgencia: Urgencia;
   /** Días calendario hasta la presentación, si se conoce y no pasó. */
@@ -76,21 +78,29 @@ export function urgenciaDe(presentacion: string | null, fichaLeida: boolean, hoy
 }
 
 export function colaDeFichas(db: DB, hoy: string): Cola {
-  // La vigencia ya descarta lo que tiene señal de cierre o presentación pasada; acá sólo se repite
-  // la señal por si la fila no se reclasificó todavía.
+  // La presentación pasada queda fuera: lo que importa de ésas lo dicen el cierre y el resultado.
   const filas = db
     .prepare(
-      `SELECT id, nomenclatura, entidad, objeto, rol, sector, valor_referencial, moneda, publicada_en,
-              integracion, presentacion, presentacion_hora, ficha_leida_en
-       FROM oportunidades
-       WHERE ${condicionVista('radar', '', { soloSeace: true })}`,
+      `SELECT p.id, p.nomenclatura, p.entidad, p.objeto,
+              CASE p.familia WHEN 'CONSULTORIA' THEN 'CONSULTORIA' WHEN 'OBRA' THEN 'EJECUCION' ELSE NULL END AS rol,
+              p.sector, p.valor_referencial, p.moneda,
+              (SELECT MIN(o.publicada_en) FROM oportunidades o WHERE o.proceso_id = p.id) AS publicada_en,
+              (SELECT fecha FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'INTEGRACION') AS integracion,
+              pr.fecha AS presentacion, pr.hora AS presentacion_hora,
+              p.ultima_revision_ficha AS ficha_leida_en
+       FROM procesos p
+       LEFT JOIN hitos pr ON pr.proceso_id = p.id AND pr.tipo = 'PRESENTACION'
+       WHERE p.cerrado_en IS NULL AND p.origen = 'SEACE' AND p.nomenclatura IS NOT NULL
+         AND p.decision IN ('POR_REVISAR', 'EVALUANDO', 'PARTICIPAR')
+         AND NOT EXISTS (SELECT 1 FROM postulaciones po WHERE po.proceso_id = p.id AND po.situacion IN ('PRESENTADA', 'GANADA', 'NO_GANADA'))
+         AND (pr.fecha IS NULL OR substr(pr.fecha, 1, 10) >= ?)`,
     )
-    .all() as Omit<FichaPorLeer, 'urgencia' | 'dias'>[];
+    .all(hoy) as Omit<FichaPorLeer, 'urgencia' | 'dias'>[];
 
   const cola: FichaPorLeer[] = [];
   let alDia = 0;
   for (const f of filas) {
-    const { urgencia, dias } = urgenciaDe(f.presentacion, !!f.ficha_leida_en, hoy);
+    const { urgencia, dias } = urgenciaDe(f.presentacion ? f.presentacion.slice(0, 10) : null, !!f.ficha_leida_en, hoy);
     if (f.ficha_leida_en && urgencia !== 'SIN_LEER' && diasEntre(f.ficha_leida_en, hoy) < RELECTURA[urgencia]) {
       alDia++;
       continue;

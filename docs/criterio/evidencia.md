@@ -683,6 +683,55 @@ anotó el acuse; otra pestaña ya no lo mostró. Calcularlo cuesta 1 a 3 ms por 
 
 ---
 
+## 17 · Una sola cartera (2026-12-06)
+
+Medido el 2026-12-06 sobre una copia de la base real, con la migración 049 y la entrada del radar
+principal a la cartera (`incorporacion.ts`) aplicadas como lo hará la plataforma al encender.
+Clasificador: `clasificacion.ts` del 6/12, con las dos correcciones de §14. Unidad: procesos de la
+cartera, salvo donde dice «detecciones» (filas de `oportunidades`). Incluye obras.
+
+**Antes:** 130 procesos, 108 abiertos; 107 con decisión EVALUANDO, de los cuales 106 eran el valor
+por omisión del importador del Excel y 1 tenía una decisión escrita por una persona. Del radar
+principal abierto (301 detecciones: 288 del SEACE y 13 de Obras por Impuestos), 17 habían
+pasado por «Postular» en un mes.
+
+**La migración:** 106 procesos vuelven de EVALUANDO a «Por evaluar», cada uno con su línea
+MIGRACION en el historial; el que decidió una persona queda en REVISAR. Los 58 candidatos a
+postor y el plantel sobreviven a la reconstrucción de la tabla. 22 ms.
+
+**La entrada del radar:** 301 detecciones; 289 procesos nuevos «Por evaluar» y 12 enlazadas a un
+proceso que ya existía (la misma convocatoria detectada dos veces, o ya en la cartera). 464 ms.
+Una segunda pasada no cambia nada. Ninguna detección del radar principal abierto queda fuera, y
+ninguna descartada por una persona estaba abierta.
+
+**El cierre sin GBO:** 50 procesos pasan al histórico, todos del Excel y todos por la
+presentación pasada hace más de 7 días (ninguno del radar: la señal de cierre ya los había dejado
+fuera del radar). Uno de los 50 es el que estaba en REVISAR. Ya se veían como vencidos fuera de la
+lista abierta; ahora además lo dice `cerrado_en` y queda la línea «Cerrada sin GBO» en el
+historial.
+
+**Después:** 419 procesos, 347 abiertos: 326 «Por evaluar», 8 GO en preparación, 13 presentadas.
+La cartera abre en «Abiertas» con 352 filas (las 347 más las vencidas dentro de la semana de
+gracia). Por familia, de los abiertos: 224 de obra, 88 de consultoría, 12 de Obras por Impuestos
+y 23 sin familia (del Excel). 147 abiertos no tienen línea: el objeto no delató ninguna y nadie
+la eligió. 82 no tienen sector: Energía no tiene sector en la cartera, y parte del Excel no lo
+traía.
+
+**Lo que no se volvió ruido:** las acciones inmediatas siguen siendo 18 (7 de cronograma, 3 de
+mirar la ficha, 8 de anotar el resultado), porque una «Por evaluar» no pide nada. Las
+notificaciones de 14 días siguen en 5. La cola de fichas por leer pasa a salir de la cartera: 306
+(4 próximas, 281 nunca leídas, 21 para planificar; 64 de consultoría). El Centro: 19
+presentaciones en 14 días (4 en preparación, 15 por evaluar); sin fecha, 281 del SEACE y 17
+manuales u Obras por Impuestos. Detectadas: 0 hoy, 88 ayer, 192 en 7 días, contadas como
+procesos por el día de su primera detección (§16 decía 202 detecciones: la diferencia son las
+detecciones repetidas de una misma convocatoria).
+
+**Cómo repetirlo:** copiar la base (`sqlite3 data/licitation-auditor.db ".backup '/tmp/copia.db'"`)
+y `npx tsx scripts/cartera-unica-medir.ts /tmp/copia.db 2026-12-06`. Las pruebas:
+`npm test -- incorporacion colaFichas inicio fila`.
+
+---
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

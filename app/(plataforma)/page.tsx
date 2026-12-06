@@ -90,8 +90,8 @@ function Cifra({ etiqueta, valor, unidad, detalle, icono, pie }: { etiqueta: str
 
 const TONO_ESTADO: Record<FilaProceso['estado'], string> = {
   EN_PREPARACION: 'bg-[var(--acento-suave)] text-[var(--acento)]',
-  EN_EVALUACION: 'bg-[var(--fondo)] text-[var(--marino)]',
-  DETECTADA: 'bg-[var(--fondo)] text-[var(--suave)]',
+  EN_REVISION: 'bg-[var(--ambar-suave)] text-[var(--ambar)]',
+  POR_EVALUAR: 'bg-[var(--fondo)] text-[var(--suave)]',
 };
 
 function FilaTabla({ f, hoy, primera }: { f: FilaProceso; hoy: string; primera: boolean }) {
@@ -198,7 +198,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   const ultima = ultimaBusqueda(base);
 
   const hoyMismo = p.filas.filter((f) => f.dias <= 0).length;
-  const deCartera = p.filas.filter((f) => f.origen === 'CARTERA').length;
+  const deGbo = p.filas.filter((f) => f.estado !== 'POR_EVALUAR').length;
   const nombreRango = RANGOS.find((r) => r.dias === rango)!.nombre;
   const [, m, d] = hoy.split('-').map(Number) as [number, number, number];
   const busquedaFallo = !!ultima && (!!ultima.seace.error || !!ultima.oxi.error || !!ultima.oxi.omitida);
@@ -229,7 +229,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
           unidad={p.filas.length === 1 ? 'presentación' : 'presentaciones'}
           detalle={
             <>
-              {deCartera} de la cartera y {p.filas.length - deCartera} del radar, las que todavía no se presentaron.
+              {deGbo} con GO o en revisión y {p.filas.length - deGbo} por evaluar, las que todavía no se presentaron.
               {hoyMismo > 0 && <b className="ml-1 font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b>}
             </>
           }
@@ -248,19 +248,19 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             </>
           }
           pie={
-            <Link href="/convocatorias?v=todas&e=preparando" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
+            <Link href="/convocatorias?v=todas&e=go" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
               Ver lista <I.Flecha className="h-3 w-3" />
             </Link>
           }
         />
         <Cifra
-          etiqueta="Oportunidades detectadas hoy"
+          etiqueta="Detectadas hoy"
           icono={<I.Radar className="h-4 w-4" />}
           valor={String(det.hoy)}
-          unidad="en el radar principal"
+          unidad={det.hoy === 1 ? 'nueva en la cartera' : 'nuevas en la cartera'}
           detalle={`Ayer, ${det.ayer}. En los últimos 7 días, ${det.semana}.`}
           pie={
-            <Link href="/oportunidades?detectada=hoy" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
+            <Link href="/convocatorias?v=todas&e=todas&d=hoy" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
               Ver lista <I.Flecha className="h-3 w-3" />
             </Link>
           }
@@ -326,22 +326,21 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                   {p.filas.map((f) => {
                     const primera = !vistos.has(f.fecha);
                     vistos.add(f.fecha);
-                    return <FilaTabla key={`${f.origen}-${f.clave}`} f={f} hoy={hoy} primera={primera} />;
+                    return <FilaTabla key={f.clave} f={f} hoy={hoy} primera={primera} />;
                   })}
                 </tbody>
               </table>
             </div>
           )}
-          {(p.sinFecha.cartera > 0 || p.sinFecha.radar > 0 || p.sinFecha.oxi > 0) && (
+          {(p.sinFecha.seace > 0 || p.sinFecha.otras > 0) && (
             <footer className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--borde)] px-5 py-3 text-[11px] text-[var(--suave)]">
               <span className="font-medium">Sin fecha de presentación, no pueden estar arriba:</span>
-              {p.sinFecha.cartera > 0 && <span>{plural(p.sinFecha.cartera, 'activa de la cartera', 'activas de la cartera')}</span>}
-              {p.sinFecha.radar > 0 && (
+              {p.sinFecha.seace > 0 && (
                 <Link href="/oportunidades/fichas" className="text-[var(--acento)] hover:underline">
-                  {p.sinFecha.radar} del radar: se sabe al leer la ficha
+                  {p.sinFecha.seace} del SEACE: se sabe al leer la ficha
                 </Link>
               )}
-              {p.sinFecha.oxi > 0 && <span>{p.sinFecha.oxi} de Obras por Impuestos</span>}
+              {p.sinFecha.otras > 0 && <span>{plural(p.sinFecha.otras, 'manual o de Obras por Impuestos', 'manuales o de Obras por Impuestos')}</span>}
             </footer>
           )}
         </Panel>

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PestanasConvocatorias } from '@/components/centro/PestanasConvocatorias';
 import { BotonSeace, fechaCorta, soles } from '@/components/cartera/ui';
 import { Copiar } from '@/components/repositorio/Copiar';
@@ -35,7 +36,9 @@ function Fila({ f }: { f: FichaPorLeer }) {
       <span className={`w-28 shrink-0 rounded-md px-2.5 py-1 text-center text-xs font-medium ${COLOR[f.urgencia]}`}>{NOMBRE_URGENCIA[f.urgencia]}</span>
       <div className="min-w-64 flex-1">
         <p className="line-clamp-1 text-sm font-semibold text-[var(--marino)]" title={f.objeto ?? undefined}>
-          {tituloConvocatoria(f.objeto) ?? f.nomenclatura}
+          <Link href={`/convocatorias/${f.id}`} className="hover:underline">
+            {tituloConvocatoria(f.objeto) ?? f.nomenclatura}
+          </Link>
         </p>
         <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--suave)]">
           <span className="tabular font-medium text-[var(--marino)]">{f.nomenclatura}</span>
@@ -71,7 +74,7 @@ export default function FichasPorLeer() {
       <div>
         <h1 className="text-2xl font-semibold text-[var(--marino)]">Fichas por leer hoy</h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
-          Radar principal sin señal de cierre. La fecha de presentación sólo está en la ficha del SEACE: abra cada una con
+          Convocatorias del SEACE abiertas en la cartera, sin NO GO y sin presentar. La fecha de presentación sólo está en la ficha del SEACE: abra cada una con
           «Revisar en el SEACE», busque y abra la ficha, y la extensión la lee. {cola.length} por leer
           {alDia > 0 && `, ${alDia} al día (leídas hace poco)`}.
         </p>

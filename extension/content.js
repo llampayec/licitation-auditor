@@ -115,6 +115,20 @@
 
   /** Deja solo en primer plano la fila cuya nomenclatura coincide exactamente; las demás se atenúan. */
   const clave = (t) => t.toUpperCase().replace(/[\s\-\/_.]/g, '');
+  // Entidad de la fila del buscador desde la que se abrió esta ficha (si es del mismo proceso y reciente).
+  // Desempata en la plataforma cuando dos entidades usan la misma nomenclatura.
+  function entidadDeLaFila(nomenclatura) {
+    return new Promise((resolver) => {
+      try {
+        chrome.storage.local.get('gbo_contexto', (v) => {
+          const c = v && v.gbo_contexto;
+          const fresco = c && Date.now() - c.ts < 30 * 60 * 1000;
+          const mismo = c && c.nomenclatura && nomenclatura && clave(c.nomenclatura) === clave(nomenclatura);
+          resolver(fresco && mismo ? c.entidad || null : null);
+        });
+      } catch (_) { resolver(null); }
+    });
+  }
   function vigilarResultados(nomenclatura) {
     const buscada = clave(nomenclatura);
     let pendiente = null;
@@ -466,11 +480,12 @@
         const sugerido = (decision === 'AUN_NO' && !r.publicada) || (decision === 'DESIERTO' && r.estado && /desiert/i.test(r.estado)) || (decision === 'NULO' && nulo);
         b.style.cssText = `padding:7px;border:0;border-radius:6px;font-weight:600;cursor:pointer;background:${sugerido ? '#3FD0F0' : '#fff'};color:#001F3D`;
         b.disabled = !nomenclatura;
-        b.addEventListener('click', () => {
+        b.addEventListener('click', async () => {
           for (const x of fila.querySelectorAll('button')) x.disabled = true;
           estado.textContent = 'Enviando…';
+          const entidad = await entidadDeLaFila(nomenclatura);
           chrome.runtime.sendMessage(
-            { tipo: 'buena-pro', datos: { nomenclatura, decision, estado_ficha: r.estado, ganador: r.ganador, monto: r.monto, evidencia: r.evidencias.join(' | ').slice(0, 480) || null } },
+            { tipo: 'buena-pro', datos: { nomenclatura, entidad, decision, estado_ficha: r.estado, ganador: r.ganador, monto: r.monto, evidencia: r.evidencias.join(' | ').slice(0, 480) || null } },
             (resp) => {
               if (resp && resp.ok) estado.textContent = resp.mensaje || 'Registrado en la plataforma.';
               else {
@@ -557,11 +572,12 @@
         for (const l of previo) linea(l);
       }
       caja.appendChild(estado);
-      const mandar = () => {
+      const mandar = async () => {
         const cargando = document.createElement('div');
         cargando.textContent = 'Enviando acciones…';
         estado.appendChild(cargando);
-        chrome.runtime.sendMessage({ tipo: 'acciones-seace', datos: { nomenclatura, acciones } }, (r) => {
+        const entidad = await entidadDeLaFila(nomenclatura);
+        chrome.runtime.sendMessage({ tipo: 'acciones-seace', datos: { nomenclatura, entidad, acciones } }, (r) => {
           cargando.remove();
           if (r && r.ok) {
             linea(`Acciones: ${r.mensaje}`, true);

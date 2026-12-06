@@ -224,13 +224,14 @@ export function cronogramaDe(f: Pick<FilaExcel, 'cronograma' | 'fechas'>): { hit
 const NOMBRE_HITO_EXCEL: Record<string, string> = { CONSULTAS: 'consultas', INTEGRACION: 'integración', PRESENTACION: 'presentación', BUENA_PRO: 'buena pro', CONVOCATORIA: 'convocatoria' };
 
 /** Lo que dice la nota de Mónica sobre el estado, traducido a la decisión de la cartera. */
-function decisionDe(notas: string[], presentacion: string | null, hoy: string): 'PARTICIPAR' | 'PRESENTADO' | 'EVALUANDO' {
+function decisionDe(notas: string[], presentacion: string | null, hoy: string): 'PARTICIPAR' | 'PRESENTADO' | 'POR_REVISAR' {
   const t = notas.join(' ').toUpperCase();
   if (/ESPERA RESULTADO|PRESENTADO/.test(t)) return 'PRESENTADO';
   // «Próximo a presentar» solo sigue vigente si la presentación es futura o de la última semana;
-  // si es más antigua, la nota quedó desactualizada y el proceso entra como evaluado (vencido).
+  // si es más antigua, la nota quedó desactualizada.
   if (/PR[OÓ]XIMO A PRESENTAR/.test(t) && (!presentacion || presentacion >= restarDias(hoy, 7))) return 'PARTICIPAR';
-  return 'EVALUANDO';
+  // Que una fila esté en el Excel no dice que alguien la evaluó: entra «Por evaluar», como todo el radar.
+  return 'POR_REVISAR';
 }
 
 const restarDias = (f: string, n: number) => {
@@ -277,7 +278,7 @@ export function importarFilas(db: DB, filas: FilaExcel[], usuario: string, hoy =
       const decision = decisionDe(crono.notas, crono.hitos.find((h) => h.tipo === 'PRESENTACION')?.fecha ?? null, hoy);
       const cliente = f.socios.length ? f.socios.map((s) => s.nombre.split(' ')[0] + (s.pct != null ? ` ${s.pct}%` : '')).join(' · ') : null;
 
-      let existente = f.nomenclatura ? procesoPorNomenclatura(db, f.nomenclatura) : undefined;
+      let existente = f.nomenclatura ? procesoPorNomenclatura(db, f.nomenclatura, f.convocante) : undefined;
       if (!existente && !f.nomenclatura)
         existente = db.prepare('SELECT * FROM procesos WHERE nomenclatura IS NULL AND entidad IS ? AND objeto = ?').get(f.convocante, f.objeto) as typeof existente;
 
@@ -344,13 +345,13 @@ export function importarFilas(db: DB, filas: FilaExcel[], usuario: string, hoy =
       }
 
       // Estado: la nota del Excel («espera resultados», «próximo a presentar») vale mientras nadie haya decidido en la plataforma.
-      if (existente && decision !== 'EVALUANDO' && existente.decision === 'EVALUANDO') {
+      if (existente && decision !== 'POR_REVISAR' && (existente.decision === 'POR_REVISAR' || existente.decision === 'EVALUANDO')) {
         const decidido = db.prepare(`SELECT 1 FROM historial WHERE proceso_id = ? AND campo = 'decision' AND tipo <> 'MIGRACION' LIMIT 1`).get(id);
         const presentacion = (db.prepare(`SELECT fecha FROM hitos WHERE proceso_id = ? AND tipo = 'PRESENTACION'`).get(id) as { fecha: string | null } | undefined)?.fecha ?? null;
         const vigente = decisionDe(crono.notas, presentacion, hoy);
-        if (!decidido && vigente !== 'EVALUANDO') {
+        if (!decidido && vigente !== 'POR_REVISAR') {
           db.prepare('UPDATE procesos SET decision = ?, actualizado_en = ? WHERE id = ?').run(vigente, ahoraISO(), id);
-          registrarHistorial(db, { autor: usuario, proceso_id: id, campo: 'decision', valor_anterior: 'EVALUANDO', valor_nuevo: vigente, tipo: 'MIGRACION' });
+          registrarHistorial(db, { autor: usuario, proceso_id: id, campo: 'decision', valor_anterior: existente.decision, valor_nuevo: vigente, tipo: 'MIGRACION' });
           sincronizarPostulacion(db, id, { autor: usuario });
           r.estadosCambiados++;
           cambiados.add(id);
@@ -369,7 +370,7 @@ export function importarFilas(db: DB, filas: FilaExcel[], usuario: string, hoy =
         }
       }
 
-      if (!existente && decision !== 'EVALUANDO') sincronizarPostulacion(db, id, { autor: usuario });
+      if (!existente && decision !== 'POR_REVISAR') sincronizarPostulacion(db, id, { autor: usuario });
       if (!existente) registrarHistorial(db, { autor: usuario, proceso_id: id, campo: 'importacion', valor_nuevo: `Excel ${f.hoja} fila ${f.fila}`, tipo: 'MIGRACION' });
     }
     const cfg = leerConfiguracion(db);

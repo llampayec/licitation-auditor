@@ -35,6 +35,14 @@ export interface Hechos {
   cronogramaCambio: string | null;
   elevado: string | null;
   revisadaHoy: boolean;
+  /**
+   * Nadie la tomó todavía: llegó del radar y sigue «Por evaluar».
+   *
+   * Desde que la cartera recibe todo el radar principal (2026-12-06), cientos de filas están así y
+   * nadie está obligado a evaluarlas. Pedirles algo —mirar la ficha hoy, decidir antes de que
+   * venza— convertiría la cartera en una lista de pendientes que GBO no pidió.
+   */
+  porEvaluar?: boolean;
 }
 
 /** Días corridos desde que venció, o null si no venció o ya pasó la gracia. */
@@ -48,6 +56,7 @@ export function diasVencida(presentacion: string | null, hoy: string): number | 
 
 /** Qué le pasa a una convocatoria, o null si no le pasa nada que pida atención. */
 export function clasificar(h: Hechos, hoy: string): ClaveAccion | null {
+  if (h.porEvaluar) return null;
   // Una en preparación cuya fecha pasó ya no pide nada: preguntar si se presentó era ruido, y Willy
   // lo sacó (2026-12-06). La presentación la confirma la ficha del SEACE o quien cambie la decisión.
   if (h.estado === 'VENCIDA' && diasVencida(h.presentacion, hoy) !== null) return 'VENCIO';

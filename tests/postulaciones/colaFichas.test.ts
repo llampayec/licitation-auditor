@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { abrirBase, type DB } from '@/lib/db';
 import { crearOportunidad, obtenerOportunidad } from '@/core/postulaciones/db/repo';
 import { colaDeFichas, urgenciaDe } from '@/core/postulaciones/engine/colaFichas';
+import { incorporarRadar } from '@/core/postulaciones/engine/incorporacion';
 import { aplicarFichaAOportunidad, oportunidadParaFicha } from '@/core/postulaciones/engine/fichaOportunidad';
 import { revisarRegistros } from '@/core/postulaciones/engine/reclasificacion';
 import { analizarCronogramaFicha } from '@/core/cartera/engine/ficha_parser';
@@ -59,22 +60,38 @@ describe('la urgencia, como la define el prompt', () => {
 });
 
 describe('la cola de fichas', () => {
-  it('sólo radar principal, sin decidir y sin señal de cierre', () => {
+  /** El radar entra a la cartera y la cola habla de procesos: se traduce cada detección a su proceso. */
+  const aLaCartera = (...os: { id: string }[]) => {
+    incorporarRadar(db, HOY);
+    return os.map((o) => obtenerOportunidad(db, o.id)!.proceso_id!);
+  };
+  const cola = (hoy = HOY) => colaDeFichas(db, hoy).hoy.map((f) => f.id);
+
+  it('sale de la cartera: lo abierto del SEACE que GBO no descartó ni presentó', () => {
     const dentro = oportunidad();
-    oportunidad({ valor_referencial: 450_000 }); // complementario
+    oportunidad({ valor_referencial: 450_000 }); // complementario: no entra a la cartera
     const cerrada = oportunidad();
     db.prepare("UPDATE oportunidades SET senal_cierre = 'BUENA_PRO', vigencia = 'CERRADA' WHERE id = ?").run(cerrada.id);
-    const decidida = oportunidad();
-    db.prepare("UPDATE oportunidades SET estado = 'DESCARTADA' WHERE id = ?").run(decidida.id);
-    oportunidad({ fuente: 'OXI' });
-    expect(colaDeFichas(db, HOY).hoy.map((f) => f.id)).toEqual([dentro.id]);
+    oportunidad({ fuente: 'OXI' }); // sin ficha en el SEACE
+    const nogo = oportunidad();
+    const presentada = oportunidad();
+    const cerradaDespues = oportunidad();
+    const [pDentro, pNogo, pPresentada, pCerrada] = aLaCartera(dentro, nogo, presentada, cerradaDespues);
+    db.prepare("UPDATE procesos SET decision = 'DESCARTADO' WHERE id = ?").run(pNogo);
+    db.prepare("UPDATE procesos SET decision = 'PRESENTADO' WHERE id = ?").run(pPresentada);
+    db.prepare(
+      `INSERT INTO postulaciones (id, proceso_id, situacion, creado_en, actualizado_en) VALUES ('POS-1', ?, 'PRESENTADA', '2026-12-01T10:00:00Z', '2026-12-01T10:00:00Z')`,
+    ).run(pPresentada);
+    db.prepare("UPDATE procesos SET cerrado_en = '2026-12-05' WHERE id = ?").run(pCerrada);
+    expect(cola()).toEqual([pDentro]);
   });
 
   it('la consultoría va antes que la obra, aunque la obra sea más urgente', () => {
     const obra = oportunidad({ objeto: 'MEJORAMIENTO DE LA CARRETERA', categoria: 'works' });
     const consultoria = oportunidad();
     leer(obra.id, '07/12/2026', '2026-12-05T15:00:00.000Z'); // urgente, leída ayer
-    expect(colaDeFichas(db, HOY).hoy.map((f) => f.id)).toEqual([consultoria.id, obra.id]);
+    const [pObra, pConsultoria] = aLaCartera(obra, consultoria);
+    expect(cola()).toEqual([pConsultoria, pObra]);
   });
 
   it('dentro de la consultoría: urgente, próximo, sin leer, planificar', () => {
@@ -85,36 +102,51 @@ describe('la cola de fichas', () => {
     leer(planificar.id, '30/12/2026', '2026-11-20T15:00:00.000Z');
     leer(urgente.id, '08/12/2026', '2026-12-05T15:00:00.000Z');
     leer(proximo.id, '11/12/2026', '2026-12-02T15:00:00.000Z');
-    expect(colaDeFichas(db, HOY).hoy.map((f) => f.id)).toEqual([urgente.id, proximo.id, sinLeer.id, planificar.id]);
+    const [pSinLeer, pPlanificar, pUrgente, pProximo] = aLaCartera(sinLeer, planificar, urgente, proximo);
+    expect(cola()).toEqual([pUrgente, pProximo, pSinLeer, pPlanificar]);
   });
 
   it('a igual urgencia, el monto mayor primero', () => {
     const chica = oportunidad({ valor_referencial: 1_000_000 });
     const grande = oportunidad({ valor_referencial: 30_000_000 });
-    expect(colaDeFichas(db, HOY).hoy.map((f) => f.id)).toEqual([grande.id, chica.id]);
+    const [pChica, pGrande] = aLaCartera(chica, grande);
+    expect(cola()).toEqual([pGrande, pChica]);
   });
 
   it('una ficha leída hoy no vuelve a la cola hasta que le toque, y se cuenta como al día', () => {
     const o = oportunidad();
     leer(o.id, '20/12/2026');
+    const [p] = aLaCartera(o);
     const c = colaDeFichas(db, HOY);
     expect(c.hoy).toEqual([]);
     expect(c.alDia).toBe(1);
-    expect(colaDeFichas(db, '2026-12-13').hoy.map((f) => f.id)).toEqual([o.id]); // planificar: a los 7 días
+    expect(cola('2026-12-13')).toEqual([p]); // planificar: a los 7 días
   });
 
   it('una urgente se relee cada día: las entidades prorrogan', () => {
     const o = oportunidad();
     leer(o.id, '08/12/2026');
-    expect(colaDeFichas(db, HOY).hoy).toEqual([]);
+    aLaCartera(o);
+    expect(cola()).toEqual([]);
     expect(colaDeFichas(db, '2026-12-07').hoy.map((f) => f.urgencia)).toEqual(['URGENTE']);
   });
 
-  it('con la presentación pasada la convocatoria se cierra y sale de la cola', () => {
+  it('la lectura que la extensión deja en el proceso cuenta igual', () => {
+    const [p] = aLaCartera(oportunidad());
+    expect(cola()).toEqual([p]);
+    db.prepare("UPDATE procesos SET ultima_revision_ficha = ? WHERE id = ?").run(`${HOY}T16:00:00.000Z`, p);
+    db.prepare(
+      `INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, 'PRESENTACION', '2026-12-20', 'FICHA_SEACE', 'CONFIRMADO', 'U-1')
+       ON CONFLICT (proceso_id, tipo) DO UPDATE SET fecha = excluded.fecha`,
+    ).run(p);
+    expect(colaDeFichas(db, HOY)).toMatchObject({ hoy: [], alDia: 1 });
+  });
+
+  it('con la presentación pasada sale de la cola', () => {
     const o = oportunidad();
-    leer(o.id, '05/12/2026');
-    expect(obtenerOportunidad(db, o.id)!.vigencia).toBe('CERRADA');
-    expect(colaDeFichas(db, '2026-12-20').hoy).toEqual([]);
+    leer(o.id, '15/12/2026');
+    aLaCartera(o);
+    expect(cola('2026-12-20')).toEqual([]);
   });
 });
 

@@ -73,12 +73,21 @@ function marcarDecidida(db: DB, o: Oportunidad, estado: Oportunidad['estado'], u
   return ahora;
 }
 
+/** El sector de la cartera que corresponde al del radar. Energía no tiene sector en la cartera: queda sin sector. */
+const SECTOR_CARTERA: Record<string, string> = {
+  'CARRETERAS Y TRANSPORTE': 'CARRETERA',
+  'COLEGIOS Y EDUCACION': 'COLEGIOS',
+  'HOSPITALES Y SALUD': 'HOSPITALES',
+  'AGUA, SANEAMIENTO Y RIEGO': 'SANEAMIENTO',
+  'SERVICIOS DE SUELOS Y AFINES': 'SUELOS',
+};
+
 /** Crea en la cartera el proceso de una oportunidad, con lo que se sabe de ella. Va dentro de una transacción. */
-function crearProcesoDesde(
+export function crearProcesoDesde(
   db: DB,
   o: Oportunidad,
-  linea: string,
-  decision: 'PARTICIPAR' | 'EVALUANDO',
+  linea: string | null,
+  decision: 'PARTICIPAR' | 'EVALUANDO' | 'POR_REVISAR',
   usuarioId: string,
   datos: { cliente_postor?: string | null } = {},
 ): string {
@@ -99,9 +108,12 @@ function crearProcesoDesde(
         nomenclatura: o.nomenclatura,
         origen: manual?.origen ?? (o.fuente === 'OXI' ? 'MANUAL' : 'SEACE'),
         linea,
+        // La entidad entra desde el alta: junto con la nomenclatura identifica el proceso, porque
+        // en el SEACE dos entidades pueden usar la misma nomenclatura.
+        entidad: o.entidad,
         // Obras por Impuestos no está en el SEACE: lo encontrado en internet pasa tal cual a la cartera.
         ...(o.fuente === 'OXI'
-          ? { entidad: o.entidad, objeto: o.objeto, tipo: o.tipo, valor_referencial: o.valor_referencial, moneda: o.moneda ?? 'PEN' }
+          ? { objeto: o.objeto, tipo: o.tipo, valor_referencial: o.valor_referencial, moneda: o.moneda ?? 'PEN' }
           : {}),
         decision,
         cliente: datos.cliente_postor ?? manual?.cliente ?? null,
@@ -111,15 +123,22 @@ function crearProcesoDesde(
       },
       usuarioId,
     );
-    // La fecha de presentación que trajo la búsqueda entra a la cartera; el resto del cronograma se toma de la ficha.
-    if (o.presentacion && !manual?.cronograma)
-      db.prepare(`INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, 'PRESENTACION', ?, ?, ?, ?)`).run(
-        procesoId,
-        o.presentacion,
-        o.fuente === 'OXI' ? 'MANUAL' : 'SEACE',
-        o.fuente === 'OXI' ? 'MANUAL' : 'NO_VERIFICADO',
-        usuarioId,
-      );
+    // Lo que se sabe del cronograma entra a la cartera. La presentación sólo existe si alguien leyó
+    // la ficha, así que entra confirmada y con su hora; integración y consultas pueden venir de
+    // los datos abiertos, y entonces entran sin verificar hasta que la ficha las confirme.
+    if (!manual?.cronograma) {
+      const leida = !!o.ficha_leida_en;
+      const hito = db.prepare(`INSERT INTO hitos (proceso_id, tipo, fecha, hora, fuente, estado_dato, autor) VALUES (?, ?, ?, ?, ?, ?, ?)`);
+      if (o.presentacion)
+        hito.run(
+          procesoId, 'PRESENTACION', o.presentacion, o.presentacion_hora ?? null,
+          o.fuente === 'OXI' ? 'MANUAL' : leida ? 'FICHA_SEACE' : 'SEACE',
+          o.fuente === 'OXI' ? 'MANUAL' : leida ? 'CONFIRMADO' : 'NO_VERIFICADO',
+          usuarioId,
+        );
+      for (const [tipo, fecha] of [['INTEGRACION', o.integracion], ['CONSULTAS', o.consultas_fin]] as const)
+        if (fecha && o.fuente !== 'OXI') hito.run(procesoId, tipo, fecha, null, leida ? 'FICHA_SEACE' : 'SEACE', leida ? 'CONFIRMADO' : 'NO_VERIFICADO', usuarioId);
+    }
     if (manual?.cronograma) {
       const inserta = db.prepare(
         `INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, ?, ?, 'MANUAL', 'MANUAL', ?)`,
@@ -141,6 +160,14 @@ function crearProcesoDesde(
       valor_referencial: o.valor_referencial,
       moneda: o.moneda,
     });
+    // Qué clase de trabajo y de qué sector, desde la clasificación guardada del radar: sin esto, lo
+    // detectado no cae en ninguna pestaña de la cartera.
+    db.prepare(`UPDATE procesos SET familia = COALESCE(familia, ?), sector = COALESCE(sector, ?), ultima_revision_ficha = COALESCE(ultima_revision_ficha, ?) WHERE id = ?`).run(
+      o.fuente === 'OXI' ? 'OXI' : o.rol === 'EJECUCION' ? 'OBRA' : o.rol === 'CONSULTORIA' ? 'CONSULTORIA' : null,
+      (o.sector && SECTOR_CARTERA[o.sector]) ?? null,
+      o.ficha_leida_en ?? null,
+      procesoId,
+    );
     return procesoId;
 }
 

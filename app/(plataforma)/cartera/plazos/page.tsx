@@ -120,11 +120,11 @@ export default async function Plazos({ searchParams }: { searchParams: Promise<{
         <section className="panel border-l-4 border-l-[var(--acento)] px-5 py-4">
           <h2 className="font-semibold">Todavía no hay procesos en la cartera</h2>
           <p className="mt-1 text-sm text-[var(--suave)]">
-            {bandeja.vistas.radar} convocatorias del radar principal esperan decisión. Al marcar «Postular» en{' '}
-            <Link href="/oportunidades" className="text-[var(--acento)] underline">
-              Oportunidades
-            </Link>
-            , la licitación entra aquí con sus plazos y su seguimiento de 12 pasos.
+            {bandeja.vistas.radar} convocatorias del radar principal todavía no entran. Entran solas a la{' '}
+            <Link href="/convocatorias" className="text-[var(--acento)] underline">
+              cartera
+            </Link>{' '}
+            en la próxima revisión, cada 15 minutos.
           </p>
         </section>
       )}

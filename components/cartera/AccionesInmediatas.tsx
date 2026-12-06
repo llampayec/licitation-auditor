@@ -192,13 +192,13 @@ export function AccionesInmediatas({
                       <Link href={`/convocatorias/${f.id}#cronograma`} className={BOTON}>
                         La fecha cambió, corregirla
                       </Link>
-                      <Link href={`/convocatorias/${f.id}`} className={SUAVE}>
+                      <Link href={`/convocatorias/${f.id}#decidir`} className={SUAVE}>
                         Decidir
                       </Link>
-                      <FormAccion accion={decidir} confirmacion="Descartada.">
+                      <FormAccion accion={decidir} confirmacion="Marcada NO GO.">
                         <input type="hidden" name="id" value={f.id} />
                         <BotonEnvio name="decision" value="DESCARTADO" enCurso="Guardando…" className={SUAVE}>
-                          Descartar
+                          NO GO
                         </BotonEnvio>
                       </FormAccion>
                     </>

@@ -166,10 +166,13 @@ function Decidir({ c }: { c: EnFila }) {
       <FormAccion accion={decidir} className="flex flex-wrap items-center gap-2">
         <input type="hidden" name="id" value={c.proceso} />
         <BotonEnvio name="decision" value="PARTICIPAR" enCurso="Guardando…" className={PRINCIPAL}>
-          Postular
+          GO
+        </BotonEnvio>
+        <BotonEnvio name="decision" value="EVALUANDO" enCurso="Guardando…" className={SECUNDARIO}>
+          REVISAR
         </BotonEnvio>
         <BotonEnvio name="decision" value="DESCARTADO" enCurso="Guardando…" className={SECUNDARIO}>
-          Descartar
+          NO GO
         </BotonEnvio>
         <EnSeace c={c} texto="Ver las bases" />
       </FormAccion>

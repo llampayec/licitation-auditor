@@ -1,10 +1,11 @@
-import { condicionVista } from '@/core/postulaciones/engine/radar';
 import type { DB } from '@/lib/db';
 import { diasHabiles, sumarDias } from '@/core/cartera/engine/deadlines';
 import { resumenPostor, type ResumenPostor } from '@/core/repositorio/repo';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { procesosElevados } from '@/core/cartera/acciones_seace';
-import { clasificar, diasVencida, type ClaveAccion } from '@/core/cartera/clasificacion';
+import { clasificar, diasVencida, GRACIA_DIAS, type ClaveAccion } from '@/core/cartera/clasificacion';
+
+const diaMes = (f: string) => `${f.slice(8, 10)}/${f.slice(5, 7)}`;
 
 /**
  * La cartera de convocatorias en una sola tabla: lo que el Excel de Mónica reunía en una hoja,
@@ -15,14 +16,14 @@ export const ESTADOS = ['POR_REVISAR', 'EVALUANDO', 'PREPARANDO', 'PRESENTADA', 
 export type EstadoCartera = (typeof ESTADOS)[number];
 
 export const NOMBRE_ESTADO: Record<EstadoCartera, string> = {
-  POR_REVISAR: 'Por revisar',
-  EVALUANDO: 'Evaluando',
-  PREPARANDO: 'Preparando',
+  POR_REVISAR: 'Por evaluar',
+  EVALUANDO: 'REVISAR',
+  PREPARANDO: 'GO · en preparación',
   PRESENTADA: 'Presentada',
   GANADA: 'Ganada',
   NO_GANADA: 'No ganada',
   VENCIDA: 'Plazo vencido',
-  DESCARTADA: 'Descartada',
+  DESCARTADA: 'NO GO',
 };
 
 export const ACTIVOS: ReadonlySet<EstadoCartera> = new Set(['POR_REVISAR', 'EVALUANDO', 'PREPARANDO', 'PRESENTADA']);
@@ -73,6 +74,7 @@ export function accionInmediata(f: FilaCartera, hoy: string): AccionInmediata | 
       cronogramaCambio: f.cronogramaCambio,
       elevado: f.elevado,
       revisadaHoy: f.revisadaHoy,
+      porEvaluar: f.porEvaluar,
     },
     hoy,
   );
@@ -81,8 +83,8 @@ export function accionInmediata(f: FilaCartera, hoy: string): AccionInmediata | 
 
 export interface FilaCartera {
   clave: string;
-  tipo: 'PROCESO' | 'OPORTUNIDAD';
-  id: string; // PRO-xxxx u OPO-xxxx
+  tipo: 'PROCESO';
+  id: string; // PRO-xxxx
   titulo: string;
   entidad: string | null;
   nomenclatura: string | null;
@@ -115,6 +117,8 @@ export interface FilaCartera {
    * archivo, no trabajo.
    */
   venciendo: number | null;
+  /** Llegó del radar y nadie la tomó: no pide nada (ver `Hechos.porEvaluar`). */
+  porEvaluar: boolean;
 }
 
 function estadoDe(decision: string, situacion: string | null, resultado: string | null): EstadoCartera {
@@ -123,7 +127,9 @@ function estadoDe(decision: string, situacion: string | null, resultado: string 
   if (situacion === 'PRESENTADA' || decision === 'PRESENTADO') return 'PRESENTADA';
   if (situacion === 'NO_POSTULADA' || situacion === 'CERRADA' || decision === 'DESCARTADO') return 'DESCARTADA';
   if (situacion === 'EN_PREPARACION' || decision === 'PARTICIPAR') return 'PREPARANDO';
-  if (decision === 'EVALUANDO' || situacion === 'EVALUANDO') return 'EVALUANDO';
+  // Sólo la decisión dice REVISAR. La postulación anota EVALUANDO también para lo que nadie tocó, y
+  // leerla de ahí volvía «en revisión» todo lo que el importador del Excel trajo sin decidir.
+  if (decision === 'EVALUANDO') return 'EVALUANDO';
   return 'POR_REVISAR';
 }
 
@@ -179,14 +185,20 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
     const avisoElevado = elevado !== null && ACTIVOS.has(base)
       ? `Elevado al OECE${elevado ? ` el ${elevado.slice(8, 10)}/${elevado.slice(5, 7)}` : ''}: espera pronunciamiento`
       : null;
+    const porEvaluar = base === 'POR_REVISAR';
+    const hace = venciendo === 0 ? 'hoy' : venciendo === 1 ? 'ayer' : `hace ${venciendo} días`;
     const avisoGracia =
-      venciendo !== null
-        ? `Venció ${venciendo === 0 ? 'hoy' : venciendo === 1 ? 'ayer' : `hace ${venciendo} días`} sin decidirse. Si la fecha está mal, revísela en el SEACE.`
-        : null;
+      venciendo === null
+        ? null
+        : porEvaluar
+          ? `Venció ${hace} sin que GBO la tomara. Pasa sola al histórico ${p.presentacion ? `el ${diaMes(sumarDias(p.presentacion.slice(0, 10), GRACIA_DIAS + 1))}` : 'en unos días'}.`
+          : `Venció ${hace} sin decidirse. Si la fecha está mal, revísela en el SEACE.`;
     const aviso = avisoElevado ?? avisoGracia ?? (vencida
       ? estado === 'PREPARANDO'
         ? 'Pasó la presentación'
-        : 'Pasó la presentación sin decidir'
+        : porEvaluar
+          ? 'Pasó la presentación'
+          : 'Pasó la presentación sin decidir'
       : ACTIVOS.has(estado)
         ? p.revision_pendiente
           ? 'Revisar fechas en el SEACE'
@@ -216,55 +228,9 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       elevado,
       cronogramaCambio,
       venciendo,
+      porEvaluar,
     };
   });
-
-  const ops = db
-    .prepare(
-      // Sólo el radar principal abierto (radar.ts), lo mismo que la bandeja: lo de menor monto y lo
-      // cerrado sigue guardado y consultable en la bandeja; meterlo acá convertiría la cartera en un
-      // volcadero.
-      `SELECT id, nomenclatura, entidad, objeto, valor_referencial, presentacion, linea_sugerida, estado, nota,
-              categoria, fuente, rol
-       FROM oportunidades
-        WHERE ${condicionVista('radar', '')} AND proceso_id IS NULL
-          AND (presentacion IS NULL OR presentacion >= ?)`,
-    )
-    .all(hoy) as { id: string; nomenclatura: string | null; entidad: string | null; objeto: string | null; valor_referencial: number | null; presentacion: string | null; linea_sugerida: string | null; estado: string; nota: string | null; categoria: string | null; fuente: string; rol: string | null }[];
-  for (const o of ops) {
-    const vr = o.valor_referencial && o.valor_referencial > 0 ? o.valor_referencial : null;
-    filas.push({
-      clave: o.id,
-      tipo: 'OPORTUNIDAD',
-      id: o.id,
-      titulo: tituloConvocatoria(o.objeto, 110) ?? o.nomenclatura ?? o.id,
-      entidad: o.entidad,
-      nomenclatura: o.nomenclatura,
-      linea: o.linea_sugerida,
-      // La familia es lo que separa el negocio de GBO de lo que no lo es. Sale del rol guardado por
-      // el clasificador único (una supervisión mal categorizada como obra sigue siendo consultoría);
-      // la categoría OCDS queda de respaldo para filas de antes de la clasificación.
-      familia: o.fuente === 'OXI' ? 'OXI' : o.rol === 'EJECUCION' ? 'OBRA' : o.rol === 'CONSULTORIA' ? 'CONSULTORIA'
-        : o.categoria === 'works' ? 'OBRA' : o.categoria === 'services' ? 'CONSULTORIA' : null,
-      sector: null, // lo detectado trae `linea` sugerida por las palabras del objeto; el sector se fija al entrar a la cartera
-      revisadaHoy: false,
-      presentacion: o.presentacion,
-      buenaPro: null,
-      faltan: o.presentacion && o.presentacion >= hoy ? diasHabiles(hoy, o.presentacion, feriados) : null,
-      estado: 'POR_REVISAR', // la consulta sólo trae las que aún no tienen proceso
-      postor: vr
-        ? { valorReferencial: vr, moneda: 'PEN', piso: Math.round(vr * 90) / 100, exigida: vr, exigidaPorDefecto: true, candidatos: [], suma: 0, alcanza: false, falta: vr, cliente: null, sugerida: null }
-        : null,
-      clientePostor: null,
-      valorReferencial: vr,
-      incidencia: o.nota ?? 'Nueva desde el SEACE: decidir si se postula',
-      incidenciaTono: 'NOTA',
-      conPostulacion: false,
-      elevado: null,
-      cronogramaCambio: null,
-      venciendo: null,
-    });
-  }
 
   const ORDEN: Record<EstadoCartera, number> = { PREPARANDO: 0, EVALUANDO: 1, POR_REVISAR: 2, PRESENTADA: 3, GANADA: 4, NO_GANADA: 5, VENCIDA: 6, DESCARTADA: 7 };
   return filas.sort((a, b) => {
@@ -281,6 +247,23 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
   });
 }
 
+/**
+ * Los procesos que el radar detectó hoy, ayer o en los últimos siete días (día de Lima).
+ *
+ * El día es el de la primera detección y no el del alta en la cartera: una convocatoria detectada
+ * ayer que entró hoy sigue siendo de ayer. Es la misma cuenta del Centro de control (`detectadas`).
+ */
+export function procesosDetectados(db: DB, hoy: string, cual: 'hoy' | 'ayer' | '7d'): Set<string> {
+  const dia = cual === 'hoy' ? hoy : sumarDias(hoy, cual === 'ayer' ? -1 : -6);
+  const filas = db
+    .prepare(
+      `SELECT proceso_id FROM oportunidades WHERE proceso_id IS NOT NULL
+       GROUP BY proceso_id HAVING date(MIN(detectada_en), '-5 hours') ${cual === '7d' ? '>=' : '='} ?`,
+    )
+    .all(dia) as { proceso_id: string }[];
+  return new Set(filas.map((f) => f.proceso_id));
+}
+
 /** Criterios para postular: lo que vence antes y lo que más puede generar. */
 export interface FiltroCartera {
   /** Presentación desde / hasta (AAAA-MM-DD). */
@@ -290,6 +273,11 @@ export interface FiltroCartera {
   min?: number | null;
   max?: number | null;
   orden?: 'fecha' | 'monto';
+  /**
+   * Con hoy, el orden por fecha pone primero lo que viene (lo más próximo arriba) y después lo
+   * pasado (lo más reciente arriba). Sin él, una presentada de julio encabeza la lista abierta.
+   */
+  hoy?: string;
 }
 
 export function filtrarCartera(filas: FilaCartera[], f: FiltroCartera): FilaCartera[] {
@@ -302,7 +290,15 @@ export function filtrarCartera(filas: FilaCartera[], f: FiltroCartera): FilaCart
   });
   // El orden que se elige es el que se ve, sin reagrupar después: lo que no tiene el dato va al final.
   const porMonto = (a: FilaCartera, b: FilaCartera) => (b.valorReferencial ?? -1) - (a.valorReferencial ?? -1);
-  const porFecha = (a: FilaCartera, b: FilaCartera) => (a.presentacion ?? '9999-99-99').localeCompare(b.presentacion ?? '9999-99-99');
+  const hoy = f.hoy;
+  const porFecha = (a: FilaCartera, b: FilaCartera) => {
+    const fa = a.presentacion ?? '9999-99-99';
+    const fb = b.presentacion ?? '9999-99-99';
+    if (!hoy) return fa.localeCompare(fb);
+    const pasadaA = fa < hoy ? 1 : 0;
+    const pasadaB = fb < hoy ? 1 : 0;
+    return pasadaA - pasadaB || (pasadaA ? fb.localeCompare(fa) : fa.localeCompare(fb));
+  };
   if (f.orden === 'monto') return [...r].sort((a, b) => porMonto(a, b) || porFecha(a, b));
   return [...r].sort((a, b) => porFecha(a, b) || porMonto(a, b));
 }

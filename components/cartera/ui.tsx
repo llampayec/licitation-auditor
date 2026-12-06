@@ -34,10 +34,10 @@ export const NOMBRE_ETAPA: Record<string, string> = {
 
 export const NOMBRE_DECISION: Record<string, string> = {
   POR_REVISAR: 'Por evaluar',
-  EVALUANDO: 'Evaluando',
-  PARTICIPAR: 'Participar',
-  PRESENTADO: 'Presentado',
-  DESCARTADO: 'Descartado',
+  EVALUANDO: 'REVISAR',
+  PARTICIPAR: 'GO',
+  PRESENTADO: 'Presentada',
+  DESCARTADO: 'NO GO',
 };
 
 export const NOMBRE_FUENTE: Record<string, string> = {

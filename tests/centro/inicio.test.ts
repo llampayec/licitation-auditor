@@ -4,6 +4,7 @@ import { crearProceso } from '@/core/cartera/db/repo';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 import { detectadas, enPreparacion, motivoUtil, notificaciones, presentaciones, rangoDe } from '@/core/centro/inicio';
+import { incorporarRadar } from '@/core/postulaciones/engine/incorporacion';
 
 let db: DB;
 const U = 'u-monica';
@@ -94,15 +95,24 @@ describe('las presentaciones del período', () => {
     expect(presentaciones(db, HOY, 30).filas).toHaveLength(4);
   });
 
-  it('una oportunidad del radar entra cuando su ficha dio la fecha; sin fecha, se cuenta', () => {
-    const conFecha = oportunidad({ presentacion: '2026-11-26', ficha_leida_en: '2026-11-19T10:00:00.000Z' });
+  it('lo que el radar trajo a la cartera está como «Por evaluar»; lo de fuera del radar, no está', () => {
+    oportunidad({ presentacion: '2026-11-26', ficha_leida_en: '2026-11-19T10:00:00.000Z' });
     oportunidad();
     oportunidad({ tramo: 'FUERA_DE_SEGUIMIENTO', presentacion: '2026-11-26' });
     oportunidad({ fuente: 'OXI', tramo: null });
+    incorporarRadar(db, HOY);
     const p = presentaciones(db, HOY);
-    expect(p.filas.map((f) => f.href)).toEqual([`/oportunidades?id=${conFecha}`]);
-    expect(p.filas[0]).toMatchObject({ origen: 'RADAR', estado: 'DETECTADA', revisadaEn: '2026-11-19T10:00:00.000Z' });
-    expect(p.sinFecha).toMatchObject({ radar: 1, oxi: 1 });
+    expect(p.filas).toHaveLength(1);
+    expect(p.filas[0]).toMatchObject({ estado: 'POR_EVALUAR', revisadaEn: '2026-11-19T10:00:00.000Z', fecha: '2026-11-26' });
+    expect(p.filas[0]!.href).toMatch(/^\/convocatorias\/PRO-/);
+    expect(p.sinFecha).toEqual({ seace: 1, otras: 1 });
+  });
+
+  it('REVISAR se dice como tal, aparte de lo que nadie miró', () => {
+    const revisar = convocatoria({ PRESENTACION: '2026-11-25' });
+    db.prepare("UPDATE procesos SET decision = 'EVALUANDO' WHERE id = ?").run(revisar);
+    convocatoria({ PRESENTACION: '2026-11-25' });
+    expect(presentaciones(db, HOY).filas.map((f) => f.estado)).toEqual(['EN_REVISION', 'POR_EVALUAR']);
   });
 
   it('el mismo día, primero lo que se prepara y después el monto mayor', () => {
@@ -112,7 +122,7 @@ describe('las presentaciones del período', () => {
     postular(nuestra);
     const p = presentaciones(db, HOY);
     expect(p.filas.map((f) => f.clave)).toEqual([nuestra, grande, chica]);
-    expect(p.filas.map((f) => f.estado)).toEqual(['EN_PREPARACION', 'EN_EVALUACION', 'EN_EVALUACION']);
+    expect(p.filas.map((f) => f.estado)).toEqual(['EN_PREPARACION', 'POR_EVALUAR', 'POR_EVALUAR']);
   });
 
   it('trae la última revisión de la ficha y si está elevada', () => {
@@ -136,7 +146,7 @@ describe('las presentaciones del período', () => {
     presentar(convocatoria());
     const p = presentaciones(db, HOY);
     expect(p.filas).toHaveLength(0);
-    expect(p.sinFecha.cartera).toBe(2);
+    expect(p.sinFecha).toEqual({ seace: 2, otras: 0 });
   });
 });
 
@@ -154,14 +164,22 @@ describe('en preparación', () => {
 });
 
 describe('detectadas', () => {
-  it('cuenta por el día de Lima y sólo el radar principal', () => {
+  it('cuenta por el día de Lima lo que entró a la cartera: el radar principal, no lo complementario', () => {
     oportunidad({ detectada_en: '2026-11-20T06:00:00.000Z' });
     oportunidad({ detectada_en: '2026-11-21T03:00:00.000Z' });
     // Las 4 de la mañana en UTC son las 11 de la noche del día anterior en Lima.
     oportunidad({ detectada_en: '2026-11-20T04:00:00.000Z' });
     oportunidad({ detectada_en: '2026-11-15T12:00:00.000Z' });
     oportunidad({ detectada_en: '2026-11-20T12:00:00.000Z', tramo: 'COMPLEMENTARIO' });
+    incorporarRadar(db, HOY);
     expect(detectadas(db, HOY)).toEqual({ hoy: 2, ayer: 1, semana: 4 });
+  });
+
+  it('la misma convocatoria detectada dos veces cuenta una, el día de la primera', () => {
+    oportunidad({ detectada_en: '2026-11-19T12:00:00.000Z', nomenclatura: 'CP-REPETIDA-2026', ocid: 'ocds-repetida' });
+    oportunidad({ detectada_en: '2026-11-20T12:00:00.000Z', nomenclatura: 'CP-REPETIDA-2026', ocid: 'ocds-repetida-2' });
+    incorporarRadar(db, HOY);
+    expect(detectadas(db, HOY)).toEqual({ hoy: 0, ayer: 1, semana: 1 });
   });
 });
 

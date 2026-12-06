@@ -6,14 +6,12 @@ import { diasHabiles, hoyLima } from '@/core/cartera/engine/deadlines';
 import { bandejaOportunidades, contarBandeja, DETECTADAS, paginaDe, type FiltrosBandeja } from '@/core/postulaciones/db/consultas';
 import { esVista, NOMBRE_ROL, nombreSector, POR_PAGINA, SECTORES_RADAR, VISTAS, type VistaRadar } from '@/core/postulaciones/engine/radar';
 import { criterios } from '@/core/postulaciones/db/repo';
-import { valoresFiltro } from '@/core/cartera/db/consultas';
-import { MOTIVOS_DESCARTE } from '@/core/postulaciones/db/schema';
 import { fechaCorta, soles } from '@/components/cartera/ui';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { SelectAuto } from '@/components/postulaciones/SelectAuto';
 import { FichaOportunidad } from '@/components/oportunidades/FichaOportunidad';
-import { decidirOportunidad } from './acciones';
+import { llevarACartera } from './acciones';
 import { FormAccion } from '@/components/FormAccion';
 
 export const dynamic = 'force-dynamic';
@@ -23,20 +21,20 @@ const CIERRE: Record<string, string> = {
   EVALUACION_O_DESIERTO: 'En evaluación o desierta', PROPUESTAS_PRESENTADAS: 'Ofertas ya presentadas',
 };
 
-const LINEAS_BASE = ['Hospitales', 'Carreteras', 'Colegios', 'Agua y saneamiento', 'Servicios de suelos y afines'];
 
 export default async function Oportunidades({ searchParams }: { searchParams: Promise<FiltrosBandeja & { id?: string; falta?: string }> }) {
   const sp = await searchParams;
   const base = db();
   const hoy = hoyLima();
   const cfg = leerConfiguracion(base);
-  const filas = bandejaOportunidades(base, sp);
-  const cuenta = contarBandeja(base, sp);
+  // El radar principal ya no espera acá: entra solo a la cartera (incorporacion.ts). La pestaña
+  // queda sólo si alguien llega con el enlace, y la lista abre en lo que quedó fuera.
+  const vista: VistaRadar = esVista(sp.vista) ? sp.vista : 'complementario';
+  const filas = bandejaOportunidades(base, { ...sp, vista });
+  const cuenta = contarBandeja(base, { ...sp, vista });
   const lista = criterios(base);
-  // Las líneas que ya usa la cartera, más las habituales, para la convocatoria que llega sin línea.
-  const LINEAS = [...new Set([...LINEAS_BASE, ...valoresFiltro(base).lineas])].sort();
   const decididas = sp.estado === 'decididas';
-  const vista: VistaRadar = esVista(sp.vista) ? sp.vista : 'radar';
+  const vistas = VISTAS.filter((v) => v.clave !== 'radar' || vista === 'radar');
   const pagina = paginaDe(sp);
   const paginas = Math.max(1, Math.ceil(cuenta.total / POR_PAGINA));
   const qs = (extra: Record<string, string | undefined>) => {
@@ -50,14 +48,21 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
   const pastilla = (activa: boolean) =>
     `rounded-lg px-3.5 py-1.5 font-medium transition ${activa ? 'bg-[var(--marino)] text-white' : 'text-[var(--suave)] hover:bg-[var(--acento-suave)]'}`;
   const numero = (activa: boolean) => (activa ? 'text-white/70' : 'text-[var(--gris)]');
-  const explicacion = decididas ? 'Lo que ya se pasó a la cartera o se descartó, de lo más reciente a lo más antiguo.' : VISTAS.find((v) => v.clave === vista)!.explica;
+  const explicacion = decididas ? 'Lo que ya está en la cartera o se descartó antes de que la cartera recibiera todo, de lo más reciente a lo más antiguo.' : VISTAS.find((v) => v.clave === vista)!.explica;
 
   return (
     <div className="space-y-6">
       <PestanasConvocatorias />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-[var(--marino)]">Oportunidades</h1>
+          <h1 className="text-2xl font-semibold text-[var(--marino)]">Registro del barrido</h1>
+          <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
+            Todo lo que el barrido del SEACE vio. El radar principal entra solo a la{' '}
+            <Link href="/convocatorias?v=todas&e=porevaluar" className="text-[var(--acento)] hover:underline">
+              cartera
+            </Link>
+            ; acá queda lo demás, por si algo interesa.
+          </p>
           <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
             {explicacion} {!decididas && 'Primero las de mayor monto.'}
           </p>
@@ -69,22 +74,22 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
 
       {/* Cada fila sin decidir cae en una sola vista: las cuentas suman todo lo detectado y nada se calla. */}
       <nav aria-label="Vistas" className="flex flex-wrap gap-1 rounded-xl bg-white p-1 text-sm shadow-sm ring-1 ring-[var(--borde)] sm:inline-flex">
-        {VISTAS.map((v) => {
+        {vistas.map((v) => {
           const activa = !decididas && vista === v.clave;
           return (
-            <Link key={v.clave} href={qs({ estado: undefined, vista: v.clave === 'radar' ? undefined : v.clave, rol: undefined, pagina: undefined })} className={pastilla(activa)} title={v.explica}>
+            <Link key={v.clave} href={qs({ estado: undefined, vista: v.clave === 'complementario' ? undefined : v.clave, rol: undefined, pagina: undefined })} className={pastilla(activa)} title={v.explica}>
               {v.nombre} <span className={numero(activa)}>{cuenta.vistas[v.clave]}</span>
             </Link>
           );
         })}
         <Link href={qs({ estado: 'decididas', vista: undefined, rol: undefined, pagina: undefined })} className={pastilla(decididas)}>
-          Decididas <span className={numero(decididas)}>{yaDecididas}</span>
+          En la cartera o descartadas <span className={numero(decididas)}>{yaDecididas}</span>
         </Link>
       </nav>
 
       <form className="flex flex-wrap items-center gap-2" method="get">
         {decididas && <input type="hidden" name="estado" value="decididas" />}
-        {!decididas && vista !== 'radar' && <input type="hidden" name="vista" value={vista} />}
+        {!decididas && vista !== 'complementario' && <input type="hidden" name="vista" value={vista} />}
         <SelectAuto name="rol" defaultValue={sp.rol ?? ''} label="Tipo" className={sel}>
           <option value="">Consultoría y obra · {cuenta.roles.CONSULTORIA + cuenta.roles.EJECUCION + cuenta.roles.OTRO}</option>
           <option value="CONSULTORIA">Consultoría · {cuenta.roles.CONSULTORIA}</option>
@@ -171,65 +176,17 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
                   </p>
                 </div>
 
-                {!decididas && (
-                  <div className="relative z-10 ml-auto flex shrink-0 items-center gap-2">
-                    <FormAccion accion={decidirOportunidad} className="flex items-center gap-2">
-                      <input type="hidden" name="id" value={o.id} />
-                      <input type="hidden" name="accion" value="POSTULAR" />
-                      {/* La línea ya viene del criterio que encontró la convocatoria; solo se pregunta
-                          cuando el objeto no delató ninguna. Después se cambia desde la ficha. */}
-                      {o.linea_sugerida ? (
-                        <input type="hidden" name="linea" value={o.linea_sugerida} />
-                      ) : (
-                        <select name="linea" defaultValue="" required className={`${sel} py-1.5`} aria-label="Línea">
-                          <option value="" disabled>
-                            Elegir línea…
-                          </option>
-                          {LINEAS.map((l) => (
-                            <option key={l}>{l}</option>
-                          ))}
-                        </select>
-                      )}
-                      <BotonEnvio enCurso="Pasando…" className="rounded-lg bg-[var(--marino)] px-6 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[var(--marino-2)]">
-                        Postular
-                      </BotonEnvio>
-                    </FormAccion>
-                    <details className="relative">
-                      <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg text-lg text-[var(--suave)] transition hover:bg-stone-100 [&::-webkit-details-marker]:hidden" aria-label="Más opciones">
-                        ⋯
-                      </summary>
-                      <div className="entra absolute right-0 z-10 mt-1 w-64 space-y-3 rounded-2xl bg-white p-3 shadow-xl ring-1 ring-[var(--borde)]">
-                        {o.estado === 'NUEVA' && (
-                          <FormAccion accion={decidirOportunidad}>
-                            <input type="hidden" name="id" value={o.id} />
-                            <input type="hidden" name="accion" value="EVALUANDO" />
-                            <BotonEnvio enCurso="Guardando…" className="w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-[var(--acento-suave)]">
-                              Marcar como evaluando
-                            </BotonEnvio>
-                          </FormAccion>
-                        )}
-                        <FormAccion accion={decidirOportunidad} className="space-y-2 border-t border-[var(--borde)] pt-3">
-                          <input type="hidden" name="id" value={o.id} />
-                          <input type="hidden" name="accion" value="DESCARTAR" />
-                          <select name="motivo" defaultValue="" required className={`${sel} w-full py-1.5`} aria-label="Motivo del descarte">
-                            <option value="" disabled>
-                              Motivo del descarte…
-                            </option>
-                            {MOTIVOS_DESCARTE.map((m) => (
-                              <option key={m}>{m}</option>
-                            ))}
-                          </select>
-                          <BotonEnvio enCurso="Descartando…" className="w-full rounded-xl px-3 py-2 text-left text-sm text-[var(--rojo)] hover:bg-[var(--rojo-suave)]">
-                            Descartar
-                          </BotonEnvio>
-                        </FormAccion>
-                      </div>
-                    </details>
-                  </div>
+                {o.estado === 'NUEVA' && (
+                  <FormAccion accion={llevarACartera} className="relative z-10 ml-auto shrink-0">
+                    <input type="hidden" name="id" value={o.id} />
+                    <BotonEnvio enCurso="Llevando…" className="rounded-lg border border-[var(--borde)] bg-white px-4 py-2 text-sm font-medium text-[var(--marino)] shadow-sm hover:bg-[var(--acento-suave)]">
+                      Llevar a la cartera
+                    </BotonEnvio>
+                  </FormAccion>
                 )}
-                {decididas && o.proceso_id && (
+                {o.proceso_id && (
                   <Link
-                    href={`/cartera/procesos?id=${o.proceso_id}`}
+                    href={`/convocatorias/${o.proceso_id}`}
                     className="relative z-10 ml-auto shrink-0 rounded-lg border border-[var(--borde)] px-4 py-2 text-sm transition hover:bg-[var(--acento-suave)]"
                   >
                     Ver en la cartera
@@ -257,7 +214,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
         </nav>
       )}
 
-      {sp.id && <FichaOportunidad id={sp.id} cerrarHref={qs({ id: undefined })} faltaLinea={sp.falta === 'linea'} />}
+      {sp.id && <FichaOportunidad id={sp.id} cerrarHref={qs({ id: undefined })} />}
 
       <p className="text-center text-xs text-[var(--gris)]">
         El sistema revisa el SEACE todos los días con los criterios de GBO. Las convocatorias aparecen de 1 a 2 días después de publicadas.

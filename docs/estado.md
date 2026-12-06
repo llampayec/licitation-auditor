@@ -40,7 +40,7 @@ El cliente fijó el 2026-12-02 tres objetivos, en este orden:
 | Objetivo | Estado |
 |---|---|
 | 1. Detectar oportunidades con el criterio de GBO | **En curso.** Búsqueda en el SEACE: hecha. Clasificación: hecha y guardada. Fuentes fuera del SEACE: a medias. |
-| 2. Indexarlas en una base única | No empezado. |
+| 2. Indexarlas en una base única | **En curso.** Una sola cartera desde el 6/12: el radar principal entra solo, «Por evaluar», y sale solo cuando se cierra sin GBO. Falta la cartera histórica (punto 11). |
 | 3. Detectar cambios de fechas, elevaciones y pronunciamientos | Hecho para la cartera de GBO; no para lo detectado. |
 
 Los módulos de etapas anteriores —control de calidad documental, verificación de certificados,
@@ -71,10 +71,25 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
+- **Una sola cartera** (2026-12-06, decidido por Willy; `incorporacion.ts`, migración 049). Lo que
+  el radar principal detecta entra solo a la cartera como proceso «Por evaluar»: nadie pulsa
+  «Postular». La decisión es GO (se prepara la propuesta), REVISAR (alguien la está mirando) o
+  NO GO, y nadie está obligado a tomarla: una «Por evaluar» no pide nada ni genera acciones
+  inmediatas. Si se cierra sin GBO —el registro publica buena pro, evaluación o desierto, o la
+  presentación del proceso pasó hace más de 7 días— pasa sola al histórico con la línea «Cerrada
+  sin GBO» en el historial; lo que está en preparación o presentado no se toca. Corre al encender
+  la plataforma, cada 15 minutos y después de la búsqueda diaria. La tabla `oportunidades` queda
+  como «Registro del barrido»: lo que el barrido vio y quedó fuera (complementario, sin monto,
+  menores), con un solo botón, «Llevar a la cartera». La cola de fichas por leer sale de la
+  cartera. La nomenclatura dejó de ser única por sí sola (la comparten entidades distintas): es
+  única con la entidad, y la extensión 1.9.0 manda la entidad de la fila del buscador para
+  desempatar. Al 6/12, sobre una copia: 289 procesos nuevos, 12 detecciones enlazadas a procesos
+  que ya existían, 50 filas del Excel vencidas pasan al histórico; quedan 347 abiertos, 326 por
+  evaluar (evidencia §17).
 - **Centro de control según el boceto de Willy** (2026-12-06; `core/centro/inicio.ts`). Arriba
   tres cifras: presentaciones próximas a vencer (sigue al filtro), propuestas en preparación con
-  la suma de sus montos, y oportunidades del radar principal detectadas hoy, con «Ver lista» que
-  abre la bandeja filtrada por día de detección (hoy, ayer, 7 días). En el medio, las
+  la suma de sus montos, y convocatorias que el radar trajo hoy a la cartera, con «Ver lista» que
+  abre la cartera filtrada por día de detección (hoy, ayer, 7 días). En el medio, las
   presentaciones por fecha con el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
   también sobre la tabla. Abajo, la tabla de procesos (nombre, nomenclatura, entidad, monto,
   estado, fecha de presentación, botón «Revisión» que abre la ficha del SEACE y la última
@@ -88,7 +103,7 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
 - **Ya no se pregunta «¿se presentó?»** (2026-12-06, pedido de Willy): una propuesta en
   preparación cuya fecha pasó no genera tarea, notificación ni botón. La decisión «Presentado»
   sigue disponible en la ficha para quien quiera anotarla.
-- 744 pruebas automáticas, todas pasando (2026-12-06).
+- 768 pruebas automáticas, todas pasando (2026-12-06).
 
 ## Lo que todavía no funciona
 
@@ -96,6 +111,15 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   desarrollo es entre 5 y 40 veces más lenta en el servidor (evidencia §13). Desde el 6/12 se
   enciende compilada. Ojo: recompilar con la plataforma encendida la deja sin estilos hasta
   reiniciarla; primero se apaga, después se compila.
+- **La cartera única no la ha usado nadie todavía.** Se probó contra una copia de la base y en
+  pantalla; entra en la base real al encender la plataforma compilada (migración 049). Lo que
+  queda por cuidar: 147 procesos abiertos sin línea (el objeto no delató ninguna) y 82 sin sector
+  (Energía no tiene sector en la cartera, y parte del Excel no lo traía). Lo que se descartó en la
+  bandeja antes del 6/12 no entra solo: era una decisión de una persona (al 6/12, ninguno seguía
+  abierto). `scripts/cartera-diario.ts`, que no está programado, puede reabrir un proceso cerrado
+  si su etapa en el OCDS sigue activa. La extensión necesita pasar a 1.9.0 para desempatar por
+  entidad la buena pro y las acciones del SEACE; sin ella, ante dos entidades con la misma
+  nomenclatura, la plataforma avisa en vez de elegir.
 - **El Centro de control nuevo no lo han visto Willy ni Mónica.** Se probó en pantalla a 1440 y
   a 400 px contra una copia de la base; falta que lo usen.
 - **Una propuesta en preparación cuya fecha pasó sigue contando «en preparación»** hasta que
@@ -104,8 +128,8 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   cuántas. Va con la propuesta de reducción de estados.
 - **«Vigente probable» no es «abierta»**: que no haya señal publicada no prueba que siga abierta;
   la buena pro se publica días o semanas después de la presentación. Lo cierra la ficha (paso 4).
-- **Por fila faltan**: derecho de participación y la evaluación GO / REVISAR / NO GO. La
-  presentación de lo detectado depende de que se lean las fichas de la cola (paso 4).
+- **Por fila falta** el derecho de participación. La presentación de lo detectado depende de que
+  se lean las fichas de la cola (paso 4).
 - **La corrida diaria no está programada.** Corre si la plataforma está encendida en la Mac a las
   08:00 o si alguien la lanza a mano: no corrió el 24, 25, 27, 28 y 29/11 ni el 1/12. Se resuelve
   con el despliegue (ver «Puesta en línea» en Preguntas abiertas). Obras por Impuestos además se
@@ -232,8 +256,12 @@ construye sin su visto bueno.
 
 ### Objetivo 2 · Base única
 
-10. Unificar oportunidades y procesos en una sola lista con clave propia (tipo LIC-nnn) y estado,
-    sin apartados para lo que calza y lo que no.
+10. **Hecho el 6/12 (decidido por Willy): una sola cartera.** Las cuatro respuestas de Willy: entra
+    el radar principal; las detecciones se vuelven procesos y `oportunidades` queda como registro
+    del barrido; la decisión es GO / REVISAR / NO GO y toda fila nace «Por evaluar»; lo que se
+    cierra sin GBO pasa solo al histórico. La clave sigue siendo la del proceso (PRO-nnnn), no una
+    nueva. Ver «Lo que ya funciona» y evidencia §17. **Pendiente:** que Mónica recargue la
+    extensión 1.9.0, y verla con sesión contra la base real.
 11. Cartera histórica como archivo que no se actualiza (sección 12 del prompt), para que la lista
     diaria no crezca sin techo. Dimensión esperada: entre 650 y 900 procesos abiertos a la vez,
     con una vida mediana de 46 días; el acumulado de tres meses es archivo, no carga diaria.
@@ -266,7 +294,9 @@ construye sin su visto bueno.
 
 ### Reducción de acciones y estados (propuesta, **decide Willy**)
 
-Willy pidió reducir drásticamente las acciones y los estados (6/12). Inventario de ese día: 40
+Willy pidió reducir drásticamente las acciones y los estados (6/12). Parte ya quedó resuelta con
+la cartera única: la decisión se dice GO / REVISAR / NO GO, Postular y Descartar desaparecieron
+de la bandeja, y lo que nadie toma no pide nada. Inventario de ese día: 40
 acciones del servidor, 10 sin ninguna pantalla que las use; la cartera tiene cinco decisiones,
 siete situaciones de postulación, siete estados calculados, seis «acciones inmediatas» y nueve
 faltantes. Lo que no usa nadie ya se retiró del Centro (10 acciones). El resto cambia cómo
@@ -475,6 +505,14 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-06 (cartera única).** Una sola cartera, con las cuatro respuestas de Willy: el radar
+  principal entra solo como «Por evaluar», GO / REVISAR / NO GO, y lo que se cierra sin GBO pasa
+  solo al histórico. Migración 049: la nomenclatura es única con la entidad, y las 106 decisiones
+  EVALUANDO que puso el importador del Excel por omisión vuelven a «Por evaluar». La bandeja pasa a
+  «Registro del barrido» con «Llevar a la cartera»; la cola de fichas y el Centro salen de la
+  cartera; extensión 1.9.0. Medido sobre una copia y probado en pantalla. 768 pruebas (evidencia
+  §17).
 
 - **2026-12-06 (boceto).** Centro de control rehecho según el boceto a mano de Willy: tres cifras,
   presentaciones por fecha con filtro de 7, 14 y 30 días que manda sobre la tabla de procesos, y

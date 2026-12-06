@@ -35,8 +35,45 @@ export function obtenerProceso(db: DB, id: string): Proceso | undefined {
   return db.prepare('SELECT * FROM procesos WHERE id = ?').get(id) as Proceso | undefined;
 }
 
-export function procesoPorNomenclatura(db: DB, nomenclatura: string): Proceso | undefined {
-  return db.prepare('SELECT * FROM procesos WHERE nomenclatura = ?').get(nomenclatura.trim()) as Proceso | undefined;
+const plana = (t: string | null | undefined): string =>
+  (t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+
+/** El buscador del SEACE y el OCDS escriben la misma entidad distinto («Sede Central» / «SEDE CENTRAL»). */
+function entidadCoincide(a: string | null | undefined, b: string | null | undefined): boolean {
+  const x = plana(a);
+  const y = plana(b);
+  return !x || !y || x === y || x.includes(y) || y.includes(x);
+}
+
+export type BusquedaProceso =
+  | { tipo: 'UNO'; proceso: Proceso }
+  | { tipo: 'VARIOS'; entidades: string[] }
+  | { tipo: 'NINGUNO' };
+
+/**
+ * El proceso de la cartera con esa nomenclatura.
+ *
+ * Desde que la cartera recibe todo el radar, dos municipalidades distintas pueden tener la misma
+ * nomenclatura («AS-SM-1-2026-MDX-1»). La entidad, cuando se conoce, desempata; si aun así quedan
+ * varios, no se elige uno: quien llama dice cuáles son y la persona decide.
+ */
+export function buscarProceso(db: DB, nomenclatura: string, entidad?: string | null): BusquedaProceso {
+  const todos = db.prepare('SELECT * FROM procesos WHERE nomenclatura = ? ORDER BY id').all(nomenclatura.trim()) as Proceso[];
+  const candidatos = todos.filter((p) => entidadCoincide(p.entidad, entidad));
+  if (candidatos.length === 0) return { tipo: 'NINGUNO' };
+  if (candidatos.length === 1) return { tipo: 'UNO', proceso: candidatos[0]! };
+  return { tipo: 'VARIOS', entidades: [...new Set(candidatos.map((p) => p.entidad ?? '(sin entidad)'))] };
+}
+
+/** Atajo de buscarProceso: el proceso sólo cuando hay uno. Ante varios devuelve undefined. */
+export function procesoPorNomenclatura(db: DB, nomenclatura: string, entidad?: string | null): Proceso | undefined {
+  const r = buscarProceso(db, nomenclatura, entidad);
+  return r.tipo === 'UNO' ? r.proceso : undefined;
+}
+
+/** Hay en la cartera algún proceso con esa nomenclatura, de la entidad que sea. */
+export function hayProcesoConNomenclatura(db: DB, nomenclatura: string, entidad?: string | null): boolean {
+  return buscarProceso(db, nomenclatura, entidad).tipo !== 'NINGUNO';
 }
 
 /**
@@ -86,7 +123,7 @@ export interface NuevoProceso {
   nomenclatura?: string | null;
   origen: 'SEACE' | 'MANUAL';
   portal?: string | null;
-  linea: string;
+  linea: string | null;
   cliente?: string | null;
   responsable_id?: string | null;
   experiencia_requerida?: string | null;
@@ -125,7 +162,7 @@ export function crearProceso(db: DB, p: NuevoProceso, autor: string, tipoHistori
     tipo: p.tipo ?? null,
     valor_referencial: p.valor_referencial ?? null,
     moneda: p.moneda ?? null,
-    linea: p.linea,
+    linea: p.linea ?? null,
     cliente: p.cliente ?? null,
     decision: p.decision ?? 'POR_REVISAR',
     responsable_id: p.responsable_id ?? null,

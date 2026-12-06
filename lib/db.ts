@@ -20,15 +20,30 @@ export function migrar(db: DB): string[] {
     .sort();
   for (const archivo of pendientes) {
     const sql = readFileSync(path.join(MIGRACIONES, archivo), 'utf8');
-    db.transaction(() => {
-      db.exec(sql);
-      db.prepare('INSERT INTO _migraciones (nombre, aplicada_en) VALUES (?, ?)').run(archivo, new Date().toISOString());
-      if (archivo.endsWith('_cartera.sql')) {
-        db.prepare(`INSERT OR IGNORE INTO configuracion (clave, valor) VALUES ('feriados', ?)`).run(
-          JSON.stringify(FERIADOS_NACIONALES),
-        );
-      }
-    })();
+    // Reconstruir una tabla de la que cuelgan otras pide apagar las claves foráneas, como manda
+    // SQLite (https://sqlite.org/lang_altertable.html, «otros cambios»): con ellas encendidas,
+    // borrar la tabla vieja borra en cascada las filas hijas que tengan ON DELETE CASCADE. El
+    // pragma no tiene efecto dentro de una transacción, así que se apaga antes y se comprueba la
+    // integridad al final, todavía dentro de la transacción: si algo quedó colgando, no se aplica.
+    const sinClaves = /^-- claves-foraneas: apagadas/.test(sql);
+    if (sinClaves) db.pragma('foreign_keys = OFF');
+    try {
+      db.transaction(() => {
+        db.exec(sql);
+        if (sinClaves) {
+          const rotas = db.pragma('foreign_key_check') as unknown[];
+          if (rotas.length) throw new Error(`${archivo}: dejaría ${rotas.length} claves foráneas rotas; no se aplica.`);
+        }
+        db.prepare('INSERT INTO _migraciones (nombre, aplicada_en) VALUES (?, ?)').run(archivo, new Date().toISOString());
+        if (archivo.endsWith('_cartera.sql')) {
+          db.prepare(`INSERT OR IGNORE INTO configuracion (clave, valor) VALUES ('feriados', ?)`).run(
+            JSON.stringify(FERIADOS_NACIONALES),
+          );
+        }
+      })();
+    } finally {
+      if (sinClaves) db.pragma('foreign_keys = ON');
+    }
   }
   return pendientes;
 }

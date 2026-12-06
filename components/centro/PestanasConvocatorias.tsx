@@ -4,15 +4,15 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 /**
- * Dos vistas del mismo universo —lo que seguimos y lo que el SEACE trajo sin que nadie lo mire
- * todavía— y la cola de fichas del SEACE que hay que abrir hoy para saber cuándo se presenta.
+ * La cartera —una sola, con todo el radar principal adentro—, el registro de lo que el barrido vio
+ * y quedó fuera, y la cola de fichas del SEACE que hay que abrir hoy para saber cuándo se presenta.
  *
  * El avance por pasos y los planteles se entran desde la ficha de su convocatoria, que es donde se
  * necesitan. Acá sobraban: convertían una decisión de dos opciones en una de cuatro.
  */
 const PESTANAS = [
   { href: '/convocatorias', texto: 'Cartera' },
-  { href: '/oportunidades', texto: 'Oportunidades detectadas' },
+  { href: '/oportunidades', texto: 'Registro del barrido' },
   { href: '/oportunidades/fichas', texto: 'Fichas por leer' },
 ];
 
