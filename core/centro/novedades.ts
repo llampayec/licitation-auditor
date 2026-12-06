@@ -239,6 +239,11 @@ export function desdeCuando(db: DB, usuario: string): string {
   return d.toISOString();
 }
 
+/** Si esta persona marcó alguna vez. Sin marca, «desde que miró» sería una afirmación sin dato. */
+export function tieneMarca(db: DB, usuario: string): boolean {
+  return !!db.prepare('SELECT 1 FROM centro_visto WHERE usuario_id = ?').get(usuario);
+}
+
 export function marcarVisto(db: DB, usuario: string, cuando: string): void {
   db.prepare('INSERT INTO centro_visto (usuario_id, visto_en) VALUES (?, ?) ON CONFLICT (usuario_id) DO UPDATE SET visto_en = excluded.visto_en').run(usuario, cuando);
 }

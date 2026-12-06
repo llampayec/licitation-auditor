@@ -48,7 +48,8 @@ export function diasVencida(presentacion: string | null, hoy: string): number | 
 
 /** Qué le pasa a una convocatoria, o null si no le pasa nada que pida atención. */
 export function clasificar(h: Hechos, hoy: string): ClaveAccion | null {
-  if (h.estado === 'PREPARANDO' && h.presentacion !== null && h.presentacion < hoy) return 'PRESENTO';
+  // Elevada al OECE, el plazo está detenido: preguntar si se presentó sería dar por vencida una fecha que no corre.
+  if (h.estado === 'PREPARANDO' && h.presentacion !== null && h.presentacion < hoy && h.elevado === null) return 'PRESENTO';
   if (h.estado === 'VENCIDA' && diasVencida(h.presentacion, hoy) !== null) return 'VENCIO';
   if (h.estado === 'PRESENTADA' && h.buenaPro !== null && h.buenaPro < hoy) return 'RESULTADO';
   if (h.cronogramaCambio !== null) return 'CRONOGRAMA';

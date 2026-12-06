@@ -71,18 +71,28 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
-- 732 pruebas automáticas, todas pasando (2026-12-06).
+- **Centro de control rehecho desde cero** (2026-12-06, concepto aprobado por Willy;
+  `core/centro/inicio.ts`). Una sola pantalla con tres listas: **qué vence pronto** (las fechas de
+  los próximos 14 días, de la cartera y del radar con ficha leída, y la cuenta de lo que no tiene
+  fecha), **qué hay que hacer** (un grupo por verbo, cinco filas y el total) y **qué cambió desde
+  que la persona miró** (fechas movidas por el SEACE o la ficha, acciones de la entidad,
+  decisiones de otra persona, lo nuevo del radar; sin el ruido de la migración ni de las
+  diferencias de los datos abiertos). Se retiró el aviso emergente de cambio de fechas y la
+  «sala» oscura. Al 2026-12-06: 25 fechas en 14 días, 43 pendientes de cartera en cinco grupos y
+  288 fichas del radar por leer; compilada responde en 0,08 s y pesa 83 KB (evidencia §15).
+- 749 pruebas automáticas, todas pasando (2026-12-06).
 
 ## Lo que todavía no funciona
 
-- **La plataforma corre en modo desarrollo** (`npm run dev`): entre 5 y 40 veces más lenta en el
-  servidor que compilada (evidencia §13). Para el uso diario hay que servirla compilada
-  (`npm run build` y `npm run start`); para Mónica no cambia nada. Sin hacer todavía.
-- **El Centro de control** es la superposición de tres versiones (17/11, 17-19/11 y 26/11): calcula
-  2 271 «decisiones» para mostrar 6, tiene cuatro componentes sin usar, el radar no entra y «qué
-  cambió» mezcla cambios reales con ruido de datos abiertos y de la migración. Willy pidió
-  rehacerlo desde cero alrededor de tres preguntas: qué vence pronto, qué hay que hacer y qué
-  cambió. Pendiente la concepción, para que la apruebe antes de construir.
+- **La plataforma hay que servirla compilada** (`npm run build` y `npm run start`): en modo
+  desarrollo es entre 5 y 40 veces más lenta en el servidor (evidencia §13). Desde el 6/12 se
+  enciende compilada. Ojo: recompilar con la plataforma encendida la deja sin estilos hasta
+  reiniciarla; primero se apaga, después se compila.
+- **El Centro de control nuevo no se ha visto con una sesión abierta.** Está medido y probado
+  contra la base, pero falta que Willy y Mónica lo miren en el navegador.
+- **Un cierre del radar anotado el mismo día, después de «Marcar visto», no se ve en «qué
+  cambió».** La base guarda el día en que se revisó el registro, no la hora. Resolverlo es guardar
+  la hora en que se anotó la señal: cambio de datos, pendiente de consultar con Willy.
 - **«Vigente probable» no es «abierta»**: que no haya señal publicada no prueba que siga abierta;
   la buena pro se publica días o semanas después de la presentación. Lo cierra la ficha (paso 4).
 - **Por fila faltan**: derecho de participación y la evaluación GO / REVISAR / NO GO. La
@@ -449,6 +459,13 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06 (centro de control).** Centro de control rehecho alrededor de tres preguntas, con
+  el concepto aprobado por Willy. Retirados el aviso emergente de cambio de fechas (tres
+  componentes, su motor y su prueba), ocho componentes del centro anterior, la «sala» oscura y,
+  con ellos, el selector de responsable desde la tabla del centro (el responsable se asigna en la
+  ficha). La tabla `alertas_vistas` queda sin uso. En la cartera, una propuesta elevada al OECE ya
+  no pregunta si se presentó. Dos revisiones independientes encontraron 29 defectos, corregidos
+  antes de cerrar (evidencia §15). 749 pruebas.
 - **2026-12-06 (correcciones).** Aprobadas por Willy y aplicadas con respaldo: «sanitari» fuera de
   salud y entidades nacionales con sede en Lima (evidencia §14). 732 pruebas.
 - **2026-12-06 (paso 5).** Paso 5 hecho con la decisión de Willy: el radar, primero por

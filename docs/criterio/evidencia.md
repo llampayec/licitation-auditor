@@ -578,6 +578,65 @@ a 18.
 
 ---
 
+## 15 · El Centro de control nuevo (2026-12-06)
+
+Rehecho desde cero con el concepto aprobado por Willy: qué vence pronto, qué hay que hacer y qué
+cambió. Medido contra la base real el 2026-12-06, en procesos de la cartera salvo donde dice radar.
+
+**Qué vence pronto (14 días):** 25 fechas: 19 presentaciones, 4 integraciones, 1 fin de consultas
+y 1 buena pro. 10 son de propuestas que GBO decidió presentar. Sólo 2 de las 25 tienen la fecha
+confirmada por el SEACE o la ficha; las otras 23 vienen del Excel y la pantalla lo dice. Fuera de
+la lista, contadas: 9 convocatorias activas sin fecha de presentación, 6 propuestas presentadas
+sin fecha de buena pro y 288 convocatorias del radar principal (SEACE, abiertas, con obras) sin
+fecha de presentación, porque nadie leyó su ficha, más 13 procesos de Obras por Impuestos del
+radar, que no tienen ficha en el SEACE. Ninguna oportunidad del radar entra todavía a la lista:
+ninguna tiene presentación leída.
+
+**Qué hay que hacer:** 3 presentaciones sin confirmar, 8 sin resultado anotado, 4 vencidas esta
+semana sin decisión, 4 en preparación y 24 sin decidir (43 pendientes), más 288 fichas del radar
+por leer. En una línea cada una: 49 convocatorias que vencieron hace más de una semana sin
+decisión, y 2 elevadas al OECE sin pronunciamiento, con el plazo en suspenso (listadas).
+
+**Qué cambió:** para la cuenta de Mónica, cuya marca es del 19/11, la lista vieja traía 15
+convocatorias con líneas como «Valor referencial: sin dato → 0», 47 acciones de una sola
+convocatoria (la ficha trae la lista entera cada vez que se lee) y una limpieza de pruebas. La
+nueva trae 8: cinco con fechas movidas, una con avisos del SEACE y dos con una buena pro que
+apareció. Las reglas, medidas sobre esos datos:
+
+- Fechas y montos se dicen netos, del valor que regía en la marca al que rige hoy. Tres montos
+  que los datos abiertos cambiaron el 2/12 y una corrección devolvió a su cifra el 5/12 no aparecen.
+- De las acciones del SEACE se muestra la última y el resto se cuenta aparte: 43, 7 y 6 acciones
+  anteriores en las tres convocatorias cuya ficha se leyó.
+- 46 fechas cambiaron sólo porque el 4/12 se reimportó el Excel de GBO. Se dicen en una línea con
+  su cuenta y no se listan: las escribió GBO.
+- Del radar, en una línea: 224 convocatorias nuevas en el radar principal y 7 que ya estaban y
+  muestran ahora señal de cierre. El cierre se cuenta por el día en que se anotó la señal
+  (`registro_revisado_en`), desde el día siguiente al de la marca. Un cierre anotado el mismo día
+  después de marcar no se ve: para eso haría falta guardar la hora (pregunta abierta a Willy).
+
+**Dos revisiones independientes** (tres ángulos cada una, cada hallazgo verificado aparte): 16
+hallazgos confirmados de 17 en la primera y 13 de 13 en la segunda, corregidos antes de cerrar.
+Los de fondo: se anunciaban cambios ya deshechos; los cierres del radar se contaban por la fecha
+de la buena pro y no por cuándo se supo (53 contados, ninguno a la vista de la persona, y 7 reales
+callados); una propuesta elevada al OECE no salía en ninguna lista y otra se daba por vencida; una
+buena pro recién publicada de una propuesta decidida no se decía; y tres enlaces llevaban a vistas
+que no contenían lo anunciado. Queda sin tocar `docs/specs/certificados/1_requisitos.md`, que
+todavía describe el aviso emergente retirado.
+
+**Tiempo y peso**, compilada, sin sesión (como en §13):
+
+| | Antes | Después |
+|---|---|---|
+| Consultas del inicio | 63–103 ms (`centroDeControl`) + 17 ms (`tablero`) | 35–48 ms (`hayQueHacer`), el resto < 10 ms |
+| Lo que arma el servidor | 814 KB de «decisiones» para mostrar 6 | 24 KB |
+| Inicio `/` | 0,11–0,25 s · 76 KB | 0,08 s · 83 KB |
+
+El inicio ya era liviano en el navegador; lo que cambia es qué responde, no cuánto tarda.
+
+**Cómo repetirlo:** `npx tsx scripts/perfil-pantallas.ts` y `npm test -- inicio`.
+
+---
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

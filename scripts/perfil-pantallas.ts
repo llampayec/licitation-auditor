@@ -21,13 +21,11 @@ import { hoyLima } from '@/core/cartera/engine/deadlines';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { centroDeControl } from '@/core/centro/plan';
 import { tablero } from '@/core/centro/tablero';
-import { cuantasConNovedad, desdeCuando, novedades } from '@/core/centro/novedades';
-import { porAnotar, porRevisar, sinRevisarHoy } from '@/core/centro/hoy';
+import { desdeCuando, novedades } from '@/core/centro/novedades';
 import { dineroPostulado } from '@/core/centro/dinero';
+import { hayQueHacer, queCambio, resumen, vencePronto } from '@/core/centro/inicio';
 import { ultimaBusqueda } from '@/core/postulaciones/engine/diaria';
-import { usuariosActivos } from '@/core/cartera/db/consultas';
-import { responsablesActivos } from '@/core/postulaciones/db/repo';
-import { listarEmpresas, resumenPostor } from '@/core/repositorio/repo';
+import { resumenPostor } from '@/core/repositorio/repo';
 import { bandejaOportunidades, contarBandeja } from '@/core/postulaciones/db/consultas';
 import { colaDeFichas } from '@/core/postulaciones/engine/colaFichas';
 import { oportunidadParaFicha } from '@/core/postulaciones/engine/fichaOportunidad';
@@ -54,22 +52,20 @@ function medir<T>(nombre: string, f: () => T): T {
 
 console.log(`hoy=${hoy}  (tres corridas: fría, tibia, tibia)\n`);
 console.log('— Inicio (app/(plataforma)/page.tsx) —');
-const c = medir('centroDeControl', () => centroDeControl(base, hoy, cfg));
-medir('dineroPostulado', () => dineroPostulado(base, 'PEN', hoy));
-medir('ultimaBusqueda', () => ultimaBusqueda(base));
+const vence = medir('vencePronto', () => vencePronto(base, hoy, cfg.feriadosSet));
+const hacer = medir('hayQueHacer', () => hayQueHacer(base, hoy, cfg.feriadosSet));
 const desde = medir('desdeCuando', () => desdeCuando(base, usuario));
-const cambios = medir('novedades(desdeVisto)', () => novedades(base, desde));
-medir('novedades(hoy, soloSeace)', () => novedades(base, `${hoy}T00:00:00`, { convocatorias: 40, porConvocatoria: 8, soloSeace: true }));
-if (cambios.length > 0) medir('cuantasConNovedad', () => cuantasConNovedad(base, desde));
-medir('responsablesActivos', () => responsablesActivos(base));
-const empresas = medir('listarEmpresas', () => listarEmpresas(base));
-medir(`resumenPostor × ${c.planes.length} planes`, () => c.planes.map((p) => resumenPostor(base, p.proceso)));
-medir('usuariosActivos', () => usuariosActivos(base));
+const cambio = medir('queCambio', () => queCambio(base, usuario, desde));
+medir('resumen', () => resumen(base, hoy));
+medir('ultimaBusqueda', () => ultimaBusqueda(base));
+console.log(`  fechas=${vence.filas.length} grupos=${hacer.grupos.map((g) => `${g.clave}:${g.total}`).join(' ')} cambios=${cambio.convocatorias.length}+${cambio.masConvocatorias}`);
+
+// Lo que consultaba el Centro de control anterior (hasta el 6/12), para comparar.
+console.log('\n— Inicio anterior (ya no se usa en la pantalla) —');
+const c = medir('centroDeControl', () => centroDeControl(base, hoy, cfg));
+medir('novedades(desdeVisto)', () => novedades(base, desde));
 medir('tablero', () => tablero(base, hoy, cfg.feriadosSet));
-medir('porRevisar', () => porRevisar(base, hoy));
-medir('porAnotar', () => porAnotar(base, hoy));
-medir('sinRevisarHoy', () => sinRevisarHoy(base, hoy));
-console.log(`  decisiones=${c.decisiones.length} planes=${c.planes.length} proximos=${c.proximos.length} acciones=${c.acciones.length} calendario=${c.calendario.length} empresas=${empresas.length}`);
+medir(`resumenPostor × ${c.planes.length} planes`, () => c.planes.map((p) => resumenPostor(base, p.proceso)));
 
 console.log('\n— Bandeja (/oportunidades) —');
 const filas = medir('bandejaOportunidades', () => bandejaOportunidades(base));

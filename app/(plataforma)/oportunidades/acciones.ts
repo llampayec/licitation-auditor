@@ -30,13 +30,13 @@ export async function decidirOportunidad(form: FormData): Promise<Resultado> {
       })
       .parse(Object.fromEntries(form));
     const base = db();
-    // Se vuelve a la bandeja o al Centro de control, según desde dónde se decidió.
-    const destino = datos.volver.startsWith('/oportunidades') || datos.volver === '/' || datos.volver.startsWith('/?') ? datos.volver : '';
+    // Se vuelve a la bandeja, que es desde donde se decide.
+    const destino = datos.volver.startsWith('/oportunidades') ? datos.volver : '';
     if (datos.accion === 'POSTULAR') {
       // Sin línea no se puede postular: se vuelve a la ficha para elegirla.
       const o = base.prepare('SELECT linea_sugerida FROM oportunidades WHERE id = ?').get(datos.id) as { linea_sugerida: string | null } | undefined;
       if (!datos.linea && !o?.linea_sugerida) {
-        if (destino) redirect(`${destino}${destino.includes('?') ? '&' : '?'}${destino.startsWith('/oportunidades') ? 'id' : 'op'}=${datos.id}&falta=linea`);
+        if (destino) redirect(`${destino}${destino.includes('?') ? '&' : '?'}id=${datos.id}&falta=linea`);
         errorDeUso('Elija la línea antes de postular.');
       }
       postularOportunidad(base, datos.id, sesion.user.id, { linea: datos.linea || null });

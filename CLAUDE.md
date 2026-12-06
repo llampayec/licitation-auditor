@@ -102,6 +102,7 @@ core/postulaciones/engine/ubicacion.ts     departamento desde /record
 core/postulaciones/engine/fuentesWeb.ts    portales fuera del SEACE (tabla fuentes_web)
 core/postulaciones/engine/montoBases.ts    monto leído de las bases (abreviados sin monto)
 core/postulaciones/db/repo.ts              alta y actualización de oportunidades
+core/centro/inicio.ts                      Centro de control: qué vence pronto, qué hay que hacer, qué cambió
 extension/                                 lectura de la ficha del SEACE, operada por una persona
 scripts/                                   sondeos y recálculos
 ```

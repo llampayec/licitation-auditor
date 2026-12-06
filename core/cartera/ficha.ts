@@ -106,26 +106,3 @@ export function fechasDelPlan(db: DB, postulacionId: string, presentacion: strin
   return r;
 }
 
-/**
- * Quién lleva la convocatoria, cambiado desde donde se la esté mirando.
- *
- * Es su propia función y no un caso de `editarDatosProceso` porque se usa desde la tabla del centro,
- * donde se asignan seis seguidas sin abrir nada: ahí no hay formulario entero del que comparar campos.
- */
-export function asignarResponsableConvocatoria(db: DB, procesoId: string, responsableId: string | null, usuario: string): boolean {
-  const antes = db.prepare('SELECT responsable_id FROM procesos WHERE id = ?').get(procesoId) as { responsable_id: string | null } | undefined;
-  if (!antes) throw new Error('La convocatoria no existe');
-  const nuevo = responsableId || null;
-  if ((antes.responsable_id ?? null) === nuevo) return false;
-  db.prepare('UPDATE procesos SET responsable_id = ?, actualizado_en = ? WHERE id = ?').run(nuevo, ahoraISO(), procesoId);
-  const nombre = (id: string | null) => (id ? ((db.prepare('SELECT nombre FROM users WHERE id = ?').get(id) as { nombre: string } | undefined)?.nombre ?? id) : 'sin asignar');
-  registrarHistorial(db, {
-    autor: usuario,
-    proceso_id: procesoId,
-    campo: 'responsable_id',
-    valor_anterior: nombre(antes.responsable_id),
-    valor_nuevo: nombre(nuevo),
-    tipo: 'EDICION',
-  });
-  return true;
-}

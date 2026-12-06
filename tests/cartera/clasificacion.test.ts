@@ -46,6 +46,8 @@ describe('qué le pasa a una convocatoria, y qué va primero', () => {
 
   it('en preparación con la fecha pasada: falta decir si se presentó', () => {
     expect(clasificar(h({ estado: 'PREPARANDO', presentacion: '2026-11-18' }), HOY)).toBe('PRESENTO');
+    // Elevada al OECE, el plazo no corre: no se pregunta si se presentó.
+    expect(clasificar(h({ estado: 'PREPARANDO', presentacion: '2026-11-18', elevado: '2026-11-17' }), HOY)).toBe('ELEVADO');
   });
 
   it('vencida dentro de la gracia', () => {
