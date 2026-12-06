@@ -77,6 +77,9 @@ export interface Oportunidad {
   consultas_fin?: string | null;
   absolucion?: string | null;
   integracion?: string | null;
+  /** De la ficha (migración 048): hora de la presentación y cuándo se leyó por última vez. */
+  presentacion_hora?: string | null;
+  ficha_leida_en?: string | null;
 }
 
 export interface PasoCatalogo {

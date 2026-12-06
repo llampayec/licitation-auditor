@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Maximize - Asistente de Cartera SEACE",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Prepara la búsqueda en el SEACE, envía a la plataforma de GBO el cronograma de la ficha que la persona abrió, y contrasta las obras del repositorio contra Infobras e Invierte.pe.",
   "permissions": [
     "storage"

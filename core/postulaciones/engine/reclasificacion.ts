@@ -103,7 +103,8 @@ const restarDias = (hoy: string, n: number) => new Date(Date.parse(`${hoy}T00:00
  * reconvocatoria entra como llamada nueva y borra la señal; ver consolidarReconvocatoria). Primero
  * van las nunca leídas y después las leídas hace más tiempo, así el tope reparte las consultas.
  *
- * Una fecha que el registro deja de traer no borra la que ya estaba. Sólo filas del SEACE: las de
+ * Una fecha que el registro deja de traer no borra la que ya estaba, y una vez leída la ficha, el
+ * fin de consultas y la integración son los de la ficha: el registro ya no los escribe. Sólo filas del SEACE: las de
  * OxI y portales no tienen registro OCDS.
  */
 export async function revisarRegistros(db: DB, cliente: ClienteOcds, o: OpcionesRevision): Promise<ResultadoRevision> {
@@ -130,9 +131,9 @@ export async function revisarRegistros(db: DB, cliente: ClienteOcds, o: Opciones
     `UPDATE oportunidades SET
        senal_cierre = @senal, senal_cierre_en = @senal_en, registro_revisado_en = @hoy,
        publicada_en = COALESCE(publicada_en, @convocatoria),
-       consultas_fin = COALESCE(@consultas_fin, consultas_fin),
+       consultas_fin = CASE WHEN ficha_leida_en IS NULL THEN COALESCE(@consultas_fin, consultas_fin) ELSE consultas_fin END,
        absolucion = COALESCE(@absolucion, absolucion),
-       integracion = COALESCE(@integracion, integracion)
+       integracion = CASE WHEN ficha_leida_en IS NULL THEN COALESCE(@integracion, integracion) ELSE integracion END
      WHERE id = @id`,
   );
   const releer: string[] = [];

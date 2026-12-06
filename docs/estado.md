@@ -71,7 +71,7 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
-- 705 pruebas automáticas, todas pasando (2026-12-06).
+- 721 pruebas automáticas, todas pasando (2026-12-06).
 
 ## Lo que todavía no funciona
 
@@ -79,8 +79,8 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   obra, ni pone lo vivo primero (paso 5). Los datos ya están en la base.
 - **«Vigente probable» no es «abierta»**: que no haya señal publicada no prueba que siga abierta;
   la buena pro se publica días o semanas después de la presentación. Lo cierra la ficha (paso 4).
-- **Por fila faltan**: la presentación en lo detectado (sólo la trae la ficha, paso 4); derecho
-  de participación; la evaluación GO / REVISAR / NO GO.
+- **Por fila faltan**: derecho de participación y la evaluación GO / REVISAR / NO GO. La
+  presentación de lo detectado depende de que se lean las fichas de la cola (paso 4).
 - **La corrida diaria no está programada.** Corre si la plataforma está encendida en la Mac a las
   08:00 o si alguien la lanza a mano: no corrió el 24, 25, 27, 28 y 29/11 ni el 1/12. Se resuelve
   con el despliegue (ver «Puesta en línea» en Preguntas abiertas). Obras por Impuestos además se
@@ -138,11 +138,19 @@ construye sin su visto bueno.
    remiten a la ficha. El radar principal se relee cada 3 días, el resto cada 7. Al 6/12, de las
    829 filas abiertas de los tramos seguidos: fin de consultas en 815, absolución en 341,
    integración en 395 (evidencia §12).
-4. **La extensión también para lo detectado — decidido por Willy el 5/12: sí, radar principal.**
-   Una cola diaria de fichas por abrir: radar principal, sin señal de cierre, consultoría primero.
-   Clasificación de urgencia del prompt: hasta 72 horas URGENTE, de 4 a 7 días PRÓXIMO, más de 7
-   PLANIFICAR. Ya no depende de nada. Hoy serían 84 fichas de consultoría y 208 de obra en el
-   radar principal, sin contar las que se cierran solas al publicarse la señal.
+4. **Hecho el 6/12 (decidido por Willy): la extensión también para lo detectado.** Pantalla
+   «Fichas por leer» (pestaña de Convocatorias): radar principal sin decidir y sin señal de
+   cierre, consultoría primero y, dentro, la urgencia del prompt —URGENTE hasta 3 días, PRÓXIMO de
+   4 a 7, después lo nunca leído, PLANIFICAR más de 7—. «Revisar en el SEACE» abre el buscador con
+   la nomenclatura; la persona busca y abre la ficha y la extensión la manda. La captura ya acepta
+   oportunidades: guarda la lectura (tabla nueva, migración 048), la presentación con hora, el fin
+   de consultas y la integración, y desde ahí los datos abiertos dejan de escribir esas fechas. Una
+   ficha leída vuelve a la cola cada día si es urgente, cada 3 si es próxima, cada 7 si no: las
+   entidades prorrogan. Si dos entidades comparten la nomenclatura desempata la entidad de la fila
+   del buscador; si no alcanza, no se elige y se avisa. Primer día: 294 fichas sin leer (76 de
+   consultoría, 218 de obra); se lee de arriba hacia abajo y lo que no se alcance sigue mañana.
+   **Falta:** que Mónica actualice la extensión a la versión 1.8.0 (recargarla en Chrome), y verla
+   funcionar contra una ficha real: la pantalla no se probó en el navegador.
 5. **Mostrar el radar como lo pide el prompt**: por sector, consultoría primero, vivas primero.
 6. **Hecho el 5/12 (decidido por Willy): procesos enlazados a convocatorias anuladas.** No era sólo
    GRL/UELS. Cuando una entidad anula y vuelve a convocar con la misma nomenclatura, el
@@ -402,6 +410,8 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06 (noche).** Paso 4 hecho: cola de fichas por leer y captura de fichas para
+  oportunidades detectadas; extensión 1.8.0.
 - **2026-12-06 (tarde).** Paso 3 hecho: fechas de los datos abiertos en lo detectado. Anotado
   que la corrida diaria no está programada y la propuesta de puesta en línea.
 - **2026-12-06.** Clasificación guardada y recalculada con la señal de cierre (paso 2 hecho,

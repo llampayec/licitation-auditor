@@ -10,6 +10,7 @@ import { analizarCronogramaFicha, ErrorCronogramaFicha } from '@/core/cartera/en
 import { aplicarFuente, type DatosFuente } from '@/core/cartera/engine/diff';
 import { recalcular } from '@/core/cartera/engine/recalculo';
 import { describirReinicio } from '@/core/cartera/engine/reinicio';
+import { aplicarFichaAOportunidad, oportunidadParaFicha } from '@/core/postulaciones/engine/fichaOportunidad';
 
 const esquemaCaptura = z.object({
   nomenclatura: z.string().trim().min(5).max(120),
@@ -27,7 +28,11 @@ const esquemaCaptura = z.object({
   html_hash: z.string().max(128).nullish(),
   // Datos de la fila del buscador de la que se abrió la ficha (la ficha misma no los muestra).
   contexto: z
-    .object({ reiniciado_desde: z.string().max(120).nullish(), publicado: z.string().max(40).nullish() })
+    .object({
+      reiniciado_desde: z.string().max(120).nullish(),
+      publicado: z.string().max(40).nullish(),
+      entidad: z.string().max(300).nullish(),
+    })
     .nullish(),
 });
 
@@ -55,11 +60,6 @@ export async function POST(req: Request) {
   const { nomenclatura, cronograma, html_hash, contexto } = parsed.data;
   const reinicio = describirReinicio(contexto?.reiniciado_desde, contexto?.publicado);
 
-  const proceso = procesoPorNomenclatura(base, nomenclatura);
-  if (!proceso) {
-    return NextResponse.json({ error: `No hay en la cartera ningún proceso con la nomenclatura «${nomenclatura}».` }, { status: 404 });
-  }
-
   let analisis;
   try {
     analisis = analizarCronogramaFicha(cronograma);
@@ -69,6 +69,42 @@ export async function POST(req: Request) {
   }
   if (analisis.hitos.length === 0) {
     return NextResponse.json({ error: 'No se reconoció ninguna etapa con fecha en el cronograma enviado.', etapas_no_reconocidas: analisis.desconocidas }, { status: 422 });
+  }
+
+  const proceso = procesoPorNomenclatura(base, nomenclatura);
+  if (!proceso) {
+    // No es de la cartera: puede ser una oportunidad detectada de la cola de fichas (paso 4).
+    const busqueda = oportunidadParaFicha(base, nomenclatura, contexto?.entidad ?? null);
+    if (busqueda.tipo === 'NINGUNA') {
+      return NextResponse.json(
+        { error: `«${nomenclatura}» no está ni en la cartera ni entre las oportunidades detectadas.` },
+        { status: 404 },
+      );
+    }
+    if (busqueda.tipo === 'VARIAS') {
+      return NextResponse.json(
+        {
+          error: `La nomenclatura «${nomenclatura}» la usan varias entidades (${busqueda.entidades.join('; ')}). Abra la ficha desde la fila del buscador para que la extensión sepa cuál es.`,
+        },
+        { status: 409 },
+      );
+    }
+    const detalle = aplicarFichaAOportunidad(base, busqueda.oportunidad, analisis.hitos, {
+      usuario: usuarioId, nomenclatura, cronograma, html_hash: html_hash ?? null, ahora: ahoraISO(), hoy: hoyLima(),
+    });
+    const presentacion = detalle.find((d) => d.tipo === 'PRESENTACION')?.despues ?? null;
+    return NextResponse.json({
+      ok: true,
+      destino: 'OPORTUNIDAD',
+      oportunidad_id: busqueda.oportunidad.id,
+      nomenclatura: busqueda.oportunidad.nomenclatura,
+      presentacion,
+      detalle,
+      fechas_actualizadas: detalle.filter((d) => d.clase === 'CAMBIO').length,
+      fechas_nuevas: detalle.filter((d) => d.clase === 'NUEVA').length,
+      fechas_iguales: detalle.filter((d) => d.clase === 'IGUAL').length,
+      etapas_no_reconocidas: analisis.desconocidas,
+    });
   }
 
   const hoy = hoyLima();

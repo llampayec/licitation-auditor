@@ -106,7 +106,11 @@
       if (m) { publicado = `${m[1]}/${m[2]}/${m[3]} ${m[4].padStart(2, '0')}:${m[5]}`; break; }
     }
     const nomCelda = [...tr.cells].map((c) => c.textContent.replace(/\s+/g, ' ').trim()).find((t) => /-\d{4}-/.test(t) && /^[A-ZÑ]{2,10}[\s-]/.test(t));
-    return { nomenclatura: nomCelda || null, reiniciado_desde: reiniciado || null, publicado };
+    // La entidad desempata: la misma nomenclatura la usan municipalidades distintas.
+    let colEnt = cabeceras.findIndex((th) => /entidad/i.test(th.textContent));
+    if (colEnt < 0) colEnt = 1;
+    const entidad = (tr.cells[colEnt] ? tr.cells[colEnt].textContent : '').replace(/\s+/g, ' ').trim();
+    return { nomenclatura: nomCelda || null, reiniciado_desde: reiniciado || null, publicado, entidad: entidad || null };
   }
 
   /** Deja solo en primer plano la fila cuya nomenclatura coincide exactamente; las demás se atenúan. */
@@ -650,12 +654,27 @@
               const c = v && v.gbo_contexto;
               const fresco = c && Date.now() - c.ts < 30 * 60 * 1000;
               const mismo = c && c.nomenclatura && nomenclatura && clave(c.nomenclatura) === clave(nomenclatura);
-              resolver(fresco && mismo ? { reiniciado_desde: c.reiniciado_desde || null, publicado: c.publicado || null } : null);
+              resolver(fresco && mismo ? { reiniciado_desde: c.reiniciado_desde || null, publicado: c.publicado || null, entidad: c.entidad || null } : null);
             });
           } catch (_) { resolver(null); }
         });
         chrome.runtime.sendMessage({ tipo: 'captura-ficha', datos: { nomenclatura, cronograma, html_hash, contexto } }, (r) => {
-          if (r && r.ok) {
+          if (r && r.ok && r.destino === 'OPORTUNIDAD') {
+            // Oportunidad detectada (cola de fichas): no hay marca de revisión ni acciones que leer.
+            const fmt = (v) => (v ? v.replace(/^(\d{4})-(\d{2})-(\d{2})/, '$3/$2/$1') : '—');
+            estado.textContent = '';
+            const linea = (t, negrita) => {
+              const e = document.createElement('div');
+              e.textContent = t;
+              if (negrita) e.style.fontWeight = '600';
+              estado.appendChild(e);
+            };
+            linea('Oportunidad detectada: ficha guardada.', true);
+            linea(r.presentacion ? `Presentación: ${fmt(r.presentacion)}` : 'La ficha no trae fecha de presentación.');
+            for (const d of (r.detalle || []).filter((x) => x.clase === 'CAMBIO')) linea(`${d.tipo === 'PRESENTACION' ? 'Presentación' : d.tipo === 'INTEGRACION' ? 'Integración' : 'Consultas'}: ${fmt(d.antes)} → ${fmt(d.despues)}`);
+            if (r.etapas_no_reconocidas && r.etapas_no_reconocidas.length) linea(`Etapas no reconocidas: ${r.etapas_no_reconocidas.join(', ')}.`);
+            boton.textContent = 'Enviado';
+          } else if (r && r.ok) {
             const NOMBRE = { CONVOCATORIA: 'Convocatoria', CONSULTAS: 'Consultas', INTEGRACION: 'Integración', PRESENTACION: 'Presentación', BUENA_PRO: 'Buena pro', CONSENTIMIENTO: 'Consentimiento' };
             const fmt = (v) => (v ? v.replace(/^(\d{4})-(\d{2})-(\d{2})/, '$3/$2/$1') : '—');
             const reales = (r.detalle || []).filter((d) => d.clase === 'CAMBIO' || d.clase === 'DIFERENCIA');
