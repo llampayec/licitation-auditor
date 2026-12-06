@@ -72,7 +72,8 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
 - **Centro de control rehecho desde cero** (2026-12-06, concepto aprobado por Willy;
-  `core/centro/inicio.ts`). Una sola pantalla con tres listas: **qué vence pronto** (las fechas de
+  `core/centro/inicio.ts`), con aspecto de tablero: cinco cifras arriba, gráfico de 15 días y
+  tarjetas. Tres preguntas: **qué vence pronto** (las fechas de
   los próximos 14 días, de la cartera y del radar con ficha leída, y la cuenta de lo que no tiene
   fecha), **qué hay que hacer** (un grupo por verbo, cinco filas y el total) y **qué cambió desde
   que la persona miró** (fechas movidas por el SEACE o la ficha, acciones de la entidad,
@@ -460,6 +461,13 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06 (tablero).** Willy pidió replantear el diseño del Centro de control: tablero
+  moderno, no tablón de mensajes. Mismo motor y mismas reglas; cambia cómo se ve: cinco cifras
+  arriba que llevan a su detalle, gráfico de los próximos 15 días sobre la agenda (la semana
+  siguiente plegada), «qué cambió» como línea de tiempo y lo pendiente en tarjetas. Probado en
+  pantalla a 1440 y a 390 px contra una copia de la base. Una revisión independiente encontró 10
+  defectos, corregidos; el de fondo: «En juego» sumaba 11 de las 15 propuestas sin decirlo (4 no
+  tienen valor referencial) y ahora avisa que el total es un piso.
 - **2026-12-06 (aviso).** Willy pidió mantener el aviso emergente, pero como resumen con un
   enlace a la lista y no como la lista misma. Vuelve así (`core/centro/aviso.ts`): cuenta las
   convocatorias que cambiaron por tipo, lleva a «Cambió desde que usted miró» y aparece sólo si

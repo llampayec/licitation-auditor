@@ -5,7 +5,7 @@ import { GRACIA_DIAS } from '@/core/cartera/clasificacion';
 import { colaDeFichas, type FichaPorLeer } from '@/core/postulaciones/engine/colaFichas';
 import { condicionVista } from '@/core/postulaciones/engine/radar';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
-import { dineroPostulado, type GrupoDinero } from './dinero';
+import { dineroPostulado, grupoDe, type GrupoDinero } from './dinero';
 import { enPalabras, type TonoNovedad } from './novedades';
 import { tablero, type ClaveGrupo, type FilaTablero } from './tablero';
 
@@ -370,6 +370,8 @@ export interface Cambio {
   radarCerradas: number;
   /** Fechas que sólo cambiaron porque se volvió a importar el Excel de GBO: las escribió GBO, así que se cuentan y no se listan. */
   desdeExcel: number;
+  /** Convocatorias con alguna fecha movida, contadas sobre todas y no sólo las que se listan. */
+  conFechas: number;
 }
 
 interface FilaHistorial {
@@ -591,6 +593,7 @@ export function queCambio(db: DB, usuario: string, desde: string, opciones: { co
     },
     radarCerradas: cerradas,
     desdeExcel,
+    conFechas: todas.filter((c) => c.lineas.some((l) => l.tono === 'FECHA')).length,
   };
 }
 
@@ -600,6 +603,10 @@ export function queCambio(db: DB, usuario: string, desde: string, opciones: { co
 
 export interface Resumen {
   enJuego: GrupoDinero;
+  /** De las propuestas en juego, las que no tienen valor referencial: el total es un piso. */
+  enJuegoSinMonto: number;
+  /** Las que están en otra moneda: no entran ni en la cuenta ni en el total. */
+  enJuegoOtraMoneda: number;
   moneda: string;
   radar: { total: number; consultoria: number };
 }
@@ -609,5 +616,25 @@ export function resumen(db: DB, hoy: string): Resumen {
   const r = db
     .prepare(`SELECT COUNT(*) total, COALESCE(SUM(o.rol = 'CONSULTORIA'), 0) consultoria FROM oportunidades o WHERE ${condicionVista('radar')}`)
     .get() as { total: number; consultoria: number };
-  return { enJuego: d.enJuego, moneda: d.moneda, radar: r };
+  const enJuego = (
+    db
+      .prepare(
+        `SELECT po.situacion, po.resultado, pr.valor_referencial, pr.moneda,
+                (SELECT h.fecha FROM hitos h WHERE h.proceso_id = pr.id AND h.tipo = 'BUENA_PRO') AS buena_pro
+         FROM postulaciones po JOIN procesos pr ON pr.id = po.proceso_id
+         WHERE po.situacion IN ('EN_PREPARACION', 'PRESENTADA')`,
+      )
+      .all() as { situacion: string; resultado: string | null; valor_referencial: number | null; moneda: string | null; buena_pro: string | null }[]
+  ).filter((f) => {
+    const g = grupoDe(f, hoy);
+    return g === 'enPreparacion' || g === 'esperando';
+  });
+  const otra = enJuego.filter((f) => (f.moneda ?? 'PEN') !== 'PEN');
+  return {
+    enJuego: d.enJuego,
+    enJuegoSinMonto: enJuego.filter((f) => (f.moneda ?? 'PEN') === 'PEN' && !(f.valor_referencial && f.valor_referencial > 0)).length,
+    enJuegoOtraMoneda: otra.length,
+    moneda: d.moneda,
+    radar: r,
+  };
 }
