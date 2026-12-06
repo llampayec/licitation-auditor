@@ -27,7 +27,6 @@ export type ClaveFaltante =
   | 'EXPEDIENTE'
   | 'REVISAR_SEACE'
   | 'CONFIRMAR_FECHAS'
-  | 'CONFIRMAR_PRESENTACION'
   | 'VERIFICAR_VENCIDA';
 
 export interface Faltante {
@@ -202,11 +201,9 @@ export function veredictoDe(db: DB, procesoId: string, hoy: string, elevados?: M
     return { proceso: p.id, faltantes: [f], listo: false, bloqueantes: [], texto: enUnaFrase([f]), siguiente: f, advertencias, enSuspenso: false };
   }
 
-  // Ya pasó la fecha y nadie dijo si se presentó: eso es lo único que importa de esta convocatoria.
-  if (decidida && paso) {
-    const f: Faltante = { clave: 'CONFIRMAR_PRESENTACION', frase: 'confirmar si se presentó', accion: 'Confirmar si se presentó', token: '¿Se presentó?', bloquea: true };
-    return { proceso: p.id, faltantes: [f], listo: false, bloqueantes: [f], texto: enUnaFrase([f]), siguiente: f, advertencias, enSuspenso: false };
-  }
+  // Ya pasó la fecha: pedir tareas para una propuesta cuyo plazo terminó es pedir trabajo que no
+  // sirve. Antes se preguntaba si se presentó; Willy lo sacó (2026-12-06) por ruido.
+  if (decidida && paso) return { ...vacio, advertencias };
 
   if (!decidida) fs.push({ clave: 'DECIDIR', frase: 'decidir si se postula', accion: 'Decidir si se postula', token: 'Decidir', bloquea: true });
 

@@ -8,7 +8,6 @@ import { enlaceSeace, fechaCorta, faltanTexto, soles } from '@/components/carter
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { FormAccion } from '@/components/FormAccion';
 import { decidir } from '@/app/(plataforma)/convocatorias/acciones';
-import { anotarResultado, fichaConfirmada, respuestaPresentacion } from '@/app/(plataforma)/acciones-centro';
 
 /**
  * Una convocatoria a la vez, con la decisión que le toca y nada más.

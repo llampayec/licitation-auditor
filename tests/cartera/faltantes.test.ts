@@ -200,12 +200,12 @@ describe('cuando la fecha ya pasó', () => {
     expect(v.advertencias[0]).toContain('ya no se puede postular');
   });
 
-  it('lo único que importa es si se presentó o no', () => {
+  it('decidida y con la fecha pasada ya no pide nada: ni tareas ni confirmar si se presentó', () => {
     const p = convocatoria('2026-11-17');
     postular(p);
     const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes.map((f) => f.clave)).toEqual(['CONFIRMAR_PRESENTACION']);
-    expect(v.texto).toBe('Confirmar si se presentó.');
+    expect(v.faltantes).toEqual([]);
+    expect(v.texto).toBeNull();
   });
 });
 

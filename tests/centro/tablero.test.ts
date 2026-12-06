@@ -56,11 +56,10 @@ describe('los montones del tablero', () => {
     expect(g.filas[0]!.avance).toBeNull();
   });
 
-  it('una decidida cuya fecha pasó va a «se presentó o no»', () => {
+  it('una decidida cuya fecha pasó no cae en ningún grupo: ya no se pregunta si se presentó', () => {
     const p = convocatoria('2026-11-18');
     postular(p);
-    expect(grupo('CONFIRMAR')!.filas.map((f) => f.proceso)).toEqual([p]);
-    expect(grupo('PREPARACION')).toBeUndefined();
+    expect(arma().grupos.flatMap((g) => g.filas.map((f) => f.proceso))).not.toContain(p);
   });
 
   it('una recién vencida sin decidir va a «¿venció de verdad?»', () => {

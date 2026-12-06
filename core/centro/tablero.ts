@@ -15,7 +15,7 @@ import { queHacerHoy, type TareaDeHoy } from '@/core/centro/hoy';
  * juego; después lo que hay que cerrar; al final lo que falta decidir, que es un juicio de minutos.
  */
 
-export type ClaveGrupo = 'PREPARACION' | 'CONFIRMAR' | 'VERIFICAR' | 'DECIDIR';
+export type ClaveGrupo = 'PREPARACION' | 'VERIFICAR' | 'DECIDIR';
 
 export interface Avance {
   hechas: number;
@@ -56,17 +56,15 @@ export interface Tablero {
 
 const DEFINICION: Record<ClaveGrupo, { nombre: string; verbo: string; tono: GrupoTablero['tono'] }> = {
   PREPARACION: { nombre: 'En preparación', verbo: 'Abrir el expediente', tono: 'NEUTRO' },
-  CONFIRMAR: { nombre: 'Presentación sin confirmar', verbo: 'Confirmar', tono: 'ROJO' },
   VERIFICAR: { nombre: 'Vencidas sin decisión', verbo: 'Revisar en el SEACE', tono: 'AMBAR' },
   DECIDIR: { nombre: 'Sin decidir', verbo: 'Decidir', tono: 'AZUL' },
 };
 
-const ORDEN: ClaveGrupo[] = ['PREPARACION', 'CONFIRMAR', 'VERIFICAR', 'DECIDIR'];
+const ORDEN: ClaveGrupo[] = ['PREPARACION', 'VERIFICAR', 'DECIDIR'];
 
 /** En qué montón cae una convocatoria, según lo primero que le falta. */
 function grupoDe(t: TareaDeHoy): ClaveGrupo | null {
   const c = t.veredicto.siguiente?.clave;
-  if (c === 'CONFIRMAR_PRESENTACION') return 'CONFIRMAR';
   if (c === 'VERIFICAR_VENCIDA') return 'VERIFICAR';
   if (c === 'DECIDIR') return 'DECIDIR';
   // Todo lo demás que falta —postor, plantel, tareas, fechas— es una propuesta ya en marcha.

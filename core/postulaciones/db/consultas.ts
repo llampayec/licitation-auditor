@@ -1,5 +1,5 @@
 import type { DB } from '@/lib/db';
-import { diasHabiles } from '@/core/cartera/engine/deadlines';
+import { diasHabiles, hoyLima } from '@/core/cartera/engine/deadlines';
 import { diasEnCancha, pasoMasLento, periodo, tiempoTotal } from '../engine/tiempos';
 import { catalogoPasos, puntosDelCatalogo } from './repo';
 import type { Oportunidad, PasoCatalogo, PasoPostulacion, Postulacion } from './schema';
@@ -21,8 +21,24 @@ export interface FiltrosBandeja {
   /** Sector guardado, con el nombre del prompt (SECTORES_RADAR). */
   sector?: string;
   criterio?: string;
+  /** Cuándo entró: hoy, ayer o en los últimos 7 días (hoy incluido). Es el «ver lista» del Centro. */
+  detectada?: string;
   pagina?: string;
 }
+
+export const DETECTADAS = [
+  { clave: 'hoy', nombre: 'Detectadas hoy' },
+  { clave: 'ayer', nombre: 'Detectadas ayer' },
+  { clave: '7d', nombre: 'Detectadas en 7 días' },
+] as const;
+export type Detectada = (typeof DETECTADAS)[number]['clave'];
+export const esDetectada = (v: unknown): v is Detectada => DETECTADAS.some((d) => d.clave === v);
+
+const menosDias = (f: string, n: number) => {
+  const d = new Date(`${f}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+};
 
 /** La condición de los filtros, sin el rol: el rol se cuenta aparte para las pestañas. */
 function condicionBandeja(f: FiltrosBandeja, conRol: boolean): { where: string; params: Record<string, string> } {
@@ -37,6 +53,12 @@ function condicionBandeja(f: FiltrosBandeja, conRol: boolean): { where: string; 
   if (f.criterio) {
     cond.push('o.criterio_id = @criterio');
     params.criterio = f.criterio;
+  }
+  if (esDetectada(f.detectada)) {
+    // `detectada_en` está en UTC; el día que cuenta es el de Lima.
+    const hoy = hoyLima();
+    cond.push(`date(o.detectada_en, '-5 hours') ${f.detectada === '7d' ? '>=' : '='} @detectada`);
+    params.detectada = f.detectada === 'hoy' ? hoy : f.detectada === 'ayer' ? menosDias(hoy, 1) : menosDias(hoy, 6);
   }
   if (conRol && f.rol) {
     cond.push("COALESCE(o.rol, 'OTRO') = @rol");

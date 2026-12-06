@@ -71,18 +71,24 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
-- **Centro de control rehecho desde cero** (2026-12-06, concepto aprobado por Willy;
-  `core/centro/inicio.ts`), con aspecto de tablero: cinco cifras arriba, gráfico de 15 días y
-  tarjetas. Tres preguntas: **qué vence pronto** (las fechas de
-  los próximos 14 días, de la cartera y del radar con ficha leída, y la cuenta de lo que no tiene
-  fecha), **qué hay que hacer** (un grupo por verbo, cinco filas y el total) y **qué cambió desde
-  que la persona miró** (fechas movidas por el SEACE o la ficha, acciones de la entidad,
-  decisiones de otra persona, lo nuevo del radar; sin el ruido de la migración ni de las
-  diferencias de los datos abiertos). El aviso emergente ya no lista cada fecha movida: resume
-  «qué cambió» por tipo y lleva a la lista, en cualquier pantalla menos el Centro. Se retiró la
-  «sala» oscura. Al 2026-12-06: 25 fechas en 14 días, 43 pendientes de cartera en cinco grupos y
-  288 fichas del radar por leer; compilada responde en 0,08 s y pesa 83 KB (evidencia §15).
-- 755 pruebas automáticas, todas pasando (2026-12-06).
+- **Centro de control según el boceto de Willy** (2026-12-06; `core/centro/inicio.ts`). Arriba
+  tres cifras: presentaciones próximas a vencer (sigue al filtro), propuestas en preparación con
+  la suma de sus montos, y oportunidades del radar principal detectadas hoy, con «Ver lista» que
+  abre la bandeja filtrada por día de detección (hoy, ayer, 7 días). En el medio, las
+  presentaciones por fecha con el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
+  también sobre la tabla. Abajo, la tabla de procesos (nombre, nomenclatura, entidad, monto,
+  estado, fecha de presentación, botón «Revisión» que abre la ficha del SEACE y la última
+  revisión) y las notificaciones de los últimos 14 días: elevaciones, pronunciamientos, bases
+  integradas, buena pro, lo que detiene un proceso y las fechas movidas, cada una con «Ver
+  proceso». «Qué hay que hacer» y «Marcar visto» salieron del Centro. El aviso emergente resume
+  las notificaciones nuevas y se cierra con la X, Escape o un clic afuera; cerrarlo de cualquier
+  forma lo da por visto. Al 2026-12-06: 19 presentaciones en 14 días (todas de la cartera), 8 en
+  preparación por S/ 53,6 M (4 con la fecha ya pasada, y la cifra lo dice), 6 notificaciones
+  (evidencia §16).
+- **Ya no se pregunta «¿se presentó?»** (2026-12-06, pedido de Willy): una propuesta en
+  preparación cuya fecha pasó no genera tarea, notificación ni botón. La decisión «Presentado»
+  sigue disponible en la ficha para quien quiera anotarla.
+- 744 pruebas automáticas, todas pasando (2026-12-06).
 
 ## Lo que todavía no funciona
 
@@ -90,11 +96,12 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   desarrollo es entre 5 y 40 veces más lenta en el servidor (evidencia §13). Desde el 6/12 se
   enciende compilada. Ojo: recompilar con la plataforma encendida la deja sin estilos hasta
   reiniciarla; primero se apaga, después se compila.
-- **El Centro de control nuevo no se ha visto con una sesión abierta.** Está medido y probado
-  contra la base, pero falta que Willy y Mónica lo miren en el navegador.
-- **Un cierre del radar anotado el mismo día, después de «Marcar visto», no se ve en «qué
-  cambió».** La base guarda el día en que se revisó el registro, no la hora. Resolverlo es guardar
-  la hora en que se anotó la señal: cambio de datos, pendiente de consultar con Willy.
+- **El Centro de control nuevo no lo han visto Willy ni Mónica.** Se probó en pantalla a 1440 y
+  a 400 px contra una copia de la base; falta que lo usen.
+- **Una propuesta en preparación cuya fecha pasó sigue contando «en preparación»** hasta que
+  alguien cambie la decisión o la ficha traiga el resultado: sin la pregunta «¿se presentó?»
+  nadie la mueve. Al 6/12 son 4 de las 8 (una, elevada al OECE); la cifra del Centro dice
+  cuántas. Va con la propuesta de reducción de estados.
 - **«Vigente probable» no es «abierta»**: que no haya señal publicada no prueba que siga abierta;
   la buena pro se publica días o semanas después de la presentación. Lo cierra la ficha (paso 4).
 - **Por fila faltan**: derecho de participación y la evaluación GO / REVISAR / NO GO. La
@@ -256,6 +263,14 @@ construye sin su visto bueno.
   veces más (unas 250 al mes por encima de S/ 900 000 en sus sectores).
 - Cuáles de las 16 fuentes del prompt importan de verdad.
 - Si se registran como proveedor en UNGM, que es la vía legítima a esos avisos.
+
+### Reducción de acciones y estados (propuesta, **decide Willy**)
+
+Willy pidió reducir drásticamente las acciones y los estados (6/12). Inventario de ese día: 40
+acciones del servidor, 10 sin ninguna pantalla que las use; la cartera tiene cinco decisiones,
+siete situaciones de postulación, siete estados calculados, seis «acciones inmediatas» y nueve
+faltantes. Lo que no usa nadie ya se retiró del Centro (10 acciones). El resto cambia cómo
+trabaja Mónica y espera su visto bueno; la propuesta está en el mensaje del 6/12 a Willy.
 
 ### Higiene
 
@@ -461,6 +476,14 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06 (boceto).** Centro de control rehecho según el boceto a mano de Willy: tres cifras,
+  presentaciones por fecha con filtro de 7, 14 y 30 días que manda sobre la tabla de procesos, y
+  notificaciones del SEACE (elevaciones, bases, buena pro, fechas movidas). Salen «qué hay que
+  hacer», «Marcar visto» y la pregunta «¿se presentó?» en todas sus formas (acción inmediata,
+  faltante, grupo del tablero, botones). El aviso emergente resume las notificaciones y se cierra
+  como cualquier ventana. La bandeja de oportunidades filtra por día de detección. Retiradas 10
+  acciones del servidor que ninguna pantalla usaba. Probado en pantalla contra una copia de la
+  base. 744 pruebas (evidencia §16).
 - **2026-12-06 (tablero).** Willy pidió replantear el diseño del Centro de control: tablero
   moderno, no tablón de mensajes. Mismo motor y mismas reglas; cambia cómo se ve: cinco cifras
   arriba que llevan a su detalle, gráfico de los próximos 15 días sobre la agenda (la semana

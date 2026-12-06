@@ -4,7 +4,7 @@ import { enlaceSeace, fechaCorta, soles } from '@/components/cartera/ui';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { FormAccion } from '@/components/FormAccion';
 import { decidir } from '@/app/(plataforma)/convocatorias/acciones';
-import { anotarResultado, fichaConfirmada, respuestaPresentacion } from '@/app/(plataforma)/acciones-centro';
+import { anotarResultado, fichaConfirmada } from '@/app/(plataforma)/acciones-centro';
 
 /**
  * Las convocatorias que requieren una acción ahora, dentro de la cartera y no en una pantalla aparte.
@@ -32,7 +32,6 @@ const RESULTADOS: [string, string][] = [
 /** Cada motivo con su encabezado: el que llega desde un botón del tablero tiene que leer lo que vino a hacer. */
 export const MOTIVOS: { clave: ClaveAccion; chip: string; titulo: (n: number) => string }[] = [
   { clave: 'CRONOGRAMA', chip: 'Cronograma movido', titulo: (n) => `El SEACE movió el cronograma de ${n === 1 ? 'una convocatoria' : `${n} convocatorias`}.` },
-  { clave: 'PRESENTO', chip: 'Presentación sin confirmar', titulo: (n) => `${n === 1 ? 'Una convocatoria llegó' : `${n} convocatorias llegaron`} a su fecha de presentación sin que nadie anotara si la propuesta entró.` },
   { clave: 'VENCIO', chip: 'Venció sin decidir', titulo: (n) => `${n === 1 ? 'A una convocatoria se le pasó' : `A ${n} convocatorias se les pasó`} la fecha sin decisión. Puede que el SEACE las haya movido.` },
   { clave: 'RESULTADO', chip: 'Falta el resultado', titulo: (n) => `${n === 1 ? 'Una convocatoria' : `${n} convocatorias`} se presentaron, su buena pro ya pasó y nadie escribió en qué terminaron.` },
   { clave: 'ELEVADO', chip: 'Elevadas al OECE', titulo: (n) => `${n === 1 ? 'Una convocatoria está elevada' : `${n} convocatorias están elevadas`} al OECE, a la espera del pronunciamiento.` },
@@ -187,23 +186,6 @@ export function AccionesInmediatas({
                       </Link>
                     </>
                   )}
-
-                  {a.clave === 'PRESENTO' &&
-                    (pos ? (
-                      <FormAccion accion={respuestaPresentacion} className="flex flex-wrap items-center gap-2" confirmacion="Anotado.">
-                        <input type="hidden" name="postulacion" value={pos} />
-                        <BotonEnvio name="presentada" value="si" enCurso="Guardando…" className={BOTON}>
-                          Se presentó
-                        </BotonEnvio>
-                        <BotonEnvio name="presentada" value="no" enCurso="Guardando…" className={SUAVE}>
-                          No se presentó
-                        </BotonEnvio>
-                      </FormAccion>
-                    ) : (
-                      <Link href={`/convocatorias/${f.id}`} className={BOTON}>
-                        Abrir la convocatoria
-                      </Link>
-                    ))}
 
                   {a.clave === 'VENCIO' && (
                     <>

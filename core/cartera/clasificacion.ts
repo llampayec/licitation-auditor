@@ -19,10 +19,10 @@
  */
 export const GRACIA_DIAS = 7;
 
-export type ClaveAccion = 'PRESENTO' | 'VENCIO' | 'RESULTADO' | 'CRONOGRAMA' | 'ELEVADO' | 'REVISAR';
+export type ClaveAccion = 'VENCIO' | 'RESULTADO' | 'CRONOGRAMA' | 'ELEVADO' | 'REVISAR';
 
 /** El orden en que se atienden cuando una convocatoria cae en varias. */
-export const PRIORIDAD: ClaveAccion[] = ['PRESENTO', 'VENCIO', 'RESULTADO', 'CRONOGRAMA', 'ELEVADO', 'REVISAR'];
+export const PRIORIDAD: ClaveAccion[] = ['VENCIO', 'RESULTADO', 'CRONOGRAMA', 'ELEVADO', 'REVISAR'];
 
 /** Los hechos de los que depende la clasificación. Ninguno es una decisión de la plataforma. */
 export interface Hechos {
@@ -48,8 +48,8 @@ export function diasVencida(presentacion: string | null, hoy: string): number | 
 
 /** Qué le pasa a una convocatoria, o null si no le pasa nada que pida atención. */
 export function clasificar(h: Hechos, hoy: string): ClaveAccion | null {
-  // Elevada al OECE, el plazo está detenido: preguntar si se presentó sería dar por vencida una fecha que no corre.
-  if (h.estado === 'PREPARANDO' && h.presentacion !== null && h.presentacion < hoy && h.elevado === null) return 'PRESENTO';
+  // Una en preparación cuya fecha pasó ya no pide nada: preguntar si se presentó era ruido, y Willy
+  // lo sacó (2026-12-06). La presentación la confirma la ficha del SEACE o quien cambie la decisión.
   if (h.estado === 'VENCIDA' && diasVencida(h.presentacion, hoy) !== null) return 'VENCIO';
   if (h.estado === 'PRESENTADA' && h.buenaPro !== null && h.buenaPro < hoy) return 'RESULTADO';
   if (h.cronogramaCambio !== null) return 'CRONOGRAMA';

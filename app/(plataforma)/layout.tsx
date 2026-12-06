@@ -3,6 +3,7 @@ import { RecargaSiCambia } from '@/components/RecargaSiCambia';
 import { AvisoCambios } from '@/components/AvisoCambios';
 import { db } from '@/lib/db';
 import { resumenAviso } from '@/core/centro/aviso';
+import { hoyLima } from '@/core/cartera/engine/deadlines';
 import { redirect } from 'next/navigation';
 import { requerirSesion, signOut } from '@/auth';
 
@@ -20,8 +21,8 @@ export default async function Plataforma({ children }: { children: React.ReactNo
 
   const config = sesion.user.rol === 'ADMIN' ? '/admin/configuracion' : undefined;
 
-  // Lo que cambió en la cartera, resumido delante de cualquier pantalla; la lista está en el Centro.
-  const aviso = resumenAviso(db(), sesion.user.id);
+  // Las notificaciones nuevas, resumidas delante de cualquier pantalla; la lista está en el Centro.
+  const aviso = resumenAviso(db(), sesion.user.id, hoyLima());
 
   async function salir() {
     'use server';

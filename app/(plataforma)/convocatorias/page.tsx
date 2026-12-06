@@ -103,7 +103,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
   const sector = sp.s ?? '';
   // El motivo con el que se llegó desde el tablero: sin él la lista mezcla cinco cosas distintas y
   // quien hizo clic en «anotar el resultado» aterriza sobre una tarjeta de cronograma.
-  const MOTIVOS_VALIDOS = ['CRONOGRAMA', 'PRESENTO', 'VENCIO', 'RESULTADO', 'ELEVADO', 'REVISAR'] as const;
+  const MOTIVOS_VALIDOS = ['CRONOGRAMA', 'VENCIO', 'RESULTADO', 'ELEVADO', 'REVISAR'] as const;
   const motivo = (MOTIVOS_VALIDOS as readonly string[]).includes(sp.a ?? '') ? (sp.a as (typeof MOTIVOS_VALIDOS)[number]) : null;
   const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q || sp.e || sector);
   // Los filtros finos se abren solos cuando hay alguno puesto: si no, el operador no sabría por qué ve menos filas.

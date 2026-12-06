@@ -50,7 +50,6 @@ export interface AccionInmediata {
 
 /** Las palabras de cada caso. El criterio no vive acá. */
 const PALABRAS: Record<ClaveAccion, (f: FilaCartera) => { que: string; siguiente: string }> = {
-  PRESENTO: () => ({ que: 'La fecha de presentación pasó', siguiente: 'Diga si la propuesta llegó a entrarse' }),
   VENCIO: (f) => ({
     que:
       f.venciendo === 0
@@ -186,7 +185,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
         : null;
     const aviso = avisoElevado ?? avisoGracia ?? (vencida
       ? estado === 'PREPARANDO'
-        ? 'Pasó la presentación: confirmar si se presentó'
+        ? 'Pasó la presentación'
         : 'Pasó la presentación sin decidir'
       : ACTIVOS.has(estado)
         ? p.revision_pendiente

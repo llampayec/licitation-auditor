@@ -645,6 +645,44 @@ El inicio ya era liviano en el navegador; lo que cambia es qué responde, no cu�
 
 ---
 
+## 16 · El Centro de control del boceto (2026-12-06)
+
+Rehecho según el boceto de Willy. Medido contra la base real el 2026-12-06, cuenta de Mónica.
+Unidad: procesos de la cartera u oportunidades del radar, una fila por proceso; incluye obras;
+excluye cerrados, descartados y presentados.
+
+**Presentaciones próximas a vencer:** 5 en 7 días, 19 en 14 y 28 en 30. Todas de la cartera:
+ninguna oportunidad del radar principal tiene presentación leída en esas ventanas. Sin fecha, y
+por eso fuera del gráfico: 9 activas de la cartera, 288 del radar (SEACE) y 13 de Obras por
+Impuestos. De las 19 de 14 días, 2 tienen la ficha revisada alguna vez; las demás dicen «Nunca
+revisada», y la mayoría tiene la fecha del Excel, marcada en pantalla.
+
+**En preparación:** 8 propuestas, S/ 53,6 M, todas con monto y en soles. 4 tienen la fecha de
+presentación ya pasada (19/11, elevada al OECE; 24/11; 30/11; 3/12): antes las sacaba de ahí la
+pregunta «¿se presentó?», que ya no existe. Siguen contando y la cifra lo dice.
+
+**Detectadas en el radar principal:** 0 hoy (la búsqueda del día no trajo nuevas), 88 ayer, 202
+en los últimos 7 días, contadas por el día de Lima de `detectada_en`. La bandeja filtrada por
+«ayer» muestra las mismas 88.
+
+**Notificaciones de los últimos 14 días:** 6 en 3 convocatorias: 3 con fechas movidas, 2
+integraciones de bases y 1 elevación. Las acciones se toman de `acciones_seace` por la primera
+vez que la plataforma las vio (`leida_en`), sin postergaciones ni publicaciones de rutina, y sólo
+si se publicaron en los últimos 30 días. Las fechas, netas y con las mismas exclusiones que §15
+(migración del Excel, reversiones, diferencias de los datos abiertos, ediciones propias). El
+motivo que sólo repite el nombre de la acción («Integración de Bases») se calla.
+
+**El aviso emergente:** con el acuse borrado, resumía las 6. Un clic fuera de la caja lo cerró y
+anotó el acuse; otra pestaña ya no lo mostró. Calcularlo cuesta 1 a 3 ms por pantalla.
+
+**Tiempo**, sin compilar, contra la base real: `presentaciones` 2 a 7 ms, `notificaciones` 1 a
+3 ms, `enPreparacion` y `detectadas` menos de 1 ms. El Centro anterior gastaba 35 a 48 ms en
+`hayQueHacer`.
+
+**Cómo repetirlo:** `npx tsx scripts/perfil-pantallas.ts` y `npm test -- inicio aviso`.
+
+---
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

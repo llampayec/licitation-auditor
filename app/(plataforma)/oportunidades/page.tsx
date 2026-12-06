@@ -3,7 +3,7 @@ import { PestanasConvocatorias } from '@/components/centro/PestanasConvocatorias
 import { db } from '@/lib/db';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { diasHabiles, hoyLima } from '@/core/cartera/engine/deadlines';
-import { bandejaOportunidades, contarBandeja, paginaDe, type FiltrosBandeja } from '@/core/postulaciones/db/consultas';
+import { bandejaOportunidades, contarBandeja, DETECTADAS, paginaDe, type FiltrosBandeja } from '@/core/postulaciones/db/consultas';
 import { esVista, NOMBRE_ROL, nombreSector, POR_PAGINA, SECTORES_RADAR, VISTAS, type VistaRadar } from '@/core/postulaciones/engine/radar';
 import { criterios } from '@/core/postulaciones/db/repo';
 import { valoresFiltro } from '@/core/cartera/db/consultas';
@@ -99,6 +99,14 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
             </option>
           ))}
           <option value="SIN_SECTOR">Sin sector reconocido</option>
+        </SelectAuto>
+        <SelectAuto name="detectada" defaultValue={sp.detectada ?? ''} label="Cuándo entró" className={sel}>
+          <option value="">Detectadas en cualquier fecha</option>
+          {DETECTADAS.map((d) => (
+            <option key={d.clave} value={d.clave}>
+              {d.nombre}
+            </option>
+          ))}
         </SelectAuto>
         <SelectAuto name="criterio" defaultValue={sp.criterio ?? ''} label="Criterio" className={sel}>
           <option value="">Todos los criterios</option>

@@ -31,26 +31,21 @@ function convocatoria(presentacion: string | null, opciones: { revisada?: string
 }
 
 describe('qué hacer hoy', () => {
-  it('ordena por fecha de presentación y pone primero lo que ya venció', () => {
+  it('ordena por fecha de presentación', () => {
     const lejos = convocatoria('2026-12-10');
     const cerca = convocatoria('2026-11-23');
-    const vencida = convocatoria('2026-11-17');
-    db.prepare("UPDATE procesos SET decision = 'PARTICIPAR' WHERE id = ?").run(vencida);
-    sincronizarPostulacion(db, vencida, { autor: U });
     const r = queHacerHoy(db, HOY, feriados());
-    expect(r.tareas.map((t) => t.proceso)).toEqual([vencida, cerca, lejos]);
-    expect(r.tareas[0]!.vencida).toBe(true);
+    expect(r.tareas.map((t) => t.proceso)).toEqual([cerca, lejos]);
   });
 
-  it('entre las vencidas va primero la más reciente, no la más antigua', () => {
+  it('una decidida cuya fecha pasó ya no pide nada: no se pregunta si se presentó', () => {
     const vieja = convocatoria('2025-11-17');
     const reciente = convocatoria('2026-11-18');
     for (const p of [vieja, reciente]) {
       db.prepare("UPDATE procesos SET decision = 'PARTICIPAR' WHERE id = ?").run(p);
       sincronizarPostulacion(db, p, { autor: U });
     }
-    const r = queHacerHoy(db, HOY, feriados());
-    expect(r.tareas.map((t) => t.proceso)).toEqual([reciente, vieja]);
+    expect(queHacerHoy(db, HOY, feriados()).tareas).toEqual([]);
   });
 
   it('una convocatoria vieja que nadie decidió no aparece: no hay nada que hacer con ella', () => {

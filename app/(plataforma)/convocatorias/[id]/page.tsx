@@ -8,7 +8,6 @@ import { diasHabiles, hoyLima } from '@/core/cartera/engine/deadlines';
 import { veredictoDe, type ClaveFaltante } from '@/core/cartera/faltantes';
 import { estadoRevision } from '@/core/centro/plan';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
-import { postulacionDe } from '@/core/postulaciones/db/repo';
 import { listarEmpresas, resumenPostor } from '@/core/repositorio/repo';
 import { filas as filasDelPlantel, plantelDe } from '@/core/plantel/repo';
 import { PasosPostulacion } from '@/components/postulaciones/FichaPostulacion';
@@ -70,7 +69,6 @@ export default async function ConvocatoriaPagina({
   const plantel = plantelDe(base, id);
   const puestos = plantel ? filasDelPlantel(base, plantel.id) : [];
   const porCubrir = puestos.filter((f) => !f.persona).length;
-  const post = postulacionDe(base, id);
   const responsable = p.responsable_id ? (usuariosActivos(base).find((u) => u.id === p.responsable_id)?.nombre ?? p.responsable_id) : null;
   const decidida = p.decision === 'PARTICIPAR' || p.decision === 'PRESENTADO';
 
@@ -91,7 +89,6 @@ export default async function ConvocatoriaPagina({
     REVISAR_SEACE: enlaceSeace(p.nomenclatura),
     VERIFICAR_VENCIDA: enlaceSeace(p.nomenclatura),
     CONFIRMAR_FECHAS: '#cronograma',
-    CONFIRMAR_PRESENTACION: `/postulaciones?id=${post?.id ?? ''}`,
   };
 
   return (

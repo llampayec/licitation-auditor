@@ -7,17 +7,14 @@ import { z } from 'zod';
 import { requerirSesion } from '@/auth';
 import { db } from '@/lib/db';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
-import { actividadHecha, confirmarFechasSeace, corregirFechaSeace, deshacerCierre, fijarFechaPaso, resolverVencida, terminarDesdeCentro } from '@/core/centro/plan';
+import { confirmarFechasSeace } from '@/core/centro/plan';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { recalcular } from '@/core/cartera/engine/recalculo';
-import { actualizarPostulacion, agregarActividad, asignarResponsable, obtenerPostulacion } from '@/core/postulaciones/db/repo';
+import { actualizarPostulacion, obtenerPostulacion } from '@/core/postulaciones/db/repo';
 import { ahoraISO } from '@/core/cartera/db/repo';
-import { marcarVisto } from '@/core/centro/novedades';
-import { postularOportunidad } from '@/core/postulaciones/engine/oportunidades';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 import { guardarCandidato, quitarCandidato } from '@/core/repositorio/repo';
 import { cambiarExperienciaExigida, registrarCambioPostor } from '@/core/cartera/ficha';
-import { buscarHoy } from '@/core/postulaciones/engine/diaria';
 import { accion, errorDeUso, SESION_VENCIDA, type Resultado } from '@/core/resultado';
 
 /** Acciones de un toque del Centro de control. Cada una refresca el inicio y las vistas de convocatorias. */
@@ -37,70 +34,6 @@ function refrescar() {
 
 const POS = z.string().regex(/^POS-\d{4,}$/);
 
-export async function hecho(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const u = await usuario();
-    const d = z
-      .object({ tipo: z.enum(['ACTIVIDAD', 'TERMINAR', 'ENVIAR']), postulacion: POS, paso: z.coerce.number().int().min(3).max(6), actividad: z.coerce.number().int().optional() })
-      .parse(Object.fromEntries(form));
-    const base = db();
-    if (d.tipo === 'ACTIVIDAD') {
-      if (!d.actividad) errorDeUso('No llegó cuál es la tarea. Cierre la ficha, vuelva a abrirla e inténtelo otra vez.');
-      actividadHecha(base, d.actividad, true, { usuario: u });
-    } else {
-      terminarDesdeCentro(base, d.postulacion, d.paso, { usuario: u });
-    }
-    refrescar();
-  });
-}
-
-export async function deshacer(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const u = await usuario();
-    const d = z
-      .object({ tipo: z.enum(['ACTIVIDAD', 'PASO', 'ENVIO']), postulacion: POS, paso: z.coerce.number().int().min(3).max(6), actividad: z.coerce.number().int().optional() })
-      .parse(Object.fromEntries(form));
-    const base = db();
-    if (d.tipo === 'ACTIVIDAD') {
-      if (!d.actividad) errorDeUso('No llegó cuál es la tarea. Cierre la ficha, vuelva a abrirla e inténtelo otra vez.');
-      actividadHecha(base, d.actividad, false, { usuario: u });
-    } else {
-      deshacerCierre(base, d.postulacion, d.paso, hoyLima(), { usuario: u });
-    }
-    refrescar();
-  });
-}
-
-/** Añade una tarea a un paso, con fecha límite (por defecto, la del plan). */
-export async function nuevaTarea(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const u = await usuario();
-    const d = z
-      .object({
-        postulacion: POS,
-        paso: z.coerce.number().int().min(3).max(6),
-        nombre: z.string().trim().min(2, 'Escriba la tarea').max(160),
-        fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Falta la fecha límite'),
-      })
-      .parse(Object.fromEntries(form));
-    const base = db();
-    const post = obtenerPostulacion(base, d.postulacion);
-    if (!post) errorDeUso('La propuesta ya no existe: puede que alguien la haya eliminado. Recargue la página.');
-    agregarActividad(base, post.id, d.paso, d.nombre, d.fecha, ahoraISO(), { autor: u, procesoId: post.proceso_id });
-    refrescar();
-  });
-}
-
-/** Postular de un toque: solo cuando la búsqueda ya sugirió la línea. */
-export async function postularRapido(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const u = await usuario();
-    const id = z.string().regex(/^OPO-\d{4,}$/).parse(form.get('id'));
-    postularOportunidad(db(), id, u, { linea: null });
-    refrescar();
-  });
-}
-
 export async function fichaConfirmada(form: FormData): Promise<Resultado> {
   return accion(async () => {
     const u = await usuario();
@@ -108,55 +41,6 @@ export async function fichaConfirmada(form: FormData): Promise<Resultado> {
     const base = db();
     confirmarFechasSeace(base, id, { usuario: u });
     recalcular(base, id, hoyLima(), leerConfiguracion(base));
-    refrescar();
-  });
-}
-
-const FECHA = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-
-/** Corrige una fecha del cronograma tal como aparece en el SEACE. */
-export async function fechaSeace(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const u = await usuario();
-    const d = z
-      .object({ id: z.string().regex(/^PRO-\d{4,}$/), tipo: z.enum(['CONSULTAS', 'INTEGRACION', 'PRESENTACION', 'BUENA_PRO']), fecha: FECHA })
-      .parse(Object.fromEntries(form));
-    const base = db();
-    corregirFechaSeace(base, d.id, d.tipo, d.fecha, { usuario: u });
-    recalcular(base, d.id, hoyLima(), leerConfiguracion(base));
-    refrescar();
-  });
-}
-
-/** Fecha objetivo de un paso del plan, desde la tarjeta de la propuesta. */
-export async function fechaPaso(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const u = await usuario();
-    const d = z
-      .object({ postulacion: POS, paso: z.coerce.number().int().min(3).max(6), fecha: z.union([FECHA, z.literal('')]) })
-      .parse(Object.fromEntries(form));
-    fijarFechaPaso(db(), d.postulacion, d.paso, d.fecha || null, { usuario: u });
-    refrescar();
-  });
-}
-
-export async function responsablePaso(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const u = await usuario();
-    const d = z.object({ postulacion: POS, paso: z.coerce.number().int().min(3).max(6), responsable: z.string().max(64) }).parse(Object.fromEntries(form));
-    const base = db();
-    const post = obtenerPostulacion(base, d.postulacion);
-    if (!post) errorDeUso('La propuesta ya no existe: puede que alguien la haya eliminado. Recargue la página.');
-    asignarResponsable(base, post.id, d.paso, d.responsable || null, { autor: u, procesoId: post.proceso_id });
-    refrescar();
-  });
-}
-
-export async function respuestaPresentacion(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const u = await usuario();
-    const d = z.object({ postulacion: POS, presentada: z.enum(['si', 'no']) }).parse(Object.fromEntries(form));
-    resolverVencida(db(), d.postulacion, d.presentada === 'si', { usuario: u });
     refrescar();
   });
 }
@@ -243,28 +127,6 @@ export async function experienciaExigida(form: FormData): Promise<Resultado> {
   });
 }
 
-/** Corre ahora la búsqueda de oportunidades (SEACE y Obras por Impuestos) en lugar de esperar la del día. */
-export async function buscarAhora(): Promise<Resultado> {
-  return accion(async () => {
-    await usuario();
-    await buscarHoy(db());
-    refrescar();
-  });
-}
-
-/** «Ya lo vi»: de aquí en adelante, novedad es lo que pase después de este momento. */
-export async function marcarNovedadesVistas(): Promise<Resultado> {
-  return accion(async () => {
-    const u = await usuario();
-    marcarVisto(db(), u, ahoraISO());
-    refrescar();
-    // El aviso de cambios vive en el layout y cuenta desde la misma marca: sin esto seguiría a la
-    // vista en las demás pantallas con una lista que ya se vació.
-    revalidatePath('/', 'layout');
-    return 'Listo. Lo próximo que cambie aparece acá.';
-  });
-}
-
 /** Cierra el aviso de cambios para esta persona; con «ir», lleva a la lista del Centro de control. */
 export async function cerrarAvisoCambios(form: FormData): Promise<Resultado> {
   return accion(async () => {
@@ -272,6 +134,6 @@ export async function cerrarAvisoCambios(form: FormData): Promise<Resultado> {
     cerrarAviso(db(), u, ahoraISO());
     // El aviso vive en el layout, así que se refresca la plataforma entera.
     revalidatePath('/', 'layout');
-    if (form.get('ir') === 'lista') redirect('/#cambios');
+    if (form.get('ir') === 'lista') redirect('/#notificaciones');
   });
 }
