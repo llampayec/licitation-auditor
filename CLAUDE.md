@@ -100,7 +100,13 @@ consultoría, y si incluye cerradas. Un número sin eso no se compara con otro.
 
 Preguntas abiertas a GBO (no decidir por ellos): si el Callao cuenta como Lima (7 convocatorias); si
 siguen obras para anticipar su supervisión (listar 383 o cruzar por CUI); dos montos que discrepan
-del radar (CP CON-SM-1-2026-GRL/UELS/CS-1 y CP-ABR-1-2026-MDP/C-1).
+del radar (CP-ABR-1-2026-MDP/C-1 sin explicar; CP CON-SM-1-2026-GRL/UELS/CS-1 explicado el 5/12:
+la cartera apunta al `ocid` de la convocatoria anulada de marzo, ver `evidencia.md` §8).
+
+Fechas (medido el 5/12, `evidencia.md` §8): convocatoria y fin de consultas salen confiables del
+OCDS; absolución e integración también, salvo en procesos reintegrados; la presentación sólo está
+en la ficha. Los agregadores (todolicitaciones.pe, perupymes.com, perulicitaciones.com) no sirven
+como fuente de presentación: copian el OCDS o no cubren lo que sigue GBO (1 de 28).
 
 ## Reglas firmes
 

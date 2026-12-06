@@ -38,6 +38,8 @@ Verificado por última vez: 2026-12-04.
 | Obras de GBO cuya supervisión el sistema ya detectó | **2 de 9** con CUI legible | 2026-12-04 |
 | Radar principal con prueba publicada de cierre (muestra) | **~250 de 546** filas; un piso | 2026-12-05 |
 | Falsas alarmas de cierre en convocatorias con presentación futura | **0 de 9** | 2026-12-05 |
+| Integración y absolución del OCDS iguales a la ficha | **6 de 9** (las 3 restantes, procesos reintegrados) | 2026-12-05 |
+| Convocatorias abiertas de la cartera de GBO presentes en perulicitaciones.com | **1 de 28** | 2026-12-05 |
 
 ---
 
@@ -312,6 +314,65 @@ agregadores o del Excel maestro, y las que no pudo acreditar quedan «POR CONFIR
 
 **Cómo repetirlo:** `npx tsx scripts/radar-cobertura.ts` (lista en
 `docs/criterio/radar_2026-11-19_codigos.txt`).
+
+---
+
+## 8 · De dónde se puede sacar cada fecha: ficha contra datos abiertos y contra agregadores (2026-12-05)
+
+**Ficha del SEACE contra datos abiertos.** Las 9 fichas que leyó la extensión (16 a 26/11),
+etapa por etapa, contra el registro OCDS del mismo proceso:
+
+| etapa | igual | distinto |
+|---|---:|---:|
+| convocatoria (`tenderPeriod.startDate`) | 8 | 1 |
+| fin de consultas (`enquiryPeriod.endDate`) | 8 | 1 |
+| absolución (fecha de publicación del pliego) | 6 | 3 |
+| integración (fecha de publicación de las bases integradas) | 6 | 3 |
+| presentación (`tenderPeriod.endDate`) | **0** | 9 |
+
+Las tres diferencias tienen causa, y las tres son de procesos con historia:
+
+- `CP CON-SM-1-2026-GRL/UELS/CS-1`: **la cartera apunta al `ocid` de la convocatoria de marzo**
+  (`…-1193764`, anulada), no a la de septiembre, que repite la nomenclatura. De ahí sale nuestro
+  monto S/ 2 499 125,80; el radar trae S/ 2 311 691,38, que sería el de la convocatoria vigente.
+  Es la causa probable de una de las dos discrepancias de monto abiertas. Sin corregir.
+- `CP CON-SM-1-2026-GR-CUSCO-GRTC-1`: tras la nulidad se reintegró el 13/11; el OCDS sólo tiene
+  la integración original del 12/08.
+- `CP CON-SM-15-2026-GRP-GRI-C-CP-1`: la ficha leída el 17/11 decía integración el 05/11; el OCDS
+  publicó bases integradas el 25/11. O se rehízo, o se publicó tarde.
+
+Conclusión: convocatoria y fin de consultas, confiables; absolución e integración, confiables
+salvo en procesos reintegrados o con elevación, donde el OCDS se queda con la primera; la
+presentación no está, como ya se sabía. La fecha de documento del OCDS sirve como «según datos
+abiertos», nunca como la fecha.
+
+**Agregadores.** Tres sitios copian el SEACE:
+
+- **todolicitaciones.pe** usa el mismo `ocid` en la dirección: es una copia de los datos
+  abiertos. Rotula «Cierre» y «Plazo cerrado el» con la fecha de convocatoria —es el
+  `tenderPeriod.endDate`—, no tiene presentación, y corre algunas fechas un día (fin de consultas
+  20/06 contra 19/06 del OECE; absolución 14/11 contra 13/11). Es el agregador que «se
+  contradice» anotado en el plan.
+- **perupymes.com** muestra «Cierre de postulación» sin hora y sin decir de dónde la toma.
+- **perulicitaciones.com** (Infosicoes, privada) lista convocatorias abiertas con fecha y hora de
+  presentación. Leídas el 5/12 sus 25 páginas por departamento: 550 abiertas, con una cobertura muy
+  desigual (Áncash 275, Lima 35; Piura, Puno, Cusco, San Martín y Ucayali, cero). **De las 28
+  convocatorias de la cartera de GBO con presentación futura sólo tiene una** (exacta en la fecha:
+  LP-SM-11-2026-GRA-1, 11/12). La hora que muestra (00:01) es la apertura de la presentación, no el
+  cierre (23:59). La página de detalle no trae el cronograma. No sirve como fuente para lo que sigue
+  GBO. Sí sirvió para encontrar un faltante del detector: `LP-ABR-14-2026-GRLL-GRCO-1` (obra, GR
+  La Libertad, publicada el 07/11), sin explicar todavía.
+
+**El radar de ChatGPT, contra la ficha.** Para los tres procesos del radar del 19/11 que tienen
+ficha leída, sus fechas coinciden con la ficha vigente a la hora del corte, incluidas las horas
+(GRL/UELS: oferta 19/11 23:59, buena pro 23/11 08:30; CP-ABR-66: buena pro 19/11 16:00, que la
+entidad movió al 20/11 después del corte; GR-CUSCO-GRTC: integración 13/11, oferta 24/11, tomadas
+del Excel maestro). Tres de tres, muestra mínima. No se identificó de dónde saca esas horas:
+ninguno de los tres agregadores las publica en abierto.
+
+**Cómo repetirlo:** `npx tsx scripts/fechas-contraste.ts` para la primera parte. La lectura de
+perulicitaciones.com se hizo con un script de un solo uso (curl con pausa de 2 s; `robots.txt`
+permite todo); no quedó en el repositorio porque no se propone como fuente.
 
 ---
 
