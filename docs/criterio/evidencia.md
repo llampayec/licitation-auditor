@@ -40,6 +40,7 @@ Verificado por última vez: 2026-12-05.
 | Falsas alarmas de cierre en convocatorias con presentación futura | **0 de 9** | 2026-12-05 |
 | Integración y absolución del OCDS iguales a la ficha | **6 de 9** (las 3 restantes, procesos reintegrados) | 2026-12-05 |
 | Convocatorias abiertas de la cartera de GBO presentes en perulicitaciones.com | **1 de 28** | 2026-12-05 |
+| Obras por Licitación Pública Abreviada, oct–nov, que aceptan los criterios | **15 de 1 710** filas; 513 pasan S/ 900 mil en sectores del prompt (§9) | 2026-12-05 |
 
 ---
 
@@ -366,7 +367,7 @@ abiertos», nunca como la fecha.
   LP-SM-11-2026-GRA-1, 11/12). La hora que muestra (00:01) es la apertura de la presentación, no el
   cierre (23:59). La página de detalle no trae el cronograma. No sirve como fuente para lo que sigue
   GBO. Sí sirvió para encontrar un faltante del detector: `LP-ABR-14-2026-GRLL-GRCO-1` (obra, GR
-  La Libertad, publicada el 07/11), sin explicar todavía.
+  La Libertad, publicada el 07/11), explicado en §9.
 
 **El radar de ChatGPT, contra la ficha.** Para los tres procesos del radar del 19/11 que tienen
 ficha leída, sus fechas coinciden con la ficha vigente a la hora del corte, incluidas las horas
@@ -378,6 +379,64 @@ ninguno de los tres agregadores las publica en abierto.
 **Cómo repetirlo:** `npx tsx scripts/fechas-contraste.ts` para la primera parte. La lectura de
 perulicitaciones.com se hizo con un script de un solo uso (curl con pausa de 2 s; `robots.txt`
 permite todo); no quedó en el repositorio porque no se propone como fuente.
+
+---
+
+## 9 · Las obras convocadas por Licitación Pública Abreviada (2026-12-05)
+
+**Por qué no entró `LP-ABR-14-2026-GRLL-GRCO-1`.** Está en los datos abiertos (dos ocid,
+`ocds-dgv273-seacev3-1264024` y `-1265732`), con tipo «Licitación Pública Abreviada», categoría
+obras, S/ 555 433.13: «Ejecución del saldo de obra: remodelación de ambiente de aislamiento en las
+celdas de la carceleta judicial… Corte Superior de Justicia de La Libertad». Ninguno de los tres
+criterios activos la acepta:
+
+- «Consultoría de obra (tipos principales)» tiene las palabras de obra (MEJORAMIENTO, CREACION,
+  EJECUCION DE OBRA…) pero sólo para Concurso Público para Consultoría y Licitación Pública, no
+  para la abreviada.
+- «Consultoría de obra (procedimientos abreviados)» acepta la abreviada, pero sólo con palabras de
+  consultoría (SUPERVISION, EXPEDIENTE TECNICO…).
+- «Suelos y afines», por palabras de suelos.
+
+No es un error del barrido sino una decisión del criterio (`docs/specs/postulaciones/verificacion_busqueda.md`:
+los abreviados «entran solo con las palabras de consultoría»), tomada del historial de 87 procesos
+de GBO, donde no había obras abreviadas. Este caso en particular, además, queda fuera del alcance
+del prompt aunque se aceptaran las obras abreviadas: S/ 555 mil, fuera de Lima, sector justicia.
+
+**El hueco que destapa es otro y es grande.** Desde la Ley 32069 la mayoría de las obras se convoca
+por Licitación Pública Abreviada, incluidas obras grandes. Obras convocadas en octubre y noviembre
+de 2026, en filas del OCDS (algunos procesos aparecen con dos ocid, así que los procesos distintos
+son algo menos), medido el 2026-12-05:
+
+| Tipo de procedimiento | filas |
+|---|---|
+| Licitación Pública Abreviada | **1 710** |
+| Licitación Pública | 341 |
+| Contratación Directa | 128 |
+| Otros | 31 |
+
+De las 1 710 abreviadas, los criterios activos aceptan 15. Por tramo y por sector del alcance del
+prompt (asignado por palabras del objeto, aproximado):
+
+| | Salud | Educación | Transportes | Saneamiento | Riego | Energía | Fuera del alcance |
+|---|---|---|---|---|---|---|---|
+| Más de S/ 900 mil | 9 | 84 | 257 | 108 | 54 | 1 | 268 |
+| S/ 200 a 900 mil | 12 | 104 | 88 | 64 | 38 | 5 | 296 |
+| Menos de S/ 200 mil | 2 | 11 | 4 | 8 | 3 | 0 | 41 |
+| Sin monto | 5 | 28 | 69 | 32 | 10 | 0 | 109 |
+
+Más de S/ 900 mil y dentro de los sectores del prompt: **513 filas en dos meses**, unas 250 al
+mes. Entre ellas, `LP-ABR-29-2026-GRJ-2` (hospital, S/ 237.7 millones), `LP-ABR-58-2026-GRJ-1`
+(vial, S/ 70.3 millones), `LP-ABR-1-2026-CS/MPQ-3` (salud, S/ 60.9 millones) y
+`LP-ABR-20-2026-CS/GR PUNO-2` (educación superior, S/ 51.5 millones). La cartera de GBO sigue dos
+procesos LP-ABR, así que no le son ajenos.
+
+**Qué significa.** El «30 de 38» del radar del 19/11 (§7) no lo mostraba porque las cinco obras
+del radar eran Licitaciones Públicas (LP-SM). Si GBO quiere ver obras para anticipar su
+supervisión, hoy el sistema le muestra las convocadas por Licitación Pública y no las abreviadas,
+que son cinco veces más. Abrirlas sin filtro sumaría unas 250 filas al mes al radar principal.
+Decide GBO; ver la pregunta abierta sobre obras en `docs/estado.md`.
+
+**Cómo repetirlo:** `npx tsx scripts/obras-abreviadas.ts` (con red; acepta meses `AAAA-MM`).
 
 ---
 

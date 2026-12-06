@@ -82,14 +82,18 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   participación; la evaluación GO / REVISAR / NO GO.
 - **Monto de los abreviados sin monto publicado**: el lector de bases existe y acierta (12 de 13
   lecturas firmes en una muestra), pero no está conectado.
+- **Las obras convocadas por Licitación Pública Abreviada no entran.** Los criterios aceptan los
+  abreviados sólo con palabras de consultoría, porque así era el historial de GBO. Pero en octubre
+  y noviembre se convocaron por esa vía 1 710 obras (filas del OCDS), cinco veces las 341 de
+  Licitación Pública; 513 pasan los S/ 900 000 en los sectores del prompt, entre ellas un hospital
+  de S/ 237 millones. Los criterios aceptan 15. Lo que se haga depende de si GBO quiere ver obras
+  (ver Preguntas abiertas).
 
 ## Problemas conocidos
 
 - `CP CON-SM-1-2026-GRL/UELS/CS-1`: la cartera apunta a la convocatoria anulada de marzo, no a la
   vigente de septiembre; su monto viene de la equivocada. Sin corregir: cambia datos de la
   cartera.
-- `LP-ABR-14-2026-GRLL-GRCO-1` (obra, GR La Libertad, publicada el 7/11) no entró al detector. Sin
-  explicar.
 - Monto de `CP-ABR-1-2026-MDP/C-1` distinto del radar. Sin explicar.
 - 87 respuestas grabadas del OECE en `tests/cartera/fixtures/ocds/` fueron regeneradas; falta
   decidir si quedan así. PRO-0080 quedó con monto 0 donde antes estaba vacío.
@@ -116,7 +120,11 @@ construye sin su visto bueno.
    prompt: hasta 72 horas URGENTE, de 4 a 7 días PRÓXIMO, más de 7 PLANIFICAR.
 5. **Mostrar el radar como lo pide el prompt**: por sector, consultoría primero, vivas primero.
 6. **Decide Willy — corregir el vínculo de GRL/UELS** a la convocatoria vigente.
-7. Explicar por qué no entró `LP-ABR-14-2026-GRLL-GRCO-1`.
+7. **Decide GBO — obras abreviadas.** Si la respuesta a la pregunta sobre obras es sí, abrir el
+   criterio de abreviados a las palabras de obra, sólo en los sectores del prompt y con el umbral:
+   unas 250 filas al mes en el radar principal. Si es no, se deja como está y se anota. (Hecho el
+   5/12: `LP-ABR-14-2026-GRLL-GRCO-1` no entró por esta regla, y además queda fuera del alcance:
+   S/ 555 mil, sector justicia. Evidencia §9.)
 8. **Conectar el lector de bases** a los abreviados sin monto, acotado a las páginas 8 a 25. Sirve
    para limpiar, no para encontrar: en la muestra ninguno pasó los S/ 900 000.
 9. **Fuentes fuera del SEACE pendientes**: UNGM (ver la tabla de fuentes), CAF, KfW; y leer monto
@@ -140,7 +148,9 @@ construye sin su visto bueno.
 ### Preguntas abiertas a GBO
 
 - Si el Callao cuenta como Lima (mueve 7 convocatorias).
-- Si siguen obras para anticipar su supervisión: listar las 383 o cruzarlas por CUI.
+- Si siguen obras para anticipar su supervisión: listar las 383 o cruzarlas por CUI. La respuesta
+  ahora pesa más: hoy sólo se ven las obras por Licitación Pública, y las abreviadas son cinco
+  veces más (unas 250 al mes por encima de S/ 900 000 en sus sectores).
 - Cuáles de las 16 fuentes del prompt importan de verdad.
 - Si se registran como proveedor en UNGM, que es la vía legítima a esos avisos.
 
@@ -348,5 +358,8 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-05 (tarde).** Explicado por qué no entró `LP-ABR-14-2026-GRLL-GRCO-1`, y medido el
+  hueco que destapa: las obras por Licitación Pública Abreviada no entran (evidencia §9). El
+  paso 7 pasa a ser una decisión de GBO.
 - **2026-12-05.** Reescrito como documento único y vivo. Integra el plan, la escalera de fuentes,
   el estado de los portales y el comparativo fuera del SEACE; retira los documentos superados.
