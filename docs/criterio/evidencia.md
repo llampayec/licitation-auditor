@@ -8,7 +8,7 @@ memoria.
 Regla de la casa: nada entra sin número, sin fecha y sin forma de repetirlo. Una afirmación que no
 se puede volver a correr no es evidencia, es opinión.
 
-Verificado por última vez: 2026-12-04.
+Verificado por última vez: 2026-12-05.
 
 > **Corregido el 2026-12-04.** Hubo una versión de este documento con un piso de monto de
 > S/ 1 000 000 a nivel nacional y una sección que dejaba «fuera del perfil» a 360 obras. Las dos
@@ -26,7 +26,7 @@ Verificado por última vez: 2026-12-04.
 | | medida | fecha |
 |---|---|---|
 | Cobertura del radar que GBO produce a mano | 37% → 61% → **30 de 38** detectadas; **38 de 38** contando la cartera (§7) | 2026-12-05 |
-| Ítems del radar fuera del SEACE (OxI, UNOPS, BID/UE118, KfW) detectados | **0** | 2026-12-05 |
+| Ítems del radar fuera del SEACE (OxI, UNOPS, BID/UE118, KfW) que están en la base | **0 de 7**; ninguno era una convocatoria abierta (§7) | 2026-12-05 |
 | Convocatorias detectadas por barrido | 440 → **1 216** procesos distintos | 2026-12-05 |
 | Procedimientos abreviados con monto recuperado | 1 → **588** de 847 | 2026-12-04 |
 | Montos coincidentes con el radar, al céntimo | 26 de 28 | 2026-12-03 |
@@ -45,13 +45,12 @@ Verificado por última vez: 2026-12-04.
 
 ## 1 · Las decisiones de búsqueda (2026-12-03 y 04)
 
-El criterio de búsqueda se llevó hasta su límite técnico y cada decisión quedó documentada por
-separado: el enunciado del problema en `docs/criterio/problema_deteccion.md`, el de las fuentes
-fuera del SEACE en `docs/criterio/problema_portales.md`, y la comparación entre lo que se esperaba
-y lo que se construyó en `docs/criterio/comparativo_fuera_del_seace.md`. La arquitectura que
-gobierna cuándo se construye una fuente nueva está en `docs/arquitectura/escalera_de_fuentes.md`.
+El criterio de búsqueda se llevó hasta su límite técnico. El estado de cada fuente y la regla que
+decide cuándo se construye una nueva están en `docs/estado.md`. (Hasta el 2026-12-05 esto vivía en
+documentos separados —el enunciado de la detección, el de los portales, el comparativo fuera del
+SEACE y la escalera de fuentes—, retirados al integrarlos; siguen en el historial de git.)
 
-Lo que esos documentos establecen, resumido:
+Lo establecido, resumido:
 
 La búsqueda a mano produce un radar cuyo propio texto declara, en su sección 11, que de ocho
 portales «no se confirmó nueva licitación específica adicional de supervisión con ficha accesible
@@ -289,9 +288,11 @@ tramo «más de 60 días» salió todo entre 61 y 66: sesgado. Ésta es la corre
 ## 7 · El radar del 19/11, recontado (2026-12-05)
 
 El 61% del 3/12 se midió antes de quitar el tope de páginas y de ampliar la ventana, y tres de
-los ocho «faltantes» se habían buscado con el código mal copiado del PDF (ver la nota al inicio
-de `docs/deteccion_diagnostico_2026-12-03.md`). Recontado con los 38 códigos del SEACE tal como
-los trae el PDF:
+los ocho «faltantes» se habían buscado con el código mal copiado del PDF: `SM-28` por `SM-2`
+(GR-CUSCO-GRTC), `SM-11` por `SM-1` (MDCH-C) y `LP-SM-25` por `LP-SM-65` (CS/GR PUNO). De los
+otros cinco, el diagnóstico del 3/12 encontró que tres estaban más allá de la página 40 de la
+búsqueda y dos se habían convocado antes de la ventana; las dos causas se corrigieron ese día.
+Recontado con los 38 códigos del SEACE tal como los trae el PDF:
 
 | sección del radar | códigos | detectados por el barrido | sólo en la cartera | faltan |
 |---|---:|---:|---:|---:|
@@ -304,10 +305,14 @@ los trae el PDF:
 duplicarlo. De esos ocho, cuatro se convocaron antes de la ventana de 90 días (junio y agosto); el
 radar tampoco los encontró buscando, los tomó del Excel maestro de GBO («Maestro: oferta 24/11»).
 
-**Lo que sí falta es lo que no está en el SEACE**: la Entidad Privada Supervisora OxI de Santa
-Rosa (GR Cusco), la selección Ley 29230 del colegio Simón Bolívar (Moquegua), dos RFI de UNOPS en
-UNGM, dos procesos BID/UE118 y una precalificación KfW/PNSU. Ninguno está en la base. UNGM
-responde 403 a clientes automáticos, UE118 quedó «sin utilidad» y CAF y KfW no tienen fuente.
+**Fuera del SEACE**, los 7 ítems del radar no están en la base: la Entidad Privada Supervisora
+OxI de Santa Rosa (GR Cusco), la selección Ley 29230 del colegio Simón Bolívar (Moquegua), dos RFI
+de UNOPS en UNGM, dos procesos BID/UE118 y una precalificación KfW/PNSU. Pero ninguno era una
+convocatoria abierta a la que presentarse: el radar rotula las RFI «no licitación», las dos de
+UE118 salen del propio archivo de GBO, Santa Rosa vencía el 17/11, Moquegua es la selección del
+financiador y no de la supervisora, y KfW «no es convocatoria nueva». En sentido contrario, el
+sistema tenía al 4/12 nueve convocatorias OxI vigentes, de nueve entidades, que el radar no trae.
+UNGM responde 403 a clientes automáticos, UE118 quedó «sin utilidad» y CAF y KfW no tienen fuente.
 
 El radar declara además que no abrió fichas del SEACE: sus fechas vienen de «fichas indexadas» de
 agregadores o del Excel maestro, y las que no pudo acreditar quedan «POR CONFIRMAR».

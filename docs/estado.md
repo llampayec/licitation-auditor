@@ -1,18 +1,346 @@
-# Estado de la construcción — Módulo de cartera
+# Estado del sistema — LICITATION-AUDITOR
 
-| Etapa | Estado |
+Documento único y vivo: dónde está el sistema, qué sigue y por qué se trabaja así. Reemplaza al
+plan, a los traspasos, a los reportes y a los enunciados de problemas que había hasta el
+2026-12-05 (ver «Documentación»). Se actualiza cada vez que cambia algo importante —una medición,
+una decisión, una pieza terminada— y cada cambio se anota al final.
+
+**Última actualización: 2026-12-05.**
+
+Regla para las cifras: cada número dice cuándo se midió y qué cuenta —filas, procesos distintos o
+códigos—, con qué clasificador, si incluye obras y si incluye cerradas. El detalle de cada
+medición y la forma de repetirla están en `docs/criterio/evidencia.md`.
+
+---
+
+## En una línea
+
+El sistema ya encuentra en el SEACE todo lo que encontró el radar manual de GBO. Falta separar lo
+vivo de lo cerrado, ordenar por sector y por rol, y sostener la fecha de presentación con una
+lectura diaria de fichas que hace una persona.
+
+---
+
+## Qué es
+
+Plataforma interna de **GBO Ingenieros**, consultora peruana de supervisión de obra, construida
+por **Maximize** (dirige Willy). Reemplaza el Excel con el que GBO sigue licitaciones públicas.
+Usuarios: **Mónica** (operativa, lleva la cartera) y **Johvany** (analista, corre cada mañana un
+prompt de búsqueda en ChatGPT).
+
+La especificación es ese prompt, guardado sin cambios en `docs/criterio/prompt_gbo.md`. Lo
+esencial: radar principal fuera de Lima por encima de S/ 900 000; complementario entre S/ 200 000
+y S/ 900 000; en Lima Metropolitana y región Lima, todos los montos. Consultoría y obras, pero en
+cada sector primero la consultoría. Barrido de 90 días hacia atrás para rescatar convocatorias
+viejas con presentación futura. Dato faltante, «Por confirmar»; nunca exclusión ni suposición.
+
+El cliente fijó el 2026-12-02 tres objetivos, en este orden:
+
+| Objetivo | Estado |
 |---|---|
-| 0. Verificación de la fuente | Hecha. Punto de control aprobado con cambio de diseño (revisión asistida, decisión 11). |
-| Base de la plataforma | Hecha: Next.js 16, TypeScript estricto, Tailwind, inicio de sesión con Auth.js, SQLite con migraciones. |
-| 2. Base de datos y núcleo | Hecha: esquema, repositorio con propiedad de campos, días hábiles, semáforo, ciclo de vida, aplicación de cambios, recálculo. 24 pruebas. |
-| 3. Fuente | **En curso.** Hecho: cliente OCDS, resolvedor, mapeador, ejecución diaria con candado y respaldo, correo, 87 respuestas reales grabadas, lector de ficha corregido con una ficha real, claves personales de la extensión, extensión con buscador real y envío por *service worker*. 47 pruebas. **Falta** (ver `docs/revision_2026-11-05.md`, sección B): marcado diario de procesos a revisar, `NO_VERIFICADO` ante fallas, valores reales en el correo, reconvocatoria tras desierto; decisión C1 (identificación ante el portal del OECE). |
-| 4. Migración del Excel | Pendiente. |
-| 5. Tablero | **En curso.** Hecho: foco en procesos abiertos a postulación con vistas Abiertos / En evaluación / Todos (decisión 34); Plazos (tarjetas, bandeja «Revisar hoy en el SEACE», próximos plazos, calendario mensual), Cartera con filtros en la dirección, ficha lateral (cronograma con origen de cada dato, datos del SEACE en lectura, campos del equipo editables con historial, botón al buscador). Hecho también: «Registrar licitación» (alta manual con cronograma propio), configuración y exportación a Excel. Falta: revisión de la migración, «Revisar ahora», pantalla «Mi extensión», pruebas Playwright. |
-| 8. Oportunidades y postulaciones | **Hecha la primera versión** (decisiones 35 a 39): búsqueda diaria con criterios configurables, bandeja «Oportunidades» con Postular / Evaluando / Descartar, matriz de los 12 pasos, ficha con puntos de control y correcciones con motivo, línea en la ficha de la cartera, configuración (criterios, responsables, fecha de corte) y exportación a Excel de 5 hojas. 92 pruebas. **Falta:** leer el ganador de la buena pro desde el OECE para cerrar el paso 7 solo, y la carga de postulaciones pasadas reconstruidas. |
-| 6. Servidor | Pendiente. |
-| 7. Marcha en paralelo | Pendiente. |
+| 1. Detectar oportunidades con el criterio de GBO | **En curso.** Búsqueda en el SEACE: hecha. Clasificación: a medias. Fuentes fuera del SEACE: a medias. |
+| 2. Indexarlas en una base única | No empezado. |
+| 3. Detectar cambios de fechas, elevaciones y pronunciamientos | Hecho para la cartera de GBO; no para lo detectado. |
 
+Los módulos de etapas anteriores —control de calidad documental, verificación de certificados,
+plantel— existen y funcionan; no se tocan salvo pedido explícito.
 
-## Módulo de postulaciones
+---
 
-Especificación en `docs/specs/postulaciones` (requisitos, diseño, tareas y la verificación de la búsqueda). Construido el 09/11/2026 salvo lo anotado en la etapa 8.
+## Lo que ya funciona
+
+- **Búsqueda diaria en los datos abiertos del OECE**, 90 días hacia atrás y sin tope de páginas.
+  Al 2026-12-05 la base tiene 2 241 convocatorias detectadas, publicadas entre el 1/09 y el 3/12.
+- **Umbral de GBO aplicado y guardado** (`core/postulaciones/engine/umbral.ts`). Al 2026-12-05,
+  en filas, con obras y con cerradas: 561 en radar principal, 570 en complementario, 688 fuera de
+  seguimiento y 422 sin monto publicado. De las 561 del principal, 178 son servicios (consultoría)
+  y 383 obras.
+- **Identidad del proceso**: una reconvocatoria (-1, -2…) es el mismo proceso, y la nomenclatura
+  sola no alcanza porque se repite entre entidades: la identidad es entidad más raíz.
+- **Montos**: iguales al céntimo con el radar manual en 26 de 28 casos.
+- **Cartera de GBO** importada del Excel, con ficha, fechas, historial y aviso de cambio de
+  cronograma. Los datos abiertos nunca pisan un dato escrito por una persona o migrado del Excel.
+- **Señal de cierre**: si los datos abiertos publican buena pro, contrato o desierto, la
+  convocatoria cerró. Ninguna falsa alarma en 9 convocatorias con presentación futura.
+- **Fuentes fuera del SEACE** activas: Obras por Impuestos por el buscador de gob.pe (9
+  convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
+- **Respaldos** del código y de la base en dos repositorios privados de GitHub
+  (`docs/respaldos.md`).
+- 667 pruebas automáticas, todas pasando (2026-12-05).
+
+## Lo que todavía no funciona
+
+- **No se distingue vivo de cerrado.** Cerca de la mitad del radar principal (unas 250 de 546
+  sin decidir, estimado sobre una muestra) ya tiene prueba publicada de cierre. Del resto no se
+  sabe: que no haya señal no prueba que siga abierta.
+- **No se ordena como pide el prompt**: por sector, consultoría antes que obra.
+- **Dos clasificadores con reglas distintas.** El que se guarda (`umbral.ts`) no exceptúa a los
+  ministerios y programas nacionales con sede en Lima; el otro (`criterio.ts`) sí, y además
+  calcula rol y sector, pero sólo lo usa un script. 14 del radar principal entran por esa
+  diferencia.
+- **Por fila faltan**: absolución, integración y presentación en lo detectado; derecho de
+  participación; la evaluación GO / REVISAR / NO GO.
+- **Monto de los abreviados sin monto publicado**: el lector de bases existe y acierta (12 de 13
+  lecturas firmes en una muestra), pero no está conectado.
+
+## Problemas conocidos
+
+- `CP CON-SM-1-2026-GRL/UELS/CS-1`: la cartera apunta a la convocatoria anulada de marzo, no a la
+  vigente de septiembre; su monto viene de la equivocada. Sin corregir: cambia datos de la
+  cartera.
+- `LP-ABR-14-2026-GRLL-GRCO-1` (obra, GR La Libertad, publicada el 7/11) no entró al detector. Sin
+  explicar.
+- Monto de `CP-ABR-1-2026-MDP/C-1` distinto del radar. Sin explicar.
+- 87 respuestas grabadas del OECE en `tests/cartera/fixtures/ocds/` fueron regeneradas; falta
+  decidir si quedan así. PRO-0080 quedó con monto 0 donde antes estaba vacío.
+
+---
+
+## Lo que sigue
+
+En orden. Lo marcado **decide Willy** cambia datos o la forma en que trabaja Mónica, y no se
+construye sin su visto bueno.
+
+### Objetivo 1 · Detectar
+
+1. **Decide Willy — estados de vigencia.** Propuesta: «Cerrada» si hay señal publicada; «Por
+   confirmar» si no hay señal y pasaron más de 60 días desde la convocatoria; «Vigente probable»
+   si no. Nada se oculta; cambia el orden. Costo: en la cartera, una de cada cuatro presenta
+   después de los 69 días, así que alguna abierta quedaría en «Por confirmar».
+2. **Unificar la clasificación** en un solo módulo que guarde tramo, rol (consultoría u obra),
+   sector y vigencia, con pruebas, y recalcular.
+3. **Fechas automáticas en lo detectado**: convocatoria, fin de consultas, absolución e
+   integración desde los datos abiertos, marcadas como tales.
+4. **Decide Willy — la extensión también para lo detectado**, con una cola diaria de fichas por
+   abrir: radar principal, sin señal de cierre, consultoría primero. Clasificación de urgencia del
+   prompt: hasta 72 horas URGENTE, de 4 a 7 días PRÓXIMO, más de 7 PLANIFICAR.
+5. **Mostrar el radar como lo pide el prompt**: por sector, consultoría primero, vivas primero.
+6. **Decide Willy — corregir el vínculo de GRL/UELS** a la convocatoria vigente.
+7. Explicar por qué no entró `LP-ABR-14-2026-GRLL-GRCO-1`.
+8. **Conectar el lector de bases** a los abreviados sin monto, acotado a las páginas 8 a 25. Sirve
+   para limpiar, no para encontrar: en la muestra ninguno pasó los S/ 900 000.
+9. **Fuentes fuera del SEACE pendientes**: UNGM (ver la tabla de fuentes), CAF, KfW; y leer monto
+   y plazo de las OxI desde sus bases.
+
+### Objetivo 2 · Base única
+
+10. Unificar oportunidades y procesos en una sola lista con clave propia (tipo LIC-nnn) y estado,
+    sin apartados para lo que calza y lo que no.
+11. Cartera histórica como archivo que no se actualiza (sección 12 del prompt), para que la lista
+    diaria no crezca sin techo. Dimensión esperada: entre 650 y 900 procesos abiertos a la vez,
+    con una vida mediana de 46 días; el acumulado de tres meses es archivo, no carga diaria.
+
+### Objetivo 3 · Cambios
+
+12. Medir cuántos procesos cambian de verdad por día: una semana de corridas diarias seguidas.
+    Sin ese número no se puede decir cuántos minutos al día cuesta operar la plataforma.
+13. Llevar el aviso de cambios de la cartera a lo detectado, usando la cola del punto 4.
+14. Elevaciones y pronunciamientos del OECE: comprobar si gob.pe se puede consultar desde la Mac.
+
+### Preguntas abiertas a GBO
+
+- Si el Callao cuenta como Lima (mueve 7 convocatorias).
+- Si siguen obras para anticipar su supervisión: listar las 383 o cruzarlas por CUI.
+- Cuáles de las 16 fuentes del prompt importan de verdad.
+- Si se registran como proveedor en UNGM, que es la vía legítima a esos avisos.
+
+### Higiene
+
+- Decidir si el respaldo a GitHub se hace solo cada día (hoy es `npm run respaldo:github` a mano).
+- Borrar la copia del historial anterior a la limpieza del 5/12
+  (`../LICITATION-AUDITOR-git-antes-de-limpiar-20261205.tgz`): contiene lo que se quitó.
+- Retirar `core/postulaciones/engine/oxi.ts`, superado por `fuentesWeb.ts` pero todavía colgado
+  de un botón.
+
+---
+
+## Fuentes: de dónde sale cada cosa
+
+| Fuente | Estado | Nota |
+|---|---|---|
+| Datos abiertos del OECE (SEACE) | Activa | Cubre el SEACE entero. Una consulta por mes y categoría, sin tope de páginas. |
+| Ficha del SEACE | Sólo por la extensión | Única fuente de la fecha de presentación. Detrás de reCAPTCHA. |
+| Obras por Impuestos (buscador de gob.pe) | Activa | Cada entidad publica su selección en su página de gob.pe; tres búsquedas las alcanzan. Sin monto ni plazo: viven en las bases. |
+| BID | Activa por datos abiertos | Su portal de avisos estuvo caído; el almacén de datos sigue publicando. |
+| Banco Mundial | Activa por su interfaz de datos | La página web lista avisos del mundo entero y no filtra por país. |
+| UNGM | Bloqueada por diseño | Responde 403 a cualquier cliente automático. No se disfraza el cliente: la vía es que GBO se registre como proveedor (avisos por correo o interfaz estructurada). |
+| ProInversión | Sin utilidad | `obrasporimpuestos.pe` tiene el certificado inválido y no se desactiva la verificación. Las OxI ya entran por gob.pe. |
+| OSITRAN, PNSU, PNSR, UE118 | Sin utilidad | No tienen listado propio: contratan por el SEACE, que ya está cubierto. |
+| CAF, KfW | Sin fuente | Pendiente. |
+| Agregadores privados | Descartados | Ver «Por qué se descartan los agregadores». |
+
+Agregar un portal es agregar una fila en la tabla `fuentes_web`; cada fila declara su estado y, si
+no está activa, por qué. Lo que entra por un portal entra como hallazgo por confirmar, con su
+enlace, y no pisa nada.
+
+### Cómo se consigue cada dato
+
+Cada dato tiene una lista de fuentes ordenada por costo. Se sube un peldaño sólo si el anterior no
+contestó, se registra qué peldaño contestó, y nunca se presenta un dato de un peldaño alto como si
+viniera de uno bajo. **Y se sube sólo si el dato cambia una decisión de hoy**: una convocatoria
+fuera del umbral no necesita fecha nunca; una del radar principal a punto de vencer necesita todo.
+Esa regla es la diferencia entre una cola de diez fichas diarias y una de cien.
+
+| Dato | Peldaños, del más barato al más caro |
+|---|---|
+| Existencia del proceso | Datos abiertos del OECE → portales fuera del SEACE → alta manual |
+| Monto | Datos abiertos → cartera o Excel → bases con texto (páginas 8 a 25) → bases escaneadas con reconocimiento de texto → ficha o persona. Si bases y ficha difieren, mandan las bases. |
+| Convocatoria, fin de consultas | Datos abiertos (iguales a la ficha en 8 de 9) |
+| Absolución, integración | Datos abiertos (6 de 9; fallan en procesos reintegrados) → ficha |
+| Presentación | **Sólo la ficha**, por la extensión. Ni datos abiertos ni bases: las bases remiten a la ficha. |
+| Cierre | Señal en datos abiertos (buena pro, contrato, desierto) → ficha |
+| Cambio de fecha | Entrega nueva en datos abiertos (avisa que algo se movió) → ficha (dice en qué quedó) |
+
+Piso legal útil para inferir: la presentación no puede ser antes de tres días hábiles desde la
+integración en los abreviados, ni de siete en los ordinarios. Sirve como «no antes de», nunca
+como la fecha.
+
+---
+
+## Por qué este sistema y no automatizar el prompt de ChatGPT
+
+Hoy Johvany corre cada mañana un prompt en ChatGPT que produce el «Radar integral de oportunidades
+GBO». La pregunta natural es por qué no automatizar eso mismo. Comparado contra el radar del
+19/11/2026, la única salida real de ese proceso que tenemos:
+
+**Encuentra lo mismo, y de forma comprobable.** De los 38 códigos del SEACE que trae ese radar, el
+sistema detectó 30 por su cuenta y los otros 8 ya estaban en la cartera, que la búsqueda salta a
+propósito para no duplicar (medido el 2026-12-05). Entre el 16/11 y el 1/12, Mónica agregó a mano
+18 convocatorias a su Excel, y el sistema ya tenía 17, entre uno y doce días después de su
+publicación. Cada una de estas cifras se repite con un comando; el resultado de un chatbot no se
+puede auditar así.
+
+**Lee todo, no lo que encuentra esa mañana.** El sistema recorre todas las convocatorias del
+período, unas 2 200, y les aplica la misma regla. El chatbot busca en la web y lo dice: el radar
+del 19/11 avisa que no pudo abrir las fichas del SEACE, que no pudo leer ninguno de los tres
+libros de la cartera histórica de GBO que se le pasaron, y empieza disculpándose por una entrega
+omitida.
+
+**Da el mismo resultado todos los días.** La misma base y la misma regla dan la misma lista. El
+chatbot da una respuesta distinta en cada sesión, y por eso el prompt tiene que pedirle que no
+invente códigos, montos ni fechas.
+
+**Cada dato dice de dónde viene.** El monto sale del registro oficial del OECE (26 de 28 iguales al
+céntimo con el radar), la fecha de la ficha queda a nombre de quien la leyó, y un dato escrito por
+una persona nunca lo pisa uno automático. El radar cita «fichas indexadas» sin decir de dónde, y
+mezcla lo que encontró con lo que le contaron: dos de sus entradas fuera del SEACE salen del propio
+archivo de GBO.
+
+**Fuera del SEACE, también rinde más.** Ese radar trae 7 ítems fuera del SEACE y ninguno es una
+convocatoria abierta a la que presentarse: dos pedidos de información de UNOPS que él mismo
+rotula «no licitación», dos entradas del archivo de GBO, una precalificación de KfW que «no es
+convocatoria nueva», y Obras por Impuestos vencidas o «no localizadas». El sistema tenía al 4/12
+nueve convocatorias de Obras por Impuestos vigentes, de nueve entidades, cada una con su enlace
+oficial. La diferencia no es el modelo: es abrir la página como la abre una persona, leerla
+entera, ir donde las entidades publican de verdad, y dejar escrito por qué una fuente no dio nada.
+
+**Recuerda.** Compara cada día contra la cartera y contra lo ya visto, guardado en la base. El
+chatbot depende de poder leer, esa mañana, el Excel que le suban.
+
+**Dónde el chatbot todavía hace algo que el sistema no**, para no exagerar:
+
+- Trae fecha y hora de presentación. En los tres casos que pudimos comparar coincidieron con la
+  ficha vigente a la hora del radar, pero no sabemos de dónde las saca y él mismo las marca «por
+  confirmar». El sistema la tendrá por la extensión (pasos 3 y 4).
+- Arma una evaluación GO / REVISAR / NO GO; aunque en el radar del 19/11 no acreditó ningún GO,
+  «por falta de validación de bases y ficha oficial».
+
+---
+
+## Por qué se descartan los agregadores
+
+Se llama agregador a un sitio privado que copia las convocatorias del SEACE. Se revisaron tres el
+2026-12-05, contra las fichas oficiales y contra la cartera de GBO:
+
+- **todolicitaciones.pe** es una copia de los mismos datos abiertos que el sistema ya lee: no
+  agrega nada. Rotula como «Cierre» la fecha de convocatoria y corre algunas fechas un día. Ese
+  rótulo es la forma en que un chatbot termina entregando una fecha de cierre falsa.
+- **perupymes.com** muestra una fecha de «cierre de postulación» sin hora y sin decir de dónde
+  sale.
+- **perulicitaciones.com** sí publica fecha y hora de presentación, pero de las 28 convocatorias
+  abiertas de la cartera de GBO tiene **una**. No muestra ninguna abierta en Ucayali, Piura, Puno,
+  Cusco ni San Martín. La hora que publica es la apertura de la presentación, no el cierre.
+
+O repiten lo que el sistema ya tiene, o no cubren lo que GBO sigue. Depender de ellos sería además
+depender de un tercero que puede cambiar, cerrar o cobrar sin aviso, y cuyo dato no se puede
+atribuir a una fuente oficial. Se usan, como mucho, para revisar el detector: perulicitaciones
+dejó ver un faltante real.
+
+---
+
+## Por qué la fecha de presentación la lee una persona con la extensión
+
+**La fecha está en un solo lugar.** Se buscó tres veces en los datos abiertos y no está: el campo
+que parece serlo repite la fecha de convocatoria y no coincidió con la ficha en ninguno de 9 casos.
+Tampoco está en las bases, que dicen textualmente que el cronograma es el de la ficha publicada en
+el SEACE. La única fuente oficial es la ficha.
+
+**La ficha está detrás de un reCAPTCHA, y eso no se esquiva.** El reCAPTCHA es el control con el
+que el Estado decide que esa página la consulta una persona. Resolverlo con un programa, con un
+navegador automático o con un servicio que lo resuelva por encargo es eludir ese control. Es una
+decisión del proyecto y no está en discusión. Tampoco le conviene a GBO: una consultora que postula
+al Estado no puede apoyar su herramienta diaria en saltarse un control del sistema en el que
+postula, y una automatización así se rompe cada vez que el portal cambia.
+
+**Lo que sí se automatiza, y cómo eso achica el trabajo de la persona:**
+
+- El sistema trae solo la convocatoria y el fin de consultas, y también la absolución y la
+  integración. Cuando estas dos no coinciden con la ficha, es porque el proceso se anuló o se
+  volvió a integrar, y la diferencia misma es un aviso.
+- Sabe solo cuándo una convocatoria cerró: con señal publicada de cierre no hace falta abrir la
+  ficha.
+- Sabe cuándo algo cambió: el OECE publica una entrega nueva cada vez que un proceso se mueve, y
+  eso dice qué ficha volver a mirar.
+- Con eso arma la cola del día: sólo las fichas que cambian una decisión de hoy. La persona abre
+  cada una y, con un clic en la extensión, el cronograma completo queda guardado a su nombre. La
+  extensión nunca pulsa «Buscar» ni toca el código de verificación.
+
+El resultado es una tarea de pocos minutos sobre una lista corta, en lugar de una búsqueda completa
+cada mañana, y cada fecha de presentación queda con fuente oficial y responsable.
+
+---
+
+## Hechos establecidos que no hay que volver a discutir
+
+- La fecha de presentación no está en los datos abiertos ni en las bases. Sólo en la ficha.
+- El reCAPTCHA del SEACE no se resuelve, no se automatiza y no se evade.
+- Si un portal responde 403 a un cliente automático, no se disfraza el cliente. No se desactiva
+  la verificación TLS.
+- `numberOfTenderers` en los datos abiertos son participantes registrados, no ofertas: aparece
+  antes del cierre y no sirve como señal de cierre.
+- En los datos abiertos: `locality` es el distrito, `region` la provincia y `department` el
+  departamento, y sólo en la parte que convoca (`/record`, no `/search`).
+- La nomenclatura no es única en el país; la identidad es entidad más raíz.
+- El umbral es el del prompt de GBO. Hubo una versión con un piso nacional de S/ 1 000 000 que era
+  invención; quedó corregida el 2026-12-04.
+
+---
+
+## Documentación
+
+Lo que vale, y nada más:
+
+| Documento | Qué es |
+|---|---|
+| `docs/estado.md` | Este. Estado, plan y razones. |
+| `docs/criterio/prompt_gbo.md` | La especificación: el prompt de GBO, sin cambios. No se edita; se discute con GBO. |
+| `docs/criterio/evidencia.md` | Registro de mediciones, con fecha y forma de repetirlas. Crece; no se reescribe. |
+| `docs/criterio/radar_2026-11-19_codigos.txt` | Los códigos del radar del 19/11, para `scripts/radar-cobertura.ts`. |
+| `docs/respaldos.md` | Cómo se respalda y se restaura la base. |
+| `CLAUDE.md` | Instrucciones para trabajar en el código con Claude. Remite acá para el estado. |
+| `docs/decisiones.md`, `docs/specs/`, `docs/control-calidad.md`, `docs/repositorio.md`, `docs/probar_verificacion.md`, `docs/plan_analisis_y_reporte.md`, `docs/interfaz_repositorio.md`, `docs/infobras_plomeria.md`, `docs/colegiaturas_propuestas.md`, `docs/evaluacion_informacion_inexacta.md` | Documentación de los módulos de etapas anteriores (control de calidad, certificados, postulaciones). Referencia de esos módulos, no estado del proyecto. |
+| Excel y JSON en `docs/`, `docs/qc/`, `docs/vista_correo_preview.html` | Datos de entrada y salidas que usan scripts y pruebas. |
+
+Retirados el 2026-12-05 por estar superados por este documento: `HANDOFF.md`, `docs/plan.md`,
+`docs/HILO.md`, los traspasos (`docs/handoff_*`), la revisión del 5/11, la auditoría del 24/11, el
+reporte del 30/11, la guía de la reunión del 26/11, los guiones de demostración, la verificación
+de la fuente de la etapa 0, el diagnóstico de la detección del 3/12, los enunciados de los
+problemas de detección, portales y vigencia, el comparativo fuera del SEACE y la escalera de
+fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está integrado arriba.
+
+---
+
+## Registro de cambios de este documento
+
+- **2026-12-05.** Reescrito como documento único y vivo. Integra el plan, la escalera de fuentes,
+  el estado de los portales y el comparativo fuera del SEACE; retira los documentos superados.

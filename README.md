@@ -23,4 +23,5 @@ npm run dev                   # http://localhost:3000
 
 ## Estado
 
-Ver `docs/estado.md`. Decisiones técnicas en `docs/decisiones.md`; verificación de la fuente en `docs/cartera_verificacion.md`.
+Todo está en `docs/estado.md`: dónde está el sistema, qué sigue y por qué se trabaja así. Las
+mediciones que lo respaldan, en `docs/criterio/evidencia.md`. Respaldos, en `docs/respaldos.md`.
