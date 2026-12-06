@@ -100,9 +100,23 @@ export type Rol = 'CONSULTORIA' | 'EJECUCION' | 'OTRO';
 /** Lo que GBO hace: supervisar y proyectar. */
 const DE_CONSULTORIA = ['SUPERVISION', 'SUPERVICION', 'CONSULTORIA DE OBRA', 'EXPEDIENTE TECNICO', 'ESTUDIO DE PREINVERSION', 'FICHA TECNICA', 'GERENCIA DE PROYECTO'];
 
+/**
+ * Diseño y construcción: «elaboración del expediente técnico y ejecución de obra». Nombra el
+ * expediente, pero el contrato es de obra: lo gana un constructor (sección 9 del prompt,
+ * contratos integrados). Sin esto, el 6/12 once obras de hasta S/ 168 millones encabezaban la
+ * consultoría al ordenar por monto. «Expediente técnico para la ejecución de la obra» sigue siendo
+ * consultoría: sólo cuenta la ejecución contratada junto con el expediente.
+ */
+const DISENO_Y_CONSTRUCCION = [
+  /EXPEDIENTE TECNICO[^;:]{0,60}\bY (LA )?EJECUCION (DE|DEL)\b/,
+  /^(CONTRATACION (PARA|DE) LA )?EJECUCION (DE (LA )?OBRA|DEL PROYECTO)\b/,
+  /DISENO Y CONSTRUCCION/,
+];
+
 /** El objeto manda sobre la categoría: una supervisión mal categorizada como obra sigue siendo consultoría. */
 export function rolDe(objeto: string | null, categoria: string | null): Rol {
   const d = normalizar(objeto);
+  if (!/SUPERVI[SCO]|CONSULTORIA DE OBRA/.test(d) && DISENO_Y_CONSTRUCCION.some((r) => r.test(d))) return 'EJECUCION';
   if (DE_CONSULTORIA.some((p) => d.includes(p))) return 'CONSULTORIA';
   if (categoria === 'works') return 'EJECUCION';
   if (categoria === 'services') return 'CONSULTORIA';

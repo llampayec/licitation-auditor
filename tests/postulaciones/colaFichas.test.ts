@@ -88,6 +88,12 @@ describe('la cola de fichas', () => {
     expect(colaDeFichas(db, HOY).hoy.map((f) => f.id)).toEqual([urgente.id, proximo.id, sinLeer.id, planificar.id]);
   });
 
+  it('a igual urgencia, el monto mayor primero', () => {
+    const chica = oportunidad({ valor_referencial: 1_000_000 });
+    const grande = oportunidad({ valor_referencial: 30_000_000 });
+    expect(colaDeFichas(db, HOY).hoy.map((f) => f.id)).toEqual([grande.id, chica.id]);
+  });
+
   it('una ficha leída hoy no vuelve a la cola hasta que le toque, y se cuenta como al día', () => {
     const o = oportunidad();
     leer(o.id, '20/12/2026');

@@ -1,3 +1,4 @@
+import { condicionVista, ordenPorMonto } from '@/core/postulaciones/engine/radar';
 import type { DB } from '@/lib/db';
 import { avanceDe } from '@/core/postulaciones/checklist';
 import { ahoraISO, editarEquipo, registrarHistorial } from '@/core/cartera/db/repo';
@@ -512,13 +513,16 @@ function hechosDeHoy(db: DB, hoy: string, catalogo: Map<number, PasoCatalogo>): 
   return salida.sort((a, b) => b.en.localeCompare(a.en));
 }
 
-/** Lo que espera una respuesta: convocatorias nuevas del SEACE y fichas que hay que confirmar. */
+/**
+ * Lo que espera una respuesta: convocatorias del radar principal y fichas que hay que confirmar.
+ * Sólo el radar y por monto, como la bandeja (radar.ts): antes leía las 2 245 detectadas.
+ */
 function decisionesPendientes(db: DB, hoy: string): { decisiones: Decision[]; ocultas: number } {
   const ops = db
     .prepare(
       `SELECT id, nomenclatura, objeto, entidad, valor_referencial, moneda, presentacion, linea_sugerida, estado, fuente, url
-       FROM oportunidades WHERE estado = 'NUEVA' AND proceso_id IS NULL
-       ORDER BY presentacion IS NULL, presentacion, detectada_en DESC`,
+       FROM oportunidades WHERE ${condicionVista('radar', '')} AND proceso_id IS NULL
+       ORDER BY ${ordenPorMonto('')}`,
     )
     .all() as { id: string; nomenclatura: string | null; objeto: string | null; entidad: string | null; valor_referencial: number | null; moneda: string | null; presentacion: string | null; linea_sugerida: string | null; estado: string; fuente: string; url: string | null }[];
   const decisiones: Decision[] = ops

@@ -1,4 +1,5 @@
 import type { DB } from '@/lib/db';
+import { condicionVista } from './radar';
 
 /**
  * Las fichas del SEACE que una persona tiene que abrir hoy (paso 4 de docs/estado.md, decidido por
@@ -6,8 +7,9 @@ import type { DB } from '@/lib/db';
  *
  * La presentación de ofertas sólo está en la ficha, y la ficha sólo la puede abrir una persona: el
  * reCAPTCHA del SEACE no se automatiza. Así que la pregunta no es cómo leer todas, sino cuáles leer
- * hoy. Entran las del radar principal sin decidir y sin señal publicada de cierre; la consultoría va
- * antes que la obra, porque es de lo que vive GBO; y dentro de cada una manda la urgencia del prompt:
+ * hoy. Entran las del radar principal sin decidir y sin señal publicada de cierre (radar.ts); la
+ * consultoría va antes que la obra, porque es de lo que vive GBO; dentro de cada una manda la
+ * urgencia del prompt, y a igual urgencia el monto mayor:
  *
  *   URGENTE      la presentación es en 3 días o menos (el prompt dice 72 horas)
  *   PROXIMO      de 4 a 7 días
@@ -81,9 +83,7 @@ export function colaDeFichas(db: DB, hoy: string): Cola {
       `SELECT id, nomenclatura, entidad, objeto, rol, sector, valor_referencial, moneda, publicada_en,
               integracion, presentacion, presentacion_hora, ficha_leida_en
        FROM oportunidades
-       WHERE estado = 'NUEVA' AND tramo = 'PRINCIPAL' AND senal_cierre IS NULL
-         AND COALESCE(vigencia, '') <> 'CERRADA'
-         AND COALESCE(fuente, 'SEACE') = 'SEACE'`,
+       WHERE ${condicionVista('radar', '', { soloSeace: true })}`,
     )
     .all() as Omit<FichaPorLeer, 'urgencia' | 'dias'>[];
 
@@ -104,8 +104,9 @@ export function colaDeFichas(db: DB, hoy: string): Cola {
       rolPrimero(a.rol) - rolPrimero(b.rol) ||
       ORDEN.indexOf(a.urgencia) - ORDEN.indexOf(b.urgencia) ||
       (a.dias ?? 999) - (b.dias ?? 999) ||
-      // Sin leer: primero las que ya integraron bases, que son las que están por presentar; después
-      // las más antiguas.
+      // A igual urgencia, el monto mayor primero (decisión de Willy, 6/12: ver radar.ts). Entre
+      // las sin leer pesa más que la integración: hay 218 y no se leen todas el mismo día.
+      (b.valor_referencial ?? 0) - (a.valor_referencial ?? 0) ||
       (b.integracion ?? '').localeCompare(a.integracion ?? '') ||
       (a.publicada_en ?? '').localeCompare(b.publicada_en ?? ''),
   );

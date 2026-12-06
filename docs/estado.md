@@ -71,12 +71,18 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
-- 723 pruebas automáticas, todas pasando (2026-12-06).
+- 728 pruebas automáticas, todas pasando (2026-12-06).
 
 ## Lo que todavía no funciona
 
-- **La pantalla todavía no usa la clasificación**: no ordena por sector, consultoría antes que
-  obra, ni pone lo vivo primero (paso 5). Los datos ya están en la base.
+- **La plataforma corre en modo desarrollo** (`npm run dev`): entre 5 y 40 veces más lenta en el
+  servidor que compilada (evidencia §13). Para el uso diario hay que servirla compilada
+  (`npm run build` y `npm run start`); para Mónica no cambia nada. Sin hacer todavía.
+- **El Centro de control** es la superposición de tres versiones (17/11, 17-19/11 y 26/11): calcula
+  2 271 «decisiones» para mostrar 6, tiene cuatro componentes sin usar, el radar no entra y «qué
+  cambió» mezcla cambios reales con ruido de datos abiertos y de la migración. Willy pidió
+  rehacerlo desde cero alrededor de tres preguntas: qué vence pronto, qué hay que hacer y qué
+  cambió. Pendiente la concepción, para que la apruebe antes de construir.
 - **«Vigente probable» no es «abierta»**: que no haya señal publicada no prueba que siga abierta;
   la buena pro se publica días o semanas después de la presentación. Lo cierra la ficha (paso 4).
 - **Por fila faltan**: derecho de participación y la evaluación GO / REVISAR / NO GO. La
@@ -164,7 +170,24 @@ construye sin su visto bueno.
    consultoría, 218 de obra); se lee de arriba hacia abajo y lo que no se alcance sigue mañana.
    **Falta:** que Mónica actualice la extensión a la versión 1.8.0 (recargarla en Chrome), y verla
    funcionar contra una ficha real: la pantalla no se probó en el navegador.
-5. **Mostrar el radar como lo pide el prompt**: por sector, consultoría primero, vivas primero.
+5. **Hecho el 6/12 (decidido por Willy): el radar, primero por monto.** GBO vio una convocatoria de
+   S/ 75 mil encabezando la bandeja: la bandeja no usaba la clasificación y, como nada detectado
+   tiene presentación conocida, ordenaba por fecha de publicación. Willy decidió: **primero
+   siempre el monto, de mayor a menor**. Una sola definición del radar (`radar.ts`) para la
+   bandeja, la cola de fichas, la cartera y el inicio. La bandeja abre en «Radar principal»
+   (307 filas: 294 del SEACE y 13 de Obras por Impuestos) y lo demás queda a un clic y contado:
+   complementario 173, sin monto o sin lugar 333, menores a S/ 200 mil 695, cerradas 737; cada
+   fila sin decidir cae en una sola vista y las cuentas suman todo. Filtros por tipo (consultoría
+   u obra) y por sector en lugar del filtro «Línea», que estaba roto (buscaba «Carreteras» y la
+   base guarda «CARRETERAS»). De 50 en 50: pasó de 12,8 MB a 0,3 MB (evidencia §13). La cola de
+   fichas, a igual urgencia, también va por monto. La cartera y el inicio dejaron de contar las
+   cerradas como «por revisar». Corregido además el rol: los contratos de diseño y construcción
+   («elaboración del expediente técnico y ejecución de obra») figuraban como consultoría y, al
+   ordenar por monto, encabezaban la consultoría con hasta S/ 168 millones; son obra (31 filas,
+   recalculadas con respaldo previo). El prompt pide ordenar por sector con la consultoría
+   antes que la obra; el sector y el tipo quedan como filtros. **Pendiente:** verla en el
+   navegador con sesión, y la etiqueta de línea al postular, que sigue saliendo de
+   `linea_sugerida`.
 6. **Hecho el 5/12 (decidido por Willy): procesos enlazados a convocatorias anuladas.** No era sólo
    GRL/UELS. Cuando una entidad anula y vuelve a convocar con la misma nomenclatura, el
    resolvedor se quedaba con la primera que devolvía la API: GRL/UELS (PRO-0042) y GRU-GR-C
@@ -423,6 +446,10 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06 (paso 5).** Paso 5 hecho con la decisión de Willy: el radar, primero por
+  monto, con vistas que suman todo lo detectado. Corregido el rol de los contratos de diseño y
+  construcción. Medido dónde se va el tiempo de la plataforma (evidencia §13). Anotado el pedido
+  de rehacer el Centro de control. 728 pruebas.
 - **2026-12-06 (auditoría).** Revisados los pasos 1 a 4 contra código y base; cuatro defectos
   corregidos (ver Problemas conocidos). 723 pruebas.
 - **2026-12-06 (noche).** Paso 4 hecho: cola de fichas por leer y captura de fichas para

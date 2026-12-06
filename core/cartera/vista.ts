@@ -1,3 +1,4 @@
+import { condicionVista } from '@/core/postulaciones/engine/radar';
 import type { DB } from '@/lib/db';
 import { diasHabiles, sumarDias } from '@/core/cartera/engine/deadlines';
 import { resumenPostor, type ResumenPostor } from '@/core/repositorio/repo';
@@ -221,12 +222,13 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
 
   const ops = db
     .prepare(
-      // Sólo el radar principal. El umbral de GBO deja fuera 922 convocatorias que siguen
-      // guardadas y consultables; meterlas acá convertiría la cartera en un volcadero.
+      // Sólo el radar principal abierto (radar.ts), lo mismo que la bandeja: lo de menor monto y lo
+      // cerrado sigue guardado y consultable en la bandeja; meterlo acá convertiría la cartera en un
+      // volcadero.
       `SELECT id, nomenclatura, entidad, objeto, valor_referencial, presentacion, linea_sugerida, estado, nota,
               categoria, fuente, rol
        FROM oportunidades
-        WHERE estado = 'NUEVA' AND proceso_id IS NULL AND tramo = 'PRINCIPAL'
+        WHERE ${condicionVista('radar', '')} AND proceso_id IS NULL
           AND (presentacion IS NULL OR presentacion >= ?)`,
     )
     .all(hoy) as { id: string; nomenclatura: string | null; entidad: string | null; objeto: string | null; valor_referencial: number | null; presentacion: string | null; linea_sugerida: string | null; estado: string; nota: string | null; categoria: string | null; fuente: string; rol: string | null }[];

@@ -3,6 +3,7 @@ import { diasHabiles } from '@/core/cartera/engine/deadlines';
 import { diasEnCancha, pasoMasLento, periodo, tiempoTotal } from '../engine/tiempos';
 import { catalogoPasos, puntosDelCatalogo } from './repo';
 import type { Oportunidad, PasoCatalogo, PasoPostulacion, Postulacion } from './schema';
+import { condicionVista, esVista, ordenPorMonto, POR_PAGINA, VISTAS, type VistaRadar } from '../engine/radar';
 
 /** Consultas de solo lectura del módulo de postulaciones. Todo el SQL de las pantallas vive aquí. */
 
@@ -13,39 +14,86 @@ export interface FilaOportunidad extends Oportunidad {
 
 export interface FiltrosBandeja {
   estado?: string; // 'pendientes' (por defecto) | 'decididas'
-  linea?: string;
+  /** Vista del radar (engine/radar.ts); por defecto, el radar principal. */
+  vista?: string;
+  /** CONSULTORIA | EJECUCION | OTRO, el rol guardado por el clasificador. */
+  rol?: string;
+  /** Sector guardado, con el nombre del prompt (SECTORES_RADAR). */
+  sector?: string;
   criterio?: string;
+  pagina?: string;
 }
 
-export function bandejaOportunidades(db: DB, f: FiltrosBandeja = {}): FilaOportunidad[] {
+/** La condición de los filtros, sin el rol: el rol se cuenta aparte para las pestañas. */
+function condicionBandeja(f: FiltrosBandeja, conRol: boolean): { where: string; params: Record<string, string> } {
   const cond = [
-    f.estado === 'decididas' ? `o.estado IN ('EN_CARTERA','DESCARTADA')` : `o.estado = 'NUEVA'`,
+    f.estado === 'decididas' ? `o.estado IN ('EN_CARTERA','DESCARTADA')` : condicionVista(esVista(f.vista) ? f.vista : 'radar'),
   ];
   const params: Record<string, string> = {};
-  if (f.linea) {
-    cond.push('o.linea_sugerida = @linea');
-    params.linea = f.linea;
+  if (f.sector) {
+    cond.push(f.sector === 'SIN_SECTOR' ? 'o.sector IS NULL' : 'o.sector = @sector');
+    if (f.sector !== 'SIN_SECTOR') params.sector = f.sector;
   }
   if (f.criterio) {
     cond.push('o.criterio_id = @criterio');
     params.criterio = f.criterio;
   }
+  if (conRol && f.rol) {
+    cond.push("COALESCE(o.rol, 'OTRO') = @rol");
+    params.rol = f.rol;
+  }
+  return { where: cond.join(' AND '), params };
+}
+
+export function paginaDe(f: FiltrosBandeja): number {
+  const n = Number(f.pagina);
+  return Number.isInteger(n) && n > 1 ? n : 1;
+}
+
+/**
+ * Una página de la bandeja. Lo pendiente va por monto, de mayor a menor (decisión de Willy, ver
+ * engine/radar.ts); lo decidido, de lo más reciente a lo más antiguo, porque es un registro.
+ */
+export function bandejaOportunidades(db: DB, f: FiltrosBandeja = {}): FilaOportunidad[] {
+  const { where, params } = condicionBandeja(f, true);
+  const orden = f.estado === 'decididas' ? 'o.decidida_en DESC, o.id' : ordenPorMonto('o');
   return db
     .prepare(
       `SELECT o.*, c.nombre AS criterio_nombre, u.nombre AS decidida_por_nombre
        FROM oportunidades o
        LEFT JOIN criterios_busqueda c ON c.id = o.criterio_id
        LEFT JOIN users u ON u.id = o.decidida_por
-       WHERE ${cond.join(' AND ')}
-       ORDER BY o.presentacion IS NULL, o.presentacion, o.publicada_en DESC, o.id`,
+       WHERE ${where}
+       ORDER BY ${orden}
+       LIMIT ${POR_PAGINA} OFFSET ${(paginaDe(f) - 1) * POR_PAGINA}`,
     )
     .all(params) as FilaOportunidad[];
 }
 
-export function contarBandeja(db: DB) {
+export interface CuentaBandeja {
+  nuevas: number;
+  enCartera: number;
+  descartadas: number;
+  /** Filas sin decidir en cada vista del radar; suman `nuevas`. */
+  vistas: Record<VistaRadar, number>;
+  /** Por rol, dentro de la vista y el sector elegidos. */
+  roles: Record<'CONSULTORIA' | 'EJECUCION' | 'OTRO', number>;
+  /** Lo que cumple todos los filtros: lo que se pagina. */
+  total: number;
+}
+
+export function contarBandeja(db: DB, f: FiltrosBandeja = {}): CuentaBandeja {
   const q = (estado: string) =>
     (db.prepare('SELECT COUNT(*) n FROM oportunidades WHERE estado = ?').get(estado) as { n: number }).n;
-  return { nuevas: q('NUEVA'), enCartera: q('EN_CARTERA'), descartadas: q('DESCARTADA') };
+  const vistas = Object.fromEntries(
+    VISTAS.map((v) => [v.clave, (db.prepare(`SELECT COUNT(*) n FROM oportunidades o WHERE ${condicionVista(v.clave)}`).get() as { n: number }).n]),
+  ) as Record<VistaRadar, number>;
+  const { where, params } = condicionBandeja(f, false);
+  const roles = { CONSULTORIA: 0, EJECUCION: 0, OTRO: 0 };
+  for (const r of db.prepare(`SELECT COALESCE(o.rol, 'OTRO') rol, COUNT(*) n FROM oportunidades o WHERE ${where} GROUP BY 1`).all(params) as { rol: keyof typeof roles; n: number }[])
+    roles[r.rol] = (roles[r.rol] ?? 0) + r.n;
+  const total = f.rol ? (roles[f.rol as keyof typeof roles] ?? 0) : roles.CONSULTORIA + roles.EJECUCION + roles.OTRO;
+  return { nuevas: q('NUEVA'), enCartera: q('EN_CARTERA'), descartadas: q('DESCARTADA'), vistas, roles, total };
 }
 
 export interface FilaPostulacion {

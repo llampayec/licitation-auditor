@@ -165,6 +165,20 @@ describe('la vigencia', () => {
 });
 
 describe('el rol: supervisar o construir, que es de lo que vive GBO', () => {
+  it('diseño y construcción es obra aunque nombre el expediente técnico (casos del 6/12)', () => {
+    expect(rolDe('CONTRATACIÓN PARA LA ELABORACIÓN DEL EXPEDIENTE TÉCNICO Y EJECUCIÓN DE LA OBRA: MEJORAMIENTO Y AMPLIACION DEL SERVICIO', 'works')).toBe('EJECUCION');
+    expect(rolDe('EJECUCION DE OBRA : ELABORACION DE EXPEDIENTE TECNICO Y EJECUCION DE OBRA (SALDO DE OBRA)', 'works')).toBe('EJECUCION');
+    expect(rolDe('EJECUCION DEL PROYECTO Y ELABORACION DE EXPEDIENTE TECNICO; DEL PROYECTO RENOVACION DE AULA', 'works')).toBe('EJECUCION');
+    expect(rolDe('ELABORACIÓN DEL EXPEDIENTE TÉCNICO DE SALDO DE OBRA Y LA EJECUCIÓN DE LA OBRA BAJO EL SISTEMA DE DISEÑO Y CONSTRUCCIÓN', 'works')).toBe('EJECUCION');
+  });
+
+  it('el expediente para ejecutar después y la supervisión de un diseño y construcción siguen siendo consultoría', () => {
+    expect(rolDe('ELABORACIÓN DEL EXPEDIENTE TÉCNICO A NIVEL DE EJECUCIÓN DEL PROYECTO: MEJORAMIENTO DEL SERVICIO', 'services')).toBe('CONSULTORIA');
+    expect(rolDe('CONSULTORIA DE OBRA PARA LA ELABORACION DEL EXPEDIENTE TECNICO PARA LA EJECUCION DE LA OBRA', 'services')).toBe('CONSULTORIA');
+    expect(rolDe('SUPERVISION DE LA ELABORACION DEL EXPEDIENTE TECNICO Y EJECUCION DE OBRA', 'services')).toBe('CONSULTORIA');
+    expect(rolDe('SISTEMA DE ENTREGA DE DISEÑO Y CONSTRUCCIÓN: "SUPERVIÓN DE LA REMODELACIÓN DE LA AGENCIA 1 CUSCO"', 'services')).toBe('CONSULTORIA');
+  });
+
   it('distingue por el objeto antes que por la categoría', () => {
     expect(rolDe('SUPERVISION DE LA OBRA MEJORAMIENTO DE CARRETERA', 'services')).toBe('CONSULTORIA');
     expect(rolDe('MEJORAMIENTO DE LA CARRETERA EMP PE-3S', 'works')).toBe('EJECUCION');

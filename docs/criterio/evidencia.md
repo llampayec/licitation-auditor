@@ -515,6 +515,46 @@ reintegrados).
 
 ---
 
+## 13 · Dónde se va el tiempo de la plataforma (2026-12-06)
+
+Willy dice que la plataforma «corre tan lento que se cuelga». Se midió en la Mac, con la base
+real (4,7 MB; 2 263 oportunidades, 130 procesos), de tres maneras: las consultas de cada
+pantalla directo contra la base, el servidor tal como lo usa Mónica (`next dev`, modo
+desarrollo), y el mismo código compilado para producción (`next build` + `next start`, en el
+puerto 3001, con las tareas automáticas apagadas). Las peticiones se hicieron sin sesión:
+responden 307, pero el servidor renderiza igual y el tiempo y el peso son reales.
+
+| Pantalla | Consultas a la base | Servidor en desarrollo | Servidor en producción |
+|---|---|---|---|
+| Inicio `/` | 63–103 ms (`centroDeControl`), 17 ms (`tablero`), el resto < 5 ms | 0,5–0,6 s · 100 KB | 0,11–0,25 s · 76 KB |
+| Bandeja `/oportunidades` | **10 ms** (2 245 filas) | **37–38 s · 15,2 MB** | **1,0 s · 12,8 MB** |
+| Fichas por leer | 1–2 ms (294 filas) | 0,6–1,5 s · 890 KB | 0,08 s · 720 KB |
+| Cartera `/convocatorias` | — | 0,65 s · 223 KB | 0,07–0,09 s · 183 KB |
+
+Lo que dice: la base no es la causa de nada (la consulta más lenta tarda una décima de
+segundo). Hay dos causas, que se suman:
+
+1. **La bandeja manda las 2 245 tarjetas al navegador**, cada una con sus formularios y
+   selectores: 5,7 KB por fila aun en producción. 12,8 MB que el navegador tiene que analizar e
+   hidratar es lo que lo cuelga; en desarrollo además el servidor tarda 37 s en producirlos.
+   `centroDeControl` arma 2 271 «decisiones» (814 KB) de las que el inicio muestra 6.
+2. **La plataforma corre en modo desarrollo** (`npm run dev`): entre 5 y 40 veces más lenta en
+   el servidor que compilada, para cualquier pantalla.
+
+**Después del paso 5 (mismo día):** la bandeja abre en el radar principal, de 50 en 50. Compilada:
+
+| Pantalla | Antes | Después |
+|---|---|---|
+| Bandeja, radar principal | 1,0 s · 12,8 MB | 0,04–0,09 s · 0,3 MB |
+| Bandeja, menores a S/ 200 mil | (no existía) | 0,05 s · 0,3 MB |
+
+**Cómo repetirlo:** `npx tsx scripts/perfil-pantallas.ts` (consultas); con la plataforma
+encendida, `for r in / /oportunidades /oportunidades/fichas /convocatorias; do curl -s -o /dev/null -w "$r %{time_total}s %{size_download} bytes\n" "http://localhost:3000$r"; done`;
+para producción, `npx next build --webpack && BUSQUEDA_DIARIA=no RESPALDO_DIARIO=no npx next start -p 3001`
+y el mismo bucle contra el puerto 3001.
+
+---
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

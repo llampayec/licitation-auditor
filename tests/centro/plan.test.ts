@@ -117,10 +117,14 @@ describe('plan contrarreloj', () => {
     expect(pasoDe(db, post, 6)!.estado).toBe('EN_CURSO');
   });
 
-  it('las oportunidades nuevas aparecen para decidir', () => {
-    db.prepare(`INSERT INTO oportunidades (id, ocid, objeto, entidad, detectada_en, presentacion, estado) VALUES ('OPO-0001','o1','SUPERVISION DE OBRA HOSPITAL','GR Puno',?, '2026-12-01','NUEVA')`).run(HOY);
+  it('las oportunidades del radar aparecen para decidir, la de mayor monto primero', () => {
+    const op = (id: string, tramo: string, monto: number | null) =>
+      db.prepare(`INSERT INTO oportunidades (id, ocid, objeto, entidad, detectada_en, presentacion, estado, tramo, vigencia, valor_referencial)
+                  VALUES (?, ?, 'SUPERVISION DE OBRA HOSPITAL', 'GR Puno', ?, NULL, 'NUEVA', ?, 'VIGENTE_PROBABLE', ?)`).run(id, id, HOY, tramo, monto);
+    op('OPO-0001', 'PRINCIPAL', 1_200_000);
+    op('OPO-0002', 'PRINCIPAL', 5_000_000);
+    op('OPO-0003', 'FUERA_DE_SEGUIMIENTO', 75_000); // la de S/ 75 mil que GBO vio arriba
     const c = centroDeControl(db, HOY, leerConfiguracion(db));
-    expect(c.decisiones).toHaveLength(1);
-    expect(c.decisiones[0]!.tipo).toBe('OPORTUNIDAD');
+    expect(c.decisiones.filter((d) => d.tipo === 'OPORTUNIDAD').map((d) => d.id)).toEqual(['OPO-0002', 'OPO-0001']);
   });
 });
