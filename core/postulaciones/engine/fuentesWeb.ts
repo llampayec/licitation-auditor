@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { DB } from '@/lib/db';
 import { crearOportunidad, criteriosActivos } from '../db/repo';
-import { lineaSugerida, normalizar } from './busqueda';
+import { DIAS_DE_BARRIDO, lineaSugerida, normalizar } from './busqueda';
 
 /**
  * Lectura de los portales que no publican en el SEACE.
@@ -44,6 +44,8 @@ export interface FuenteWeb {
   url: string;
   clase: string;
   busca: string | null;
+  /** Con qué lector se lee. PAGINA es el navegador con el modelo; los demás, datos estructurados. */
+  adaptador: string;
 }
 
 export interface LecturaFuente {
@@ -62,12 +64,25 @@ export interface ResultadoFuentes {
 /** Una fecha solo vale si viene completa. Un plazo no es una fecha. */
 const fecha = (v: string | null | undefined) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
 
-/** Quita lo que no es texto para no gastar la ventana del modelo en marcado. */
+/**
+ * Quita lo que no es texto para no gastar la ventana del modelo en marcado, pero conserva los
+ * enlaces de los títulos.
+ *
+ * Borrar las etiquetas sin más se lleva los `href`, y entonces cada convocatoria encontrada
+ * queda apuntando a la página de búsqueda en vez de a su propio aviso, que es inservible para
+ * quien la tiene que abrir. Se guarda el enlace solo de los textos largos: el título de un
+ * resultado pasa de treinta caracteres y una entrada de menú no, así que el menú no infla el
+ * texto.
+ */
 export function textoDePagina(html: string, tope = 40_000): string {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<a\b[^>]*\bhref=["'](https?:\/\/[^"']+|\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_m, href: string, dentro: string) => {
+      const texto = dentro.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      return texto.length > 30 ? ` ${texto} [${href}] ` : ` ${texto} `;
+    })
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
@@ -78,21 +93,42 @@ export function textoDePagina(html: string, tope = 40_000): string {
     .slice(0, tope);
 }
 
-/** Descarta lo vencido. Sin fecha de presentación no se descarta nada: no saberlo no es vencer. */
+/**
+ * Descarta lo que ya no sirve.
+ *
+ * Con fecha de presentación la regla es simple: si pasó, fuera. Sin ella no se puede afirmar
+ * que haya vencido —no saberlo no es vencer— pero una publicación más vieja que la ventana de
+ * barrido tampoco es una oportunidad viva: los buscadores de las entidades devuelven años de
+ * historial mezclados, y el primer corte trajo convocatorias de mayo de 2025. Se usa la misma
+ * ventana que el barrido del SEACE, que es la que pide el prompt.
+ */
 export function vigentes(cs: Convocatoria[], hoy: string): Convocatoria[] {
+  const limite = new Date(Date.parse(`${hoy}T00:00:00.000Z`) - DIAS_DE_BARRIDO * 86_400_000)
+    .toISOString()
+    .slice(0, 10);
   return cs.filter((c) => {
     const p = fecha(c.presentacion);
-    return !p || p >= hoy;
+    if (p) return p >= hoy;
+    const pub = fecha(c.publicada);
+    return !pub || pub >= limite;
   });
 }
 
 /**
- * Identificador estable de un hallazgo sin ocid. No lleva el portal adentro a propósito: el
- * mismo aviso difundido por ProInversión y por la entidad que convoca es un solo proceso, y
- * si el portal entrara en la llave entraría una vez por portal.
+ * Identificador estable de un hallazgo sin ocid.
+ *
+ * Manda el enlace propio del aviso: cada publicación tiene su dirección y dos búsquedas que
+ * den con ella devuelven la misma. La entidad y el código no sirven de llave porque cada
+ * buscador escribe el nombre a su manera —«MUNIRIOJA - Municipalidad Provincial de Rioja» y
+ * «Municipalidad Provincial de Rioja» son la misma— y el código aparece con y sin sufijo.
+ * Cuando el aviso no trae enlace propio y cae al del portal, se vuelve a entidad más código.
+ *
+ * No lleva el portal adentro a propósito: el mismo aviso difundido por dos portales es un
+ * solo proceso.
  */
-export function identificador(c: Convocatoria): string {
-  const llave = normalizar(`${c.entidad ?? ''}|${c.codigo ?? c.objeto}`);
+export function identificador(c: Convocatoria, urlFuente?: string): string {
+  const propio = c.enlace && c.enlace !== urlFuente ? c.enlace.split('#')[0]! : null;
+  const llave = propio ?? normalizar(`${c.entidad ?? ''}|${c.codigo ?? c.objeto}`);
   return `WEB-${createHash('sha1').update(llave).digest('hex').slice(0, 16)}`;
 }
 
@@ -115,7 +151,7 @@ export function guardarHallazgos(
     const o = crearOportunidad(
       db,
       {
-        ocid: identificador(c),
+        ocid: identificador(c, fuente.url),
         nomenclatura: c.codigo ?? null,
         entidad: c.entidad ?? null,
         objeto: c.objeto,
@@ -138,32 +174,72 @@ export function guardarHallazgos(
   return nuevas;
 }
 
+/**
+ * Parte el texto en trozos que entren en una llamada, cortando por renglón para no partir una
+ * convocatoria al medio. Truncar perdía el resto de la página: el 2026-12-04 un tope de 7.000
+ * caracteres dejó una sola convocatoria donde había doce.
+ */
+export function enTrozos(texto: string, tamano: number): string[] {
+  if (texto.length <= tamano) return [texto];
+  const trozos: string[] = [];
+  let resto = texto;
+  while (resto.length > tamano) {
+    const corte = resto.lastIndexOf('\n', tamano);
+    const i = corte > tamano * 0.5 ? corte : resto.lastIndexOf(' ', tamano);
+    const j = i > tamano * 0.5 ? i : tamano;
+    trozos.push(resto.slice(0, j));
+    resto = resto.slice(j);
+  }
+  if (resto.trim()) trozos.push(resto);
+  return trozos;
+}
+
 /** Las dos operaciones con el mundo exterior, separadas para poder probar sin red ni modelo. */
 export interface Lector {
-  traer: (url: string) => Promise<string>;
+  traer: (url: string, fuente?: FuenteWeb) => Promise<string>;
   extraer: (datos: { fuente: FuenteWeb; hoy: string; interesa: string[]; texto: string }) => Promise<Respuesta>;
+  /** Suelta lo que el lector haya abierto, como el navegador. Opcional: los falsos no lo tienen. */
+  cerrar?: () => Promise<void>;
 }
 
 export function fuentesActivas(db: DB): FuenteWeb[] {
   return db
-    .prepare('SELECT id, nombre, url, clase, busca FROM fuentes_web WHERE activo = 1 ORDER BY id')
+    .prepare("SELECT id, nombre, url, clase, busca, adaptador FROM fuentes_web WHERE estado = 'ACTIVA' ORDER BY id")
     .all() as FuenteWeb[];
 }
+
+/** Cuántos caracteres entran en una llamada al modelo. El resto de la página va en otra. */
+export const TROZO = Number(process.env.PORTAL_TROZO) || 7_000;
 
 export async function leerFuente(db: DB, fuente: FuenteWeb, lector: Lector, ahora: string, ejecucionId?: string | null): Promise<LecturaFuente> {
   const hoy = new Date(Date.parse(ahora) - 5 * 3600_000).toISOString().slice(0, 10);
   const interesa = [...new Set(criteriosActivos(db).flatMap((c) => JSON.parse(c.incluir) as string[]))].slice(0, 20);
   const r: LecturaFuente = { fuente: fuente.nombre, halladas: 0, nuevas: 0 };
   try {
-    const texto = textoDePagina(await lector.traer(fuente.url));
+    const texto = await lector.traer(fuente.url, fuente);
     if (!texto) throw new Error('la página no devolvió texto');
-    const { convocatorias } = await lector.extraer({ fuente, hoy, interesa, texto });
-    const utiles = vigentes(convocatorias, hoy);
+    const convocatorias: Convocatoria[] = [];
+    // Los datos estructurados se leen de una, enteros: trocear un JSON lo rompe.
+    const partes = fuente.adaptador === 'PAGINA' ? enTrozos(texto, TROZO) : [texto];
+    for (const trozo of partes) {
+      const parte = await lector.extraer({ fuente, hoy, interesa, texto: trozo });
+      convocatorias.push(...parte.convocatorias);
+    }
+    const vistos = new Set<string>();
+    const unicas = convocatorias.filter((c) => {
+      const k = identificador(c, fuente.url);
+      if (vistos.has(k)) return false;
+      vistos.add(k);
+      return true;
+    });
+    const utiles = vigentes(unicas, hoy);
     r.halladas = utiles.length;
     r.nuevas = db.transaction(() => guardarHallazgos(db, fuente, utiles, ahora, ejecucionId))();
     db.prepare('UPDATE fuentes_web SET revisada_en = ?, ultimo_error = NULL, halladas = ? WHERE id = ?').run(ahora, r.halladas, fuente.id);
   } catch (e) {
     r.error = e instanceof Error ? e.message : String(e);
+    // Un fallo de hoy no decide el estado de la fila: eso lo decide una persona al leer el
+    // error. Lo que sí queda es el rastro de qué pasó y cuándo.
     db.prepare('UPDATE fuentes_web SET revisada_en = ?, ultimo_error = ? WHERE id = ?').run(ahora, r.error, fuente.id);
   }
   return r;
@@ -180,11 +256,15 @@ export async function buscarEnFuentesWeb(
 ): Promise<ResultadoFuentes> {
   const ahora = opciones.ahora ?? new Date().toISOString();
   const res: ResultadoFuentes = { revisadas: 0, nuevas: 0, por_fuente: [] };
-  for (const f of fuentesActivas(db)) {
-    const r = await leerFuente(db, f, lector, ahora, opciones.ejecucionId);
-    res.por_fuente.push(r);
-    res.revisadas += r.halladas;
-    res.nuevas += r.nuevas;
+  try {
+    for (const f of fuentesActivas(db)) {
+      const r = await leerFuente(db, f, lector, ahora, opciones.ejecucionId);
+      res.por_fuente.push(r);
+      res.revisadas += r.halladas;
+      res.nuevas += r.nuevas;
+    }
+  } finally {
+    await lector.cerrar?.();
   }
   return res;
 }
