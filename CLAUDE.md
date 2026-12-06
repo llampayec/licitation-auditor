@@ -23,9 +23,11 @@ de botella. El 2026-12-02 el cliente fijó tres objetivos, en este orden:
 
 Dentro del punto 1 hubo dos fases:
 
-- **Afinar el radar** para que encuentre lo que GBO encuentra. Hecho en lo esencial: cobertura del
-  radar manual del 19/11 de 37% → 61% (79% con la cartera importada); montos coincidentes al céntimo
-  26 de 28; OxI fuera del SEACE funcionando.
+- **Afinar el radar** para que encuentre lo que GBO encuentra. Hecho en lo esencial para el SEACE:
+  de los 38 códigos SEACE del radar manual del 19/11, el barrido detecta 30 y los otros 8 están en
+  la cartera (el barrido los salta a propósito) — recontado el 2026-12-05, `evidencia.md` §7; el
+  «61%» del 3/12 es viejo y tenía tres códigos mal copiados. Montos coincidentes al céntimo 26 de
+  28. **Fuera del SEACE (OxI, UNOPS/UNGM, BID/UE118, KfW) el radar trae ítems que no detectamos.**
 - **Clasificar** lo encontrado según el criterio de GBO. **En curso, y es la fuente de las cifras que
   no cuadran entre documentos.** Ver la sección siguiente antes de reportar cualquier número.
 

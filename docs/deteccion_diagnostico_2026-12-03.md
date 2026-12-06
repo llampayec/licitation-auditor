@@ -1,5 +1,10 @@
 # Detección: por qué faltaban los ocho del radar
 
+> **Corrección del 2026-12-05.** Los tres «no está en los datos abiertos» de la tabla se buscaron
+> con el código mal copiado del radar: `CP CON-SM-28-…-GR-CUSCO-GRTC-1` es `SM-2`,
+> `CP CON-SM-11-…-MDCH-C-1` es `SM-1`, y `LP-SM-25-…-CS/GR PUNO-1` es `LP-SM-65`. Con los códigos
+> del PDF, los tres están en la base. Recuento vigente en `docs/criterio/evidencia.md` §7.
+
 Medido el 2026-12-03 contra la API de datos abiertos del OECE (`/api/v1/search`), consultada
 desde el Chrome de la Mac: el contenedor y la VM del puente no tienen salida a ese dominio.
 

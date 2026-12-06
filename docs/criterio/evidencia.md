@@ -25,7 +25,8 @@ Verificado por última vez: 2026-12-04.
 
 | | medida | fecha |
 |---|---|---|
-| Cobertura del radar que GBO produce a mano | 37% → **61%** (79% contando la cartera importada) | 2026-12-03 |
+| Cobertura del radar que GBO produce a mano | 37% → 61% → **30 de 38** detectadas; **38 de 38** contando la cartera (§7) | 2026-12-05 |
+| Ítems del radar fuera del SEACE (OxI, UNOPS, BID/UE118, KfW) detectados | **0** | 2026-12-05 |
 | Convocatorias detectadas por barrido | 440 → **1 216** procesos distintos | 2026-12-05 |
 | Procedimientos abreviados con monto recuperado | 1 → **588** de 847 | 2026-12-04 |
 | Montos coincidentes con el radar, al céntimo | 26 de 28 | 2026-12-03 |
@@ -280,6 +281,37 @@ Una primera corrida del sondeo tomaba las primeras filas de cada tramo en el ord
 tramo «más de 60 días» salió todo entre 61 y 66: sesgado. Ésta es la corregida.
 
 **Cómo repetirlo:** `npm test -- cierre` y `npx tsx scripts/cierre-sondeo.ts [por_tramo]`.
+
+---
+
+## 7 · El radar del 19/11, recontado (2026-12-05)
+
+El 61% del 3/12 se midió antes de quitar el tope de páginas y de ampliar la ventana, y tres de
+los ocho «faltantes» se habían buscado con el código mal copiado del PDF (ver la nota al inicio
+de `docs/deteccion_diagnostico_2026-12-03.md`). Recontado con los 38 códigos del SEACE tal como
+los trae el PDF:
+
+| sección del radar | códigos | detectados por el barrido | sólo en la cartera | faltan |
+|---|---:|---:|---:|---:|
+| Nuevos del día | 11 | 10 | 1 | 0 |
+| Secciones por sector (2 a 6) | 22 | 15 | 7 | 0 |
+| Ejecución de obras (8) | 5 | 5 | 0 | 0 |
+| **Total SEACE** | **38** | **30** | **8** | **0** |
+
+«Sólo en la cartera» no es un faltante: el barrido salta a propósito lo que GBO ya sigue, para no
+duplicarlo. De esos ocho, cuatro se convocaron antes de la ventana de 90 días (junio y agosto); el
+radar tampoco los encontró buscando, los tomó del Excel maestro de GBO («Maestro: oferta 24/11»).
+
+**Lo que sí falta es lo que no está en el SEACE**: la Entidad Privada Supervisora OxI de Santa
+Rosa (GR Cusco), la selección Ley 29230 del colegio Simón Bolívar (Moquegua), dos RFI de UNOPS en
+UNGM, dos procesos BID/UE118 y una precalificación KfW/PNSU. Ninguno está en la base. UNGM
+responde 403 a clientes automáticos, UE118 quedó «sin utilidad» y CAF y KfW no tienen fuente.
+
+El radar declara además que no abrió fichas del SEACE: sus fechas vienen de «fichas indexadas» de
+agregadores o del Excel maestro, y las que no pudo acreditar quedan «POR CONFIRMAR».
+
+**Cómo repetirlo:** `npx tsx scripts/radar-cobertura.ts` (lista en
+`docs/criterio/radar_2026-11-19_codigos.txt`).
 
 ---
 
