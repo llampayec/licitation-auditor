@@ -276,7 +276,7 @@ el servidor y la única salida es el botón «Entendido», que escribe el acuse 
 
 Dos cambios que entraron después de lo anterior, ambos en commits propios.
 
-**Orden de «Próximas a vencer» por fecha de presentación** (`b0a5f0b`). La lista se ordenaba por la
+**Orden de «Próximas a vencer» por fecha de presentación** (`d45aa16`). La lista se ordenaba por la
 fecha más cercana de cualquier hito, así que una convocatoria con bases integradas mañana y
 presentación recién en dos semanas se mostraba arriba de otra que presenta pasado mañana. Ahora
 ordena por la presentación, desempata poniendo primero las propuestas en preparación y después por
@@ -285,7 +285,7 @@ presentación en vez del hito intermedio. Las ya presentadas se ordenan por su b
 en `tests/centro/ficha.test.ts`, incluido el caso de la convocatoria sin fecha de presentación, que
 va al final.
 
-**Menos falsos positivos al detectar la buena pro desde la extensión** (`a0a5756`,
+**Menos falsos positivos al detectar la buena pro desde la extensión** (`9e3c287`,
 `extension/content.js`). Ignora las tablas contenedor con tablas anidadas adentro —el mismo
 maquetado JSF que ya había roto la lectura del cronograma—, descarta filas de postores
 descalificados o no admitidos, y deja de confundir la nomenclatura del propio concurso con el

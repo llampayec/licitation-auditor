@@ -10,7 +10,7 @@ elevaciones. Nada entra ni sale de esta lista sin que Willy lo decida.
 
 Actualizado: 2026-12-05
 
-Estado: todo lo hecho hasta el 5/12 está comprometido (443a2e6, 2a91b22, e05a2f3). 660 pruebas
+Estado: todo lo hecho hasta el 5/12 está comprometido (0a39c8d, b2c1b43, 13036fb). 660 pruebas
 en 58 archivos, todas pasando. `CLAUDE.md` resume el estado y manda junto con este archivo.
 
 ## Al 2026-12-05 — lo siguiente, en orden
@@ -52,7 +52,7 @@ Hecho
 
 Pendiente
 - **1.1 HECHO** — pruebas tras el fallback de sector (al 5/12, 660 pasando).
-- **1.2 HECHO** — `criterio.ts` y sus pruebas comprometidos en e1b692b.
+- **1.2 HECHO** — `criterio.ts` y sus pruebas comprometidos en 94b0556.
 - **1.3 RESUELTO (2026-12-03)** — Sí publican. CP-ABR-2-2026-MDSRO/CS-1 publicó «Bases
   Administrativas» el mismo día de la convocatoria, como PDF directo, y el monto está en el
   punto 1.4 del Capítulo I, página 19 de 107: «CUANTÍA DE LA CONTRATACIÓN … S/ 111,145.08».
