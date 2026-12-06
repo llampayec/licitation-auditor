@@ -15,6 +15,7 @@
     "verificar": "npm run typecheck && npm run test",
     "verificar:completo": "npm run typecheck && npm run test && npm run build",
     "respaldo": "tsx scripts/respaldo.ts",
+    "respaldo:github": "tsx scripts/respaldo-github.ts",
     "demo:respaldo": "DATABASE_PATH=./data/_archivo/demo.db tsx scripts/respaldo.ts",
     "db:migrar": "tsx scripts/db-migrar.ts",
     "usuarios:crear": "tsx scripts/usuarios-crear.ts",

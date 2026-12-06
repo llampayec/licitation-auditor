@@ -162,8 +162,10 @@ scripts/                                   sondeos y recálculos (cierre-sondeo,
 ## Pendientes de higiene
 
 - Hecho el 2026-12-05: todo comprometido; `.gitignore` excluye `.env*` salvo `.env.example`.
-- **El repositorio no tiene remoto** y los respaldos de la base viven en la misma Mac: una falla
-  de disco pierde historial y datos. Dónde guardar una copia lo deciden Willy o GBO.
-- El historial de git contiene Excel de la cartera de GBO (datos del cliente). Tenerlo en cuenta
-  antes de subirlo a cualquier remoto.
+- 2026-12-05: se quitaron del historial `_to_delete/`, `.transferencia/` y `cinco-correcciones.tgz`
+  (PDF de certificados, bases de demostración); los hashes anteriores a esa fecha cambiaron. Copia
+  del `.git` previo en `../LICITATION-AUDITOR-git-antes-de-limpiar-20261205.tgz`. El historial sí
+  lleva, por decisión del usuario, los Excel de la cartera de GBO.
+- Código y respaldos van a dos repositorios privados de GitHub: ver `docs/respaldos.md`.
+  `npm run respaldo:github` respalda y sube.
 - `core/postulaciones/engine/oxi.ts` está superado por `fuentesWeb.ts` pero sigue colgado de un botón.
