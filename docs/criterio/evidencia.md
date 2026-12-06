@@ -1,0 +1,255 @@
+# Registro de evidencia
+
+Lo que la plataforma ha demostrado, medido y con fecha. Este documento crece: cada vez que una
+pieza queda construida y se puede medir contra el trabajo que hoy se hace a mano, se agrega aquí
+una entrada. Al terminar la construcción, esto es el argumento, y no hace falta reconstruirlo de
+memoria.
+
+Regla de la casa: nada entra sin número, sin fecha y sin forma de repetirlo. Una afirmación que no
+se puede volver a correr no es evidencia, es opinión.
+
+Verificado por última vez: 2026-12-04.
+
+> **Corregido el 2026-12-04.** Hubo una versión de este documento con un piso de monto de
+> S/ 1 000 000 a nivel nacional y una sección que dejaba «fuera del perfil» a 360 obras. Las dos
+> cosas eran invención, no criterio de GBO. El criterio está en `docs/criterio/prompt_gbo.md` y
+> dice otra cosa: el umbral es **> S/ 900 000 fuera de Lima y sin piso en Lima Metropolitana y
+> región Lima**, con un radar complementario entre S/ 200 000 y S/ 900 000; y el alcance incluye
+> la ejecución de obras. Queda anotado porque los números equivocados llegaron a circular, y
+> porque el error tiene una causa que conviene recordar: el criterio del cliente estaba escrito
+> desde el principio y se construyó sin leerlo entero. Las secciones 3 y 4 son la versión buena.
+
+---
+
+## Lo que ya está demostrado, en una línea cada cosa
+
+| | medida | fecha |
+|---|---|---|
+| Cobertura del radar que GBO produce a mano | 37% → **61%** (79% contando la cartera importada) | 2026-12-03 |
+| Convocatorias detectadas por barrido | 440 → **1 216** procesos distintos | 2026-12-05 |
+| Procedimientos abreviados con monto recuperado | 1 → **588** de 847 | 2026-12-04 |
+| Montos coincidentes con el radar, al céntimo | 26 de 28 | 2026-12-03 |
+| Convocatorias OxI fuera del SEACE, con enlace oficial | **14**, de 9 entidades | 2026-12-04 |
+| Convocatorias OxI acreditadas por el radar manual | **0** | 2026-12-03 |
+| Convocatorias que Mónica agregó a mano y el sistema ya tenía | **17 de 18** | 2026-12-04 |
+| Convocatorias en el radar principal, con el umbral real de GBO | **294** de 1 216 | 2026-12-05 |
+| Supervisiones del radar principal correctamente clasificadas | **52 de 52** | 2026-12-04 |
+| Obras de GBO cuya supervisión el sistema ya detectó | **2 de 9** con CUI legible | 2026-12-04 |
+
+---
+
+## 1 · Las decisiones de búsqueda (2026-12-03 y 04)
+
+El criterio de búsqueda se llevó hasta su límite técnico y cada decisión quedó documentada por
+separado: el enunciado del problema en `docs/criterio/problema_deteccion.md`, el de las fuentes
+fuera del SEACE en `docs/criterio/problema_portales.md`, y la comparación entre lo que se esperaba
+y lo que se construyó en `docs/criterio/comparativo_fuera_del_seace.md`. La arquitectura que
+gobierna cuándo se construye una fuente nueva está en `docs/arquitectura/escalera_de_fuentes.md`.
+
+Lo que esos documentos establecen, resumido:
+
+La búsqueda a mano produce un radar cuyo propio texto declara, en su sección 11, que de ocho
+portales «no se confirmó nueva licitación específica adicional de supervisión con ficha accesible
+en este corte». Su cosecha fuera del SEACE son dos RFI que él mismo rotula «no licitación», dos
+entradas tomadas del propio Excel de GBO, y tres «resultado no localizado». Convocatorias de Obras
+por Impuestos acreditadas: cero.
+
+Contra eso, la plataforma trae hoy 14 convocatorias OxI de 9 entidades distintas, cada una con su
+enlace oficial en gob.pe, y lee el Banco Mundial y el BID por sus APIs documentadas en lugar de
+raspar sus páginas. De los once portales evaluados, cinco quedaron activos, cinco se marcaron sin
+utilidad porque contratan vía SEACE, uno está bloqueado por diseño del propio sitio y uno espera
+decisión. Cada estado está en la tabla `fuentes_web` con su nota, no en la cabeza de nadie.
+
+Dos errores encontrados por el camino valen tanto como los aciertos. Un piso de S/ 1 000 000
+escrito en el criterio descartaba en silencio los procedimientos abreviados antes de guardarlos, y
+una prueba afirmaba ese piso, de modo que el error estaba protegido. Corregidos ambos, los
+abreviados con monto pasaron de 1 a 588. Y el barrido recorría un mes cuando el criterio pedía
+noventa días.
+
+**Cómo repetirlo:** `npm test` (55 archivos de prueba) y las corridas descritas en cada documento.
+
+---
+
+## 2 · Sistema contra búsqueda a mano (2026-12-04)
+
+La prueba más limpia hasta ahora, porque no la diseñamos: la produjo el trabajo normal de GBO.
+
+Entre el 16 de noviembre y el 1 de diciembre, Mónica agregó a mano 18 convocatorias a la cartera
+en Excel. Comparando esa versión del archivo contra la base, **el sistema ya había detectado 17 de
+esas 18**, cada una entre uno y doce días después de su publicación en el SEACE.
+
+```
+detectada   publicada        monto   nomenclatura
+16 nov      12 nov      34 451 702   CP CON-SM-2-2026-MTC/10-1
+16 nov       4 nov       2 990 808   CP CON-SM-4-2026-PRONIS-1
+16 nov      10 nov       4 021 019   CP CON-SM-6-2026-SEDAPAL-1
+16 nov       5 nov       1 017 901   CP CON-SM-51-2026-GRU-GR-C-1
+16 nov       5 nov       2 169 189   CP CON-SM-53-2026-GRU-GR-C-1
+16 nov      13 nov       3 890 469   CP CON-SM-20-2026-GRJ-1
+18 nov      17 nov       4 223 703   CP CON-SM-18-2026-CS/GRP-1
+18 nov      16 nov       1 847 819   CP CON-SM-27-2026-GRU-GR-C-1
+18 nov      17 nov       3 405 203   CP CON-SM-55-2026-GRU-GR-C-1
+23 nov      20 nov      18 803 013   CP CON-SM-17-2026-GRJ-1
+23 nov      20 nov       1 185 936   CP CON-SM-16-2026-GRP-GRI-C-CPC-1
+23 nov      20 nov       1 914 000   CP CON-SM-8-2026-GR.LAMB/C-1
+23 nov      20 nov      sin publicar CP CON-SM-49-2026-GRU-GR-C-1
+23 nov      20 nov      sin publicar CP-ABR-81-2026-GRJ--1
+26 nov      24 nov       1 456 150   CP CON-SM-11-2026-GRC-C-1
+ 2 dic      25 nov       3 745 558   CP CON-SM-26-2026-GRU-GR-C-1
+ 2 dic      25 nov      15 504 826   CP CON-SM-5-2026-SEDAPAL-1
+            —           no detectada CP CON-SM-4-2026-GRP-GRI-CS-1-1
+```
+
+Las diecisiete siguen en estado `NUEVA`: encontradas y nunca decididas, porque hoy nadie abre esa
+lista. El hallazgo no es que el sistema busque mejor que una persona. Es que ya encontró el trabajo
+que la persona hizo después, y lo dejó esperando.
+
+**La que se escapó** es `CP CON-SM-4-2026-GRP-GRI-CS-1-1`, del Gobierno Regional de Piura. La base
+tiene otras cuatro de esa misma gerencia —la 12, la 16, la 17 y la 22— pero no ésa. Queda abierta:
+o se publicó antes del inicio del barrido, o es de las que no aparecen en los datos abiertos.
+
+**Lo que esto comprueba sobre el umbral.** Las quince con monto publicado van de S/ 1 017 901 a
+S/ 34 451 702, y las dos restantes no traían monto. Todas superan el umbral que fija el prompt de
+GBO para fuera de Lima, S/ 900 000. La quincena confirma el umbral de ellos; no hace falta derivar
+ninguno nuevo.
+
+**Cómo repetirlo:** extraer las nomenclaturas entre corchetes de todas las hojas de
+`docs/CARTERA_PROCESOS_01.12.2026_MAQB_1.xlsx` y cruzarlas contra `procesos.nomenclatura` y
+`oportunidades.nomenclatura`.
+
+---
+
+## 3 · El umbral de GBO, aplicado (2026-12-04)
+
+El umbral vive ahora en `core/postulaciones/engine/umbral.ts`, en un solo sitio y con sus pruebas.
+Aplicado a las 1 304 convocatorias detectadas reparte así:
+
+| | |
+|---|---:|
+| Radar principal | **294** |
+| Radar complementario | 253 |
+| Fuera de seguimiento ordinario | 317 |
+| Sin monto publicado | 352 |
+| Sin ubicación | 0 |
+
+El barrido leyó 1 304 convocatorias, que son 1 216 procesos distintos. Esa diferencia no es un error de
+lectura: el OECE publica una misma convocatoria bajo dos registros, y un proceso declarado desierto se
+vuelve a convocar con el sufijo siguiente. Lo primero se descarta y lo segundo se consolida, y el
+número que ve una persona es 294.
+
+Aplicarlo exigió un dato que no se guardaba. El departamento de cada convocatoria no viaja en la
+respuesta de `/search`, que es la que usa el barrido, sino en `/record`, dentro de `parties[].address`
+y sólo en la parte que convoca. Se rellenaron 1 270 convocatorias leyendo un registro por cada una,
+sin un solo fallo.
+
+Hay una trampa en los nombres de esos campos que costó un intento: `locality` es el distrito,
+`region` es la **provincia** y `department` es el departamento. Leer el campo llamado `region`
+devuelve Padre Abad, Aija o Celendín. Usarlo habría dejado fuera de Lima a cualquier municipalidad
+de Huaura o Cañete, que el criterio de GBO incluye.
+
+La regla de Lima hace trabajo real: de las 43 convocatorias limeñas con monto, 21 están por debajo
+de los S/ 900 000 y entran igual, porque en Lima no hay piso. Un piso nacional las perdía todas.
+
+Queda una pregunta para GBO: el prompt dice «Lima Metropolitana y región Lima» y no nombra al
+Callao, que en el OCDS es su propio departamento. Son 7 convocatorias y una línea de código.
+
+**Cómo repetirlo:** `npm test -- umbral` y `npx tsx scripts/tramo-recalcular.ts`.
+
+---
+
+## 4 · Comprobación a mano de lo que el sistema manda mirar (2026-12-04)
+
+Antes de construir una vista encima de las 313, se revisaron una por una.
+
+**La aritmética no falla.** Ningún caso examinado cae en el tramo equivocado. La convocatoria de
+Lima por S/ 114 524 entra sin piso; la de Piura por S/ 992 944 entra por superar los 900 mil; el
+corte estricto se respeta. De 313, una sola parece una resolución y no una convocatoria.
+
+**Las 52 supervisiones están bien, todas.** Cada una es «consultoría de obra para la supervisión de
+la ejecución de obra», que es literalmente el negocio de GBO. Cero mal clasificadas.
+
+**Tres defectos encontrados, dos ya corregidos.** 36 convocatorias estaban contadas dos veces
+porque el OECE publica la misma bajo dos `ocid` distintos y el deduplicado cruzaba sólo por ése;
+15 ya eran procesos de la cartera; y 244 de las 313 son ejecución de obra, no supervisión.
+
+Ese último no es un error de clasificación sino de presentación. El alcance del prompt incluye las
+obras, pero su formato dice, en cada uno de sus catorce apartados, «primero consultorías,
+supervisiones y estudios; después ejecución». Las ordena; nosotros las apilábamos. El campo que las
+separa ya estaba guardado: de 244 `works`, ninguna menciona supervisión; de 69 `services`, 52 sí.
+
+**Sobre las obras hay indicios, no regla.** GBO sigue obras a propósito: tres hojas dedicadas en su
+Excel —carreteras, hospitales, educación— con 27 filas. Son grandes, de S/ 3,44 a 200 millones. Y
+se ve para qué sirven: dos de sus nueve obras con CUI legible ya tienen su supervisión detectada por
+el sistema, una de ellas por S/ 474 961 del Gobierno Regional de Lima, que entra sólo gracias a la
+regla de Lima.
+
+De las 244 que el sistema marca, 72 son de agua y saneamiento y 66 de sectores sueltos: 138, más de
+la mitad, en materias donde GBO no mantiene hoja de obras. Y 201 vienen de entidades con las que
+nunca ha trabajado.
+
+Doce casos no sostienen un criterio, así que no se derivó ninguno. Lo que sí cambia es la pregunta
+para GBO: ya no es «¿quieren obras?» sino «¿siguen las obras para anticipar su supervisión?». Si la
+respuesta es sí, cruzar por CUI las supervisiones detectadas contra las obras que ya vigilan vale
+más que listarles 244, y los dos casos de arriba demuestran que funciona.
+
+**Cómo repetirlo:** las consultas por `tramo`, `categoria` y CUI sobre `oportunidades` y `procesos`.
+
+---
+
+## 5 · La identidad de un proceso (2026-12-05)
+
+Mónica lo dijo en una frase: lo que identifica es la entidad, y el último número de la nomenclatura
+dice qué número de convocatoria de esa entidad es, en ese año. De ahí salen dos cosas que el
+detector no sabía.
+
+**La nomenclatura no es única en el país.** `CP-ABR-1-2026-MDA/CS-1` pertenecía a cinco
+municipalidades a la vez —Acochaca en Áncash, Andabamba en Cajamarca, Ajoyani en Puno y Apata en
+Junín— porque «MDA» es cualquier Municipalidad Distrital de A-algo y cada entidad numera desde el
+uno. De 102 nomenclaturas repetidas, 49 eran de entidades diferentes. Una versión del deduplicado
+que cruzaba sólo por nomenclatura habría ido descartando convocatorias legítimas en silencio, que
+es la peor clase de error que puede tener un detector; se detectó antes de aplicarla.
+
+**Y el sufijo es la llamada, no el proceso.** 45 procesos estaban guardados como 92 oportunidades,
+con números consecutivos y fechas separadas por semanas: primera convocatoria desierta, segunda
+publicada. La cartera de GBO lo confirma desde el otro lado, con cero procesos con más de una
+convocatoria: Mónica consolida en lugar de abrir fila nueva.
+
+El detector ahora hace lo mismo. Cuando aparece una reconvocatoria de algo que ya está en la
+bandeja, actualiza esa fila y deja la consolidación en el historial; cuando es de un proceso que GBO
+ya sigue, no crea nada y lo marca para revisión. Al consolidar conserva el monto que la
+reconvocatoria publica en cero, porque perder un dato que ya se sabía sería un retroceso: así
+`LP-ABR-8-2026-ELECTROCENTRO S.A.-2` heredó S/ 4 736 672 y pasó de «sin monto» al radar principal.
+
+Aplicado a lo ya guardado: 47 filas retiradas, 20 procesos con monto heredado, 47 entradas de
+reconvocatoria en el historial. Y ese historial viaja al proceso cuando la oportunidad entra a la
+cartera, para que al abrir una ficha se vea que hubo dos llamadas.
+
+**Cómo repetirlo:** `npm test -- nomenclatura busqueda` y
+`npx tsx scripts/consolidar-reconvocatorias.ts --ensayo`.
+
+---
+
+## Pendiente de medir
+
+Son los huecos conocidos, anotados para que nadie los descubra en la reunión.
+
+El cambio diario en régimen. Una semana de corridas consecutivas dice cuántas filas cambian de
+verdad cada día, y sin ese número cualquier promesa sobre el volumen de alertas es una conjetura.
+
+El techo de la detección automática. Tres códigos del radar no están en los datos abiertos del
+OECE, lo que sitúa el techo cerca del 92%.
+
+Dos montos que no coinciden con el radar, en GRL/UELS y en MDP/C-1.
+
+La convocatoria de Piura que se escapó.
+
+Si los campos de ubicación del OCDS describen a la entidad convocante o al lugar de la obra. Al
+2026-12-04 la diferencia afecta a 15 convocatorias de 1 304, y a una sola por debajo del umbral.
+
+Si el Callao cuenta como Lima para el umbral. Son 7 convocatorias.
+
+Si GBO sigue las obras para anticipar su supervisión, que decide si se listan 244 o se cruzan por CUI.
+
+22 grupos de filas que comparten entidad, raíz y número de convocatoria pero difieren en
+completitud: una trae el monto y la otra cero, o la misma convocatoria republicada con otra fecha.
+Elegir cuál sobrevive es fusionar, no limpiar, y no se hizo.

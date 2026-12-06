@@ -1,14 +1,41 @@
 # Plan de trabajo — LICITATION-AUDITOR
 
 Única lista vigente. La arquitectura de fuentes está en `docs/arquitectura/escalera_de_fuentes.md`:
-antes de construir una fuente o un lector nuevo, se decide contra ese documento. Reemplaza al tablero de 75 ítems, que es de la etapa de interfaz
+antes de construir una fuente o un lector nuevo, se decide contra ese documento. Lo que cada
+pieza terminada demostró, con número y fecha, se anota en `docs/criterio/evidencia.md`; ese
+registro es el argumento a favor de la plataforma y crece con la construcción. Reemplaza al tablero de 75 ítems, que es de la etapa de interfaz
 y quedó fuera de alcance. Se ordena por los tres puntos que fijó el cliente el 2026-12-02:
 detectar oportunidades, indexarlas en una base general, detectar cambios en fechas y
 elevaciones. Nada entra ni sale de esta lista sin que Willy lo decida.
 
-Actualizado: 2026-12-03
+Actualizado: 2026-12-05
 
-Estado: criterio comprometido en e1b692b. 589 pruebas en 52 archivos, todas pasando.
+Estado: todo lo hecho hasta el 5/12 está comprometido (443a2e6, 2a91b22, e05a2f3). 660 pruebas
+en 58 archivos, todas pasando. `CLAUDE.md` resume el estado y manda junto con este archivo.
+
+## Al 2026-12-05 — lo siguiente, en orden
+
+Las secciones de abajo son el registro por objetivo; este es el orden de trabajo vigente.
+
+1. **Correr `npx tsx scripts/cierre-sondeo.ts`** (escrito, nunca corrido; no cambia datos).
+   Decide con evidencia si la vigencia se marca por señal de cierre en el OCDS en vez de por
+   antigüedad. Planteo: `docs/criterio/problema_vigencia.md`.
+2. **Unificar la clasificación** en un solo módulo que guarde tramo + rol + sector + vigencia.
+   Hoy `umbral.ts` → `tramoDe()` es lo que se guarda y no exceptúa entidades nacionales;
+   `criterio.ts` → `juzgar()` sí, y calcula rol y sector, pero sólo lo usa un script. Medido el
+   2026-12-05: de 561 PRINCIPAL, 14 son entidades nacionales que entran por la regla de Lima.
+   Con pruebas, y recalcular con `scripts/tramo-recalcular.ts`.
+3. Mostrar el radar como lo pide el prompt: por sector, consultoría primero, vivas primero.
+4. Recién después: base única (objetivo 2) y cambios de fechas (objetivo 3).
+
+Hecho desde el 3/12: tramo guardado (`umbral.ts`, migración 045); departamento desde `/record`
+(`ubicacion.ts`); reconvocatorias consolidadas por entidad + raíz; estados de oportunidad
+reducidos a NUEVA / EN_CARTERA / DESCARTADA (migración 044); una sola cartera con lo
+detectado en radar principal; portales fuera del SEACE con navegador y adaptadores (041–043).
+
+Cifras: antes de comparar dos números, leer «Por qué las cifras no cuadran» en `CLAUDE.md`.
+Las de las secciones de abajo son del 3/12 y de otro universo (barrido de 3 meses, sin
+consolidar).
 
 ---
 
@@ -24,8 +51,8 @@ Hecho
 - Fallback de sector por entidad (`SECTOR_POR_ENTIDAD`); `tsc --noEmit` pasa.
 
 Pendiente
-- **1.1** Correr `npm test` y `npx tsx scripts/criterio-ver.ts` tras el fallback de sector.
-- **1.2** Commit de `criterio.ts`, sus pruebas, `scripts/criterio-*` y `docs/criterio/prompt_gbo.md`.
+- **1.1 HECHO** — pruebas tras el fallback de sector (al 5/12, 660 pasando).
+- **1.2 HECHO** — `criterio.ts` y sus pruebas comprometidos en e1b692b.
 - **1.3 RESUELTO (2026-12-03)** — Sí publican. CP-ABR-2-2026-MDSRO/CS-1 publicó «Bases
   Administrativas» el mismo día de la convocatoria, como PDF directo, y el monto está en el
   punto 1.4 del Capítulo I, página 19 de 107: «CUANTÍA DE LA CONTRATACIÓN … S/ 111,145.08».
