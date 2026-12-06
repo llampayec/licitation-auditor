@@ -94,6 +94,7 @@ core/postulaciones/engine/busqueda.ts      barrido OCDS (ventana, páginas, crit
 core/postulaciones/engine/umbral.ts        tramo guardado (único sitio de los cortes)
 core/postulaciones/engine/clasificacion.ts clasificar(): tramo, rol, sector, vigencia (90 días)
 core/postulaciones/engine/reclasificacion.ts señales de cierre de a poco y reclasificación diaria
+core/postulaciones/engine/radar.ts         qué es el radar y su orden (primero el monto): bandeja, fichas, cartera, inicio
 core/postulaciones/engine/colaFichas.ts    fichas del SEACE por leer hoy (pantalla /oportunidades/fichas)
 core/postulaciones/engine/fichaOportunidad.ts la ficha leída aplicada a una oportunidad detectada
 core/postulaciones/engine/cierre.ts        señal de cierre en el registro OCDS
