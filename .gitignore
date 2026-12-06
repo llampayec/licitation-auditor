@@ -8,3 +8,4 @@ node_modules/
 respaldos/
 _to_delete/
 .DS_Store
+.publicar/

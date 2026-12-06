@@ -322,7 +322,7 @@ Lo que vale, y nada más:
 
 | Documento | Qué es |
 |---|---|
-| `docs/estado.md` | Este. Estado, plan y razones. |
+| `docs/estado.md` | Este. Estado, plan y razones. Tiene una página para compartir que se genera desde acá (ver abajo). |
 | `docs/criterio/prompt_gbo.md` | La especificación: el prompt de GBO, sin cambios. No se edita; se discute con GBO. |
 | `docs/criterio/evidencia.md` | Registro de mediciones, con fecha y forma de repetirlas. Crece; no se reescribe. |
 | `docs/criterio/radar_2026-11-19_codigos.txt` | Los códigos del radar del 19/11, para `scripts/radar-cobertura.ts`. |
@@ -330,6 +330,12 @@ Lo que vale, y nada más:
 | `CLAUDE.md` | Instrucciones para trabajar en el código con Claude. Remite acá para el estado. |
 | `docs/decisiones.md`, `docs/specs/`, `docs/control-calidad.md`, `docs/repositorio.md`, `docs/probar_verificacion.md`, `docs/plan_analisis_y_reporte.md`, `docs/interfaz_repositorio.md`, `docs/infobras_plomeria.md`, `docs/colegiaturas_propuestas.md`, `docs/evaluacion_informacion_inexacta.md` | Documentación de los módulos de etapas anteriores (control de calidad, certificados, postulaciones). Referencia de esos módulos, no estado del proyecto. |
 | Excel y JSON en `docs/`, `docs/qc/`, `docs/vista_correo_preview.html` | Datos de entrada y salidas que usan scripts y pruebas. |
+
+**La página para compartir** es una vista de este documento, privada hasta que su dueño la
+comparta: `https://claude.ai/artifact/8vDgf8eVGAKr9LmRyqgXM2` (artefacto
+`401e3502-689a-4a72-a0d9-fa11369a23d9`). No se edita a mano: se cambia este documento, se corre
+`npm run estado:pagina`, que escribe `.publicar/estado/index.html`, y se republica ese archivo
+sobre el mismo artefacto.
 
 Retirados el 2026-12-05 por estar superados por este documento: `HANDOFF.md`, `docs/plan.md`,
 `docs/HILO.md`, los traspasos (`docs/handoff_*`), la revisión del 5/11, la auditoría del 24/11, el

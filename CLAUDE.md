@@ -23,7 +23,10 @@ que GBO corre a mano. No se edita; se discute con GBO.
 - `docs/respaldos.md` — respaldo y restauración de la base.
 
 No crear documentos de estado, plan o traspaso nuevos: se actualiza `docs/estado.md`. Una medición
-nueva va a `evidencia.md` y su conclusión, a `estado.md`.
+nueva va a `evidencia.md` y su conclusión, a `estado.md`. Después de cambiar `estado.md`: anotar el
+cambio en su registro al final, correr `npm run estado:pagina` y republicar
+`.publicar/estado/index.html` sobre el artefacto `401e3502-689a-4a72-a0d9-fa11369a23d9` (la
+página para compartir; nunca se edita a mano).
 
 ## Antes de reportar una cifra
 
