@@ -74,10 +74,10 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   sin decidir, estimado sobre una muestra) ya tiene prueba publicada de cierre. Del resto no se
   sabe: que no haya señal no prueba que siga abierta.
 - **No se ordena como pide el prompt**: por sector, consultoría antes que obra.
-- **Dos clasificadores con reglas distintas.** El que se guarda (`umbral.ts`) no exceptúa a los
-  ministerios y programas nacionales con sede en Lima; el otro (`criterio.ts`) sí, y además
-  calcula rol y sector, pero sólo lo usa un script. 14 del radar principal entran por esa
-  diferencia.
+- **La clasificación única está hecha pero no guardada.** `clasificacion.ts` da tramo, rol,
+  sector y vigencia con pruebas; falta guardarla y recalcular (paso 2), que agrega columnas y
+  espera el visto bueno de Willy. Mientras tanto se guarda sólo el tramo, sin la corrección de las
+  entidades nacionales: 4 filas difieren.
 - **Por fila faltan**: absolución, integración y presentación en lo detectado; derecho de
   participación; la evaluación GO / REVISAR / NO GO.
 - **Monto de los abreviados sin monto publicado**: el lector de bases existe y acierta (12 de 13
@@ -111,8 +111,20 @@ construye sin su visto bueno.
    convocatoria; «Vigente probable» si no. Nada se oculta; cambia el orden. Se eligió 90 y no 60
    porque en la cartera una de cada cuatro presenta después de los 69 días: menos abiertas mal
    marcadas, a cambio de más cerradas sin marcar. Se construye dentro del paso 2.
-2. **Unificar la clasificación** en un solo módulo que guarde tramo, rol (consultoría u obra),
-   sector y vigencia (paso 1), con pruebas, y recalcular.
+2. **Unificar la clasificación.** Módulo hecho el 5/12 (`core/postulaciones/engine/clasificacion.ts`,
+   con pruebas; `criterio.ts` retirado). **Tramo:** los cortes de `umbral.ts`, aplicados al lugar
+   de la obra; si quien convoca es una entidad nacional y el registro la ubica en Lima, que es su
+   sede, el departamento se toma del objeto, y si el objeto no nombra uno solo se dice «Sin
+   ubicación». Por encima de S/ 900 000 el lugar no cambia nada: es principal sin importar dónde.
+   **Rol y sector:** las reglas de antes. **Vigencia:** la señal de cierre o la presentación
+   conocida mandan; si no hay ninguna, a los 90 días pasa a «Por confirmar».
+   **Falta, y decide Willy:** guardar rol, sector y vigencia en columnas nuevas y recalcular. El
+   ensayo sin escribir (`scripts/clasificacion-comparar.ts`, 2 263 filas al 5/12) cambia el tramo de
+   4 filas: CP CON-SM-11-2026-PNSR-1, CP-ABR-21-2026-RE-1 y CP-ABR-15-2026-PNSR-1 pasan a «Sin
+   ubicación», y CP-ABR-13-2026-PNSR-1 a complementario (obra en Ucayali). El «14» que se citaba
+   antes era la diferencia con el criterio viejo, que deducía Lima del nombre de la entidad. La
+   vigencia necesita además la señal de cierre, que hoy no se guarda: hay que leerla del
+   registro, una consulta por fila.
 3. **Fechas automáticas en lo detectado**: convocatoria, fin de consultas, absolución e
    integración desde los datos abiertos, marcadas como tales.
 4. **La extensión también para lo detectado — decidido por Willy el 5/12: sí, radar principal.**
@@ -368,6 +380,9 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-05 (cierre).** Clasificador único hecho, con pruebas (`clasificacion.ts`); retirados
+  `criterio.ts` y `scripts/criterio-ver.ts`. Sin guardar: el paso 2 queda en la decisión de
+  guardar y recalcular.
 - **2026-12-05 (noche).** Willy decidió los pasos 1 (vigencia, corte a 90 días), 4 (extensión
   para el radar principal) y 6 (corregir). El paso 6 destapó dos defectos —enlace a
   convocatorias anuladas y montos del Excel pisados— y quedó hecho.

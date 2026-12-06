@@ -440,6 +440,32 @@ Decide GBO; ver la pregunta abierta sobre obras en `docs/estado.md`.
 
 ---
 
+## 10 · El clasificador único contra el tramo guardado (2026-12-05)
+
+Las 2 263 filas de `oportunidades` (con obras y con cerradas) clasificadas con `clasificar()` y
+comparadas con `oportunidades.tramo`. **Cambian 4 filas**, todas de entidades nacionales con sede
+en Lima y por debajo de S/ 900 000:
+
+| Código | Guardado | Nuevo | Por qué |
+|---|---|---|---|
+| CP-ABR-13-2026-PNSR-1 | Principal | Complementario | El objeto dice Ucayali; S/ 255 535 |
+| CP CON-SM-11-2026-PNSR-1 | Principal | Sin ubicación | Objeto truncado antes de la provincia (Lircay) |
+| CP-ABR-21-2026-RE-1 | Principal | Sin ubicación | El objeto no nombra departamento |
+| CP-ABR-15-2026-PNSR-1 | Principal | Sin ubicación | Comunidad campesina sin departamento en el texto |
+
+Tramos con el clasificador nuevo: 562 principal, 573 complementario, 696 fuera de seguimiento,
+429 sin monto, 3 sin ubicación. Rol: 1 803 consultoría, 448 ejecución, 12 otro. En el radar
+principal: 200 de consultoría y 362 de ejecución. La vigencia sin la señal de cierre (no se
+guarda) da 154 «Por confirmar» de 2 263; es una cota, porque con la señal parte de las vigentes
+pasaría a cerradas (§6).
+
+El «14» citado antes como diferencia entre clasificadores medía contra `juzgar()`, que deducía
+Lima del nombre de la entidad en vez de usar el departamento del registro.
+
+**Cómo repetirlo:** `npx tsx scripts/clasificacion-comparar.ts 2026-12-05` (sin red).
+
+---
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

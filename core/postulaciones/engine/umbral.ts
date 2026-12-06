@@ -60,15 +60,16 @@ export function sinPisoDeMonto(departamento: string | null): boolean {
  * En cuál de los tres niveles de GBO cae una convocatoria.
  *
  * El orden de las preguntas importa. Sin monto no hay nada que comparar, y se dice así en vez de
- * suponer que es chica. Con monto pero sin departamento tampoco se puede decidir, porque la regla
- * de Lima es justamente la excepción al piso: suponer «no es Lima» degradaría en silencio
+ * suponer que es chica. Por encima del corte principal el lugar no cambia nada: dentro o fuera de
+ * Lima es radar principal. Por debajo, sin departamento no se puede decidir, porque la regla de
+ * Lima es justamente la excepción al piso: suponer «no es Lima» degradaría en silencio
  * convocatorias limeñas, que es el error que el piso nacional ya cometió una vez.
  */
 export function tramoDe({ departamento, monto }: Clasificable): Tramo {
   if (monto === null || monto <= 0) return 'SIN_MONTO';
+  if (monto > CORTE_PRINCIPAL) return 'PRINCIPAL';
   if (sinPisoDeMonto(departamento)) return 'PRINCIPAL';
   if (!departamento) return 'SIN_UBICACION';
-  if (monto > CORTE_PRINCIPAL) return 'PRINCIPAL';
   if (monto > CORTE_COMPLEMENTARIO) return 'COMPLEMENTARIO';
   return 'FUERA_DE_SEGUIMIENTO';
 }

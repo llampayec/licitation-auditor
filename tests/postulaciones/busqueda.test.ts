@@ -325,9 +325,11 @@ describe('búsqueda diaria', () => {
 
   it('sin ubicador la convocatoria se guarda igual, sin departamento', async () => {
     // Perder la detección sería mucho peor que no saber de dónde es: el relleno la recoge después.
-    const cliente = clienteFalso([
-      respuesta([crudo('ocds-1', 'CP CON-SM-1-2026-A-1', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL HOSPITAL')]),
-    ]);
+    // Con un monto por debajo del corte principal, que es donde el departamento decide el tramo:
+    // por encima, dentro o fuera de Lima es principal igual.
+    const item = crudo('ocds-1', 'CP CON-SM-1-2026-A-1', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL HOSPITAL');
+    item.compiledRelease.tender!.value = { amount: 450_000, currency: 'PEN' };
+    const cliente = clienteFalso([respuesta([item])]);
     const r = await buscarOportunidades(db, cliente, { ahora: '2026-11-07T12:00:00.000Z', meses: ['2026-11'], categorias: ['services'] });
     expect(r.nuevas).toBe(1);
     expect(db.prepare('SELECT region, tramo FROM oportunidades').get()).toEqual({ region: null, tramo: 'SIN_UBICACION' });

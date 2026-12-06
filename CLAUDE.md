@@ -36,10 +36,11 @@ deduplicación y el clasificador. Todo número va con (a) fecha, (b) unidad —f
 distintos o códigos—, (c) clasificador y (d) si incluye obras y si incluye cerradas. Un número sin
 eso no se compara con otro.
 
-Los dos clasificadores no aplican la misma regla: `umbral.ts` → `tramoDe()` es el que se guarda en
-`oportunidades.tramo` y el que ve la interfaz; `criterio.ts` → `juzgar()` exceptúa ministerios y
-programas nacionales con sede en Lima y calcula rol y sector, pero sólo lo usa
-`scripts/criterio-ver.ts`. Unificarlos es el paso 2 de `docs/estado.md`.
+Hay un solo clasificador: `clasificacion.ts` → `clasificar()` da tramo, rol, sector y vigencia, y
+corrige el lugar de la obra cuando una entidad nacional figura en Lima por su sede. Los cortes
+siguen en `umbral.ts`. Hasta que Willy apruebe el recálculo, `oportunidades.tramo` se guarda con
+`tramoDe()` sobre el departamento del registro, sin esa corrección: difieren 4 filas (2026-12-05,
+`npx tsx scripts/clasificacion-comparar.ts`).
 
 ## Reglas firmes
 
@@ -91,7 +92,7 @@ npx tsx scripts/tramo-recalcular.ts        # recalcula oportunidades.tramo
 ```
 core/postulaciones/engine/busqueda.ts      barrido OCDS (ventana, páginas, criterios de entrada)
 core/postulaciones/engine/umbral.ts        tramo guardado (único sitio de los cortes)
-core/postulaciones/engine/criterio.ts      juzgar(): Lima/nacionales, rol, sector — por unificar
+core/postulaciones/engine/clasificacion.ts clasificar(): tramo, rol, sector, vigencia (90 días)
 core/postulaciones/engine/cierre.ts        señal de cierre en el registro OCDS
 core/postulaciones/engine/ubicacion.ts     departamento desde /record
 core/postulaciones/engine/fuentesWeb.ts    portales fuera del SEACE (tabla fuentes_web)

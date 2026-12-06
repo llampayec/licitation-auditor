@@ -65,7 +65,14 @@ describe('el umbral de GBO', () => {
     it('con monto pero sin departamento no se supone que esté fuera de Lima', () => {
       // Suponerlo degradaría en silencio una limeña, que es el error del piso nacional.
       expect(tramo(null, 450_000)).toBe('SIN_UBICACION');
-      expect(tramo(null, 5_000_000)).toBe('SIN_UBICACION');
+      expect(tramo(null, 900_000)).toBe('SIN_UBICACION');
+    });
+
+    it('por encima de 900 mil el departamento no hace falta: es principal dentro o fuera de Lima', () => {
+      // Sin esto, la obra grande de un ministerio cuyo objeto no dice dónde queda saldría del
+      // radar principal sólo por no saber algo que no cambia el resultado.
+      expect(tramo(null, 5_000_000)).toBe('PRINCIPAL');
+      expect(tramo(null, 900_001)).toBe('PRINCIPAL');
     });
   });
 });
