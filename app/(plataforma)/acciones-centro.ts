@@ -1,6 +1,8 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { cerrarAviso } from '@/core/centro/aviso';
 import { z } from 'zod';
 import { requerirSesion } from '@/auth';
 import { db } from '@/lib/db';
@@ -256,6 +258,20 @@ export async function marcarNovedadesVistas(): Promise<Resultado> {
     const u = await usuario();
     marcarVisto(db(), u, ahoraISO());
     refrescar();
+    // El aviso de cambios vive en el layout y cuenta desde la misma marca: sin esto seguiría a la
+    // vista en las demás pantallas con una lista que ya se vació.
+    revalidatePath('/', 'layout');
     return 'Listo. Lo próximo que cambie aparece acá.';
+  });
+}
+
+/** Cierra el aviso de cambios para esta persona; con «ir», lleva a la lista del Centro de control. */
+export async function cerrarAvisoCambios(form: FormData): Promise<Resultado> {
+  return accion(async () => {
+    const u = await usuario();
+    cerrarAviso(db(), u, ahoraISO());
+    // El aviso vive en el layout, así que se refresca la plataforma entera.
+    revalidatePath('/', 'layout');
+    if (form.get('ir') === 'lista') redirect('/#cambios');
   });
 }

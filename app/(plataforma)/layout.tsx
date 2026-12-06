@@ -1,5 +1,8 @@
 import { BarraSuperior } from '@/components/BarraSuperior';
 import { RecargaSiCambia } from '@/components/RecargaSiCambia';
+import { AvisoCambios } from '@/components/AvisoCambios';
+import { db } from '@/lib/db';
+import { resumenAviso } from '@/core/centro/aviso';
 import { redirect } from 'next/navigation';
 import { requerirSesion, signOut } from '@/auth';
 
@@ -17,6 +20,9 @@ export default async function Plataforma({ children }: { children: React.ReactNo
 
   const config = sesion.user.rol === 'ADMIN' ? '/admin/configuracion' : undefined;
 
+  // Lo que cambió en la cartera, resumido delante de cualquier pantalla; la lista está en el Centro.
+  const aviso = resumenAviso(db(), sesion.user.id);
+
   async function salir() {
     'use server';
     await signOut({ redirectTo: '/login' });
@@ -26,6 +32,7 @@ export default async function Plataforma({ children }: { children: React.ReactNo
     <div className="min-h-screen">
       <BarraSuperior enlaces={enlaces} config={config} nombre={sesion.user.name ?? ''} salir={salir} />
       <RecargaSiCambia />
+      <AvisoCambios resumen={aviso} />
       <main className="mx-auto max-w-7xl px-4 py-8">{children}</main>
     </div>
   );

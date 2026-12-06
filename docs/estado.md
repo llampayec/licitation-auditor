@@ -77,10 +77,11 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   fecha), **qué hay que hacer** (un grupo por verbo, cinco filas y el total) y **qué cambió desde
   que la persona miró** (fechas movidas por el SEACE o la ficha, acciones de la entidad,
   decisiones de otra persona, lo nuevo del radar; sin el ruido de la migración ni de las
-  diferencias de los datos abiertos). Se retiró el aviso emergente de cambio de fechas y la
+  diferencias de los datos abiertos). El aviso emergente ya no lista cada fecha movida: resume
+  «qué cambió» por tipo y lleva a la lista, en cualquier pantalla menos el Centro. Se retiró la
   «sala» oscura. Al 2026-12-06: 25 fechas en 14 días, 43 pendientes de cartera en cinco grupos y
   288 fichas del radar por leer; compilada responde en 0,08 s y pesa 83 KB (evidencia §15).
-- 749 pruebas automáticas, todas pasando (2026-12-06).
+- 755 pruebas automáticas, todas pasando (2026-12-06).
 
 ## Lo que todavía no funciona
 
@@ -459,11 +460,18 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06 (aviso).** Willy pidió mantener el aviso emergente, pero como resumen con un
+  enlace a la lista y no como la lista misma. Vuelve así (`core/centro/aviso.ts`): cuenta las
+  convocatorias que cambiaron por tipo, lleva a «Cambió desde que usted miró» y aparece sólo si
+  hay un cambio de la cartera posterior a la última vez que la persona lo cerró. Lo nuevo del radar
+  no lo dispara. Una revisión independiente encontró cinco defectos, corregidos (evidencia §15).
+  755 pruebas.
 - **2026-12-06 (centro de control).** Centro de control rehecho alrededor de tres preguntas, con
   el concepto aprobado por Willy. Retirados el aviso emergente de cambio de fechas (tres
   componentes, su motor y su prueba), ocho componentes del centro anterior, la «sala» oscura y,
   con ellos, el selector de responsable desde la tabla del centro (el responsable se asigna en la
-  ficha). La tabla `alertas_vistas` queda sin uso. En la cartera, una propuesta elevada al OECE ya
+  ficha). La tabla `alertas_vistas` queda sin uso. El aviso emergente volvió el mismo día, a
+  pedido de Willy, como resumen: ver la entrada siguiente. En la cartera, una propuesta elevada al OECE ya
   no pregunta si se presentó. Dos revisiones independientes encontraron 29 defectos, corregidos
   antes de cerrar (evidencia §15). 749 pruebas.
 - **2026-12-06 (correcciones).** Aprobadas por Willy y aplicadas con respaldo: «sanitari» fuera de

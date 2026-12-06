@@ -450,23 +450,25 @@ export function queCambio(db: DB, usuario: string, desde: string, opciones: { co
    * guarda cada paso, también los que después se deshicieron (una corrección del 5/12 devolvió
    * tres montos a su cifra), y contar el paso intermedio sería anunciar un cambio que no existe.
    */
-  const netos = new Map<string, { fila: FilaHistorial; real: boolean; migrada: boolean; antes: string | null }>();
+  // `realEn` es la fecha de la última fila que cuenta como cambio. La fila más nueva puede ser una
+  // reimportación o una edición propia; si diera la fecha, el aviso volvería sin nada nuevo.
+  const netos = new Map<string, { fila: FilaHistorial; real: boolean; realEn: string; migrada: boolean; antes: string | null }>();
 
-  const de = (f: FilaHistorial) => {
+  const de = (f: FilaHistorial, cuando = f.fecha) => {
     let c = porProceso.get(f.proceso_id);
     if (!c) {
-      c = { proceso: f.proceso_id, nomenclatura: f.nomenclatura, titulo: tituloConvocatoria(f.objeto, 100) ?? f.nomenclatura ?? f.proceso_id, lineas: [], todas: [], mas: 0, accionesAnteriores: 0, ultima: f.fecha };
+      c = { proceso: f.proceso_id, nomenclatura: f.nomenclatura, titulo: tituloConvocatoria(f.objeto, 100) ?? f.nomenclatura ?? f.proceso_id, lineas: [], todas: [], mas: 0, accionesAnteriores: 0, ultima: cuando };
       porProceso.set(f.proceso_id, c);
     }
-    if (f.fecha > c.ultima) c.ultima = f.fecha;
+    if (cuando > c.ultima) c.ultima = cuando;
     return c;
   };
   // Las líneas se juntan todas y se recortan al final, ya ordenadas: si el tope se aplicara al
   // llegar, un aviso podría dejar fuera una fecha movida.
   const PESO_TONO: Record<TonoNovedad, number> = { FECHA: 0, AVISO: 1, DATO: 2 };
   const ORDEN_HITO = ['PRESENTACION', 'BUENA_PRO', 'INTEGRACION', 'CONSULTAS'];
-  const agrega = (f: FilaHistorial, dicho: { texto: string; tono: TonoNovedad }, dentro = 0) => {
-    de(f).todas.push({ ...dicho, cuando: f.fecha, orden: PESO_TONO[dicho.tono] * 10 + dentro });
+  const agrega = (f: FilaHistorial, dicho: { texto: string; tono: TonoNovedad }, dentro = 0, cuando = f.fecha) => {
+    de(f, cuando).todas.push({ ...dicho, cuando, orden: PESO_TONO[dicho.tono] * 10 + dentro });
   };
 
   for (const f of filas) {
@@ -474,8 +476,11 @@ export function queCambio(db: DB, usuario: string, desde: string, opciones: { co
     if (campo.startsWith('hito.') || campo === 'valor_referencial') {
       // Entran todas las filas, también las reversiones: el neto las necesita para saber de dónde se partió.
       const clave = `${f.proceso_id}|${campo}`;
-      const n = netos.get(clave) ?? { fila: f, real: false, migrada: false, antes: null };
-      if (esCambioReal(f, usuario)) n.real = true;
+      const n = netos.get(clave) ?? { fila: f, real: false, realEn: '', migrada: false, antes: null };
+      if (esCambioReal(f, usuario)) {
+        n.real = true;
+        if (f.fecha > n.realEn) n.realEn = f.fecha;
+      }
       if (f.tipo === 'MIGRACION') n.migrada = true;
       // Se recorre de lo más nuevo a lo más viejo: el «anterior» de la última fila que se lee es el
       // que regía en la marca. Si estaba vacío o era un texto, en la marca no había dato.
@@ -502,7 +507,7 @@ export function queCambio(db: DB, usuario: string, desde: string, opciones: { co
   }
 
   let desdeExcel = 0;
-  for (const { fila, real, migrada, antes } of netos.values()) {
+  for (const { fila, real, realEn, migrada, antes } of netos.values()) {
     const campo = fila.campo!;
     if (campo === 'valor_referencial') {
       // De un monto sólo se dice el que pasó de una cifra a otra, o el que se perdió. El que se
@@ -511,7 +516,7 @@ export function queCambio(db: DB, usuario: string, desde: string, opciones: { co
       const vigente = (fila as FilaHistorial & { vigente: number | null }).vigente;
       const hoyVale = vigente && vigente > 0 ? vigente : null;
       if (hoyVale && Math.round(hoyVale) === Math.round(Number(antes))) continue;
-      agrega(fila, { texto: `Valor referencial: ${MONTO.format(Number(antes))} → ${hoyVale ? MONTO.format(hoyVale) : 'sin monto'}`, tono: 'DATO' });
+      agrega(fila, { texto: `Valor referencial: ${MONTO.format(Number(antes))} → ${hoyVale ? MONTO.format(hoyVale) : 'sin monto'}`, tono: 'DATO' }, 0, realEn);
       continue;
     }
     const tipo = campo.slice(5);
@@ -525,11 +530,11 @@ export function queCambio(db: DB, usuario: string, desde: string, opciones: { co
     const dentro = Math.max(0, ORDEN_HITO.indexOf(tipo));
     if (antes) {
       const dicho = enPalabras({ ...fila, valor_anterior: antes, valor_nuevo: hoyRige });
-      if (dicho) agrega(fila, dicho, dentro);
+      if (dicho) agrega(fila, dicho, dentro, realEn);
     } else {
       // No había fecha en la marca y ahora la hay: no se movió, apareció. Va después de las movidas.
       const dicho = enPalabras({ ...fila, valor_anterior: null, valor_nuevo: hoyRige });
-      if (dicho) agrega(fila, { texto: `${dicho.texto} (antes sin fecha)`, tono: 'DATO' }, dentro);
+      if (dicho) agrega(fila, { texto: `${dicho.texto} (antes sin fecha)`, tono: 'DATO' }, dentro, realEn);
     }
   }
 

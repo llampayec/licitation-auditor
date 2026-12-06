@@ -623,6 +623,14 @@ buena pro recién publicada de una propuesta decidida no se decía; y tres enlac
 que no contenían lo anunciado. Queda sin tocar `docs/specs/certificados/1_requisitos.md`, que
 todavía describe el aviso emergente retirado.
 
+**El aviso emergente, como resumen** (mismo día, a pedido de Willy): para la cuenta de Mónica
+diría «Cambiaron 8 convocatorias de la cartera»: 5 con fechas movidas, 1 con avisos del SEACE y 2
+con otros cambios, y en una línea las 224 nuevas y las 7 con señal de cierre del radar. Cuadra con
+la lista del Centro, que cuenta lo mismo. Calcularlo agrega 4 a 9 ms a cada pantalla.
+Una revisión independiente confirmó cinco defectos, corregidos. El de fondo: una reimportación
+del Excel, una reversión o una edición propia sobre una fecha ya listada reabría el aviso sin nada
+nuevo, porque la fecha del aviso salía de la última fila y no de la última que cuenta como cambio.
+
 **Tiempo y peso**, compilada, sin sesión (como en §13):
 
 | | Antes | Después |

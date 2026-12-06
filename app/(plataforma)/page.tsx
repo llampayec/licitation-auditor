@@ -37,9 +37,9 @@ const TONO: Record<Pendiente['tono'], string> = {
 const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 const millones = (v: number) => (v >= 1_000_000 ? `S/ ${(v / 1_000_000).toFixed(1)} millones` : soles(v));
 
-function Seccion({ titulo, cuenta, children, lado }: { titulo: string; cuenta?: string; children: React.ReactNode; lado?: React.ReactNode }) {
+function Seccion({ id, titulo, cuenta, children, lado }: { id?: string; titulo: string; cuenta?: string; children: React.ReactNode; lado?: React.ReactNode }) {
   return (
-    <section className="rounded-[var(--radio)] border border-[var(--borde)] bg-[var(--superficie)] shadow-[var(--sombra)]">
+    <section id={id} className="scroll-mt-6 rounded-[var(--radio)] border border-[var(--borde)] bg-[var(--superficie)] shadow-[var(--sombra)]">
       <header className="flex items-baseline gap-3 border-b border-[var(--borde)] px-5 py-3">
         <h2 className="text-base font-semibold text-[var(--marino)]">{titulo}</h2>
         {cuenta && <span className="text-xs text-[var(--suave)]">{cuenta}</span>}
@@ -203,6 +203,7 @@ export default async function CentroDeControl() {
       </Seccion>
 
       <Seccion
+        id="cambios"
         titulo={marco ? 'Cambió desde que usted miró' : 'Cambió en la última semana'}
         cuenta={marco ? `Desde el ${fechaHora(desde)}` : 'Todavía no marcó nada como visto'}
         lado={
