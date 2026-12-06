@@ -72,7 +72,11 @@ export interface Oportunidad {
   vigencia?: string | null;
   senal_cierre?: string | null;
   senal_cierre_en?: string | null;
-  cierre_revisado_en?: string | null;
+  registro_revisado_en?: string | null;
+  /** Fechas del cronograma según los datos abiertos (migración 047); la ficha, si se lee, manda. */
+  consultas_fin?: string | null;
+  absolucion?: string | null;
+  integracion?: string | null;
 }
 
 export interface PasoCatalogo {

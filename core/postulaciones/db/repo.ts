@@ -192,7 +192,7 @@ export function consolidarReconvocatoria(
        valor_referencial = @valor, publicada_en = COALESCE(@publicada_en, publicada_en),
        presentacion = COALESCE(@presentacion, presentacion), region = @region,
        tramo = @tramo, rol = @rol, sector = @sector, vigencia = @vigencia,
-       senal_cierre = NULL, senal_cierre_en = NULL, cierre_revisado_en = NULL
+       senal_cierre = NULL, senal_cierre_en = NULL, registro_revisado_en = NULL
      WHERE id = @id`,
   ).run({
     id: previa.id,

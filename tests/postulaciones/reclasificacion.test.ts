@@ -4,7 +4,7 @@ import path from 'node:path';
 import { abrirBase, type DB } from '@/lib/db';
 import type { ClienteOcds, OcdsRecordResponse } from '@/core/cartera/ocds/client';
 import { consolidarReconvocatoria, crearOportunidad, obtenerOportunidad } from '@/core/postulaciones/db/repo';
-import { reclasificar, revisarCierres } from '@/core/postulaciones/engine/reclasificacion';
+import { reclasificar, revisarRegistros } from '@/core/postulaciones/engine/reclasificacion';
 
 const FIXTURES = path.join(process.cwd(), 'tests/cartera/fixtures/ocds');
 const record = (archivo: string): OcdsRecordResponse => JSON.parse(readFileSync(path.join(FIXTURES, archivo), 'utf8'));
@@ -86,52 +86,83 @@ describe('reclasificar', () => {
   });
 });
 
-describe('revisarCierres', () => {
+describe('revisarRegistros', () => {
   it('guarda la señal y la fecha, y la fila pasa a cerrada', async () => {
     const o = oportunidad();
     const { cliente } = clienteCon({ [o.ocid]: CON_BUENA_PRO });
-    const r = await revisarCierres(db, cliente, { hoy: '2026-12-06' });
+    const r = await revisarRegistros(db, cliente, { hoy: '2026-12-06' });
     expect(r).toMatchObject({ consultadas: 1, cerradas: 1, errores: 0 });
     const f = obtenerOportunidad(db, o.id)!;
-    expect(f).toMatchObject({ senal_cierre: 'BUENA_PRO', vigencia: 'CERRADA', cierre_revisado_en: '2026-12-06' });
+    expect(f).toMatchObject({ senal_cierre: 'BUENA_PRO', vigencia: 'CERRADA', registro_revisado_en: '2026-12-06' });
     expect(f.senal_cierre_en).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it('sin señal la fila sigue vigente, queda revisada y no se vuelve a consultar hasta dentro de una semana', async () => {
+  it('sin señal la fila sigue vigente, queda revisada y el radar principal se relee a los 3 días', async () => {
     const o = oportunidad();
     const { cliente, consultas } = clienteCon({ [o.ocid]: ABIERTA });
-    await revisarCierres(db, cliente, { hoy: '2026-12-06' });
-    expect(obtenerOportunidad(db, o.id)).toMatchObject({ senal_cierre: null, vigencia: 'VIGENTE_PROBABLE', cierre_revisado_en: '2026-12-06' });
-    await revisarCierres(db, cliente, { hoy: '2026-12-10' });
+    await revisarRegistros(db, cliente, { hoy: '2026-12-06' });
+    expect(obtenerOportunidad(db, o.id)).toMatchObject({ senal_cierre: null, vigencia: 'VIGENTE_PROBABLE', registro_revisado_en: '2026-12-06' });
+    await revisarRegistros(db, cliente, { hoy: '2026-12-08' });
     expect(consultas).toHaveLength(1);
-    await revisarCierres(db, cliente, { hoy: '2026-12-13' });
+    await revisarRegistros(db, cliente, { hoy: '2026-12-09' });
     expect(consultas).toHaveLength(2);
+  });
+
+  it('fuera del radar principal la fila se relee a la semana', async () => {
+    const o = oportunidad({ valor_referencial: 450_000 }); // complementario
+    const { cliente, consultas } = clienteCon({ [o.ocid]: ABIERTA });
+    await revisarRegistros(db, cliente, { hoy: '2026-12-06' });
+    await revisarRegistros(db, cliente, { hoy: '2026-12-12' });
+    expect(consultas).toHaveLength(1);
+    await revisarRegistros(db, cliente, { hoy: '2026-12-13' });
+    expect(consultas).toHaveLength(2);
+  });
+
+  it('guarda las fechas del cronograma de la misma lectura', async () => {
+    // CP-ABR-7-2026-MTC_21-1: convocada el 29/10, consultas hasta el 3/11, pliego y bases integradas el 9/11.
+    const o = oportunidad({ publicada_en: null });
+    const { cliente } = clienteCon({ [o.ocid]: ABIERTA });
+    const r = await revisarRegistros(db, cliente, { hoy: '2026-12-06' });
+    expect(r.con_fechas_nuevas).toBe(1);
+    expect(obtenerOportunidad(db, o.id)).toMatchObject({
+      publicada_en: '2026-10-29', consultas_fin: '2026-11-03', absolucion: '2026-11-09', integracion: '2026-11-09',
+    });
+  });
+
+  it('no pisa la fecha de convocatoria del barrido ni borra una fecha que el registro dejó de traer', async () => {
+    const o = oportunidad({ publicada_en: '2026-10-28' });
+    db.prepare("UPDATE oportunidades SET integracion = '2026-11-20' WHERE id = ?").run(o.id);
+    const sinDocumentos = structuredClone(ABIERTA);
+    sinDocumentos.records![0]!.compiledRelease!.tender!.documents = [];
+    const { cliente } = clienteCon({ [o.ocid]: sinDocumentos });
+    await revisarRegistros(db, cliente, { hoy: '2026-12-06' });
+    expect(obtenerOportunidad(db, o.id)).toMatchObject({ publicada_en: '2026-10-28', integracion: '2026-11-20', absolucion: null });
   });
 
   it('una fila cerrada no se vuelve a consultar', async () => {
     const o = oportunidad();
     const { cliente, consultas } = clienteCon({ [o.ocid]: CON_BUENA_PRO });
-    await revisarCierres(db, cliente, { hoy: '2026-12-06' });
-    await revisarCierres(db, cliente, { hoy: '2026-12-20' });
+    await revisarRegistros(db, cliente, { hoy: '2026-12-06' });
+    await revisarRegistros(db, cliente, { hoy: '2026-12-20' });
     expect(consultas).toHaveLength(1);
   });
 
   it('una consulta fallida no marca la fila como revisada: vuelve mañana', async () => {
     const o = oportunidad();
     const { cliente, consultas } = clienteCon({ [o.ocid]: new Error('503') });
-    const r = await revisarCierres(db, cliente, { hoy: '2026-12-06' });
+    const r = await revisarRegistros(db, cliente, { hoy: '2026-12-06' });
     expect(r.errores).toBe(1);
-    expect(obtenerOportunidad(db, o.id)!.cierre_revisado_en).toBeNull();
-    await revisarCierres(db, cliente, { hoy: '2026-12-07' });
+    expect(obtenerOportunidad(db, o.id)!.registro_revisado_en).toBeNull();
+    await revisarRegistros(db, cliente, { hoy: '2026-12-07' });
     expect(consultas).toHaveLength(2);
   });
 
   it('respeta el tope y empieza por las nunca revisadas', async () => {
     const vieja = oportunidad();
-    db.prepare("UPDATE oportunidades SET cierre_revisado_en = '2026-11-01' WHERE id = ?").run(vieja.id);
+    db.prepare("UPDATE oportunidades SET registro_revisado_en = '2026-11-01' WHERE id = ?").run(vieja.id);
     const nueva = oportunidad();
     const { cliente, consultas } = clienteCon({});
-    const r = await revisarCierres(db, cliente, { hoy: '2026-12-06', maximo: 1 });
+    const r = await revisarRegistros(db, cliente, { hoy: '2026-12-06', maximo: 1 });
     expect(consultas).toEqual([nueva.ocid]);
     expect(r.pendientes).toBe(1);
   });
@@ -140,7 +171,7 @@ describe('revisarCierres', () => {
     oportunidad({ valor_referencial: 50_000 }); // fuera de seguimiento
     oportunidad({ fuente: 'OXI' });
     const { cliente, consultas } = clienteCon({});
-    await revisarCierres(db, cliente, { hoy: '2026-12-06' });
+    await revisarRegistros(db, cliente, { hoy: '2026-12-06' });
     expect(consultas).toEqual([]);
   });
 });
@@ -149,7 +180,7 @@ describe('una reconvocatoria borra la señal de la llamada anterior', () => {
   it('la llamada nueva nace vigente aunque la anterior quedara desierta', async () => {
     const o = oportunidad();
     const { cliente } = clienteCon({ [o.ocid]: CON_BUENA_PRO });
-    await revisarCierres(db, cliente, { hoy: '2026-12-06' });
+    await revisarRegistros(db, cliente, { hoy: '2026-12-06' });
     expect(obtenerOportunidad(db, o.id)!.vigencia).toBe('CERRADA');
 
     consolidarReconvocatoria(db, obtenerOportunidad(db, o.id)!, {
@@ -158,7 +189,7 @@ describe('una reconvocatoria borra la señal de la llamada anterior', () => {
       publicada_en: '2026-12-05',
     });
     expect(obtenerOportunidad(db, o.id)).toMatchObject({
-      ocid: 'ocds-reconvocada', senal_cierre: null, cierre_revisado_en: null, vigencia: 'VIGENTE_PROBABLE',
+      ocid: 'ocds-reconvocada', senal_cierre: null, registro_revisado_en: null, vigencia: 'VIGENTE_PROBABLE',
     });
   });
 });

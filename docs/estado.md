@@ -71,7 +71,7 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
-- 697 pruebas automáticas, todas pasando (2026-12-06).
+- 705 pruebas automáticas, todas pasando (2026-12-06).
 
 ## Lo que todavía no funciona
 
@@ -79,8 +79,12 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   obra, ni pone lo vivo primero (paso 5). Los datos ya están en la base.
 - **«Vigente probable» no es «abierta»**: que no haya señal publicada no prueba que siga abierta;
   la buena pro se publica días o semanas después de la presentación. Lo cierra la ficha (paso 4).
-- **Por fila faltan**: absolución, integración y presentación en lo detectado; derecho de
-  participación; la evaluación GO / REVISAR / NO GO.
+- **Por fila faltan**: la presentación en lo detectado (sólo la trae la ficha, paso 4); derecho
+  de participación; la evaluación GO / REVISAR / NO GO.
+- **La corrida diaria no está programada.** Corre si la plataforma está encendida en la Mac a las
+  08:00 o si alguien la lanza a mano: no corrió el 24, 25, 27, 28 y 29/11 ni el 1/12. Se resuelve
+  con el despliegue (ver «Puesta en línea» en Preguntas abiertas). Obras por Impuestos además se
+  salta si falta `ANTHROPIC_API_KEY`.
 - **Monto de los abreviados sin monto publicado**: el lector de bases existe y acierta (12 de 13
   lecturas firmes en una muestra), pero no está conectado.
 - **Las obras convocadas por Licitación Pública Abreviada no entran.** Los criterios aceptan los
@@ -126,12 +130,18 @@ construye sin su visto bueno.
    complementario (obra en Ucayali). El «14» que se citaba antes era la diferencia con el
    criterio viejo, que deducía Lima del nombre de la entidad. Una reconvocatoria borra la señal
    de la llamada anterior. Cifras en evidencia §11.
-3. **Fechas automáticas en lo detectado**: convocatoria, fin de consultas, absolución e
-   integración desde los datos abiertos, marcadas como tales.
+3. **Hecho el 6/12: fechas automáticas en lo detectado.** Convocatoria, fin de consultas,
+   absolución e integración, leídas del mismo registro OCDS que ya se consulta para la señal de
+   cierre (sin consultas extra) y guardadas en columnas propias de la oportunidad (migración 047),
+   como dato de los datos abiertos: en procesos reintegrados el registro se queda con la primera
+   fecha y la ficha, cuando se lea, manda. La presentación no: sólo la trae la ficha, y las bases
+   remiten a la ficha. El radar principal se relee cada 3 días, el resto cada 7. Al 6/12, de las
+   829 filas abiertas de los tramos seguidos: fin de consultas en 815, absolución en 341,
+   integración en 395 (evidencia §12).
 4. **La extensión también para lo detectado — decidido por Willy el 5/12: sí, radar principal.**
    Una cola diaria de fichas por abrir: radar principal, sin señal de cierre, consultoría primero.
    Clasificación de urgencia del prompt: hasta 72 horas URGENTE, de 4 a 7 días PRÓXIMO, más de 7
-   PLANIFICAR. Depende del paso 3. Hoy serían 84 fichas de consultoría y 208 de obra en el
+   PLANIFICAR. Ya no depende de nada. Hoy serían 84 fichas de consultoría y 208 de obra en el
    radar principal, sin contar las que se cierran solas al publicarse la señal.
 5. **Mostrar el radar como lo pide el prompt**: por sector, consultoría primero, vivas primero.
 6. **Hecho el 5/12 (decidido por Willy): procesos enlazados a convocatorias anuladas.** No era sólo
@@ -171,6 +181,16 @@ construye sin su visto bueno.
 
 ### Preguntas abiertas a GBO
 
+- **Puesta en línea (decide Willy).** Hoy la plataforma vive sólo en la Mac. Propuesta: un
+  servidor pequeño en la nube con la plataforma, la base, la corrida diaria a las 07:00 y el
+  respaldo diario; un subdominio de GBO (p. ej. `licitaciones.gboingenieros.com`) con HTTPS; una
+  cuenta por persona (Willy ADMIN, Mónica y Johvany USUARIO). Antes: probar desde el servidor que
+  la API del OECE responde (la nota de que sólo se alcanza desde la Mac no está verificada), y
+  endurecer el acceso (intentos de inicio de sesión, cookies, revisión de seguridad). Plan B si el
+  OECE no responde: una máquina de GBO o la Mac con un túnel seguro. Para mostrarla fuera de GBO,
+  una instancia aparte con la base de demostración. Falta decidir: dónde corre, de quién es la
+  cuenta del servidor, quién administra `gboingenieros.com`, y si GBO acepta sus datos ahí. El
+  dominio `licitaciones.gbo.pe` que trae la extensión parece un supuesto.
 - Si el Callao cuenta como Lima (mueve 7 convocatorias).
 - Si siguen obras para anticipar su supervisión: listar las 383 o cruzarlas por CUI. La respuesta
   ahora pesa más: hoy sólo se ven las obras por Licitación Pública, y las abreviadas son cinco
@@ -382,6 +402,8 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06 (tarde).** Paso 3 hecho: fechas de los datos abiertos en lo detectado. Anotado
+  que la corrida diaria no está programada y la propuesta de puesta en línea.
 - **2026-12-06.** Clasificación guardada y recalculada con la señal de cierre (paso 2 hecho,
   aprobado por Willy). El radar principal queda en 292 vigentes probables: 84 de consultoría.
 - **2026-12-05 (cierre).** Clasificador único hecho, con pruebas (`clasificacion.ts`); retirados

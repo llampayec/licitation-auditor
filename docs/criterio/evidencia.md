@@ -492,6 +492,29 @@ consulta `SELECT tramo, vigencia, rol, COUNT(*) FROM oportunidades GROUP BY 1, 2
 
 ---
 
+## 12 · Fechas de los datos abiertos en lo detectado (2026-12-06)
+
+Lectura del registro OCDS de las filas abiertas (sin señal de cierre) de los tramos seguidos, el
+2026-12-06: 816 consultadas, 0 errores, ninguna señal de cierre nueva respecto de §11. De las 829
+filas abiertas:
+
+| Fecha | Filas con la fecha | Del radar principal, consultoría (91 abiertas) |
+|---|---|---|
+| Fin de consultas | 815 | 91 |
+| Absolución | 341 | 37 |
+| Integración | 395 | 42 |
+
+Que falten absolución o integración no distingue entre «todavía no ocurrió» y «el registro no lo
+publicó»: eso lo dice la ficha. Hay más integraciones que absoluciones porque una convocatoria
+sin consultas publica las bases integradas sin pliego. La precisión de estas fechas contra la
+ficha es la de §8: fin de consultas 8 de 9, absolución e integración 6 de 9 (fallan en los
+reintegrados).
+
+**Cómo repetirlo:** `npx tsx scripts/clasificacion-recalcular.ts` y
+`SELECT COUNT(*), SUM(consultas_fin IS NOT NULL), SUM(absolucion IS NOT NULL), SUM(integracion IS NOT NULL) FROM oportunidades WHERE senal_cierre IS NULL AND tramo IN ('PRINCIPAL','COMPLEMENTARIO','SIN_MONTO','SIN_UBICACION')`.
+
+---
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.
