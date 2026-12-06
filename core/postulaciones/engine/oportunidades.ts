@@ -24,6 +24,28 @@ import { MOTIVOS_DESCARTE, PASO_BUSQUEDA, PASO_DECISION, type Oportunidad } from
 
 export class ErrorOportunidad extends Error {}
 
+/**
+ * Lleva al proceso el historial que se escribió cuando esto era sólo una oportunidad.
+ *
+ * Una reconvocatoria consolidada se anota mientras la convocatoria está en la bandeja, cuando
+ * todavía no hay proceso al que colgarla. Al pasar a la cartera, esas entradas tienen que viajar
+ * con ella: si no, al abrir el proceso no se ve que hubo dos llamadas.
+ */
+function adoptarHistorialDeLaOportunidad(db: DB, oportunidadId: string, procesoId: string, autor: string) {
+  const r = db
+    .prepare(`UPDATE historial SET proceso_id = ? WHERE proceso_id IS NULL AND campo LIKE ?`)
+    .run(procesoId, `oportunidad.${oportunidadId}%`);
+  if (r.changes > 0) {
+    registrarHistorial(db, {
+      autor,
+      proceso_id: procesoId,
+      campo: 'historial',
+      valor_nuevo: `Se trajeron ${r.changes} anotación(es) de cuando era una oportunidad detectada`,
+      tipo: 'MIGRACION',
+    });
+  }
+}
+
 function marcarDecidida(db: DB, o: Oportunidad, estado: Oportunidad['estado'], usuarioId: string, extra: Partial<Oportunidad> = {}) {
   const ahora = ahoraISO();
   db.prepare(
@@ -33,12 +55,13 @@ function marcarDecidida(db: DB, o: Oportunidad, estado: Oportunidad['estado'], u
   ).run({
     id: o.id,
     estado,
-    decidida_en: estado === 'EVALUANDO' ? o.decidida_en : ahora,
+    decidida_en: o.decidida_en ?? ahora,
     decidida_por: usuarioId,
     motivo_descarte: extra.motivo_descarte ?? null,
     nota: extra.nota ?? null,
     proceso_id: extra.proceso_id ?? null,
   });
+  if (extra.proceso_id) adoptarHistorialDeLaOportunidad(db, o.id, extra.proceso_id, usuarioId);
   registrarHistorial(db, {
     autor: usuarioId,
     proceso_id: extra.proceso_id ?? null,
@@ -130,7 +153,11 @@ export function postularOportunidad(
 ): string {
   const o = obtenerOportunidad(db, oportunidadId);
   if (!o) throw new ErrorOportunidad('La oportunidad no existe');
-  if (o.estado === 'POSTULAR' && o.proceso_id) return o.proceso_id;
+  // Ya postulada: el proceso existe y su decisión pasó de «Evaluando». Volver a postular no hace nada.
+  if (o.proceso_id) {
+    const p = db.prepare('SELECT decision FROM procesos WHERE id = ?').get(o.proceso_id) as { decision: string } | undefined;
+    if (p && p.decision !== 'EVALUANDO' && p.decision !== 'POR_REVISAR') return o.proceso_id;
+  }
   const linea = datos.linea ?? o.linea_sugerida;
   if (!linea && !o.proceso_id) throw new ErrorOportunidad('Falta la línea del proceso');
 
@@ -141,7 +168,7 @@ export function postularOportunidad(
       db.prepare(`UPDATE procesos SET decision = 'PARTICIPAR', actualizado_en = ? WHERE id = ?`).run(ahoraISO(), procesoId);
       registrarHistorial(db, { autor: usuarioId, proceso_id: procesoId, campo: 'decision', valor_anterior: 'EVALUANDO', valor_nuevo: 'PARTICIPAR', tipo: 'EDICION' });
     } else procesoId = crearProcesoDesde(db, o, linea!, 'PARTICIPAR', usuarioId, datos);
-    const decidida = marcarDecidida(db, o, 'POSTULAR', usuarioId, { proceso_id: procesoId });
+    const decidida = marcarDecidida(db, o, 'EN_CARTERA', usuarioId, { proceso_id: procesoId });
     const post = postulacionDe(db, procesoId) ?? crearPostulacion(db, procesoId, { oportunidad_id: o.id, cliente_postor: datos.cliente_postor ?? null });
     const ctx: ContextoPaso = { autor: 'sistema', procesoId };
     const desdeBusqueda = o.publicada_en ? `${o.publicada_en}T12:00:00.000Z` : o.detectada_en;
@@ -173,7 +200,7 @@ export function evaluarOportunidad(db: DB, oportunidadId: string, usuarioId: str
   if (o.proceso_id) return o.proceso_id;
   return db.transaction(() => {
     const procesoId = crearProcesoDesde(db, o, o.linea_sugerida ?? 'Por definir', 'EVALUANDO', usuarioId);
-    marcarDecidida(db, o, 'EVALUANDO', usuarioId, { nota: nota ?? null, proceso_id: procesoId });
+    marcarDecidida(db, o, 'EN_CARTERA', usuarioId, { nota: nota ?? null, proceso_id: procesoId });
     recalcular(db, procesoId, ahoraISO().slice(0, 10), leerConfiguracion(db));
     return procesoId;
   })();

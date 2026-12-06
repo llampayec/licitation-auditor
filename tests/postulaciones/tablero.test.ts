@@ -140,7 +140,7 @@ describe('bandeja', () => {
     expect(decididas[0]!.motivo_descarte).toBe('Plazo insuficiente');
     expect(decididas[0]!.decidida_por_nombre).toBe('Mónica');
     expect(decididas[0]!.criterio_nombre).toContain('Consultoría de obra');
-    expect(contarBandeja(db)).toEqual({ nuevas: 1, evaluando: 0, postuladas: 0, descartadas: 1 });
+    expect(contarBandeja(db)).toEqual({ nuevas: 1, enCartera: 0, descartadas: 1 });
   });
 
   it('ordena primero las que presentan antes', () => {

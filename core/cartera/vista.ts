@@ -221,10 +221,15 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
 
   const ops = db
     .prepare(
-      `SELECT id, nomenclatura, entidad, objeto, valor_referencial, presentacion, linea_sugerida, estado, nota
-       FROM oportunidades WHERE estado IN ('NUEVA', 'EVALUANDO') AND proceso_id IS NULL AND (presentacion IS NULL OR presentacion >= ?)`,
+      // Sólo el radar principal. El umbral de GBO deja fuera 922 convocatorias que siguen
+      // guardadas y consultables; meterlas acá convertiría la cartera en un volcadero.
+      `SELECT id, nomenclatura, entidad, objeto, valor_referencial, presentacion, linea_sugerida, estado, nota,
+              categoria, fuente
+       FROM oportunidades
+        WHERE estado = 'NUEVA' AND proceso_id IS NULL AND tramo = 'PRINCIPAL'
+          AND (presentacion IS NULL OR presentacion >= ?)`,
     )
-    .all(hoy) as { id: string; nomenclatura: string | null; entidad: string | null; objeto: string | null; valor_referencial: number | null; presentacion: string | null; linea_sugerida: string | null; estado: string; nota: string | null }[];
+    .all(hoy) as { id: string; nomenclatura: string | null; entidad: string | null; objeto: string | null; valor_referencial: number | null; presentacion: string | null; linea_sugerida: string | null; estado: string; nota: string | null; categoria: string | null; fuente: string }[];
   for (const o of ops) {
     const vr = o.valor_referencial && o.valor_referencial > 0 ? o.valor_referencial : null;
     filas.push({
@@ -235,13 +240,17 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       entidad: o.entidad,
       nomenclatura: o.nomenclatura,
       linea: o.linea_sugerida,
-      familia: null,
-      sector: null,
+      // La familia es lo que separa el negocio de GBO de lo que no lo es, y el dato ya venía en el
+      // registro OCDS: `works` es ejecución de obra, `services` es consultoría de obra. De 244
+      // works, ninguna menciona supervisión; de 69 services, 52 sí. Así las pestañas que ya existen
+      // —Consultoría de obra, Obras— filtran también lo detectado, sin añadir otro control.
+      familia: o.fuente === 'OXI' ? 'OXI' : o.categoria === 'works' ? 'OBRA' : o.categoria === 'services' ? 'CONSULTORIA' : null,
+      sector: null, // lo detectado trae `linea` sugerida por las palabras del objeto; el sector se fija al entrar a la cartera
       revisadaHoy: false,
       presentacion: o.presentacion,
       buenaPro: null,
       faltan: o.presentacion && o.presentacion >= hoy ? diasHabiles(hoy, o.presentacion, feriados) : null,
-      estado: o.estado === 'EVALUANDO' ? 'EVALUANDO' : 'POR_REVISAR',
+      estado: 'POR_REVISAR', // la consulta sólo trae las que aún no tienen proceso
       postor: vr
         ? { valorReferencial: vr, moneda: 'PEN', piso: Math.round(vr * 90) / 100, exigida: vr, exigidaPorDefecto: true, candidatos: [], suma: 0, alcanza: false, falta: vr, cliente: null, sugerida: null }
         : null,

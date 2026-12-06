@@ -1,4 +1,5 @@
 import type { DB } from '@/lib/db';
+import { raizNomenclatura } from '@/core/cartera/engine/lifecycle';
 import { CAMPOS_EQUIPO, CAMPOS_SEACE, CAMPOS_CALCULADOS, type Hito, type Proceso, type TipoHistorial } from './schema';
 import type { FeriadoConfig } from './configuracion';
 
@@ -36,6 +37,36 @@ export function obtenerProceso(db: DB, id: string): Proceso | undefined {
 
 export function procesoPorNomenclatura(db: DB, nomenclatura: string): Proceso | undefined {
   return db.prepare('SELECT * FROM procesos WHERE nomenclatura = ?').get(nomenclatura.trim()) as Proceso | undefined;
+}
+
+/**
+ * El proceso de esa entidad cuya nomenclatura comparte raíz, sea cual sea el número de convocatoria.
+ *
+ * Una reconvocatoria tras un desierto cambia el sufijo -n por -n+1 y sigue siendo el mismo proceso.
+ * Cruzar por nomenclatura exacta la trata como hallazgo nuevo; cruzar por raíz la reconoce.
+ */
+export function procesoPorRaiz(db: DB, raiz: string, entidad: string | null): Proceso | undefined {
+  const candidatos = db
+    .prepare('SELECT * FROM procesos WHERE nomenclatura IS NOT NULL')
+    .all() as Proceso[];
+  return candidatos.find(
+    (p) => raizNomenclatura(String(p.nomenclatura)) === raiz && mismaEntidad(p.entidad, entidad),
+  );
+}
+
+/**
+ * Si dos registros son de la misma entidad.
+ *
+ * La entidad desambigua, pero sólo cuando las dos partes la traen: la nomenclatura no es única en
+ * el país y sin entidad no se puede distinguir a cinco municipalidades que comparten código. Si
+ * falta en alguno de los dos lados, decide la raíz sola. Es un caso degenerado —uno de 130 procesos
+ * al 5/12/2026— y errar aquí hacia el cruce es preferible a dejar entrar como hallazgo nuevo algo
+ * que GBO ya tiene en la cartera.
+ */
+export function mismaEntidad(a: string | null | undefined, b: string | null | undefined): boolean {
+  const x = (a ?? '').trim();
+  const y = (b ?? '').trim();
+  return !x || !y ? true : x === y;
 }
 
 export function hitosDe(db: DB, procesoId: string): Hito[] {

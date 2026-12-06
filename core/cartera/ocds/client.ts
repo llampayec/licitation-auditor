@@ -70,6 +70,26 @@ export interface OcdsContract {
   documents?: OcdsDocument[];
 }
 
+/** Dirección de una parte. En los datos del OECE, `region` y `department` repiten el mismo valor. */
+export interface OcdsAddress {
+  streetAddress?: string;
+  locality?: string;
+  region?: string;
+  department?: string;
+  countryName?: string;
+}
+
+/**
+ * Una parte del proceso. El arreglo mezcla a quien convoca con todos los postores, y sólo la
+ * primera trae dirección, así que hay que elegirla por `roles` y nunca por posición.
+ */
+export interface OcdsParty {
+  id?: string;
+  name?: string;
+  roles?: string[];
+  address?: OcdsAddress;
+}
+
 export interface OcdsCompiledRelease {
   ocid: string;
   id?: string;
@@ -78,6 +98,8 @@ export interface OcdsCompiledRelease {
   tender?: OcdsTender;
   awards?: OcdsAward[];
   contracts?: OcdsContract[];
+  /** Sólo viaja en /record. La respuesta de /search no la incluye. */
+  parties?: OcdsParty[];
 }
 
 export interface OcdsSearchResultItem {

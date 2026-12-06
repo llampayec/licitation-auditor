@@ -32,7 +32,7 @@ export async function FichaOportunidad({ id, cerrarHref, faltaLinea }: { id: str
   const ctx = contextoDecision(base, o, hoy, cfg.feriadosSet);
   const faltan = o.presentacion && o.presentacion >= hoy ? diasHabiles(hoy, o.presentacion, cfg.feriadosSet) : null;
   const lineas = [...new Set([...LINEAS_BASE, ...valoresFiltro(base).lineas])].sort();
-  const pendiente = o.estado === 'NUEVA' || o.estado === 'EVALUANDO';
+  const pendiente = o.estado === 'NUEVA';
   const otrasEnSemana = ctx.semana.filter((s) => s.nomenclatura !== o.nomenclatura);
   const mismoDia = otrasEnSemana.filter((s) => s.fecha === o.presentacion).length;
 
@@ -162,7 +162,7 @@ export async function FichaOportunidad({ id, cerrarHref, faltaLinea }: { id: str
                     </select>
                   )}
                   <BotonEnvio name="accion" value="POSTULAR" enCurso="Pasando…" className="rounded-lg bg-[var(--marino)] px-5 py-2 text-sm font-medium text-white hover:bg-[var(--marino-2)]">Postular</BotonEnvio>
-                  {o.estado !== 'EVALUANDO' && (
+                  {o.estado === 'NUEVA' && (
                     <BotonEnvio name="accion" value="EVALUANDO" enCurso="Guardando…" className="rounded-lg border border-[var(--borde)] bg-white px-4 py-2 text-sm hover:bg-[var(--acento-suave)]">Seguir evaluando</BotonEnvio>
                   )}
                 </div>
@@ -178,7 +178,7 @@ export async function FichaOportunidad({ id, cerrarHref, faltaLinea }: { id: str
           )}
           {!pendiente && (
             <p className="text-sm text-[var(--suave)]">
-              {o.estado === 'POSTULAR' ? 'Esta convocatoria pasó a la preparación de propuestas.' : `Descartada · ${o.motivo_descarte ?? ''}`}
+              {o.estado === 'EN_CARTERA' ? 'Esta convocatoria está en la cartera.' : `Descartada · ${o.motivo_descarte ?? ''}`}
               {o.nota ? ` · ${o.nota}` : ''}
             </p>
           )}

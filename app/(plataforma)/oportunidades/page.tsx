@@ -37,8 +37,8 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
     return s ? `/oportunidades?${s}` : '/oportunidades';
   };
   const sel = 'rounded-full border border-[var(--borde)] bg-white px-4 py-2 text-sm shadow-sm outline-none transition focus:border-[var(--acento)]';
-  const porDecidir = cuenta.nuevas + cuenta.evaluando;
-  const yaDecididas = cuenta.postuladas + cuenta.descartadas;
+  const porDecidir = cuenta.nuevas;
+  const yaDecididas = cuenta.enCartera + cuenta.descartadas;
 
   return (
     <div className="space-y-6">
@@ -113,8 +113,8 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
                     {o.linea_sugerida && <span className="rounded-md bg-[var(--acento-suave)] px-2.5 py-0.5 text-[var(--acento)]">{o.linea_sugerida}</span>}
-                    {o.estado === 'EVALUANDO' && <span className="rounded-md bg-[var(--ambar-suave)] px-2.5 py-0.5 text-[var(--ambar)]">En evaluación</span>}
-                    {o.estado === 'POSTULAR' && <span className="rounded-md bg-[var(--verde-suave)] px-2.5 py-0.5 text-[var(--verde)]">Pasó a Propuestas</span>}
+                    {o.estado === 'EN_CARTERA' && <span className="rounded-md bg-[var(--acento-suave)] px-2.5 py-0.5 text-[var(--acento)]">En la cartera</span>}
+                    
                     {o.estado === 'DESCARTADA' && <span className="rounded-md bg-stone-100 px-2.5 py-0.5 text-stone-600">Descartada · {o.motivo_descarte}</span>}
                   </div>
                 </div>
@@ -162,7 +162,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
                         ⋯
                       </summary>
                       <div className="entra absolute right-0 z-10 mt-1 w-64 space-y-3 rounded-2xl bg-white p-3 shadow-xl ring-1 ring-[var(--borde)]">
-                        {o.estado !== 'EVALUANDO' && (
+                        {o.estado === 'NUEVA' && (
                           <FormAccion accion={decidirOportunidad}>
                             <input type="hidden" name="id" value={o.id} />
                             <input type="hidden" name="accion" value="EVALUANDO" />

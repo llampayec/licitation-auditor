@@ -517,7 +517,7 @@ function decisionesPendientes(db: DB, hoy: string): { decisiones: Decision[]; oc
   const ops = db
     .prepare(
       `SELECT id, nomenclatura, objeto, entidad, valor_referencial, moneda, presentacion, linea_sugerida, estado, fuente, url
-       FROM oportunidades WHERE estado IN ('NUEVA', 'EVALUANDO') AND proceso_id IS NULL
+       FROM oportunidades WHERE estado = 'NUEVA' AND proceso_id IS NULL
        ORDER BY presentacion IS NULL, presentacion, detectada_en DESC`,
     )
     .all() as { id: string; nomenclatura: string | null; objeto: string | null; entidad: string | null; valor_referencial: number | null; moneda: string | null; presentacion: string | null; linea_sugerida: string | null; estado: string; fuente: string; url: string | null }[];
@@ -528,7 +528,7 @@ function decisionesPendientes(db: DB, hoy: string): { decisiones: Decision[]; oc
       tipo: 'OPORTUNIDAD' as const,
       id: o.id,
       titulo: titulo(o),
-      detalle: [o.entidad, o.valor_referencial ? `${o.moneda === 'USD' ? 'US$' : 'S/'} ${formatoMonto(o.valor_referencial)}` : null, o.estado === 'EVALUANDO' ? 'en evaluación' : 'nueva']
+      detalle: [o.entidad, o.valor_referencial ? `${o.moneda === 'USD' ? 'US$' : 'S/'} ${formatoMonto(o.valor_referencial)}` : null, 'nueva']
         .filter(Boolean)
         .join(' · '),
       presentacion: o.presentacion,

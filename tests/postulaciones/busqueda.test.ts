@@ -206,4 +206,145 @@ describe('búsqueda diaria', () => {
       buscarOportunidades(db, cliente, { ahora: '2026-11-09T12:00:00.000Z', meses: ['2026-11'] }),
     ).rejects.toThrow('HTTP 503');
   });
+
+  it('no guarda dos veces la misma convocatoria publicada bajo dos ocid', async () => {
+    // El OECE republica la misma convocatoria con otro ocid: misma nomenclatura, mismo objeto,
+    // mismo monto, misma fecha. El 4/12/2026 había 36 así, contadas dos veces cada una.
+    const cliente = clienteFalso([
+      respuesta([
+        crudo('ocds-a', 'CP CON-SM-1-2026-MPLM-SM/C-1', 'SUPERVISION DE OBRA: MEJORAMIENTO DE TRANSITABILIDAD'),
+        crudo('ocds-b', 'CP CON-SM-1-2026-MPLM-SM/C-1', 'SUPERVISION DE OBRA: MEJORAMIENTO DE TRANSITABILIDAD'),
+      ]),
+    ]);
+    const r = await buscarOportunidades(db, cliente, { ahora: '2026-11-07T12:00:00.000Z', meses: ['2026-11'], categorias: ['services'] });
+    expect(r.nuevas).toBe(1);
+    expect(db.prepare('SELECT COUNT(*) n FROM oportunidades').get()).toEqual({ n: 1 });
+  });
+
+
+  it('una reconvocatoria actualiza la oportunidad en vez de crear otra', async () => {
+    // Mónica lleva una fila por proceso: su cartera no tiene ni uno con dos convocatorias.
+    const primera = await buscarOportunidades(db, clienteFalso([respuesta([
+      crudo('ocds-1', 'CP-ABR-2-2026-MDP-1', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL COLEGIO'),
+    ])]), { ahora: '2026-10-01T12:00:00.000Z', meses: ['2026-10'], categorias: ['services'] });
+    expect(primera.nuevas).toBe(1);
+
+    const segunda = await buscarOportunidades(db, clienteFalso([respuesta([
+      crudo('ocds-2', 'CP-ABR-2-2026-MDP-2', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL COLEGIO'),
+    ])]), { ahora: '2026-11-02T12:00:00.000Z', meses: ['2026-11'], categorias: ['services'] });
+    expect(segunda.nuevas).toBe(0);
+    expect(segunda.consolidadas).toBe(1);
+
+    const filas = db.prepare('SELECT nomenclatura, ocid FROM oportunidades').all();
+    expect(filas).toHaveLength(1);
+    expect(filas[0]).toMatchObject({ nomenclatura: 'CP-ABR-2-2026-MDP-2', ocid: 'ocds-2' });
+  });
+
+  it('al consolidar conserva el monto que la reconvocatoria no publica', async () => {
+    // La segunda llamada suele venir en cero. Perder un monto que ya se sabía sería un retroceso.
+    const con = crudo('ocds-1', 'CP-ABR-2-2026-MDP-1', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL COLEGIO');
+    await buscarOportunidades(db, clienteFalso([respuesta([con])]), {
+      ahora: '2026-10-01T12:00:00.000Z', meses: ['2026-10'], categorias: ['services'], ubicar: async () => 'ANCASH',
+    });
+    const sin = crudo('ocds-2', 'CP-ABR-2-2026-MDP-2', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL COLEGIO');
+    sin.compiledRelease.tender!.value = { amount: 0, currency: 'PEN' };
+    await buscarOportunidades(db, clienteFalso([respuesta([sin])]), {
+      ahora: '2026-11-02T12:00:00.000Z', meses: ['2026-11'], categorias: ['services'], ubicar: async () => 'ANCASH',
+    });
+    expect(db.prepare('SELECT valor_referencial v, tramo FROM oportunidades').get()).toEqual({
+      v: 2_000_000,
+      tramo: 'PRINCIPAL',
+    });
+  });
+
+  it('la consolidación queda en el historial', async () => {
+    await buscarOportunidades(db, clienteFalso([respuesta([
+      crudo('ocds-1', 'CP-ABR-2-2026-MDP-1', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL COLEGIO'),
+    ])]), { ahora: '2026-10-01T12:00:00.000Z', meses: ['2026-10'], categorias: ['services'] });
+    await buscarOportunidades(db, clienteFalso([respuesta([
+      crudo('ocds-2', 'CP-ABR-2-2026-MDP-2', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL COLEGIO'),
+    ])]), { ahora: '2026-11-02T12:00:00.000Z', meses: ['2026-11'], categorias: ['services'] });
+    const h = db.prepare(`SELECT valor_anterior, valor_nuevo, tipo FROM historial WHERE tipo = 'RECONVOCATORIA'`).get();
+    expect(h).toMatchObject({
+      valor_anterior: 'CP-ABR-2-2026-MDP-1',
+      valor_nuevo: 'CP-ABR-2-2026-MDP-2',
+      tipo: 'RECONVOCATORIA',
+    });
+  });
+
+  it('la reconvocatoria de un proceso que GBO ya sigue no entra como hallazgo nuevo', async () => {
+    // Antes entraba: el cruce era por nomenclatura exacta y el sufijo había cambiado.
+    crearProceso(db, {
+      origen: 'SEACE',
+      nomenclatura: 'CP-ABR-2-2026-MDP-1',
+      entidad: 'GOBIERNO REGIONAL DE PASCO',
+      objeto: 'SUPERVISION DEL COLEGIO',
+      linea: 'COLEGIOS',
+    }, 'u-1');
+    const r = await buscarOportunidades(db, clienteFalso([respuesta([
+      crudo('ocds-2', 'CP-ABR-2-2026-MDP-2', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL COLEGIO'),
+    ])]), { ahora: '2026-11-02T12:00:00.000Z', meses: ['2026-11'], categorias: ['services'] });
+
+    expect(r.nuevas).toBe(0);
+    expect(r.reconvocatorias).toBe(1);
+    expect(db.prepare('SELECT COUNT(*) n FROM oportunidades').get()).toEqual({ n: 0 });
+    const proc = db.prepare('SELECT revision_pendiente, motivo_revision FROM procesos').get() as {
+      revision_pendiente: number;
+      motivo_revision: string | null;
+    };
+    expect(proc.revision_pendiente).toBe(1);
+    expect(proc.motivo_revision).toContain('CP-ABR-2-2026-MDP-2');
+  });
+
+  it('dos entidades distintas con la misma nomenclatura son dos convocatorias', async () => {
+    // CP-ABR-1-2026-MDA/CS-1 pertenecía a cinco municipalidades a la vez: «MDA» es cualquier
+    // Municipalidad Distrital de A-algo y cada una numera desde el uno. Deduplicar sólo por
+    // nomenclatura descartaba convocatorias legítimas.
+    const deA = crudo('ocds-a', 'CP-ABR-1-2026-MDA/CS-1', 'SUPERVISION DE OBRA EN ACOCHACA');
+    const deB = crudo('ocds-b', 'CP-ABR-1-2026-MDA/CS-1', 'SUPERVISION DE OBRA EN APATA');
+    deB.compiledRelease.tender!.procuringEntity = { name: 'MUNICIPALIDAD DISTRITAL DE APATA' };
+    const r = await buscarOportunidades(db, clienteFalso([respuesta([deA, deB])]), {
+      ahora: '2026-11-07T12:00:00.000Z', meses: ['2026-11'], categorias: ['services'],
+    });
+    expect(r.nuevas).toBe(2);
+  });
+
+  it('guarda el departamento que le entrega el ubicador', async () => {
+    const cliente = clienteFalso([
+      respuesta([crudo('ocds-1', 'CP CON-SM-1-2026-A-1', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL HOSPITAL')]),
+    ]);
+    const r = await buscarOportunidades(db, cliente, {
+      ahora: '2026-11-07T12:00:00.000Z',
+      meses: ['2026-11'],
+      categorias: ['services'],
+      ubicar: async () => 'ANCASH',
+    });
+    expect(r.nuevas).toBe(1);
+    expect(db.prepare('SELECT region, tramo FROM oportunidades').get()).toEqual({ region: 'ANCASH', tramo: 'PRINCIPAL' });
+  });
+
+  it('sin ubicador la convocatoria se guarda igual, sin departamento', async () => {
+    // Perder la detección sería mucho peor que no saber de dónde es: el relleno la recoge después.
+    const cliente = clienteFalso([
+      respuesta([crudo('ocds-1', 'CP CON-SM-1-2026-A-1', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL HOSPITAL')]),
+    ]);
+    const r = await buscarOportunidades(db, cliente, { ahora: '2026-11-07T12:00:00.000Z', meses: ['2026-11'], categorias: ['services'] });
+    expect(r.nuevas).toBe(1);
+    expect(db.prepare('SELECT region, tramo FROM oportunidades').get()).toEqual({ region: null, tramo: 'SIN_UBICACION' });
+  });
+
+  it('el tramo se calcula al guardar, con la regla de Lima', async () => {
+    const cliente = clienteFalso([
+      respuesta([crudo('ocds-1', 'CP CON-SM-1-2026-A-1', 'CONSULTORIA DE OBRA PARA LA SUPERVISION DEL HOSPITAL')]),
+    ]);
+    // 2 000 000 fuera de Lima sería principal igual; lo que se comprueba es que el cálculo ocurre
+    // en el guardado y no queda en NULL esperando a que alguien corra un script.
+    await buscarOportunidades(db, cliente, {
+      ahora: '2026-11-07T12:00:00.000Z',
+      meses: ['2026-11'],
+      categorias: ['services'],
+      ubicar: async () => 'LIMA',
+    });
+    expect(db.prepare('SELECT tramo FROM oportunidades').get()).toEqual({ tramo: 'PRINCIPAL' });
+  });
 });

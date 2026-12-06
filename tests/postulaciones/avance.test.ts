@@ -265,7 +265,7 @@ describe('bandeja de oportunidades', () => {
     expect(proc.decision).toBe('PARTICIPAR');
     expect(proc.linea).toBe('HOSPITALES');
     expect(proc.ocid).toBe('ocds-dgv273-seacev3-9');
-    expect(obtenerOportunidad(db, o.id)!.estado).toBe('POSTULAR');
+    expect(obtenerOportunidad(db, o.id)!.estado).toBe('EN_CARTERA');
   });
 
   it('descartar exige un motivo de la lista y no crea nada en la cartera', () => {

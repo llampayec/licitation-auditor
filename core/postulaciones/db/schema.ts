@@ -12,7 +12,8 @@ export type SituacionPostulacion =
   | 'NO_POSTULADA'
   | 'CERRADA';
 export type ResultadoPostulacion = 'GANO' | 'NO_GANO' | 'DESCALIFICADO_ERROR_FORMAL' | 'DESIERTO' | 'NULO';
-export type EstadoOportunidad = 'NUEVA' | 'EVALUANDO' | 'POSTULAR' | 'DESCARTADA';
+/** Una oportunidad sólo responde si entra a la cartera. Lo que pasa después es procesos.decision. */
+export type EstadoOportunidad = 'NUEVA' | 'EN_CARTERA' | 'DESCARTADA';
 
 /** Motivos de descarte que ofrece la bandeja (R0.5). */
 export const MOTIVOS_DESCARTE = [

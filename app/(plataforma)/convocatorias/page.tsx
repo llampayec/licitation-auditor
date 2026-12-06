@@ -74,9 +74,14 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
   const base = db();
   const hoy = hoyLima();
   const cfg = leerConfiguracion(base);
-  // La cartera son convocatorias. Las oportunidades detectadas tienen su propia pantalla: mezclarlas
-  // acá hacía que algo que nadie miró todavía se viera tan importante como un expediente en marcha.
-  const todas = filasCartera(base, hoy, cfg.feriadosSet).filter((f) => f.tipo === 'PROCESO');
+  // Una sola cartera: lo que viene del Excel de GBO y lo que encontró el barrido, en la misma lista.
+  //
+  // Estuvieron separadas en dos pantallas por un motivo razonable —algo que nadie miró todavía no
+  // puede verse tan importante como un expediente en marcha— pero la separación era justo lo que
+  // GBO pedía no tener. Lo que resuelve el motivo no es partir la lista, son el umbral y el orden:
+  // `filasCartera` sólo trae lo detectado que está en el radar principal de GBO, y el filtro de
+  // estado abre en lo que se está trabajando, con lo nuevo a un clic en «Sin decidir».
+  const todas = filasCartera(base, hoy, cfg.feriadosSet);
   // Sin pestaña pedida se abre en lo que hay que hacer, no en la lista completa: entrar a la cartera
   // y ver 105 filas obliga a buscar; entrar y ver lo que vence hoy, no.
   const vista = VISTAS.find((v) => v.id === sp.v) ?? VISTAS[0];

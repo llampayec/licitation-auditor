@@ -1,6 +1,6 @@
 import type { DB } from '@/lib/db';
 import { ClienteOcds } from '@/core/cartera/ocds/client';
-import { buscarOportunidades } from './busqueda';
+import { buscarOportunidades, ubicadorDe } from './busqueda';
 import { buscarOxi } from './oxi';
 
 /**
@@ -33,7 +33,8 @@ export function buscarHoy(db: DB, opciones: { cliente?: ClienteOcds } = {}): Pro
   enCurso ??= (async () => {
     const r: UltimaBusqueda = { en: new Date().toISOString(), seace: { revisadas: 0, nuevas: 0 }, oxi: { revisadas: 0, nuevas: 0 } };
     try {
-      const s = await buscarOportunidades(db, opciones.cliente ?? new ClienteOcds());
+      const cliente = opciones.cliente ?? new ClienteOcds();
+      const s = await buscarOportunidades(db, cliente, { ubicar: ubicadorDe(cliente) });
       r.seace = { revisadas: s.revisadas, nuevas: s.nuevas };
     } catch (e) {
       r.seace.error = e instanceof Error ? e.message : String(e);

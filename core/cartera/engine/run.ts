@@ -6,7 +6,7 @@ import { aplicarFuente } from './diff';
 import { cicloDeVida, nomenclaturaSiguiente } from './lifecycle';
 import { recalcular, marcarRevision } from './recalculo';
 import { evaluarRevision } from './revision';
-import { buscarOportunidades } from '@/core/postulaciones/engine/busqueda';
+import { buscarOportunidades, ubicadorDe } from '@/core/postulaciones/engine/busqueda';
 import { buscarEnFuentesWeb, type Lector } from '@/core/postulaciones/engine/fuentesWeb';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 import { ClienteOcds } from '../ocds/client';
@@ -298,7 +298,7 @@ export async function ejecutarCarteraDiario(
 
     // Búsqueda de convocatorias nuevas con los criterios de GBO (decisión 36).
     try {
-      const hallazgo = await buscarOportunidades(db, cliente, { ejecucionId });
+      const hallazgo = await buscarOportunidades(db, cliente, { ejecucionId, ubicar: ubicadorDe(cliente) });
       res.oportunidades_revisadas = hallazgo.revisadas;
       res.oportunidades_nuevas = hallazgo.nuevas;
     } catch (err) {

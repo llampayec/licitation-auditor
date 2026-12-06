@@ -101,3 +101,28 @@ export function nomenclaturaSiguiente(nom: string): string | null {
   const m = nom.match(/^(.*-)(\d+)\s*$/);
   return m ? `${m[1]}${Number(m[2]) + 1}` : null;
 }
+
+/**
+ * La raíz de una nomenclatura: todo menos el número de convocatoria del final.
+ *
+ * 'CP CON-SM-5-2026-CS-GRP-1' → 'CP CON-SM-5-2026-CS-GRP'
+ *
+ * Mónica lo explica así: lo que identifica es la entidad, y el último número dice qué número de
+ * convocatoria de esa entidad es, en ese año. Así que entidad más raíz es el proceso, y el sufijo
+ * es la llamada. Cuando una se declara desierta y se vuelve a convocar, el sufijo sube y el proceso
+ * es el mismo. En la base se vio igual: 45 procesos estaban guardados como 92 oportunidades, con
+ * números consecutivos y fechas separadas por semanas.
+ *
+ * La entidad es imprescindible al comparar raíces: la nomenclatura no es única en el país. El
+ * 5/12/2026, 'CP-ABR-1-2026-MDA/CS-1' pertenecía a cinco municipalidades distintas.
+ */
+export function raizNomenclatura(nom: string): string {
+  const m = nom.trim().match(/^(.*)-\d+\s*$/);
+  return (m ? m[1]! : nom).trim();
+}
+
+/** El número de convocatoria, el sufijo final. Null si la nomenclatura no lo trae. */
+export function numeroDeConvocatoria(nom: string): number | null {
+  const m = nom.trim().match(/-(\d+)\s*$/);
+  return m ? Number(m[1]) : null;
+}

@@ -116,11 +116,11 @@ export default async function Plazos({ searchParams }: { searchParams: Promise<{
         </Link>
       </div>
 
-      {t.abiertos === 0 && bandeja.nuevas + bandeja.evaluando > 0 && (
+      {t.abiertos === 0 && bandeja.nuevas > 0 && (
         <section className="panel border-l-4 border-l-[var(--acento)] px-5 py-4">
           <h2 className="font-semibold">Todavía no hay procesos en la cartera</h2>
           <p className="mt-1 text-sm text-[var(--suave)]">
-            {bandeja.nuevas + bandeja.evaluando} convocatorias vigentes esperan decisión. Al marcar «Postular» en{' '}
+            {bandeja.nuevas} convocatorias vigentes esperan decisión. Al marcar «Postular» en{' '}
             <Link href="/oportunidades" className="text-[var(--acento)] underline">
               Oportunidades
             </Link>

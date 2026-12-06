@@ -1,7 +1,17 @@
 import type { DB } from '@/lib/db';
-import type { ClienteOcds, OcdsSearchResultItem } from '@/core/cartera/ocds/client';
-import { procesoPorNomenclatura } from '@/core/cartera/db/repo';
-import { crearOportunidad, criteriosActivos, oportunidadPorOcid } from '../db/repo';
+import type { OcdsSearchResultItem } from '@/core/cartera/ocds/client';
+import type { ClienteOcds } from '@/core/cartera/ocds/client';
+import { departamentoDeConvocante } from './ubicacion';
+import { procesoPorRaiz, registrarHistorial } from '@/core/cartera/db/repo';
+import { raizNomenclatura } from '@/core/cartera/engine/lifecycle';
+import {
+  consolidarReconvocatoria,
+  crearOportunidad,
+  criteriosActivos,
+  oportunidadPorNomenclatura,
+  oportunidadPorOcid,
+  oportunidadPorRaiz,
+} from '../db/repo';
 import type { CriterioBusqueda, Oportunidad } from '../db/schema';
 
 /**
@@ -42,6 +52,8 @@ export interface Convocatoria {
   moneda: string | null;
   publicada_en: string | null;
   presentacion: string | null;
+  /** Departamento de quien convoca. No viene de /search; lo agrega el barrido con `ubicar`. */
+  region?: string | null;
 }
 
 /** Pasa el resultado de /search a los campos que usa la bandeja. */
@@ -104,6 +116,10 @@ export function criterioQueAcepta(c: Convocatoria, criterios: CriterioBusqueda[]
 export interface ResultadoBusqueda {
   revisadas: number;
   nuevas: number;
+  /** Reconvocatorias de una oportunidad que ya estaba: se actualizó su fila en vez de crear otra. */
+  consolidadas: number;
+  /** Reconvocatorias de un proceso que GBO ya sigue: se anotó en su historial, sin crear nada. */
+  reconvocatorias: number;
   oportunidades: Oportunidad[];
 }
 
@@ -115,6 +131,30 @@ export interface OpcionesBusqueda {
   paginaMaxima?: number;
   /** Meses a barrer, en formato AAAA-MM. Por defecto, el mes de `ahora` y los dos anteriores. */
   meses?: string[];
+  /**
+   * De dónde es cada convocatoria aceptada.
+   *
+   * El departamento no viaja en /search sino en /record, así que cuesta una llamada por
+   * convocatoria. Se inyecta en vez de pedirlo acá para que el motor no salga a la red por su
+   * cuenta: sin esto el barrido funciona igual y las filas nacen sin departamento, que es lo que
+   * `scripts/ubicacion-rellenar.ts` repara después. `ubicadorDe` arma el de producción.
+   */
+  ubicar?: (ocid: string) => Promise<string | null>;
+}
+
+/** El buscador de departamento que usa el barrido en producción: una llamada a /record por ocid. */
+export function ubicadorDe(cliente: ClienteOcds): (ocid: string) => Promise<string | null> {
+  return async (ocid) => {
+    try {
+      const r = await cliente.obtenerRecord(ocid);
+      const c = r.records?.[0]?.compiledRelease;
+      return c ? departamentoDeConvocante(c) : null;
+    } catch {
+      // Una convocatoria sin ubicación se guarda igual: perderla sería mucho peor que no saber
+      // de dónde es, y el script de relleno la recoge en la siguiente pasada.
+      return null;
+    }
+  };
 }
 
 /**
@@ -167,7 +207,7 @@ export async function buscarOportunidades(
   // el 3/12/2026 servicios de octubre tenía 58 páginas y noviembre 49, y tres procesos del radar
   // de GBO estaban en las páginas 45, 46 y 49.
   const paginaMaxima = opciones.paginaMaxima ?? Number.POSITIVE_INFINITY;
-  const out: ResultadoBusqueda = { revisadas: 0, nuevas: 0, oportunidades: [] };
+  const out: ResultadoBusqueda = { revisadas: 0, nuevas: 0, consolidadas: 0, reconvocatorias: 0, oportunidades: [] };
   if (criterios.length === 0) return out;
 
   for (const mes of opciones.meses ?? mesesPorDefecto(hoy)) {
@@ -185,9 +225,55 @@ export async function buscarOportunidades(
           const criterio = criterioQueAcepta(c, criterios);
           if (!criterio) continue;
           if (oportunidadPorOcid(db, c.ocid)) continue;
-          if (c.nomenclatura && procesoPorNomenclatura(db, c.nomenclatura)) continue;
+          // El OECE publica la misma convocatoria bajo dos ocid distintos. La entidad va en la
+          // clave porque la nomenclatura no es única en el país: ver oportunidadPorNomenclatura.
+          if (c.nomenclatura && oportunidadPorNomenclatura(db, c.nomenclatura, c.entidad)) continue;
+
+          // La identidad del proceso es entidad más raíz; el sufijo es el número de llamada. Una
+          // reconvocatoria no es un hallazgo nuevo, es la misma convocatoria llamada otra vez.
+          const raiz = c.nomenclatura ? raizNomenclatura(c.nomenclatura) : null;
+
+          // Si el proceso ya está en la cartera, la reconvocatoria le corresponde a él y no a la
+          // bandeja: se deja constancia y se marca para revisión, sin crear una oportunidad.
+          if (raiz) {
+            const proc = procesoPorRaiz(db, raiz, c.entidad);
+            if (proc) {
+              if (proc.nomenclatura !== c.nomenclatura) {
+                db.transaction(() => {
+                  registrarHistorial(db, {
+                    autor: 'sistema',
+                    ejecucion_id: opciones.ejecucionId ?? null,
+                    proceso_id: proc.id,
+                    campo: 'reconvocatoria',
+                    valor_anterior: proc.nomenclatura,
+                    valor_nuevo: c.nomenclatura,
+                    tipo: 'RECONVOCATORIA',
+                  });
+                  db.prepare('UPDATE procesos SET revision_pendiente = 1, motivo_revision = ? WHERE id = ?').run(
+                    `El SEACE convocó de nuevo este proceso como ${c.nomenclatura}`,
+                    proc.id,
+                  );
+                })();
+                out.reconvocatorias++;
+              }
+              continue;
+            }
+          }
+
+          const region = opciones.ubicar ? await opciones.ubicar(c.ocid) : null;
+
+          // Mismo proceso ya detectado con otro número de llamada: se consolida sobre esa fila.
+          const previa = raiz ? oportunidadPorRaiz(db, raiz, c.entidad) : undefined;
+          if (previa) {
+            db.transaction(() =>
+              consolidarReconvocatoria(db, previa, { ...c, valor_referencial: c.valor, region }),
+            )();
+            out.consolidadas++;
+            continue;
+          }
+
           const o = db.transaction(() =>
-            guardarOportunidad(db, c, criterio, ahora, opciones.ejecucionId ?? null),
+            guardarOportunidad(db, { ...c, region }, criterio, ahora, opciones.ejecucionId ?? null),
           )();
           if (o) {
             out.nuevas++;

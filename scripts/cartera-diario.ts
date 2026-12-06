@@ -1,7 +1,10 @@
 #!/usr/bin/env tsx
+import { cargarEntorno } from '@/lib/entorno';
 import { db } from '@/lib/db';
 import { ejecutarCarteraDiario } from '@/core/cartera/engine/run';
 import { lectorReal } from '@/core/postulaciones/engine/lectorWeb';
+
+cargarEntorno();
 
 async function main() {
   const args = process.argv.slice(2);

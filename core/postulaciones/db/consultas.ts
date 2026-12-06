@@ -19,7 +19,7 @@ export interface FiltrosBandeja {
 
 export function bandejaOportunidades(db: DB, f: FiltrosBandeja = {}): FilaOportunidad[] {
   const cond = [
-    f.estado === 'decididas' ? `o.estado IN ('POSTULAR','DESCARTADA')` : `o.estado IN ('NUEVA','EVALUANDO')`,
+    f.estado === 'decididas' ? `o.estado IN ('EN_CARTERA','DESCARTADA')` : `o.estado = 'NUEVA'`,
   ];
   const params: Record<string, string> = {};
   if (f.linea) {
@@ -45,7 +45,7 @@ export function bandejaOportunidades(db: DB, f: FiltrosBandeja = {}): FilaOportu
 export function contarBandeja(db: DB) {
   const q = (estado: string) =>
     (db.prepare('SELECT COUNT(*) n FROM oportunidades WHERE estado = ?').get(estado) as { n: number }).n;
-  return { nuevas: q('NUEVA'), evaluando: q('EVALUANDO'), postuladas: q('POSTULAR'), descartadas: q('DESCARTADA') };
+  return { nuevas: q('NUEVA'), enCartera: q('EN_CARTERA'), descartadas: q('DESCARTADA') };
 }
 
 export interface FilaPostulacion {

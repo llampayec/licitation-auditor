@@ -2,16 +2,20 @@ import Link from 'next/link';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { FormAccion } from '@/components/FormAccion';
 import { SonidoAlerta } from '@/components/SonidoAlerta';
+import { CajaAlerta } from '@/components/CajaAlerta';
 import { cerrarAlertaCambios } from '@/app/(plataforma)/acciones-centro';
 import type { AlertaConvocatoria, CambioFecha } from '@/core/centro/alertas';
 
 /**
  * El aviso de que una fecha se movió, delante de todo y en todas las pantallas.
  *
- * No se cierra solo, ni con Escape, ni tocando afuera: la única salida es el botón, y el botón
- * escribe el acuse en la base. Es a propósito. El caso que lo originó —una presentación que se
- * corrió del 20 al 24 y nadie se enteró en cinco semanas— no se arregla con un aviso que se puede
- * ignorar sin querer.
+ * No se cierra tocando afuera, y la única salida que escribe el acuse es «Cerrar el aviso». Es a
+ * propósito: el caso que lo originó —una presentación que se corrió del 20 al 24 y nadie se enteró
+ * en cinco semanas— no se arregla con un aviso que se puede ignorar sin querer.
+ *
+ * La X aparta la tanda sin acusarla, para cuando son dieciocho de golpe y no es momento. No pierde
+ * nada: la convocatoria sigue marcada, sigue en «Cronograma movido» del centro de control, y el
+ * cartel vuelve en cuanto el SEACE mueva una fecha más. El marco y esa salida están en CajaAlerta.
  *
  * El dato es el movimiento, así que el movimiento es lo que se ve: la fecha vieja apagada, la nueva
  * entera, y debajo cuántos días se corrió. Todo lo demás —nombre, entidad, botones— va en voz baja.
@@ -58,14 +62,8 @@ export function AlertaCambios({ alertas }: { alertas: AlertaConvocatoria[] }) {
         : `Cambiaron ${ids.length} fechas`;
 
   return (
-    <div
-      role="alertdialog"
-      aria-labelledby="t-alerta"
-      aria-modal="true"
-      className="fixed inset-0 z-50 flex overflow-y-auto bg-[var(--marino)]/40 p-4 backdrop-blur-sm sm:p-8"
-    >
-      <div className="m-auto w-full max-w-lg rounded-3xl bg-white shadow-[0_24px_60px_-15px_rgba(0,31,61,0.35)]">
-        <div className="flex items-baseline gap-3 px-8 pt-7">
+    <CajaAlerta firma={firma}>
+        <div className="flex items-baseline gap-3 px-8 pt-7 pr-20">
           <h2 id="t-alerta" className="text-[15px] font-medium text-[var(--marino)]">
             {titulo}
           </h2>
@@ -107,9 +105,9 @@ export function AlertaCambios({ alertas }: { alertas: AlertaConvocatoria[] }) {
         </ul>
 
         <p className="border-t border-[var(--borde)] px-8 py-5 text-[11px] leading-relaxed text-[var(--suave)]">
-          Queda marcada hasta que alguien confirme las fechas en el SEACE.
+          Queda marcada hasta que alguien confirme las fechas en el SEACE. Si lo aparta con la X sigue
+          ahí, en «Cronograma movido».
         </p>
-      </div>
-    </div>
+    </CajaAlerta>
   );
 }

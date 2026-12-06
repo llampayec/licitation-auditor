@@ -1,4 +1,7 @@
 import type { DB } from '@/lib/db';
+import { tramoDe } from '../engine/umbral';
+import { raizNomenclatura } from '@/core/cartera/engine/lifecycle';
+import { mismaEntidad } from '@/core/cartera/db/repo';
 import { aplicarChecklist } from '../checklist';
 import { ahoraISO, registrarHistorial } from '@/core/cartera/db/repo';
 import type {
@@ -66,7 +69,12 @@ export interface NuevaOportunidad {
   url?: string | null;
 }
 
-/** Guarda una convocatoria encontrada por la búsqueda. Devuelve null si el ocid ya estaba. */
+/**
+ * Guarda una convocatoria encontrada por la búsqueda. Devuelve null si el ocid ya estaba.
+ *
+ * El tramo del umbral se calcula acá y no en quien llama, porque éste es el único sitio por donde
+ * entra una oportunidad —SEACE, OxI, portales web, alta manual— y así ninguna vía puede olvidarlo.
+ */
 export function crearOportunidad(
   db: DB,
   o: NuevaOportunidad,
@@ -78,9 +86,9 @@ export function crearOportunidad(
   db.prepare(
     `INSERT INTO oportunidades
       (id, ocid, nomenclatura, entidad, objeto, tipo, categoria, region, valor_referencial, moneda,
-       publicada_en, detectada_en, presentacion, criterio_id, linea_sugerida, ejecucion_id, fuente, url)
+       publicada_en, detectada_en, presentacion, criterio_id, linea_sugerida, ejecucion_id, fuente, url, tramo)
      VALUES (@id, @ocid, @nomenclatura, @entidad, @objeto, @tipo, @categoria, @region, @valor_referencial, @moneda,
-       @publicada_en, @detectada_en, @presentacion, @criterio_id, @linea_sugerida, @ejecucion_id, @fuente, @url)`,
+       @publicada_en, @detectada_en, @presentacion, @criterio_id, @linea_sugerida, @ejecucion_id, @fuente, @url, @tramo)`,
   ).run({
     id,
     ocid: o.ocid,
@@ -90,6 +98,7 @@ export function crearOportunidad(
     tipo: o.tipo ?? null,
     categoria: o.categoria ?? null,
     region: o.region ?? null,
+    tramo: tramoDe({ departamento: o.region ?? null, monto: o.valor_referencial ?? null }),
     valor_referencial: o.valor_referencial ?? null,
     moneda: o.moneda ?? null,
     publicada_en: o.publicada_en ?? null,
@@ -110,6 +119,84 @@ export function obtenerOportunidad(db: DB, id: string): Oportunidad | undefined 
 
 export function oportunidadPorOcid(db: DB, ocid: string): Oportunidad | undefined {
   return db.prepare('SELECT * FROM oportunidades WHERE ocid = ?').get(ocid) as Oportunidad | undefined;
+}
+
+/**
+ * La oportunidad de esa entidad que lleva esa nomenclatura, si ya está guardada.
+ *
+ * Hace falta porque el OECE publica la misma convocatoria bajo dos ocid distintos, y cruzar sólo
+ * por ocid las dejaba entrar dos veces.
+ *
+ * La entidad es parte de la clave y no un adorno: **la nomenclatura no es única en el país**. El
+ * 5/12/2026, `CP-ABR-1-2026-MDA/CS-1` pertenecía a cinco municipalidades distintas —Acochaca en
+ * Áncash, Andabamba en Cajamarca, Ajoyani en Puno y Apata en Junín—, porque «MDA» es cualquier
+ * Municipalidad Distrital de A-algo y cada entidad numera sus procesos desde el uno. De 102
+ * nomenclaturas repetidas, 49 eran de entidades diferentes: cruzar sólo por nomenclatura habría
+ * descartado convocatorias legítimas en silencio.
+ */
+export function oportunidadPorNomenclatura(db: DB, nomenclatura: string, entidad: string | null): Oportunidad | undefined {
+  return db
+    .prepare('SELECT * FROM oportunidades WHERE nomenclatura = ? AND entidad IS ?')
+    .get(nomenclatura, entidad) as Oportunidad | undefined;
+}
+
+/**
+ * La oportunidad de esa entidad cuya nomenclatura comparte raíz, sin importar el número de llamada.
+ *
+ * Es la identidad del proceso según la describe Mónica: la entidad manda, y el último número dice
+ * qué convocatoria de esa entidad es. `CP-X-1` y `CP-X-2` son el mismo proceso llamado dos veces.
+ */
+export function oportunidadPorRaiz(db: DB, raiz: string, entidad: string | null): Oportunidad | undefined {
+  const candidatos = db
+    .prepare('SELECT * FROM oportunidades WHERE nomenclatura IS NOT NULL')
+    .all() as Oportunidad[];
+  return candidatos.find(
+    (o) => raizNomenclatura(String(o.nomenclatura)) === raiz && mismaEntidad(o.entidad, entidad),
+  );
+}
+
+/**
+ * Consolida una convocatoria nueva sobre la oportunidad que ya existe del mismo proceso.
+ *
+ * La fila es una por proceso, como la lleva GBO: su cartera no tiene ni un proceso con dos
+ * convocatorias. Se adopta la llamada nueva y se conserva lo que ella no trae —el monto, sobre
+ * todo, que la reconvocatoria suele publicar en cero— porque perder un dato que ya se sabía sería
+ * un retroceso. El tramo se recalcula, y la consolidación queda en el historial para que al abrir
+ * el proceso se vea que hubo dos llamadas.
+ */
+export function consolidarReconvocatoria(
+  db: DB,
+  previa: Oportunidad,
+  nueva: { ocid: string; nomenclatura: string | null; objeto?: string | null; valor_referencial?: number | null; publicada_en?: string | null; presentacion?: string | null; region?: string | null },
+  autor = 'sistema',
+): Oportunidad {
+  const valor = nueva.valor_referencial && nueva.valor_referencial > 0 ? nueva.valor_referencial : previa.valor_referencial;
+  const region = nueva.region ?? previa.region;
+  db.prepare(
+    `UPDATE oportunidades SET ocid = @ocid, nomenclatura = @nomenclatura, objeto = COALESCE(@objeto, objeto),
+       valor_referencial = @valor, publicada_en = COALESCE(@publicada_en, publicada_en),
+       presentacion = COALESCE(@presentacion, presentacion), region = @region, tramo = @tramo
+     WHERE id = @id`,
+  ).run({
+    id: previa.id,
+    ocid: nueva.ocid,
+    nomenclatura: nueva.nomenclatura,
+    objeto: nueva.objeto ?? null,
+    valor,
+    publicada_en: nueva.publicada_en ?? null,
+    presentacion: nueva.presentacion ?? null,
+    region,
+    tramo: tramoDe({ departamento: region, monto: valor }),
+  });
+  registrarHistorial(db, {
+    autor,
+    proceso_id: previa.proceso_id,
+    campo: `oportunidad.${previa.id}.convocatoria`,
+    valor_anterior: previa.nomenclatura,
+    valor_nuevo: nueva.nomenclatura,
+    tipo: 'RECONVOCATORIA',
+  });
+  return db.prepare('SELECT * FROM oportunidades WHERE id = ?').get(previa.id) as Oportunidad;
 }
 
 // ---------------------------------------------------------------- postulaciones
