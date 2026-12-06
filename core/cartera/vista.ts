@@ -224,12 +224,12 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       // Sólo el radar principal. El umbral de GBO deja fuera 922 convocatorias que siguen
       // guardadas y consultables; meterlas acá convertiría la cartera en un volcadero.
       `SELECT id, nomenclatura, entidad, objeto, valor_referencial, presentacion, linea_sugerida, estado, nota,
-              categoria, fuente
+              categoria, fuente, rol
        FROM oportunidades
         WHERE estado = 'NUEVA' AND proceso_id IS NULL AND tramo = 'PRINCIPAL'
           AND (presentacion IS NULL OR presentacion >= ?)`,
     )
-    .all(hoy) as { id: string; nomenclatura: string | null; entidad: string | null; objeto: string | null; valor_referencial: number | null; presentacion: string | null; linea_sugerida: string | null; estado: string; nota: string | null; categoria: string | null; fuente: string }[];
+    .all(hoy) as { id: string; nomenclatura: string | null; entidad: string | null; objeto: string | null; valor_referencial: number | null; presentacion: string | null; linea_sugerida: string | null; estado: string; nota: string | null; categoria: string | null; fuente: string; rol: string | null }[];
   for (const o of ops) {
     const vr = o.valor_referencial && o.valor_referencial > 0 ? o.valor_referencial : null;
     filas.push({
@@ -240,11 +240,11 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       entidad: o.entidad,
       nomenclatura: o.nomenclatura,
       linea: o.linea_sugerida,
-      // La familia es lo que separa el negocio de GBO de lo que no lo es, y el dato ya venía en el
-      // registro OCDS: `works` es ejecución de obra, `services` es consultoría de obra. De 244
-      // works, ninguna menciona supervisión; de 69 services, 52 sí. Así las pestañas que ya existen
-      // —Consultoría de obra, Obras— filtran también lo detectado, sin añadir otro control.
-      familia: o.fuente === 'OXI' ? 'OXI' : o.categoria === 'works' ? 'OBRA' : o.categoria === 'services' ? 'CONSULTORIA' : null,
+      // La familia es lo que separa el negocio de GBO de lo que no lo es. Sale del rol guardado por
+      // el clasificador único (una supervisión mal categorizada como obra sigue siendo consultoría);
+      // la categoría OCDS queda de respaldo para filas de antes de la clasificación.
+      familia: o.fuente === 'OXI' ? 'OXI' : o.rol === 'EJECUCION' ? 'OBRA' : o.rol === 'CONSULTORIA' ? 'CONSULTORIA'
+        : o.categoria === 'works' ? 'OBRA' : o.categoria === 'services' ? 'CONSULTORIA' : null,
       sector: null, // lo detectado trae `linea` sugerida por las palabras del objeto; el sector se fija al entrar a la cartera
       revisadaHoy: false,
       presentacion: o.presentacion,

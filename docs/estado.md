@@ -71,7 +71,7 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
-- 721 pruebas automáticas, todas pasando (2026-12-06).
+- 723 pruebas automáticas, todas pasando (2026-12-06).
 
 ## Lo que todavía no funciona
 
@@ -95,6 +95,19 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   (ver Preguntas abiertas).
 
 ## Problemas conocidos
+
+- **Auditoría del 6/12 (pasos 1 a 4).** Lo que se revisó contra el código y la base, no contra este
+  documento: (a) ninguna fila sin clasificar; ninguna «Cerrada» con presentación futura ni
+  «Vigente» con presentación pasada; todas las abiertas con registro leído; (b) la corrida diaria
+  y la búsqueda desde la plataforma llaman a la reclasificación; (c) la compilación de producción
+  pasa con la pantalla nueva. Defectos encontrados y corregidos el mismo día: una reconvocatoria
+  heredaba la presentación vencida de la llamada anterior y nacía «Cerrada»;
+  `scripts/ubicacion-rellenar.ts` escribía el departamento sin recalcular el tramo; la vista de
+  cartera deducía consultoría u obra de la categoría OCDS en vez del rol guardado; dos filas de
+  OxI tenían el departamento sin normalizar. **Queda:** `linea_sugerida` (vocabulario de líneas
+  de GBO: Hospitales, Carreteras…) y `sector` (vocabulario del prompt) son dos clasificaciones del
+  mismo hecho; se unifican en el paso 5, cuando la pantalla muestre el sector. Y la fuente OxI
+  escribe el distrito como departamento («La Matanza»); con monto nulo no cambia el tramo.
 
 - PRO-0042 (GRL/UELS) y PRO-0015 (GRU-GR-C) siguen marcados para revisión con avisos que venían
   de la convocatoria anulada (corregida el 5/12). Ya no aplican; los cierra Mónica.
@@ -410,6 +423,8 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06 (auditoría).** Revisados los pasos 1 a 4 contra código y base; cuatro defectos
+  corregidos (ver Problemas conocidos). 723 pruebas.
 - **2026-12-06 (noche).** Paso 4 hecho: cola de fichas por leer y captura de fichas para
   oportunidades detectadas; extensión 1.8.0.
 - **2026-12-06 (tarde).** Paso 3 hecho: fechas de los datos abiertos en lo detectado. Anotado

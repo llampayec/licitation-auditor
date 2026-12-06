@@ -20,6 +20,7 @@
 import { cargarEntorno } from '@/lib/entorno';
 import { db } from '@/lib/db';
 import { ClienteOcds } from '@/core/cartera/ocds/client';
+import { reclasificar } from '@/core/postulaciones/engine/reclasificacion';
 import { departamentoDeConvocante } from '@/core/postulaciones/engine/ubicacion';
 
 cargarEntorno();
@@ -28,6 +29,7 @@ const tope = Number(process.argv[2]) || Number.POSITIVE_INFINITY;
 const base = db();
 const cliente = new ClienteOcds({ pausaMs: 400 });
 
+const hoy = new Date(Date.now() - 5 * 3600_000).toISOString().slice(0, 10);
 const pendientes = base
   .prepare(
     `SELECT id, ocid, nomenclatura FROM oportunidades
@@ -62,6 +64,7 @@ for (const [i, o] of lote.entries()) {
       continue;
     }
     escribir.run(region, o.id);
+    reclasificar(base, hoy, [o.id]); // el tramo depende del departamento
     leidas++;
     cuenta.set(region, (cuenta.get(region) ?? 0) + 1);
     if ((i + 1) % 25 === 0) console.log(`${marca} · ${region}   [${leidas} escritas]`);

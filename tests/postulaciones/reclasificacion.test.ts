@@ -192,4 +192,19 @@ describe('una reconvocatoria borra la señal de la llamada anterior', () => {
       ocid: 'ocds-reconvocada', senal_cierre: null, registro_revisado_en: null, vigencia: 'VIGENTE_PROBABLE',
     });
   });
+
+  it('tampoco hereda la presentación vencida ni las fechas leídas de la llamada anterior', () => {
+    // Encontrado en la auditoría del 6/12: la -2 heredaba la presentación pasada de la -1 y nacía cerrada.
+    const o = oportunidad();
+    db.prepare("UPDATE oportunidades SET presentacion = '2026-11-28', presentacion_hora = '23:59', ficha_leida_en = '2026-11-20T15:00:00.000Z', integracion = '2026-11-25', vigencia = 'CERRADA' WHERE id = ?").run(o.id);
+    consolidarReconvocatoria(db, obtenerOportunidad(db, o.id)!, { ocid: 'ocds-2', nomenclatura: 'CP CON-SM-1-2026-GRP-2', publicada_en: '2026-12-05' });
+    expect(obtenerOportunidad(db, o.id)).toMatchObject({
+      presentacion: null, presentacion_hora: null, ficha_leida_en: null, integracion: null, vigencia: 'VIGENTE_PROBABLE',
+    });
+  });
+
+  it('el departamento se guarda normalizado, venga como venga', () => {
+    const o = oportunidad({ region: 'Junín' });
+    expect(obtenerOportunidad(db, o.id)!.region).toBe('JUNIN');
+  });
 });

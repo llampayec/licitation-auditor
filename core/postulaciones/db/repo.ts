@@ -1,5 +1,6 @@
 import type { DB } from '@/lib/db';
 import { clasificarFila } from '../engine/clasificacion';
+import { normalizarLugar } from '../engine/ubicacion';
 import { raizNomenclatura } from '@/core/cartera/engine/lifecycle';
 import { mismaEntidad } from '@/core/cartera/db/repo';
 import { aplicarChecklist } from '../checklist';
@@ -106,10 +107,10 @@ export function crearOportunidad(
     objeto: o.objeto ?? null,
     tipo: o.tipo ?? null,
     categoria: o.categoria ?? null,
-    region: o.region ?? null,
+    region: normalizarLugar(o.region),
     ...columnasDeClasificacion(
       {
-        region: o.region ?? null, entidad: o.entidad ?? null, objeto: o.objeto ?? null, categoria: o.categoria ?? null,
+        region: normalizarLugar(o.region), entidad: o.entidad ?? null, objeto: o.objeto ?? null, categoria: o.categoria ?? null,
         valor_referencial: o.valor_referencial ?? null, publicada_en: o.publicada_en ?? null, presentacion: o.presentacion ?? null,
       },
       detectadaEn.slice(0, 10),
@@ -190,7 +191,8 @@ export function consolidarReconvocatoria(
   db.prepare(
     `UPDATE oportunidades SET ocid = @ocid, nomenclatura = @nomenclatura, objeto = COALESCE(@objeto, objeto),
        valor_referencial = @valor, publicada_en = COALESCE(@publicada_en, publicada_en),
-       presentacion = COALESCE(@presentacion, presentacion), region = @region,
+       presentacion = @presentacion, presentacion_hora = NULL, ficha_leida_en = NULL,
+       consultas_fin = NULL, absolucion = NULL, integracion = NULL, region = @region,
        tramo = @tramo, rol = @rol, sector = @sector, vigencia = @vigencia,
        senal_cierre = NULL, senal_cierre_en = NULL, registro_revisado_en = NULL
      WHERE id = @id`,
@@ -203,13 +205,14 @@ export function consolidarReconvocatoria(
     publicada_en: nueva.publicada_en ?? null,
     presentacion: nueva.presentacion ?? null,
     region,
-    // La señal de cierre era de la llamada anterior —casi siempre un desierto— y no dice nada de
-    // ésta: se borra para que la llamada nueva nazca vigente y se revise de nuevo.
+    // El cronograma era de la llamada anterior y no dice nada de ésta: la señal de cierre (casi
+    // siempre un desierto), la presentación y las fechas leídas se borran para que la llamada
+    // nueva nazca vigente y se lea de nuevo. Heredar la presentación vencida la daba por cerrada.
     ...columnasDeClasificacion(
       {
         region, entidad: previa.entidad, objeto: nueva.objeto ?? previa.objeto, categoria: previa.categoria,
         valor_referencial: valor, publicada_en: nueva.publicada_en ?? previa.publicada_en,
-        presentacion: nueva.presentacion ?? previa.presentacion, senal_cierre: null,
+        presentacion: nueva.presentacion ?? null, senal_cierre: null,
       },
       ahoraISO().slice(0, 10),
     ),
