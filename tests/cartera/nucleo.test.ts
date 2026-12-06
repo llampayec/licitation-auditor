@@ -158,6 +158,33 @@ describe('aplicación de la fuente', () => {
     expect(obtenerProceso(db, id)?.valor_referencial).toBe(3902255.55);
   });
 
+  it('los datos abiertos no pisan un monto que ya existe: avisan', () => {
+    // GRL/UELS, 02/12/2026: el monto del Excel (el de la convocatoria vigente) fue reemplazado por
+    // el de una convocatoria anulada que repetía la nomenclatura.
+    const id = proceso();
+    db.prepare('UPDATE procesos SET valor_referencial = 2311691.38 WHERE id = ?').run(id);
+    const r = aplicarFuente(db, id, { fuente: 'SEACE', campos: { valor_referencial: 2499125.8 }, hitos: [] }, { autor: 'sistema', hoy: '2026-12-05' });
+    expect(obtenerProceso(db, id)?.valor_referencial).toBe(2311691.38);
+    expect(r.cambios).toBe(0);
+    expect(r.avisos).toEqual(['MONTO: la plataforma dice 2311691.38 y los datos abiertos 2499125.8']);
+  });
+
+  it('una diferencia de céntimos en el monto no es un aviso', () => {
+    const id = proceso();
+    db.prepare('UPDATE procesos SET valor_referencial = 2000731 WHERE id = ?').run(id);
+    const r = aplicarFuente(db, id, { fuente: 'SEACE', campos: { valor_referencial: 2000731.3 }, hitos: [] }, { autor: 'sistema', hoy: '2026-12-05' });
+    expect(obtenerProceso(db, id)?.valor_referencial).toBe(2000731);
+    expect(r.avisos).toEqual([]);
+  });
+
+  it('los datos abiertos sí rellenan un monto vacío', () => {
+    const id = proceso();
+    db.prepare('UPDATE procesos SET valor_referencial = NULL WHERE id = ?').run(id);
+    const r = aplicarFuente(db, id, { fuente: 'SEACE', campos: { valor_referencial: 1500000 }, hitos: [] }, { autor: 'sistema', hoy: '2026-12-05' });
+    expect(obtenerProceso(db, id)?.valor_referencial).toBe(1500000);
+    expect(r.cambios).toBe(1);
+  });
+
   it('el objeto que escribió el equipo no se pisa con el texto del portal', () => {
     const id = proceso();
     db.prepare('UPDATE procesos SET objeto = ? WHERE id = ?').run('Supervisión de la obra "Carretera Carpa"', id);

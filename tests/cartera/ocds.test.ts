@@ -74,6 +74,25 @@ describe('normalización y resolución OCDS', () => {
     expect(res.metodo).toBe('NO_ENCONTRADO');
     expect(res.candidatos).toContain('OTRO-PROCESO-1');
   });
+
+  it('con la misma nomenclatura convocada dos veces, resolverNomenclatura elige la más reciente', async () => {
+    // GRL/UELS anuló su convocatoria de marzo y volvió a convocar en septiembre con la misma
+    // nomenclatura; la API devolvía primero la de marzo.
+    const titulo = 'CP CON-SM-1-2026-GRL/UELS/CS-1';
+    const clienteMock = {
+      buscar: async () => ({
+        results: [
+          { compiledRelease: { ocid: 'ocds-marzo', date: '2026-04-02', tender: { title: titulo, tenderPeriod: { startDate: '2026-03-06T00:00:00Z' } } } },
+          { compiledRelease: { ocid: 'ocds-septiembre', date: '2026-11-20', tender: { title: titulo, tenderPeriod: { startDate: '2026-09-29T00:00:00Z' } } } },
+          { compiledRelease: { ocid: 'ocds-marzo-bis', date: '2026-05-10', tender: { title: titulo, tenderPeriod: { startDate: '2026-03-06T00:00:00Z' } } } },
+        ],
+      }),
+    } as unknown as ClienteOcds;
+
+    const res = await resolverNomenclatura(clienteMock, titulo);
+    expect(res.ocid).toBe('ocds-septiembre');
+    expect(res.metodo).toBe('EXACTO');
+  });
 });
 
 describe('mapeo de datos OCDS desde fixtures reales', () => {

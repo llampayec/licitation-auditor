@@ -450,7 +450,8 @@ verdad cada día, y sin ese número cualquier promesa sobre el volumen de alerta
 El techo de la detección automática. Tres códigos del radar no están en los datos abiertos del
 OECE, lo que sitúa el techo cerca del 92%.
 
-Dos montos que no coinciden con el radar, en GRL/UELS y en MDP/C-1.
+Un monto que no coincide con el radar, en MDP/C-1. (El de GRL/UELS venía de una convocatoria
+anulada; corregido el 2026-12-05, ver `docs/estado.md`, paso 6.)
 
 La convocatoria de Piura que se escapó.
 

@@ -23,6 +23,32 @@ export interface ResultadoResolucion {
   candidatos?: string[];
 }
 
+interface ResultadoBusqueda {
+  compiledRelease?: {
+    ocid: string;
+    date?: string;
+    tender?: { title?: string; datePublished?: string; tenderPeriod?: { startDate?: string } };
+  };
+}
+
+/**
+ * De varias convocatorias con la misma nomenclatura, la más reciente.
+ *
+ * Una entidad que anula su convocatoria puede volver a convocar con la misma nomenclatura, y la
+ * API devuelve las dos sin marcar la anulada. Quedarse con la primera ataba el proceso a la
+ * convocatoria muerta: el 02/12/2026 GRL/UELS y GRU-GR-C quedaron enlazados a las de marzo y
+ * abril, ambas anuladas, con su monto y su estado NULO, mientras GBO preparaba la de septiembre.
+ * Gana la de convocatoria más reciente y, a igual fecha, la última actualizada.
+ */
+function masReciente(candidatos: ResultadoBusqueda[]): ResultadoBusqueda | undefined {
+  const convocada = (r: ResultadoBusqueda) =>
+    r.compiledRelease?.tender?.tenderPeriod?.startDate ?? r.compiledRelease?.tender?.datePublished ?? '';
+  const actualizada = (r: ResultadoBusqueda) => r.compiledRelease?.date ?? '';
+  return [...candidatos].sort(
+    (a, b) => convocada(b).localeCompare(convocada(a)) || actualizada(b).localeCompare(actualizada(a)),
+  )[0];
+}
+
 /**
  * Resuelve una nomenclatura en la API OCDS:
  * 1. Busca el texto en la API de contrataciones abiertas.
@@ -37,17 +63,10 @@ export async function resolverNomenclatura(
   const nomLimpia = nomenclatura.trim();
   const claveBuscada = claveNomenclatura(nomLimpia);
 
-  const evaluar = (
-    resultados: Array<{
-      compiledRelease?: {
-        ocid: string;
-        tender?: { title?: string };
-      };
-    }>,
-  ) => {
+  const evaluar = (resultados: ResultadoBusqueda[]) => {
     // 1. Coincidencia exacta
-    const exacto = resultados.find(
-      (r) => r.compiledRelease?.tender?.title?.trim().toUpperCase() === nomLimpia.toUpperCase(),
+    const exacto = masReciente(
+      resultados.filter((r) => r.compiledRelease?.tender?.title?.trim().toUpperCase() === nomLimpia.toUpperCase()),
     );
     if (exacto?.compiledRelease) {
       return {
@@ -58,8 +77,8 @@ export async function resolverNomenclatura(
     }
 
     // 2. Coincidencia normalizada
-    const normalizado = resultados.find(
-      (r) => claveNomenclatura(r.compiledRelease?.tender?.title ?? '') === claveBuscada,
+    const normalizado = masReciente(
+      resultados.filter((r) => claveNomenclatura(r.compiledRelease?.tender?.title ?? '') === claveBuscada),
     );
     if (normalizado?.compiledRelease) {
       return {

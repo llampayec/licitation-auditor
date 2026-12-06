@@ -84,6 +84,17 @@ export function aplicarFuente(db: DB, procesoId: string, datos: DatosFuente, ctx
       // El 02/12/2026 esto puso en cero dos valores referenciales de millones de soles.
       if (campo === 'valor_referencial' && Number(valor) === 0 && anterior !== null && anterior !== undefined) continue;
 
+      // Un monto que ya está lo puso el Excel, una persona o una lectura anterior, y los datos
+      // abiertos no lo pisan: avisan. El 02/12/2026 cuatro montos del Excel fueron reemplazados;
+      // dos venían de convocatorias anuladas que repetían la nomenclatura de la vigente. Una
+      // diferencia de céntimos es el mismo monto redondeado y no merece aviso.
+      if (campo === 'valor_referencial' && anterior !== null && anterior !== undefined && Number(anterior) !== 0) {
+        if (Math.abs(Number(valor) - Number(anterior)) >= 1) {
+          r.avisos.push(`MONTO: la plataforma dice ${anterior} y los datos abiertos ${valor}`);
+        }
+        continue;
+      }
+
       // Texto que el equipo ya escribió: la fuente lo rellena si falta, y si difiere avisa en vez de
       // pisarlo. El objeto del portal llega con la codificación rota («¿» donde van las comillas) y
       // su «tipo» es el tipo de procedimiento, no la categoría con la que GBO clasifica su cartera.

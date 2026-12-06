@@ -91,9 +91,8 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
 
 ## Problemas conocidos
 
-- `CP CON-SM-1-2026-GRL/UELS/CS-1`: la cartera apunta a la convocatoria anulada de marzo, no a la
-  vigente de septiembre; su monto viene de la equivocada. Sin corregir: cambia datos de la
-  cartera.
+- PRO-0042 (GRL/UELS) y PRO-0015 (GRU-GR-C) siguen marcados para revisión con avisos que venían
+  de la convocatoria anulada (corregida el 5/12). Ya no aplican; los cierra Mónica.
 - Monto de `CP-ABR-1-2026-MDP/C-1` distinto del radar. Sin explicar.
 - 87 respuestas grabadas del OECE en `tests/cartera/fixtures/ocds/` fueron regeneradas; falta
   decidir si quedan así. PRO-0080 quedó con monto 0 donde antes estaba vacío.
@@ -107,19 +106,30 @@ construye sin su visto bueno.
 
 ### Objetivo 1 · Detectar
 
-1. **Decide Willy — estados de vigencia.** Propuesta: «Cerrada» si hay señal publicada; «Por
-   confirmar» si no hay señal y pasaron más de 60 días desde la convocatoria; «Vigente probable»
-   si no. Nada se oculta; cambia el orden. Costo: en la cartera, una de cada cuatro presenta
-   después de los 69 días, así que alguna abierta quedaría en «Por confirmar».
+1. **Estados de vigencia — decidido por Willy el 5/12: corte a 90 días.** «Cerrada» si hay señal
+   publicada de cierre; «Por confirmar» si no hay señal y pasaron más de 90 días desde la
+   convocatoria; «Vigente probable» si no. Nada se oculta; cambia el orden. Se eligió 90 y no 60
+   porque en la cartera una de cada cuatro presenta después de los 69 días: menos abiertas mal
+   marcadas, a cambio de más cerradas sin marcar. Se construye dentro del paso 2.
 2. **Unificar la clasificación** en un solo módulo que guarde tramo, rol (consultoría u obra),
-   sector y vigencia, con pruebas, y recalcular.
+   sector y vigencia (paso 1), con pruebas, y recalcular.
 3. **Fechas automáticas en lo detectado**: convocatoria, fin de consultas, absolución e
    integración desde los datos abiertos, marcadas como tales.
-4. **Decide Willy — la extensión también para lo detectado**, con una cola diaria de fichas por
-   abrir: radar principal, sin señal de cierre, consultoría primero. Clasificación de urgencia del
-   prompt: hasta 72 horas URGENTE, de 4 a 7 días PRÓXIMO, más de 7 PLANIFICAR.
+4. **La extensión también para lo detectado — decidido por Willy el 5/12: sí, radar principal.**
+   Una cola diaria de fichas por abrir: radar principal, sin señal de cierre, consultoría primero.
+   Clasificación de urgencia del prompt: hasta 72 horas URGENTE, de 4 a 7 días PRÓXIMO, más de 7
+   PLANIFICAR. Depende de los pasos 2 y 3.
 5. **Mostrar el radar como lo pide el prompt**: por sector, consultoría primero, vivas primero.
-6. **Decide Willy — corregir el vínculo de GRL/UELS** a la convocatoria vigente.
+6. **Hecho el 5/12 (decidido por Willy): procesos enlazados a convocatorias anuladas.** No era sólo
+   GRL/UELS. Cuando una entidad anula y vuelve a convocar con la misma nomenclatura, el
+   resolvedor se quedaba con la primera que devolvía la API: GRL/UELS (PRO-0042) y GRU-GR-C
+   (PRO-0015) quedaron atados a las de marzo y abril, con su monto y estado NULO. Y los datos
+   abiertos pisaban montos del Excel, contra la regla: cuatro el 2/12. Corregido el resolvedor
+   (elige la más reciente), protegido el monto como las fechas (rellena si falta, avisa si
+   difiere), reenlazados los dos procesos y devueltos tres montos del Excel
+   (`scripts/corregir-vinculos-20261205.ts`, con respaldo previo). PASLC (PRO-0061) queda con
+   aviso: el Excel dice 8 930 060.19 y los datos abiertos 9 187 023.36; decide Mónica. Pendiente:
+   un proceso ya enlazado no se vuelve a resolver si la entidad anula después.
 7. **Decide GBO — obras abreviadas.** Si la respuesta a la pregunta sobre obras es sí, abrir el
    criterio de abreviados a las palabras de obra, sólo en los sectores del prompt y con el umbral:
    unas 250 filas al mes en el radar principal. Si es no, se deja como está y se anota. (Hecho el
@@ -358,6 +368,9 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-05 (noche).** Willy decidió los pasos 1 (vigencia, corte a 90 días), 4 (extensión
+  para el radar principal) y 6 (corregir). El paso 6 destapó dos defectos —enlace a
+  convocatorias anuladas y montos del Excel pisados— y quedó hecho.
 - **2026-12-05 (tarde).** Explicado por qué no entró `LP-ABR-14-2026-GRLL-GRCO-1`, y medido el
   hueco que destapa: las obras por Licitación Pública Abreviada no entran (evidencia §9). El
   paso 7 pasa a ser una decisión de GBO.
