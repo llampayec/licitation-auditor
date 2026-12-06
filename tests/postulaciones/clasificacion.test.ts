@@ -119,6 +119,24 @@ describe('el departamento que nombra el objeto', () => {
 });
 
 describe('quién es una entidad nacional', () => {
+  it('las de sede en Lima que contratan en todo el país (agregadas el 6/12)', () => {
+    for (const e of ['PROGRAMA SUBSECTORIAL DE IRRIGACIONES - PSI', 'SERVICIO NACIONAL FORESTAL Y DE FAUNA SILVESTRE', 'INSTITUTO NACIONAL DE INNOVACION AGRARIA - INIA',
+      'BANCO DE LA NACION', 'EMPRESA DE ELECTRICIDAD DEL PERÚ S.A. - ELECTROPERU', 'AGENCIA DE COMPRAS DE LAS FUERZAS ARMADAS',
+      'SUPERINTENDENCIA NACIONAL DE ADUANAS Y DE ADMINISTRACION TRIBUTARIA - SUNAT', 'ORGANISMO SUPERVISOR DE LA INVERSION EN ENERGIA Y MINERIA'])
+      expect(esNacional(e)).toBe(true);
+  });
+
+  it('las que trabajan en Lima no lo son', () => {
+    for (const e of ['SERVICIO DE AGUA POTABLE Y ALCANTARILLADO DE LIMA - SEDAPAL', 'FONDO METROPOLITANO DE INVERSIONES', 'SUPERINTENDENCIA DE BANCA, SEGUROS Y AFP',
+      'FONDO NACIONAL DE FINANCIAMIENTO DE LA ACTIVIDAD EMPRESARIAL - FONAFE', 'AUTORIDAD DE TRANSPORTE URBANO PARA LIMA Y CALLAO', 'UNIVERSIDAD NACIONAL DE CAÑETE'])
+      expect(esNacional(e)).toBe(false);
+  });
+
+  it('una agencia del Banco de la Nación en Cusco no es una convocatoria limeña (caso del 6/12)', () => {
+    const l = lugarDeLaObra('LIMA', 'BANCO DE LA NACION', 'REMODELACIÓN Y MEJORAMIENTO DE LA AGENCIA 1 CUSCO, CUSCO');
+    expect(l).toMatchObject({ departamento: 'CUSCO', origen: 'OBJETO', nacional: true });
+  });
+
   it('ministerios y programas nacionales', () => {
     expect(esNacional('MINISTERIO DE ECONOMIA Y FINANZAS')).toBe(true);
     expect(esNacional('UNIDAD EJECUTORA 125 PROGRAMA NACIONAL DE INVERSIONES EN SALUD')).toBe(true);
@@ -189,6 +207,11 @@ describe('el rol: supervisar o construir, que es de lo que vive GBO', () => {
 });
 
 describe('el sector', () => {
+  it('«disposición sanitaria» es saneamiento, no salud (6/12)', () => {
+    expect(sectorDe('MEJORAMIENTO Y AMPLIACION DEL SERVICIO DE AGUA POTABLE Y DISPOSICIÓN SANITARIA DE EXCRETAS')).toBe('AGUA, SANEAMIENTO Y RIEGO');
+    expect(sectorDe('MEJORAMIENTO DE LOS SERVICIOS DE SALUD DEL CENTRO DE SALUD DE ACORA')).toBe('HOSPITALES Y SALUD');
+  });
+
   it('se ubica por el objeto, con los nombres del criterio', () => {
     expect(sectorDe('MEJORAMIENTO DEL SERVICIO DE TRANSITABILIDAD VIAL')).toBe('CARRETERAS Y TRANSPORTE');
     expect(sectorDe('MEJORAMIENTO DE LOS SERVICIOS DE SALUD DEL HOSPITAL')).toBe('HOSPITALES Y SALUD');

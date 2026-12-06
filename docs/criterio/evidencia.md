@@ -555,6 +555,29 @@ y el mismo bucle contra el puerto 3001.
 
 ---
 
+## 14 · Dos correcciones del clasificador (2026-12-06)
+
+Aprobadas por Willy después de ordenar el radar por monto. Medidas en seco contra lo guardado y
+aplicadas con respaldo previo (filas, todas las detectadas, con obras y con cerradas):
+
+| Corrección | Filas que cambian | Del radar abierto |
+|---|---|---|
+| «SANITARI» deja de ser palabra de salud | 205 de sector (185 + 18 a saneamiento, 1 a carreteras, 1 a colegios) | 18 |
+| Entidades nacionales con sede en Lima: PSI, SERFOR, SERNANP, INIA, Banco de la Nación, Electroperú, Agencia de Compras de las FF. AA., Sunat y las superintendencias nacionales, Osinergmin, OEFA, ONP, Activos Mineros, Adinelsa, Bomberos, EsSalud | 11 de tramo (5 a complementario, 2 a menores, 4 a sin ubicación) | 6 |
+
+Lo que sale de salud dice «agua potable y disposición sanitaria de excretas»: es saneamiento.
+Quedan fuera de la lista de nacionales la SBS y FONAFE: sus contratos medidos eran en Lima (un
+servicio de la SBS; una obra de FONAFE en San Isidro). Con la regla, una nacional cuyo objeto no
+nombra departamento queda «Sin ubicación» y no «Lima»: se dice que no se sabe.
+
+Radar principal del SEACE abierto después: 288 filas (59 consultoría, 229 obra); salud pasa de 36
+a 18.
+
+**Cómo repetirlo:** `npx tsx scripts/clasificacion-comparar.ts` antes de recalcular, y
+`npx tsx scripts/clasificacion-recalcular.ts --sin-red` para aplicar.
+
+---
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

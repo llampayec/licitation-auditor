@@ -31,6 +31,13 @@ import { CORTE_COMPLEMENTARIO, CORTE_PRINCIPAL, sinPisoDeMonto, tramoDe, type Tr
 const NACIONALES = [
   'MINISTERIO', 'PROGRAMA NACIONAL', 'MTC-', 'PROVIAS', 'PRONIS', 'PRONIED', 'PNSR', 'PNSU', 'AGRORURAL',
   'INABIF', 'SENCICO', 'ESSALUD', 'PETROPERU', 'SUNASS', 'OSITRAN', 'INDECI', 'PERU COMPRAS',
+  // Agregadas el 6/12 (aprobado por Willy): figuraban en Lima por su sede y contratan en todo el
+  // país. Sedapal, Invermet, la ATU, la SBS, FONAFE y las universidades de la región trabajan en
+  // Lima: no van.
+  'PROGRAMA SUBSECTORIAL DE IRRIGACION', 'SERVICIO NACIONAL', 'INSTITUTO NACIONAL DE INNOVACION AGRARIA',
+  'BANCO DE LA NACION', 'ELECTROPERU', 'FUERZAS ARMADAS', 'SUPERINTENDENCIA NACIONAL', 'ORGANISMO SUPERVISOR',
+  'ORGANISMO DE EVALUACION Y FISCALIZACION', 'NORMALIZACION PREVISIONAL', 'ACTIVOS MINEROS',
+  'ADMINISTRACION DE INFRAESTRUCTURA ELECTRICA', 'BOMBEROS', 'SEGURO SOCIAL DE SALUD',
 ];
 
 export function esNacional(entidad: string | null): boolean {
@@ -128,7 +135,9 @@ export function rolDe(objeto: string | null, categoria: string | null): Rol {
 // queda decidido por este orden, no por el peso del trabajo. Si GBO quiere otro criterio,
 // se cambia el orden de esta lista y nada más.
 const SECTORES: [string, string[]][] = [
-  ['HOSPITALES Y SALUD', ['HOSPITAL', 'SALUD', 'POSTA', 'CENTRO MEDICO', 'SANITARI', 'BIOMEDIC']],
+  // Sin «SANITARI» (aprobado por Willy, 6/12): metía en salud las «instalaciones sanitarias», los
+  // «servicios sanitarios» de un colegio y los rellenos sanitarios. Lo que es de salud dice salud.
+  ['HOSPITALES Y SALUD', ['HOSPITAL', 'SALUD', 'POSTA', 'CENTRO MEDICO', 'BIOMEDIC']],
   ['CARRETERAS Y TRANSPORTE', ['CARRETERA', 'VIAL', 'CAMINO', 'TRANSITABILIDAD', 'PUENTE', 'PISTA', 'VEREDA', 'FERROVIARI', 'MOVILIDAD URBANA', 'VIAS LOCALES', 'VIA LOCAL', 'PAVIMENT', 'ASFALT', 'BERMA', 'PEATONAL', 'VEHICULAR', 'TROCHA', 'CALLES', 'AVENIDA']],
   ['COLEGIOS Y EDUCACION', ['EDUCATIV', 'COLEGIO', 'INSTITUTO', 'UNIVERSID', 'ESCUELA', 'EDUCACION', 'I.E', 'PRONOEI']],
   ['AGUA, SANEAMIENTO Y RIEGO', ['SANEAMIENTO', 'AGUA POTABLE', 'ALCANTARILL', 'DESAGUE', 'RIEGO', 'IRRIGACION']],

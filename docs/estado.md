@@ -71,7 +71,7 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
-- 728 pruebas automáticas, todas pasando (2026-12-06).
+- 732 pruebas automáticas, todas pasando (2026-12-06).
 
 ## Lo que todavía no funciona
 
@@ -185,8 +185,11 @@ construye sin su visto bueno.
    («elaboración del expediente técnico y ejecución de obra») figuraban como consultoría y, al
    ordenar por monto, encabezaban la consultoría con hasta S/ 168 millones; son obra (31 filas,
    recalculadas con respaldo previo). El prompt pide ordenar por sector con la consultoría
-   antes que la obra; el sector y el tipo quedan como filtros. **Pendiente:** verla en el
-   navegador con sesión, y la etiqueta de línea al postular, que sigue saliendo de
+   antes que la obra; el sector y el tipo quedan como filtros. Después, aprobadas por Willy, dos
+   correcciones del clasificador (evidencia §14): «sanitari» ya no es salud (205 filas pasan a
+   saneamiento: «disposición sanitaria de excretas») y quince entidades nacionales con sede en Lima
+   dejan de contarse como limeñas (11 filas cambian de tramo). El radar del SEACE queda en 288:
+   59 de consultoría y 229 de obra. **Pendiente:** verla en el navegador con sesión, y la etiqueta de línea al postular, que sigue saliendo de
    `linea_sugerida`.
 6. **Hecho el 5/12 (decidido por Willy): procesos enlazados a convocatorias anuladas.** No era sólo
    GRL/UELS. Cuando una entidad anula y vuelve a convocar con la misma nomenclatura, el
@@ -446,6 +449,8 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06 (correcciones).** Aprobadas por Willy y aplicadas con respaldo: «sanitari» fuera de
+  salud y entidades nacionales con sede en Lima (evidencia §14). 732 pruebas.
 - **2026-12-06 (paso 5).** Paso 5 hecho con la decisión de Willy: el radar, primero por
   monto, con vistas que suman todo lo detectado. Corregido el rol de los contratos de diseño y
   construcción. Medido dónde se va el tiempo de la plataforma (evidencia §13). Anotado el pedido
