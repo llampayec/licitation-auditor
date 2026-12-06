@@ -2,6 +2,7 @@ import type { DB } from '@/lib/db';
 import { ClienteOcds } from '@/core/cartera/ocds/client';
 import { buscarOportunidades, ubicadorDe } from './busqueda';
 import { buscarOxi } from './oxi';
+import { mantenerClasificacion } from './reclasificacion';
 
 /**
  * Búsqueda diaria de oportunidades: convocatorias del SEACE (datos abiertos del OECE, con los criterios de GBO)
@@ -36,6 +37,7 @@ export function buscarHoy(db: DB, opciones: { cliente?: ClienteOcds } = {}): Pro
       const cliente = opciones.cliente ?? new ClienteOcds();
       const s = await buscarOportunidades(db, cliente, { ubicar: ubicadorDe(cliente) });
       r.seace = { revisadas: s.revisadas, nuevas: s.nuevas };
+      await mantenerClasificacion(db, cliente, new Date(Date.now() - 5 * 3600_000).toISOString().slice(0, 10));
     } catch (e) {
       r.seace.error = e instanceof Error ? e.message : String(e);
     }

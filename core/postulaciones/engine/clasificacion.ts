@@ -241,6 +241,34 @@ function razonDeTramo(tramo: Tramo, lugar: LugarDeLaObra): string {
   }
 }
 
+/** Una fila de `oportunidades`, con los nombres de sus columnas. */
+export interface FilaClasificable {
+  region: string | null;
+  entidad: string | null;
+  objeto: string | null;
+  categoria: string | null;
+  valor_referencial: number | null;
+  publicada_en: string | null;
+  presentacion: string | null;
+  senal_cierre?: string | null;
+}
+
+export function clasificarFila(f: FilaClasificable, hoy: string): Clasificacion {
+  return clasificar(
+    {
+      departamento: f.region,
+      entidad: f.entidad,
+      objeto: f.objeto,
+      categoria: f.categoria,
+      monto: f.valor_referencial,
+      senal: (f.senal_cierre as SenalDeCierre | null | undefined) ?? null,
+      publicada_en: f.publicada_en,
+      presentacion: f.presentacion,
+    },
+    hoy,
+  );
+}
+
 export function clasificar(e: Entrada, hoy: string): Clasificacion {
   const lugar = lugarDeLaObra(e.departamento, e.entidad, e.objeto);
   const tramo = tramoDe({ departamento: lugar.departamento, monto: e.monto });

@@ -11,6 +11,7 @@ import { buscarEnFuentesWeb, type Lector } from '@/core/postulaciones/engine/fue
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 import { ClienteOcds } from '../ocds/client';
 import { resolverNomenclatura } from '../ocds/resolver';
+import { mantenerClasificacion } from '@/core/postulaciones/engine/reclasificacion';
 import { mapearOcds } from '../ocds/mapper';
 import {
   enviarCorreoResumen,
@@ -303,6 +304,14 @@ export async function ejecutarCarteraDiario(
       res.oportunidades_nuevas = hallazgo.nuevas;
     } catch (err) {
       res.errores.push(`Búsqueda de oportunidades: ${err instanceof Error ? err.message : String(err)}`);
+    }
+
+    // Señales de cierre de lo detectado, de a poco, y la vigencia al día: a los 90 días sin señal
+    // una convocatoria pasa a «Por confirmar» aunque nada haya cambiado en su fila.
+    try {
+      await mantenerClasificacion(db, cliente, hoy);
+    } catch (err) {
+      res.errores.push(`Clasificación de oportunidades: ${err instanceof Error ? err.message : String(err)}`);
     }
 
     // Los portales que no publican en el SEACE: OxI, banca multilateral, programas nacionales.

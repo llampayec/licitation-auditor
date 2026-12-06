@@ -65,6 +65,14 @@ export interface Oportunidad {
   manual: string | null; // JSON con los datos cargados a mano (ver migración 011)
   fuente?: string; // SEACE u OXI (migración 017)
   url?: string | null;
+  /** Clasificación guardada (migraciones 045 y 046); la calcula engine/clasificacion.ts. */
+  tramo?: string | null;
+  rol?: string | null;
+  sector?: string | null;
+  vigencia?: string | null;
+  senal_cierre?: string | null;
+  senal_cierre_en?: string | null;
+  cierre_revisado_en?: string | null;
 }
 
 export interface PasoCatalogo {

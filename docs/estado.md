@@ -5,7 +5,7 @@ plan, a los traspasos, a los reportes y a los enunciados de problemas que había
 2026-12-05 (ver «Documentación»). Se actualiza cada vez que cambia algo importante —una medición,
 una decisión, una pieza terminada— y cada cambio se anota al final.
 
-**Última actualización: 2026-12-05.**
+**Última actualización: 2026-12-06.**
 
 Regla para las cifras: cada número dice cuándo se midió y qué cuenta —filas, procesos distintos o
 códigos—, con qué clasificador, si incluye obras y si incluye cerradas. El detalle de cada
@@ -15,8 +15,9 @@ medición y la forma de repetirla están en `docs/criterio/evidencia.md`.
 
 ## En una línea
 
-El sistema ya encuentra en el SEACE todo lo que encontró el radar manual de GBO. Falta separar lo
-vivo de lo cerrado, ordenar por sector y por rol, y sostener la fecha de presentación con una
+El sistema ya encuentra en el SEACE todo lo que encontró el radar manual de GBO, y ya separa lo
+cerrado de lo vivo y la consultoría de la obra: del radar principal quedan 84 consultorías sin
+señal de cierre. Falta mostrarlo así en pantalla y sostener la fecha de presentación con una
 lectura diaria de fichas que hace una persona.
 
 ---
@@ -38,7 +39,7 @@ El cliente fijó el 2026-12-02 tres objetivos, en este orden:
 
 | Objetivo | Estado |
 |---|---|
-| 1. Detectar oportunidades con el criterio de GBO | **En curso.** Búsqueda en el SEACE: hecha. Clasificación: a medias. Fuentes fuera del SEACE: a medias. |
+| 1. Detectar oportunidades con el criterio de GBO | **En curso.** Búsqueda en el SEACE: hecha. Clasificación: hecha y guardada. Fuentes fuera del SEACE: a medias. |
 | 2. Indexarlas en una base única | No empezado. |
 | 3. Detectar cambios de fechas, elevaciones y pronunciamientos | Hecho para la cartera de GBO; no para lo detectado. |
 
@@ -51,33 +52,33 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
 
 - **Búsqueda diaria en los datos abiertos del OECE**, 90 días hacia atrás y sin tope de páginas.
   Al 2026-12-05 la base tiene 2 241 convocatorias detectadas, publicadas entre el 1/09 y el 3/12.
-- **Umbral de GBO aplicado y guardado** (`core/postulaciones/engine/umbral.ts`). Al 2026-12-05,
-  en filas, con obras y con cerradas: 561 en radar principal, 570 en complementario, 688 fuera de
-  seguimiento y 422 sin monto publicado. De las 561 del principal, 178 son servicios (consultoría)
-  y 383 obras.
+- **Clasificación guardada en cada fila** (`clasificacion.ts`, desde el 2026-12-06): tramo, rol,
+  sector y vigencia, con la señal de cierre leída del registro OCDS. Al 2026-12-06, en filas, con
+  obras: 562 en radar principal, 573 en complementario, 696 fuera de seguimiento, 429 sin monto y
+  3 sin ubicación. Del radar principal, 253 tienen señal publicada de cierre, 17 están «Por
+  confirmar» y 292 «Vigentes probables»: **84 de consultoría y 208 de obra**. La corrida diaria
+  revisa las señales de a poco (cada fila abierta, una vez por semana, hasta 300 consultas por
+  día) y recalcula la vigencia.
 - **Identidad del proceso**: una reconvocatoria (-1, -2…) es el mismo proceso, y la nomenclatura
   sola no alcanza porque se repite entre entidades: la identidad es entidad más raíz.
 - **Montos**: iguales al céntimo con el radar manual en 26 de 28 casos.
 - **Cartera de GBO** importada del Excel, con ficha, fechas, historial y aviso de cambio de
   cronograma. Los datos abiertos nunca pisan un dato escrito por una persona o migrado del Excel.
 - **Señal de cierre**: si los datos abiertos publican buena pro, contrato o desierto, la
-  convocatoria cerró. Ninguna falsa alarma en 9 convocatorias con presentación futura.
+  convocatoria cerró. Ninguna falsa alarma en 9 convocatorias con presentación futura. Leída en
+  las 1 554 filas abiertas de los tramos que se siguen el 2026-12-06: 738 con señal.
 - **Fuentes fuera del SEACE** activas: Obras por Impuestos por el buscador de gob.pe (9
   convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
-- 667 pruebas automáticas, todas pasando (2026-12-05).
+- 697 pruebas automáticas, todas pasando (2026-12-06).
 
 ## Lo que todavía no funciona
 
-- **No se distingue vivo de cerrado.** Cerca de la mitad del radar principal (unas 250 de 546
-  sin decidir, estimado sobre una muestra) ya tiene prueba publicada de cierre. Del resto no se
-  sabe: que no haya señal no prueba que siga abierta.
-- **No se ordena como pide el prompt**: por sector, consultoría antes que obra.
-- **La clasificación única está hecha pero no guardada.** `clasificacion.ts` da tramo, rol,
-  sector y vigencia con pruebas; falta guardarla y recalcular (paso 2), que agrega columnas y
-  espera el visto bueno de Willy. Mientras tanto se guarda sólo el tramo, sin la corrección de las
-  entidades nacionales: 4 filas difieren.
+- **La pantalla todavía no usa la clasificación**: no ordena por sector, consultoría antes que
+  obra, ni pone lo vivo primero (paso 5). Los datos ya están en la base.
+- **«Vigente probable» no es «abierta»**: que no haya señal publicada no prueba que siga abierta;
+  la buena pro se publica días o semanas después de la presentación. Lo cierra la ficha (paso 4).
 - **Por fila faltan**: absolución, integración y presentación en lo detectado; derecho de
   participación; la evaluación GO / REVISAR / NO GO.
 - **Monto de los abreviados sin monto publicado**: el lector de bases existe y acierta (12 de 13
@@ -110,27 +111,28 @@ construye sin su visto bueno.
    publicada de cierre; «Por confirmar» si no hay señal y pasaron más de 90 días desde la
    convocatoria; «Vigente probable» si no. Nada se oculta; cambia el orden. Se eligió 90 y no 60
    porque en la cartera una de cada cuatro presenta después de los 69 días: menos abiertas mal
-   marcadas, a cambio de más cerradas sin marcar. Se construye dentro del paso 2.
-2. **Unificar la clasificación.** Módulo hecho el 5/12 (`core/postulaciones/engine/clasificacion.ts`,
+   marcadas, a cambio de más cerradas sin marcar. Hecho el 6/12, dentro del paso 2.
+2. **Hecho el 6/12 (aprobado por Willy): clasificación única, guardada.** Módulo del 5/12 (`core/postulaciones/engine/clasificacion.ts`,
    con pruebas; `criterio.ts` retirado). **Tramo:** los cortes de `umbral.ts`, aplicados al lugar
    de la obra; si quien convoca es una entidad nacional y el registro la ubica en Lima, que es su
    sede, el departamento se toma del objeto, y si el objeto no nombra uno solo se dice «Sin
    ubicación». Por encima de S/ 900 000 el lugar no cambia nada: es principal sin importar dónde.
    **Rol y sector:** las reglas de antes. **Vigencia:** la señal de cierre o la presentación
    conocida mandan; si no hay ninguna, a los 90 días pasa a «Por confirmar».
-   **Falta, y decide Willy:** guardar rol, sector y vigencia en columnas nuevas y recalcular. El
-   ensayo sin escribir (`scripts/clasificacion-comparar.ts`, 2 263 filas al 5/12) cambia el tramo de
-   4 filas: CP CON-SM-11-2026-PNSR-1, CP-ABR-21-2026-RE-1 y CP-ABR-15-2026-PNSR-1 pasan a «Sin
-   ubicación», y CP-ABR-13-2026-PNSR-1 a complementario (obra en Ucayali). El «14» que se citaba
-   antes era la diferencia con el criterio viejo, que deducía Lima del nombre de la entidad. La
-   vigencia necesita además la señal de cierre, que hoy no se guarda: hay que leerla del
-   registro, una consulta por fila.
+   Guardado el 6/12 (migración 046, con respaldo previo): columnas rol, sector, vigencia y la
+   señal de cierre con su fecha. Se calcula al detectar; `reclasificacion.ts` revisa las señales
+   cada día y recalcula la vigencia. Cambiaron de tramo 4 filas: CP CON-SM-11-2026-PNSR-1,
+   CP-ABR-21-2026-RE-1 y CP-ABR-15-2026-PNSR-1 pasan a «Sin ubicación», y CP-ABR-13-2026-PNSR-1 a
+   complementario (obra en Ucayali). El «14» que se citaba antes era la diferencia con el
+   criterio viejo, que deducía Lima del nombre de la entidad. Una reconvocatoria borra la señal
+   de la llamada anterior. Cifras en evidencia §11.
 3. **Fechas automáticas en lo detectado**: convocatoria, fin de consultas, absolución e
    integración desde los datos abiertos, marcadas como tales.
 4. **La extensión también para lo detectado — decidido por Willy el 5/12: sí, radar principal.**
    Una cola diaria de fichas por abrir: radar principal, sin señal de cierre, consultoría primero.
    Clasificación de urgencia del prompt: hasta 72 horas URGENTE, de 4 a 7 días PRÓXIMO, más de 7
-   PLANIFICAR. Depende de los pasos 2 y 3.
+   PLANIFICAR. Depende del paso 3. Hoy serían 84 fichas de consultoría y 208 de obra en el
+   radar principal, sin contar las que se cierran solas al publicarse la señal.
 5. **Mostrar el radar como lo pide el prompt**: por sector, consultoría primero, vivas primero.
 6. **Hecho el 5/12 (decidido por Willy): procesos enlazados a convocatorias anuladas.** No era sólo
    GRL/UELS. Cuando una entidad anula y vuelve a convocar con la misma nomenclatura, el
@@ -380,6 +382,8 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06.** Clasificación guardada y recalculada con la señal de cierre (paso 2 hecho,
+  aprobado por Willy). El radar principal queda en 292 vigentes probables: 84 de consultoría.
 - **2026-12-05 (cierre).** Clasificador único hecho, con pruebas (`clasificacion.ts`); retirados
   `criterio.ts` y `scripts/criterio-ver.ts`. Sin guardar: el paso 2 queda en la decisión de
   guardar y recalcular.

@@ -1,5 +1,5 @@
 import type { DB } from '@/lib/db';
-import { tramoDe } from '../engine/umbral';
+import { clasificarFila } from '../engine/clasificacion';
 import { raizNomenclatura } from '@/core/cartera/engine/lifecycle';
 import { mismaEntidad } from '@/core/cartera/db/repo';
 import { aplicarChecklist } from '../checklist';
@@ -69,11 +69,18 @@ export interface NuevaOportunidad {
   url?: string | null;
 }
 
+/** Las columnas de la clasificación para una fila, listas para un INSERT o un UPDATE. */
+function columnasDeClasificacion(f: Parameters<typeof clasificarFila>[0], hoy: string) {
+  const c = clasificarFila(f, hoy);
+  return { tramo: c.tramo, rol: c.rol, sector: c.sector, vigencia: c.vigencia };
+}
+
 /**
  * Guarda una convocatoria encontrada por la búsqueda. Devuelve null si el ocid ya estaba.
  *
- * El tramo del umbral se calcula acá y no en quien llama, porque éste es el único sitio por donde
- * entra una oportunidad —SEACE, OxI, portales web, alta manual— y así ninguna vía puede olvidarlo.
+ * La clasificación —tramo, rol, sector, vigencia— se calcula acá y no en quien llama, porque éste
+ * es el único sitio por donde entra una oportunidad —SEACE, OxI, portales web, alta manual— y así
+ * ninguna vía puede olvidarla.
  */
 export function crearOportunidad(
   db: DB,
@@ -86,9 +93,11 @@ export function crearOportunidad(
   db.prepare(
     `INSERT INTO oportunidades
       (id, ocid, nomenclatura, entidad, objeto, tipo, categoria, region, valor_referencial, moneda,
-       publicada_en, detectada_en, presentacion, criterio_id, linea_sugerida, ejecucion_id, fuente, url, tramo)
+       publicada_en, detectada_en, presentacion, criterio_id, linea_sugerida, ejecucion_id, fuente, url,
+       tramo, rol, sector, vigencia)
      VALUES (@id, @ocid, @nomenclatura, @entidad, @objeto, @tipo, @categoria, @region, @valor_referencial, @moneda,
-       @publicada_en, @detectada_en, @presentacion, @criterio_id, @linea_sugerida, @ejecucion_id, @fuente, @url, @tramo)`,
+       @publicada_en, @detectada_en, @presentacion, @criterio_id, @linea_sugerida, @ejecucion_id, @fuente, @url,
+       @tramo, @rol, @sector, @vigencia)`,
   ).run({
     id,
     ocid: o.ocid,
@@ -98,7 +107,13 @@ export function crearOportunidad(
     tipo: o.tipo ?? null,
     categoria: o.categoria ?? null,
     region: o.region ?? null,
-    tramo: tramoDe({ departamento: o.region ?? null, monto: o.valor_referencial ?? null }),
+    ...columnasDeClasificacion(
+      {
+        region: o.region ?? null, entidad: o.entidad ?? null, objeto: o.objeto ?? null, categoria: o.categoria ?? null,
+        valor_referencial: o.valor_referencial ?? null, publicada_en: o.publicada_en ?? null, presentacion: o.presentacion ?? null,
+      },
+      detectadaEn.slice(0, 10),
+    ),
     valor_referencial: o.valor_referencial ?? null,
     moneda: o.moneda ?? null,
     publicada_en: o.publicada_en ?? null,
@@ -175,7 +190,9 @@ export function consolidarReconvocatoria(
   db.prepare(
     `UPDATE oportunidades SET ocid = @ocid, nomenclatura = @nomenclatura, objeto = COALESCE(@objeto, objeto),
        valor_referencial = @valor, publicada_en = COALESCE(@publicada_en, publicada_en),
-       presentacion = COALESCE(@presentacion, presentacion), region = @region, tramo = @tramo
+       presentacion = COALESCE(@presentacion, presentacion), region = @region,
+       tramo = @tramo, rol = @rol, sector = @sector, vigencia = @vigencia,
+       senal_cierre = NULL, senal_cierre_en = NULL, cierre_revisado_en = NULL
      WHERE id = @id`,
   ).run({
     id: previa.id,
@@ -186,7 +203,16 @@ export function consolidarReconvocatoria(
     publicada_en: nueva.publicada_en ?? null,
     presentacion: nueva.presentacion ?? null,
     region,
-    tramo: tramoDe({ departamento: region, monto: valor }),
+    // La señal de cierre era de la llamada anterior —casi siempre un desierto— y no dice nada de
+    // ésta: se borra para que la llamada nueva nazca vigente y se revise de nuevo.
+    ...columnasDeClasificacion(
+      {
+        region, entidad: previa.entidad, objeto: nueva.objeto ?? previa.objeto, categoria: previa.categoria,
+        valor_referencial: valor, publicada_en: nueva.publicada_en ?? previa.publicada_en,
+        presentacion: nueva.presentacion ?? previa.presentacion, senal_cierre: null,
+      },
+      ahoraISO().slice(0, 10),
+    ),
   });
   registrarHistorial(db, {
     autor,

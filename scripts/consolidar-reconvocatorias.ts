@@ -17,7 +17,7 @@ import { cargarEntorno } from '@/lib/entorno';
 import { db } from '@/lib/db';
 import { numeroDeConvocatoria, raizNomenclatura } from '@/core/cartera/engine/lifecycle';
 import { registrarHistorial } from '@/core/cartera/db/repo';
-import { tramoDe } from '@/core/postulaciones/engine/umbral';
+import { reclasificar } from '@/core/postulaciones/engine/reclasificacion';
 import type { Oportunidad } from '@/core/postulaciones/db/schema';
 
 cargarEntorno();
@@ -72,8 +72,9 @@ for (const grupo of aConsolidar) {
 
   base.transaction(() => {
     base
-      .prepare('UPDATE oportunidades SET valor_referencial = ?, region = ?, tramo = ? WHERE id = ?')
-      .run(monto, region, tramoDe({ departamento: region, monto }), sobrevive.id);
+      .prepare('UPDATE oportunidades SET valor_referencial = ?, region = ? WHERE id = ?')
+      .run(monto, region, sobrevive.id);
+    reclasificar(base, new Date().toISOString().slice(0, 10), [sobrevive.id]);
     for (const r of retiradas) {
       registrarHistorial(base, {
         autor: 'sistema',

@@ -38,9 +38,9 @@ eso no se compara con otro.
 
 Hay un solo clasificador: `clasificacion.ts` → `clasificar()` da tramo, rol, sector y vigencia, y
 corrige el lugar de la obra cuando una entidad nacional figura en Lima por su sede. Los cortes
-siguen en `umbral.ts`. Hasta que Willy apruebe el recálculo, `oportunidades.tramo` se guarda con
-`tramoDe()` sobre el departamento del registro, sin esa corrección: difieren 4 filas (2026-12-05,
-`npx tsx scripts/clasificacion-comparar.ts`).
+siguen en `umbral.ts`. Se guarda en `oportunidades` (tramo, rol, sector, vigencia y la señal de
+cierre) al detectar, y la corrida diaria lo mantiene: `reclasificacion.ts` revisa las señales de a
+poco y recalcula la vigencia, que cambia con los días.
 
 ## Reglas firmes
 
@@ -72,7 +72,7 @@ npm run respaldo:github                    # respaldo verificado, subido al repo
 npx tsx scripts/radar-cobertura.ts         # cobertura del radar manual del 19/11 (sin red)
 npx tsx scripts/cierre-sondeo.ts           # señal de cierre: validación y muestra (con red)
 npx tsx scripts/fechas-contraste.ts        # fichas leídas contra datos abiertos (con red)
-npx tsx scripts/tramo-recalcular.ts        # recalcula oportunidades.tramo
+npx tsx scripts/clasificacion-recalcular.ts  # recalcula la clasificación guardada (con red; --sin-red)
 ```
 
 - Código en `github.com/llampayec/licitation-auditor` (privado); respaldos de la base en
@@ -93,6 +93,7 @@ npx tsx scripts/tramo-recalcular.ts        # recalcula oportunidades.tramo
 core/postulaciones/engine/busqueda.ts      barrido OCDS (ventana, páginas, criterios de entrada)
 core/postulaciones/engine/umbral.ts        tramo guardado (único sitio de los cortes)
 core/postulaciones/engine/clasificacion.ts clasificar(): tramo, rol, sector, vigencia (90 días)
+core/postulaciones/engine/reclasificacion.ts señales de cierre de a poco y reclasificación diaria
 core/postulaciones/engine/cierre.ts        señal de cierre en el registro OCDS
 core/postulaciones/engine/ubicacion.ts     departamento desde /record
 core/postulaciones/engine/fuentesWeb.ts    portales fuera del SEACE (tabla fuentes_web)

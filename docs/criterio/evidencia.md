@@ -41,6 +41,7 @@ Verificado por última vez: 2026-12-05.
 | Integración y absolución del OCDS iguales a la ficha | **6 de 9** (las 3 restantes, procesos reintegrados) | 2026-12-05 |
 | Convocatorias abiertas de la cartera de GBO presentes en perulicitaciones.com | **1 de 28** | 2026-12-05 |
 | Obras por Licitación Pública Abreviada, oct–nov, que aceptan los criterios | **15 de 1 710** filas; 513 pasan S/ 900 mil en sectores del prompt (§9) | 2026-12-05 |
+| Radar principal sin señal de cierre (vigente probable), consultoría | **84** de 562 filas (253 cerradas) (§11) | 2026-12-06 |
 
 ---
 
@@ -158,7 +159,7 @@ de los S/ 900 000 y entran igual, porque en Lima no hay piso. Un piso nacional l
 Queda una pregunta para GBO: el prompt dice «Lima Metropolitana y región Lima» y no nombra al
 Callao, que en el OCDS es su propio departamento. Son 7 convocatorias y una línea de código.
 
-**Cómo repetirlo:** `npm test -- umbral` y `npx tsx scripts/tramo-recalcular.ts`.
+**Cómo repetirlo:** `npm test -- umbral` y `npx tsx scripts/tramo-recalcular.ts` (retirado el 2026-12-06; hoy `scripts/clasificacion-recalcular.ts`).
 
 ---
 
@@ -463,6 +464,31 @@ El «14» citado antes como diferencia entre clasificadores medía contra `juzga
 Lima del nombre de la entidad en vez de usar el departamento del registro.
 
 **Cómo repetirlo:** `npx tsx scripts/clasificacion-comparar.ts 2026-12-05` (sin red).
+
+---
+
+## 11 · La clasificación guardada, con la señal de cierre (2026-12-06)
+
+Recálculo con red el 2026-12-06, después del respaldo. Se consultó el registro OCDS de las 1 554
+filas de los tramos que se siguen (principal, complementario, sin monto, sin ubicación); las 696
+«fuera de seguimiento» no se consultan. Errores: 0. **Con señal de cierre: 738** (buena pro 625,
+evaluación o desierto 73, propuestas presentadas 40).
+
+Radar principal, 562 filas con obras:
+
+| | Consultoría | Obra | Total |
+|---|---|---|---|
+| Cerrada (señal publicada) | 109 | 144 | 253 |
+| Por confirmar (más de 90 días, sin señal) | 7 | 10 | 17 |
+| Vigente probable | **84** | 208 | 292 |
+
+El estimado de §6 (unas 250 de 546 con señal, sobre una muestra) se confirma: 253 de 562 contadas
+una por una. Complementario: 400 cerradas, 7 por confirmar, 166 vigentes probables. «Vigente
+probable» es una cota superior de lo abierto: la señal llega días o semanas después de la
+presentación.
+
+**Cómo repetirlo:** `npx tsx scripts/clasificacion-recalcular.ts` (con red, unos minutos) y la
+consulta `SELECT tramo, vigencia, rol, COUNT(*) FROM oportunidades GROUP BY 1, 2, 3`.
 
 ---
 
