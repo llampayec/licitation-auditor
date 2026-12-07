@@ -546,6 +546,14 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-07 (filtros del personal).** Personal suma dos filtros en la columna izquierda, encima
+  de Cargo: experiencia («2, 3 o 5 años o más», con la cifra que muestra la tabla; quien no tiene
+  fechas no cumple ninguno) y estado («Listos para presentar»: sin riesgo de descalificación y con
+  el título cargado). Cada opción dice cuántos quedarían. Medido el 7/12 en la base real, sobre 29
+  profesionales: 23 con 2 años o más, 16 con 3, 3 con 5. Profesión quedó fuera: 7 de 29 dicen sólo
+  «Ingeniero» o «Ingeniera» y el filtro los escondería. Disponibilidad también: los 29 figuran
+  disponibles.
+
 - **2026-12-07 (personal sólo en tabla).** Personal se muestra sólo como tabla: salen las tarjetas,
   el selector «Ver como» y los botones de orden (Willy). Sigue abriendo con el riesgo de
   descalificación primero, y las flechas de las columnas ordenan por nombre, cargo o años.

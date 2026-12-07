@@ -8,7 +8,7 @@ import { ORDEN_CARGOS, cargoDe } from '@/core/repositorio/cargos';
 import { FormProfesional } from '@/components/repositorio/formularios';
 import { Plegable } from '@/components/repositorio/ui';
 import { CabeceraRepositorio, botonCabecera, botonCabeceraPrincipal } from '@/components/repositorio/Cabecera';
-import { ORDENES, TablaPersonal, ordenar, type FilaPersonal, type Orden } from '@/components/repositorio/TablaPersonal';
+import { ANIOS_MINIMOS, ORDENES, TablaPersonal, cumpleAnios, listoParaPresentar, ordenar, type FilaPersonal, type Orden } from '@/components/repositorio/TablaPersonal';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,18 +22,21 @@ const SIN_SECTOR = 'sin';
 export default async function Personal({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; s?: string; o?: string; c?: string; r?: string; anadir?: string }>;
+  searchParams: Promise<{ q?: string; s?: string; o?: string; c?: string; r?: string; a?: string; l?: string; anadir?: string }>;
 }) {
   const sp = await searchParams;
   const q = (sp.q ?? '').trim().slice(0, 100);
   const sector = sp.s === SIN_SECTOR || (sp.s && sp.s in NOMBRE_SECTOR) ? sp.s : '';
   const cargo = sp.c ?? '';
-  const soloRiesgo = sp.r === '1';
+  const minimo = ANIOS_MINIMOS.find((m) => String(m) === sp.a) ?? 0;
+  // Listos y con riesgo se excluyen: elegir uno suelta el otro.
+  const listos = sp.l === '1';
+  const soloRiesgo = !listos && sp.r === '1';
   // Por defecto, primero el riesgo de descalificación; las flechas de la tabla ordenan por otra columna.
   const orden: Orden = ORDENES.some((x) => x.id === sp.o) ? (sp.o as Orden) : 'reparos';
 
   /** Una dirección que cambia un filtro y conserva los demás. */
-  const filtros = { q, s: sector, c: cargo, r: soloRiesgo ? '1' : '', o: sp.o && orden !== 'reparos' ? orden : '' };
+  const filtros = { q, s: sector, c: cargo, a: minimo ? String(minimo) : '', l: listos ? '1' : '', r: soloRiesgo ? '1' : '', o: sp.o && orden !== 'reparos' ? orden : '' };
   const enlace = (cambios: Record<string, string>) => {
     const p = new URLSearchParams({ ...filtros, ...cambios });
     for (const [k, v] of [...p.entries()]) if (!v) p.delete(k);
@@ -47,15 +50,7 @@ export default async function Personal({
   const reparos = reparosPorProfesional(base);
   const contraste = coberturaDeContraste(base, sector && sector !== SIN_SECTOR ? sector : undefined);
 
-  const enSector = (p: (typeof profesionales)[number], s: string) => (s === SIN_SECTOR ? leerSectores(p.sectores).length === 0 : leerSectores(p.sectores).includes(s));
-  const delSector = sector ? profesionales.filter((p) => enSector(p, sector)) : profesionales;
-  const delCargo = cargo ? delSector.filter((p) => cargoDe(p.especialidad) === cargo) : delSector;
-  const visibles = soloRiesgo ? delCargo.filter((p) => (reparos.get(p.id)?.bloquean ?? 0) > 0) : delCargo;
-
-  const conRiesgo = delCargo.filter((p) => (reparos.get(p.id)?.bloquean ?? 0) > 0).length;
-  const sinSector = profesionales.filter((p) => leerSectores(p.sectores).length === 0).length;
-
-  const filas: FilaPersonal[] = visibles.map((p) => {
+  const todas: FilaPersonal[] = profesionales.map((p) => {
     const ds = docs.filter((d) => d.profesional_id === p.id);
     const titulo = ds.find((d) => /t[ií]tulo|formaci|curr[ií]cul/i.test(d.tipo + d.titulo));
     const cuenta = reparos.get(p.id);
@@ -74,20 +69,43 @@ export default async function Personal({
     };
   });
 
+  // Cada filtro cuenta sobre lo que dejaron los anteriores: tipo de obra, cargo, experiencia y
+  // estado. Así cada cifra dice cuántos quedarían al elegirlo. En la columna, cargo va al final
+  // porque es la lista larga.
+  const enSector = (f: FilaPersonal, s: string) => (s === SIN_SECTOR ? leerSectores(f.sectores).length === 0 : leerSectores(f.sectores).includes(s));
+  const delSector = sector ? todas.filter((f) => enSector(f, sector)) : todas;
+  const delCargo = cargo ? delSector.filter((f) => f.cargo === cargo) : delSector;
+  const conAnios = minimo ? delCargo.filter((f) => cumpleAnios(f.anios, minimo)) : delCargo;
+  const filas = listos ? conAnios.filter(listoParaPresentar) : soloRiesgo ? conAnios.filter((f) => f.bloquean > 0) : conAnios;
+
+  const conRiesgo = conAnios.filter((f) => f.bloquean > 0).length;
+  const sinSector = todas.filter((f) => leerSectores(f.sectores).length === 0).length;
+
   const porCargo = new Map<string, number>();
-  for (const p of delSector) porCargo.set(cargoDe(p.especialidad), (porCargo.get(cargoDe(p.especialidad)) ?? 0) + 1);
+  for (const f of delSector) porCargo.set(f.cargo, (porCargo.get(f.cargo) ?? 0) + 1);
 
   const tiposDeObra = [
-    { id: '', texto: 'Todos', n: profesionales.length },
-    ...SECTORES.map(([id, texto]) => ({ id, texto, n: profesionales.filter((p) => enSector(p, id)).length })),
+    { id: '', texto: 'Todos', n: todas.length },
+    ...SECTORES.map(([id, texto]) => ({ id, texto, n: todas.filter((f) => enSector(f, id)).length })),
     { id: SIN_SECTOR, texto: 'Sin asignar', n: sinSector },
   ].filter((t) => t.n > 0 || t.id === sector || t.id === '');
   const cargos = [{ id: '', texto: 'Todos los cargos', n: delSector.length }, ...ORDEN_CARGOS.filter((c) => porCargo.has(c) || c === cargo).map((c) => ({ id: c, texto: c, n: porCargo.get(c) ?? 0 }))];
 
+  const experiencia = [
+    { id: '', texto: 'Cualquiera', n: delCargo.length },
+    ...ANIOS_MINIMOS.map((m) => ({ id: String(m), texto: `${m} años o más`, n: delCargo.filter((f) => cumpleAnios(f.anios, m)).length })),
+  ];
+  const estados = [
+    { id: '', texto: 'Todos', n: conAnios.length },
+    { id: '1', texto: 'Listos para presentar', n: conAnios.filter(listoParaPresentar).length },
+  ];
+
   const resumen = [
-    visibles.length === 1 ? '1 profesional' : `${visibles.length} profesionales`,
+    filas.length === 1 ? '1 profesional' : `${filas.length} profesionales`,
     sector ? (sector === SIN_SECTOR ? 'sin tipo de obra' : `en ${NOMBRE_SECTOR[sector]?.toLowerCase()}`) : null,
     cargo ? `de ${cargo.toLowerCase()}` : null,
+    minimo ? `con ${minimo} años o más` : null,
+    listos ? 'listos para presentar' : null,
     soloRiesgo ? 'con riesgo de descalificación' : null,
   ]
     .filter(Boolean)
@@ -95,7 +113,7 @@ export default async function Personal({
 
   return (
     <div className="space-y-7">
-      <CabeceraRepositorio actual="personal" cuentas={cuentasRepositorio(base)} buscar={{ q, texto: 'Nombre, profesión o colegiatura', conservar: { s: sector, c: cargo, o: filtros.o } }}>
+      <CabeceraRepositorio actual="personal" cuentas={cuentasRepositorio(base)} buscar={{ q, texto: 'Nombre, profesión o colegiatura', conservar: { s: sector, c: cargo, a: filtros.a, l: filtros.l, o: filtros.o } }}>
         <Link href="/plantel" className={botonCabecera}>
           Armar plantel
         </Link>
@@ -107,6 +125,12 @@ export default async function Personal({
       <div className="flex flex-wrap items-start gap-7">
         <aside className="flex w-full min-w-0 flex-col gap-4 sm:w-56 sm:shrink-0 sm:gap-6">
           <ListaFiltro titulo="Tipo de obra" opciones={tiposDeObra.map((t) => ({ ...t, activo: t.id === sector, href: enlace({ s: t.id, c: '' }) }))} />
+          <ListaFiltro titulo="Experiencia" opciones={experiencia.map((x) => ({ ...x, activo: x.id === filtros.a, href: enlace({ a: x.id }) }))} />
+          <ListaFiltro
+            titulo="Estado"
+            ayuda="Listos: sin riesgo de descalificación y con el título cargado"
+            opciones={estados.map((x) => ({ ...x, activo: x.id === filtros.l, href: enlace({ l: x.id, r: '' }) }))}
+          />
           <ListaFiltro titulo="Cargo" opciones={cargos.map((c) => ({ ...c, activo: c.id === cargo, href: enlace({ c: c.id }) }))} />
         </aside>
 
@@ -115,7 +139,7 @@ export default async function Personal({
             <div className="flex flex-wrap gap-3">
               {conRiesgo > 0 && (
                 <Cifra
-                  href={enlace({ r: soloRiesgo ? '' : '1' })}
+                  href={enlace({ r: soloRiesgo ? '' : '1', l: '' })}
                   valor={conRiesgo}
                   texto={soloRiesgo ? 'con riesgo de descalificación · ver todos' : 'con riesgo de descalificación'}
                   tono="rojo"
@@ -134,10 +158,10 @@ export default async function Personal({
           <div>
             <p className="text-sm text-[var(--suave)]">
               {resumen}
-              {(sector || cargo || soloRiesgo) && (
+              {(sector || cargo || minimo > 0 || listos || soloRiesgo) && (
                 <>
                   {' · '}
-                  <Link href={enlace({ s: '', c: '', r: '' })} className="text-[var(--acento)] hover:underline">
+                  <Link href={enlace({ s: '', c: '', a: '', l: '', r: '' })} className="text-[var(--acento)] hover:underline">
                     quitar filtros
                   </Link>
                 </>
@@ -159,7 +183,7 @@ export default async function Personal({
   );
 }
 
-function ListaFiltro({ titulo, opciones }: { titulo: string; opciones: { id: string; texto: string; n: number; activo: boolean; href: string }[] }) {
+function ListaFiltro({ titulo, ayuda, opciones }: { titulo: string; ayuda?: string; opciones: { id: string; texto: string; n: number; activo: boolean; href: string }[] }) {
   return (
     <nav aria-label={titulo}>
       <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--suave)]">{titulo}</p>
@@ -177,6 +201,7 @@ function ListaFiltro({ titulo, opciones }: { titulo: string; opciones: { id: str
           </li>
         ))}
       </ul>
+      {ayuda && <p className="mt-1.5 hidden px-2.5 text-[11.5px] leading-snug text-[var(--suave)] sm:block">{ayuda}</p>}
     </nav>
   );
 }

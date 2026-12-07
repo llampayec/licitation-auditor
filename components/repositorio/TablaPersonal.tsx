@@ -36,6 +36,18 @@ const ORDENES: { id: Orden; texto: string }[] = [
   { id: 'nombre', texto: 'Nombre' },
 ];
 
+/** Los mínimos de experiencia que más piden las bases para el personal clave. */
+export const ANIOS_MINIMOS = [2, 3, 5] as const;
+
+/**
+ * Si cumple un mínimo de años, con la misma cifra que muestra la tabla (un decimal): quien ve 3,0
+ * entra en «3 años o más». Quien no tiene fechas no lo cumple: no se sabe.
+ */
+export const cumpleAnios = (anios: number | null, minimo: number) => anios != null && Math.round(anios * 10) / 10 >= minimo;
+
+/** Listo para presentar: nada con riesgo de descalificación y el título cargado. */
+export const listoParaPresentar = (f: Pick<FilaPersonal, 'bloquean' | 'titulo'>) => f.bloquean === 0 && f.titulo !== null;
+
 export function ordenar(filas: FilaPersonal[], orden: Orden): FilaPersonal[] {
   const porNombre = (a: FilaPersonal, b: FilaPersonal) => a.nombres.localeCompare(b.nombres, 'es');
   return [...filas].sort((a, b) => {

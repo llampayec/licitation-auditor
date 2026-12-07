@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ordenar, type FilaPersonal } from '@/components/repositorio/TablaPersonal';
+import { cumpleAnios, listoParaPresentar, ordenar, type FilaPersonal } from '@/components/repositorio/TablaPersonal';
 
 const base: Omit<FilaPersonal, 'id' | 'nombres' | 'anios' | 'bloquean' | 'reparos' | 'cargo'> = {
   profesion: 'Ingeniero',
@@ -58,5 +58,24 @@ describe('orden de la tabla de personal', () => {
     const copia = [...gente];
     ordenar(gente, 'anios');
     expect(ids(gente)).toBe(ids(copia));
+  });
+});
+
+describe('filtros del personal', () => {
+  it('cumple el mínimo de años con la cifra que muestra la tabla, redondeada a un decimal', () => {
+    expect(cumpleAnios(2.96, 3)).toBe(true);
+    expect(cumpleAnios(2.94, 3)).toBe(false);
+    expect(cumpleAnios(5, 5)).toBe(true);
+  });
+
+  it('quien no tiene fechas no cumple ningún mínimo', () => {
+    expect(cumpleAnios(null, 2)).toBe(false);
+  });
+
+  it('listo para presentar es sin riesgo de descalificación y con el título cargado', () => {
+    const titulo = { fuente: 'FTE-1', desde: 3, hasta: 3 };
+    expect(listoParaPresentar({ bloquean: 0, titulo })).toBe(true);
+    expect(listoParaPresentar({ bloquean: 1, titulo })).toBe(false);
+    expect(listoParaPresentar({ bloquean: 0, titulo: null })).toBe(false);
   });
 });
