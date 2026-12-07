@@ -226,24 +226,9 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
           valor={String(p.filas.length)}
           unidad={p.filas.length === 1 ? 'proceso próximo a vencer' : 'procesos próximos a vencer'}
           urgente
-          detalle={
-            // Uno por estado, con el mismo nombre y color que la tabla de abajo: una frase que mezclaba
-            // tres estados no se entendía (Willy, 6/12).
-            <>
-              <ul className="space-y-1.5">
-                {(['PREPARANDO', 'POR_REVISAR'] as const).map((e) => {
-                  const n = p.filas.filter((f) => f.estado === e).length;
-                  return n === 0 ? null : (
-                    <li key={e} className="flex items-center gap-2">
-                      <b className="w-5 text-right text-[13px] font-semibold tabular-nums text-[var(--marino)]">{n}</b>
-                      <span className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${TONO_ESTADO[e]}`}>{NOMBRE_ESTADO[e]}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-              {hoyMismo > 0 && <b className="mt-2 block font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b>}
-            </>
-          }
+          // Sin desglose por estado: repetía la cifra de «En preparación» con otro número, porque aquí
+          // sólo cuenta lo que vence dentro del rango (Willy, 6/12).
+          detalle={hoyMismo > 0 ? <b className="font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b> : undefined}
         />
         <Cifra
           etiqueta="En preparación"
