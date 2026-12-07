@@ -25,7 +25,7 @@ export const dynamic = 'force-dynamic';
  * que describían en qué parte del flujo estaba cada convocatoria. Eso ya lo dice la columna Estado.
  * Lo que no se podía pedir era «todas las supervisiones de colegios», que es como GBO reparte el
  * trabajo de verdad. La pestaña «Acciones inmediatas» salió el 2026-12-06: de sus cinco motivos
- * quedó uno, «falta el resultado», que ahora es un filtro de estado.
+ * quedó uno, «falta el resultado», que va aparte de los estados como lo único pendiente.
  */
 const VISTAS = [
   { id: 'todas', texto: 'Todas', incluye: (_e?: EstadoCartera, _f?: FilaCartera) => true },
@@ -36,29 +36,43 @@ const VISTAS = [
 ] as const;
 
 /**
- * El estado, que dejó de ser pestaña y pasó a ser un filtro a la vista.
- *
- * Desde que la cartera recibe todo el radar principal (2026-12-06) hay una sola lista y se abre
- * entera: lo que GBO prepara y lo que llegó del radar, ordenados por la fecha de presentación. Lo
- * que se trabaja se distingue por la columna Estado (En preparación) y se aísla a un clic. Lo
- * descartado y lo terminado va al histórico: la pastilla dice «Cerrada» y el motivo, por qué.
+ * El filtro de estado son los cuatro estados, con el mismo nombre y color que la pastilla de la
+ * tabla: «Abiertas», «Todas», «Histórico» o «Falta el resultado» no eran estados y confundían
+ * (Willy, 2026-12-06). Cada uno se prende o se apaga, y la lista se abre con los tres abiertos: lo
+ * descartado y lo terminado queda en Cerrada, apagado. «Falta el resultado» no es un estado sino lo
+ * único pendiente de la cartera, y va aparte.
  */
-const ESTADOS_FILTRO = [
-  { id: '', texto: 'Abiertas', incluye: (f: FilaCartera) => f.estado !== 'CERRADA' },
-  { id: 'porevaluar', texto: NOMBRE_ESTADO.POR_REVISAR, incluye: (f: FilaCartera) => f.estado === 'POR_REVISAR' },
-  { id: 'preparacion', texto: NOMBRE_ESTADO.PREPARANDO, incluye: (f: FilaCartera) => f.estado === 'PREPARANDO' },
-  { id: 'presentadas', texto: 'Presentadas', incluye: (f: FilaCartera) => f.estado === 'PRESENTADA' },
-  { id: 'resultado', texto: 'Falta el resultado', incluye: (f: FilaCartera) => f.faltaResultado },
-  { id: 'historico', texto: 'Histórico', incluye: (f: FilaCartera) => f.estado === 'CERRADA' },
-  { id: 'todas', texto: 'Todas', incluye: () => true },
-] as const;
+const ESTADOS_ORDEN: readonly EstadoCartera[] = ['POR_REVISAR', 'PREPARANDO', 'PRESENTADA', 'CERRADA'];
+const ABIERTOS: readonly EstadoCartera[] = ['POR_REVISAR', 'PREPARANDO', 'PRESENTADA'];
+const ID_ESTADO: Record<EstadoCartera, string> = { POR_REVISAR: 'porevaluar', PREPARANDO: 'preparacion', PRESENTADA: 'presentada', CERRADA: 'cerrada' };
 
 /**
- * Los nombres de filtro de antes del 2026-12-06, que siguen en enlaces guardados y en marcadores:
- * llevan al filtro que los reemplazó en lugar de abrir la lista sin filtro.
+ * Los nombres de filtro de antes del cambio, que siguen en enlaces guardados, en marcadores y en el
+ * Centro: llevan a los estados que los reemplazaron en lugar de abrir la lista sin filtro.
  */
-const FILTRO_ANTERIOR: Record<string, string> = { go: 'preparacion', revisar: 'porevaluar', cerradas: 'historico' };
+const FILTRO_ANTERIOR: Record<string, readonly EstadoCartera[]> = {
+  go: ['PREPARANDO'],
+  revisar: ['POR_REVISAR'],
+  presentadas: ['PRESENTADA'],
+  cerradas: ['CERRADA'],
+  historico: ['CERRADA'],
+  todas: ESTADOS_ORDEN,
+};
 
+function estadosDe(e?: string): readonly EstadoCartera[] {
+  if (!e) return ABIERTOS;
+  const elegidos = new Set<EstadoCartera>();
+  for (const parte of e.split(',')) {
+    if (Object.hasOwn(FILTRO_ANTERIOR, parte)) FILTRO_ANTERIOR[parte]!.forEach((x) => elegidos.add(x));
+    const x = ESTADOS_ORDEN.find((k) => ID_ESTADO[k] === parte);
+    if (x) elegidos.add(x);
+  }
+  return elegidos.size ? ESTADOS_ORDEN.filter((k) => elegidos.has(k)) : ABIERTOS;
+}
+
+/** El valor de `e` para un conjunto de estados; vacío cuando es el de siempre, para que la dirección quede limpia. */
+const idsDe = (es: readonly EstadoCartera[]) =>
+  es.length === ABIERTOS.length && ABIERTOS.every((x) => es.includes(x)) ? '' : ESTADOS_ORDEN.filter((k) => es.includes(k)).map((k) => ID_ESTADO[k]).join(',');
 
 export default async function Convocatorias({ searchParams }: { searchParams: Promise<{ v?: string; q?: string; ficha?: string; id?: string; d?: string; importado?: string; l?: string; fd?: string; fh?: string; mmin?: string; mmax?: string; o?: string; e?: string; s?: string }> }) {
   const sp = await searchParams;
@@ -91,15 +105,16 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     orden: sp.o === 'monto' ? ('monto' as const) : ('fecha' as const),
     hoy,
   };
-  if (sp.e && Object.hasOwn(FILTRO_ANTERIOR, sp.e)) sp.e = FILTRO_ANTERIOR[sp.e];
-  const estado = ESTADOS_FILTRO.find((e) => e.id === sp.e) ?? ESTADOS_FILTRO[0];
+  const pendiente = sp.e === 'resultado';
+  const elegidos = estadosDe(pendiente ? undefined : sp.e);
+  const incluyeEstado = (f: FilaCartera) => (pendiente ? f.faltaResultado : elegidos.includes(f.estado));
   const sector = sp.s ?? '';
   const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q || sp.e || sector || detectada);
   // Los filtros finos se abren solos cuando hay alguno puesto: si no, el operador no sabría por qué ve menos filas.
   const avanzado = !!(sp.l || sp.mmin || sp.mmax);
   const filas = filtrarCartera(
     todas.filter(
-      (f) => vista.incluye(f.estado, f) && estado.incluye(f) && (!detectadas || detectadas.has(f.id)) && (!sector || f.sector === sector) && (!sp.l || f.linea === sp.l) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q))),
+      (f) => vista.incluye(f.estado, f) && incluyeEstado(f) && (!detectadas || detectadas.has(f.id)) && (!sector || f.sector === sector) && (!sp.l || f.linea === sp.l) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q))),
     ),
     filtro,
   );
@@ -172,7 +187,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
       })()}
       <nav aria-label="Filtrar por estado" className="-mx-4 flex gap-1 overflow-x-auto border-b border-[var(--borde)] px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:px-0">
         {VISTAS.map((v) => {
-          const n = todas.filter((f) => v.incluye(f.estado, f) && estado.incluye(f)).length;
+          const n = todas.filter((f) => v.incluye(f.estado, f) && incluyeEstado(f)).length;
           const activa = v.id === vista.id;
           return (
             <Link
@@ -192,22 +207,47 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <div className="flex flex-wrap items-center gap-1">
             <span className="mr-1 text-xs text-[var(--suave)]">Estado</span>
-            {ESTADOS_FILTRO.map((e) => {
-              const activo = e.id === estado.id;
-              const n = todas.filter((f) => vista.incluye(f.estado, f) && e.incluye(f)).length;
-              // «Falta el resultado» sólo aparece cuando hay alguno: un filtro que siempre da cero es ruido.
-              if (e.id === 'resultado' && n === 0 && !activo) return null;
-              return (
-                <Link
-                  key={e.id || 'todos'}
-                  href={href({ e: e.id })}
-                  aria-current={activo ? 'true' : undefined}
-                  className={`whitespace-nowrap rounded-full px-3 py-1 ${activo ? 'bg-[var(--marino)] font-medium text-white' : e.id === 'resultado' ? 'font-medium text-[var(--ambar)] hover:bg-[var(--ambar-suave)]' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
-                >
-                  {e.texto} <span className="text-xs opacity-70 tabular-nums">{n}</span>
+            {ESTADOS_ORDEN.map((k) => {
+              const activo = !pendiente && elegidos.includes(k);
+              const n = todas.filter((f) => vista.incluye(f.estado, f) && f.estado === k).length;
+              // Desde «Falta el resultado», un estado lleva a ese estado solo. Apagar el último que
+              // queda dejaría la lista vacía: ése no se ofrece.
+              const destino = pendiente ? [k] : activo ? elegidos.filter((x) => x !== k) : [...elegidos, k];
+              const clase = `inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1 text-[13px] ${
+                activo ? `border-transparent font-semibold ${TONO_ESTADO[k]}` : 'border-dashed border-[var(--borde)] bg-white text-[var(--gris)] opacity-75 hover:text-[var(--marino)] hover:opacity-100'
+              }`;
+              // La marca distingue prendido de apagado también en los dos estados grises.
+              const contenido = (
+                <>
+                  <span aria-hidden className={activo ? '' : 'invisible'}>✓</span>
+                  {NOMBRE_ESTADO[k]} <span className="text-xs font-normal tabular-nums opacity-80">{n}</span>
+                </>
+              );
+              return destino.length === 0 ? (
+                <span key={k} className={clase} aria-current="true">
+                  {contenido}
+                </span>
+              ) : (
+                <Link key={k} href={href({ e: idsDe(destino) })} aria-current={activo ? 'true' : undefined} title={activo ? `Ocultar ${NOMBRE_ESTADO[k]}` : `Mostrar ${NOMBRE_ESTADO[k]}`} className={clase}>
+                  {contenido}
                 </Link>
               );
             })}
+            {(() => {
+              // Lo único pendiente de la cartera. Sólo aparece cuando hay alguno: un aviso que siempre da cero es ruido.
+              const n = todas.filter((f) => vista.incluye(f.estado, f) && f.faltaResultado).length;
+              if (n === 0 && !pendiente) return null;
+              return (
+                <Link
+                  href={href({ e: pendiente ? '' : 'resultado' })}
+                  aria-current={pendiente ? 'true' : undefined}
+                  className={`ml-3 inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-[13px] font-medium ${pendiente ? 'bg-[var(--ambar)] text-white' : 'bg-[var(--ambar-suave)] text-[var(--ambar)] hover:opacity-80'}`}
+                >
+                  Falta el resultado <span className="text-xs tabular-nums opacity-80">{n}</span>
+                  {pendiente && <span aria-hidden>✕</span>}
+                </Link>
+              );
+            })()}
           </div>
 
           {detectada && (
@@ -353,7 +393,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
         </p>
       </div>
 
-      {estado.id === 'resultado' ? (
+      {pendiente ? (
         <FaltaResultado filas={filas} />
       ) : (
       <div className="panel overflow-x-auto">

@@ -108,8 +108,10 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   motivo del cierre. Descartar la manda al histórico en el acto; las otras dos la reabren. Una en
   preparación pasa sola a Presentada el día siguiente a su presentación, salvo que esté elevada al
   OECE sin pronunciamiento; si GBO no llegó a presentarla, se descarta en la ficha. Anotar el
-  resultado la cierra. La única acción inmediata que queda es «Falta el resultado», que tiene su
-  propio filtro en la cartera con el formulario en cada fila. Lo único pendiente que la ficha
+  resultado la cierra. El filtro de estado de la cartera son esos cuatro estados, con el nombre y
+  el color de la pastilla de la tabla; cada uno se prende o se apaga y la lista se abre con los
+  tres abiertos. La única acción inmediata que queda es «Falta el resultado», que va aparte de los
+  estados, con el formulario en cada fila. Lo único pendiente que la ficha
   señala es terminar la lista de tareas de una en preparación. Los textos de la plataforma son
   impersonales y nombran de qué hablan: nada de «usted» ni de «le falta». Los 12 pasos, los puntos de control, el tiempo en cancha y el responsable se
   retiraron: queda una lista de tareas de tres grupos. Se retiraron cinco pantallas, con
@@ -522,6 +524,12 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-06 (filtro de estado).** El filtro de estado de la cartera queda en los cuatro estados,
+  con el nombre y el color de la pastilla: salen «Abiertas», «Todas» e «Histórico», que no eran
+  estados. Cada estado se prende o se apaga; por omisión, los tres abiertos. «Falta el resultado»
+  va aparte. En el Centro, la tabla de procesos se ordena por fecha (por omisión) o por monto, con
+  un deslizador de monto mínimo, y la cifra de próximos a vencer ya no repite el desglose por estado.
 
 - **2026-12-06 (sin GO / REVISAR / NO GO).** Willy retiró la clasificación: era otra forma de
   decir «postular». Quedan cuatro estados (Por evaluar, En preparación, Presentada, Cerrada) y
