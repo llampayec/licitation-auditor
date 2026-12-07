@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { BotonVerProceso, fechaCorta, soles } from '@/components/cartera/ui';
-import { Copiar } from '@/components/repositorio/Copiar';
+import { fechaCorta, soles } from '@/components/cartera/ui';
+import { ColaViva, type FilaCola } from '@/components/cartera/ColaViva';
 import { db } from '@/lib/db';
 import { hoyLima, sumarDias } from '@/core/cartera/engine/deadlines';
 import { colaDeFichas, NOMBRE_URGENCIA, type FichaPorLeer, type Urgencia } from '@/core/postulaciones/engine/colaFichas';
@@ -14,9 +14,9 @@ export const dynamic = 'force-dynamic';
  * el Centro, donde su cuenta va debajo de lo próximo a vencer (2026-12-07).
  *
  * La fecha de presentación sólo está en la ficha y la ficha la abre una persona: esta pantalla
- * dice cuáles y en qué orden. «Ver proceso» abre el proceso en la plataforma, y ahí «Actualizar
- * fechas en el SEACE» abre el buscador con la nomenclatura; la persona busca y abre la ficha, y la
- * extensión la lee y la manda. Al volver, la fila ya no está.
+ * dice cuáles y en qué orden. «Revisar en el SEACE» abre el buscador con la nomenclatura; la
+ * persona busca y abre la ficha, la extensión la lee y la manda, y la fila sale de la cola a la
+ * vista (components/cartera/ColaViva.tsx).
  */
 
 const COLOR: Record<Urgencia, string> = {
@@ -25,44 +25,27 @@ const COLOR: Record<Urgencia, string> = {
   SIN_FECHA: 'bg-stone-100 text-stone-600',
 };
 
-function Fila({ f }: { f: FichaPorLeer }) {
+/** Lo que la fila muestra, ya en texto: la lista que se vacía sola corre en el navegador. */
+function aFila(f: FichaPorLeer): FilaCola {
   const presenta = f.presentacion
     ? `${fechaCorta(f.presentacion)}${f.presentacion_hora ? ` ${f.presentacion_hora}` : ''}${f.dias !== null ? ` · ${f.dias === 0 ? 'hoy' : f.dias === 1 ? 'mañana' : `en ${f.dias} días`}` : ''}`
     : f.ficha_leida_en
       ? 'La ficha no la traía'
       : 'Por confirmar';
-  return (
-    <li data-proceso={f.id} className="panel flex flex-wrap items-center gap-x-6 gap-y-3 p-4">
-      <span className={`w-28 shrink-0 rounded-md px-2.5 py-1 text-center text-xs font-medium ${COLOR[f.urgencia]}`}>{NOMBRE_URGENCIA[f.urgencia]}</span>
-      <div className="min-w-64 flex-1">
-        <p className="line-clamp-1 text-sm font-semibold text-[var(--marino)]" title={f.objeto ?? undefined}>
-          <Link href={`/convocatorias/${f.id}`} className="hover:underline">
-            {tituloConvocatoria(f.objeto) ?? f.nomenclatura}
-          </Link>
-        </p>
-        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--suave)]">
-          <span className="tabular font-medium text-[var(--marino)]">{f.nomenclatura}</span>
-          {f.nomenclatura && <Copiar texto={f.nomenclatura} etiqueta="Copiar" />}
-          <span>· {f.entidad}</span>
-        </p>
-      </div>
-      <div className="w-44 shrink-0 text-xs">
-        <p className="text-[var(--suave)]">Presentación</p>
-        <p className="font-medium text-[var(--marino)]">{presenta}</p>
-      </div>
-      <div className="w-32 shrink-0 text-xs">
-        <p className="text-[var(--suave)]">Valor referencial</p>
-        <p className="tabular font-medium text-[var(--marino)]">{f.valor_referencial ? soles(f.valor_referencial, f.moneda) : 'Sin monto'}</p>
-      </div>
-      {/* Si se leyó la ficha va siempre en esta columna, aparte de la etiqueta, que sólo dice cuándo
-          presenta: mezclarlas hacía creer que lo «Próximo» ya se había leído (Willy, 7/12). */}
-      <div className="w-36 shrink-0 text-xs text-[var(--suave)]">
-        <p className={f.ficha_leida_en ? '' : 'font-medium text-[var(--marino)]'}>{f.ficha_leida_en ? `Ficha leída el ${fechaCorta(f.ficha_leida_en.slice(0, 10))}` : 'Ficha nunca leída'}</p>
-        {f.integracion && <p>Bases integradas el {fechaCorta(f.integracion)}</p>}
-      </div>
-      <BotonVerProceso id={f.id} />
-    </li>
-  );
+  return {
+    id: f.id,
+    nomenclatura: f.nomenclatura,
+    titulo: tituloConvocatoria(f.objeto) ?? f.nomenclatura ?? f.id,
+    objeto: f.objeto,
+    entidad: f.entidad,
+    etiqueta: NOMBRE_URGENCIA[f.urgencia],
+    tono: COLOR[f.urgencia],
+    presenta,
+    valor: f.valor_referencial ? soles(f.valor_referencial, f.moneda) : 'Sin monto',
+    leida: f.ficha_leida_en ? `Ficha leída el ${fechaCorta(f.ficha_leida_en.slice(0, 10))}` : 'Ficha nunca leída',
+    nuncaLeida: !f.ficha_leida_en,
+    integracion: f.integracion ? fechaCorta(f.integracion) : null,
+  };
 }
 
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
@@ -110,8 +93,8 @@ export default async function ProcesosSinActualizar({ searchParams }: { searchPa
         <h1 className="mt-1 text-2xl font-semibold text-[var(--marino)]">Procesos sin actualizar</h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
           Convocatorias del SEACE abiertas en la cartera, todavía sin presentar, cuya ficha no se leyó o toca volver a leer: las entidades
-          prorrogan. La fecha de presentación sólo está en la ficha del SEACE: para cada una se pulsa «Ver proceso» y, en el proceso,
-          «Actualizar fechas en el SEACE»; se busca y se abre la ficha, y la extensión la lee y actualiza las fechas. {todas.length} sin actualizar
+          prorrogan. La fecha de presentación sólo está en la ficha del SEACE: para cada una se pulsa «Revisar en el SEACE», se busca y se
+          abre la ficha, y la extensión la lee y actualiza las fechas; la fila sale de la cola sola. {todas.length} sin actualizar
           {alDia > 0 && `, ${alDia} al día (leídas hace poco)`}.
         </p>
       </div>
@@ -151,23 +134,12 @@ export default async function ProcesosSinActualizar({ searchParams }: { searchPa
         </p>
       )}
 
-      {[
-        ['Consultoría', consultoria],
-        ['Obra', obra],
-      ].map(([titulo, filas]) =>
-        (filas as FichaPorLeer[]).length === 0 ? null : (
-          <section key={titulo as string} className="space-y-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--suave)]">
-              {titulo as string} <span className="font-normal">· {(filas as FichaPorLeer[]).length}</span>
-            </h2>
-            <ul className="space-y-2">
-              {(filas as FichaPorLeer[]).map((f) => (
-                <Fila key={f.id} f={f} />
-              ))}
-            </ul>
-          </section>
-        ),
-      )}
+      <ColaViva
+        grupos={[
+          { titulo: 'Consultoría', filas: consultoria.map(aFila) },
+          { titulo: 'Obra', filas: obra.map(aFila) },
+        ]}
+      />
     </div>
   );
 }

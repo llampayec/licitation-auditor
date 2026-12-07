@@ -32,15 +32,18 @@ export const dynamic = 'force-dynamic';
  * Centro de control, según el boceto de Willy (2026-12-06). Las reglas están en
  * `core/centro/inicio.ts`; acá sólo se dibujan.
  *
- * Arriba, tres cifras. En el medio, las presentaciones por fecha con el filtro de 7, 14 o 30 días,
- * que manda también sobre la primera cifra y la tabla. Abajo, la tabla de procesos y, al lado, las
- * notificaciones del SEACE.
+ * Arriba a la izquierda, las presentaciones por fecha con el filtro de 7, 14 o 30 días; encima del
+ * gráfico, lo que vence en ese período y los procesos sin actualizar, porque siguen al mismo filtro.
+ * A la derecha, lo que está en preparación y lo detectado (Willy, 7/12). Abajo, la tabla de
+ * procesos y, al lado, las notificaciones del SEACE.
  */
 
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
 const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 const ddmm = (f: string) => `${f.slice(8, 10)}/${f.slice(5, 7)}`;
+/** El área de barras del gráfico: bajo, para que el panel quede del alto de las dos cifras de la derecha (Willy, 7/12). */
+const ALTO_GRAFICO = 96;
 
 /**
  * S/ 34.5 M · S/ 850 mil · S/ 9 999. Las cifras de tablero se leen compactas; la exacta está en la ficha.
@@ -334,7 +337,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
           id="presentaciones"
           titulo="Presentaciones por fecha"
           icono={<I.Actividad className="h-4 w-4" />}
-          detalle={`Del ${ddmm(p.desde)} al ${ddmm(p.hasta)}. El filtro manda también sobre la tabla de procesos.`}
+          detalle={`Del ${ddmm(p.desde)} al ${ddmm(p.hasta)}. El filtro manda también sobre la cifra de arriba y la tabla de procesos.`}
           accion={
             <nav aria-label="Período" className="flex gap-1 rounded-xl bg-[var(--fondo)] p-1 text-xs">
               {RANGOS.map((r) => (
@@ -351,48 +354,49 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             </nav>
           }
         >
-          <div className="flex flex-1 flex-col justify-center border-t border-[var(--borde)] px-5 pt-4 pb-4">
-            <GraficoPresentaciones filas={p.filas} desde={p.desde} dias={p.rango} feriados={cfg.feriadosSet} altoBarras={190} />
+          {/* Lo que vence, arriba del gráfico y no en la tarjeta de la derecha (Willy, 7/12): sigue al
+              mismo filtro que el gráfico, y los procesos sin actualizar van con ella porque una fecha
+              de presentación vale lo que la última lectura de su ficha. Sin desglose por estado:
+              repetía la cifra de «En preparación» (Willy, 6/12). */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--borde)] px-5 py-3">
+            <div className="flex items-center gap-3">
+              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${p.filas.length ? 'bg-[var(--rojo-suave)] text-[var(--rojo)]' : 'bg-[var(--acento-suave)] text-[var(--acento)]'}`}>
+                <I.Calendario className="h-4 w-4" />
+              </span>
+              <span className={`text-[28px] font-semibold leading-none tracking-tight tabular-nums ${p.filas.length ? 'text-[var(--rojo)]' : 'text-[var(--marino)]'}`}>{p.filas.length}</span>
+              <span className="text-xs leading-tight text-[var(--suave)]">
+                {p.filas.length === 1 ? 'proceso próximo a vencer' : 'procesos próximos a vencer'}
+                <br />
+                en {nombreRango === '1 mes' ? 'el próximo mes' : `los próximos ${nombreRango}`}
+                {hoyMismo > 0 && <b className="font-medium text-[var(--rojo)]"> · {plural(hoyMismo, 'vence hoy', 'vencen hoy')}</b>}
+              </span>
+            </div>
+            <PuntosUrgencia dias={p.filas.map((f) => f.dias)} />
+            <div className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-[var(--fondo)] px-3 py-2">
+              <span className="text-xs text-[var(--suave)]">
+                <b className="text-sm font-semibold tabular-nums text-[var(--marino)]">{sinActualizar}</b> {sinActualizar === 1 ? 'proceso sin actualizar' : 'procesos sin actualizar'}
+              </span>
+              {/* Cuánto de lo abierto del SEACE tiene la ficha leída a tiempo: la parte llena es lo que está al día. */}
+              <span
+                className="h-1.5 w-12 overflow-hidden rounded-full bg-[var(--verde-suave)]"
+                role="img"
+                aria-label={`${cola.alDia} al día de ${cola.alDia + sinActualizar}`}
+                title={`${cola.alDia} al día de ${cola.alDia + sinActualizar}`}
+              >
+                <span className="block h-full rounded-full bg-[var(--verde)]" style={{ width: `${cola.alDia + sinActualizar ? (cola.alDia / (cola.alDia + sinActualizar)) * 100 : 0}%` }} />
+              </span>
+              <span className="text-[11px] tabular-nums text-[var(--suave)]">{cola.alDia} al día</span>
+              <Link href="/convocatorias/sin-actualizar" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
+                Ver lista <I.Flecha className="h-3 w-3" />
+              </Link>
+            </div>
+          </div>
+          <div className="flex flex-1 flex-col justify-center border-t border-[var(--borde)] px-5 pt-3 pb-3">
+            <GraficoPresentaciones filas={p.filas} desde={p.desde} dias={p.rango} feriados={cfg.feriadosSet} altoBarras={ALTO_GRAFICO} />
           </div>
         </Panel>
-        {/* Las cifras en una sola tarjeta, a la derecha y con el ancho de las notificaciones: el gráfico
-            sube arriba a la izquierda y los procesos quedan a la vista al entrar (Willy, 7/12). */}
-        {/* Cada cifra en su recuadro, separado por aire y no por una línea fina: se distinguen de un
-            vistazo sin que la tarjeta crezca (Willy, 7/12). */}
+        {/* A la derecha, lo que no depende del filtro: lo que se prepara y lo que entra. */}
         <section aria-label="Resumen" className="flex min-w-0 flex-col gap-1.5 rounded-2xl border border-[var(--borde)] bg-white p-1.5 shadow-[0_1px_2px_rgba(0,31,61,0.04)]">
-          <Dato
-            etiqueta={`Presentación en ${nombreRango === '1 mes' ? 'el próximo mes' : `los próximos ${nombreRango}`}`}
-            icono={<I.Calendario className="h-3.5 w-3.5" />}
-            valor={String(p.filas.length)}
-            unidad={p.filas.length === 1 ? 'proceso próximo a vencer' : 'procesos próximos a vencer'}
-            urgente
-            grafico={<PuntosUrgencia dias={p.filas.map((f) => f.dias)} />}
-            // Sin desglose por estado: repetía la cifra de «En preparación» con otro número, porque aquí
-            // sólo cuenta lo que vence dentro del rango (Willy, 6/12).
-            detalle={hoyMismo > 0 ? <b className="font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b> : undefined}
-            // Debajo, los procesos sin actualizar: una fecha de presentación vale lo que la última
-            // lectura de su ficha, así que su cuenta va junto a la de lo que vence (Willy, 7/12).
-            pie={
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5">
-                <span className="text-xs text-[var(--suave)]">
-                  <b className="text-sm font-semibold tabular-nums text-[var(--marino)]">{sinActualizar}</b> sin actualizar
-                </span>
-                {/* Cuánto de lo abierto del SEACE tiene la ficha leída a tiempo: la parte llena es lo que está al día. */}
-                <span
-                  className="h-1.5 w-12 overflow-hidden rounded-full bg-[var(--verde-suave)]"
-                  role="img"
-                  aria-label={`${cola.alDia} al día de ${cola.alDia + sinActualizar}`}
-                  title={`${cola.alDia} al día de ${cola.alDia + sinActualizar}`}
-                >
-                  <span className="block h-full rounded-full bg-[var(--verde)]" style={{ width: `${cola.alDia + sinActualizar ? (cola.alDia / (cola.alDia + sinActualizar)) * 100 : 0}%` }} />
-                </span>
-                <span className="text-[11px] tabular-nums text-[var(--suave)]">{cola.alDia} al día</span>
-                <Link href="/convocatorias/sin-actualizar" className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
-                  Ver lista <I.Flecha className="h-3 w-3" />
-                </Link>
-              </div>
-            }
-          />
           <Dato
             etiqueta="En preparación"
             icono={<I.Lista className="h-3.5 w-3.5" />}

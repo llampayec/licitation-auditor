@@ -56,8 +56,12 @@ aside[aria-label] { animation: desliza 0.22s ease both; }
 .tiempo-aviso { animation-name: agota; animation-timing-function: linear; animation-fill-mode: forwards; }
 .destello { animation: destello 3.5s ease-out; }
 .destello-fecha { animation: destello-fecha 3.5s ease-out; border-radius: 6px; }
+/* La fila de la cola cuya ficha llegó (components/cartera/ColaViva.tsx): se queda en verde y después
+   se pliega. La duración total va en SALIDA_MS. */
+@keyframes sale-de-la-cola { to { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; border-width: 0; } }
+.sale-de-la-cola { max-height: 12rem; animation: sale-de-la-cola 0.55s 1.5s ease-in forwards; }
 @media (prefers-reduced-motion: reduce) {
-  .aviso-lectura, .trazo-visto { animation: none; }
+  .aviso-lectura, .trazo-visto, .sale-de-la-cola { animation: none; }
   .entra, aside[aria-label] { animation: none; }
   * { transition-duration: 0.01ms !important; }
 }

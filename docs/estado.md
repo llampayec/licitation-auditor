@@ -93,12 +93,12 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   que ya existían, 50 filas del Excel vencidas pasan al histórico; quedan 347 abiertos, 326 por
   evaluar (evidencia §17).
 - **Centro de control según el boceto de Willy** (2026-12-06; `core/centro/inicio.ts`). Arriba a
-  la izquierda, las presentaciones por fecha; a la derecha, una tarjeta de resumen con tres
-  cifras, cada una en su recuadro y con un gráfico mínimo: presentaciones próximas a vencer
-  (sigue al filtro; un punto por proceso, lleno si vence en 3 días o menos), con los procesos sin
-  actualizar debajo, cuántos están al día y su «Ver lista»; propuestas en preparación con la suma
-  de sus montos y una barra con la parte de cada una; y convocatorias que el radar trajo a la
-  cartera en los últimos 7 días, con una barra por día. Su «Ver lista» abre
+  la izquierda, las presentaciones por fecha, con un gráfico bajo y, encima, lo que vence en el
+  período (un punto por proceso, lleno si vence en 3 días o menos) junto a los procesos sin
+  actualizar, cuántos están al día y su «Ver lista»: siguen al mismo filtro. A la derecha, dos
+  cifras en su recuadro: propuestas en preparación con la suma de sus montos y una barra con la
+  parte de cada una, y convocatorias que el radar trajo a la cartera en los últimos 7 días, con
+  una barra por día. Su «Ver lista» abre
   `/convocatorias/detectadas`: una fila por proceso, de mayor a menor monto por omisión o agrupadas
   por día de detección, con «Ver proceso». El gráfico tiene el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
   también sobre la tabla. Abajo, la tabla de procesos (nombre, nomenclatura, entidad, monto,
@@ -545,6 +545,18 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-07 (vence arriba del gráfico).** La cifra de lo que vence y la línea de procesos sin
+  actualizar pasan de la tarjeta de la derecha a una franja encima del gráfico, que sigue al mismo
+  filtro; a la derecha quedan en preparación y detectadas. El gráfico es más bajo para que el
+  panel quede del alto de esas dos cifras: a 1440 × 900 la fila mide 357 px y la tabla de
+  procesos empieza a 544 px, antes a 592.
+
+- **2026-12-07 (la cola se vacía sola).** En procesos sin actualizar, «Revisar en el SEACE»
+  reemplaza a «Ver proceso» en cada fila; el título sigue llevando al proceso. Al pulsarlo, la fila
+  queda esperando la ficha, y cuando la extensión la manda se pone en verde («Ficha recibida: sale
+  de la cola») y se pliega; las cuentas bajan solas. Usa el mismo aviso de lecturas, sin tabla
+  nueva.
 
 - **2026-12-07 (resumen con gráficos).** Cada cifra de la tarjeta de resumen del Centro va en su
   propio recuadro, separado por aire y no por una línea fina, con un gráfico mínimo: un punto por
