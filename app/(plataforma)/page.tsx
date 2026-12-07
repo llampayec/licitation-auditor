@@ -197,7 +197,6 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   const ultima = ultimaBusqueda(base);
 
   const hoyMismo = p.filas.filter((f) => f.dias <= 0).length;
-  const deGbo = p.filas.filter((f) => f.estado !== 'POR_REVISAR').length;
   const nombreRango = RANGOS.find((r) => r.dias === rango)!.nombre;
   const [, m, d] = hoy.split('-').map(Number) as [number, number, number];
   const busquedaFallo = !!ultima && (!!ultima.seace.error || !!ultima.oxi.error || !!ultima.oxi.omitida);
@@ -228,9 +227,21 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
           unidad={p.filas.length === 1 ? 'proceso próximo a vencer' : 'procesos próximos a vencer'}
           urgente
           detalle={
+            // Uno por estado, con el mismo nombre y color que la tabla de abajo: una frase que mezclaba
+            // tres estados no se entendía (Willy, 6/12).
             <>
-              {deGbo} con GO o REVISAR y {p.filas.length - deGbo} por evaluar, todavía sin presentar.
-              {hoyMismo > 0 && <b className="ml-1 font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b>}
+              <ul className="space-y-1.5">
+                {(['PREPARANDO', 'EVALUANDO', 'POR_REVISAR'] as const).map((e) => {
+                  const n = p.filas.filter((f) => f.estado === e).length;
+                  return n === 0 ? null : (
+                    <li key={e} className="flex items-center gap-2">
+                      <b className="w-5 text-right text-[13px] font-semibold tabular-nums text-[var(--marino)]">{n}</b>
+                      <span className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${TONO_ESTADO[e]}`}>{NOMBRE_ESTADO[e]}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+              {hoyMismo > 0 && <b className="mt-2 block font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b>}
             </>
           }
         />
