@@ -142,6 +142,19 @@ describe('la cola de fichas', () => {
     expect(colaDeFichas(db, HOY)).toMatchObject({ hoy: [], alDia: 1 });
   });
 
+  it('sin actualizar son sólo las leídas a las que les toca volver: las nunca leídas van aparte', () => {
+    const nunca = oportunidad();
+    const leida = oportunidad();
+    const alDia = oportunidad();
+    leer(leida.id, '30/12/2026', '2026-11-20T15:00:00.000Z'); // planificar, leída hace 16 días
+    leer(alDia.id, '30/12/2026', '2026-12-05T15:00:00.000Z'); // leída anteayer: no toca
+    const [pNunca, pLeida] = aLaCartera(nunca, leida, alDia);
+    const c = colaDeFichas(db, HOY);
+    expect(c.porActualizar.map((f) => f.id)).toEqual([pLeida]);
+    expect(c.nuncaLeidas.map((f) => f.id)).toEqual([pNunca]);
+    expect(c.alDia).toBe(1);
+  });
+
   it('con la presentación pasada sale de la cola', () => {
     const o = oportunidad();
     leer(o.id, '15/12/2026');

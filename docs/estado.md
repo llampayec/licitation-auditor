@@ -243,7 +243,8 @@ construye sin su visto bueno.
    integración en 395 (evidencia §12).
 4. **Hecho el 6/12 (decidido por Willy): la extensión también para lo detectado.** Pantalla
    «Fichas por leer» (desde el 7/12, «Procesos sin actualizar», en `/convocatorias/sin-actualizar`
-   y con su cuenta en el Centro, debajo de lo próximo a vencer): radar principal sin decidir y sin señal de
+   y con su cuenta en el Centro, debajo de lo próximo a vencer; la cuenta y la lista principal son
+   sólo las fichas leídas a las que les toca volver, y lo nunca leído va aparte): radar principal sin decidir y sin señal de
    cierre, consultoría primero y, dentro, la urgencia del prompt —URGENTE hasta 3 días, PRÓXIMO de
    4 a 7, después lo nunca leído, PLANIFICAR más de 7—. «Revisar en el SEACE» abre el buscador con
    la nomenclatura; la persona busca y abre la ficha y la extensión la manda. La captura ya acepta
@@ -536,6 +537,12 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-07 (sin actualizar).** Willy precisó el concepto: «Procesos sin actualizar» son sólo
+  las fichas ya leídas a las que les toca volver; lo nunca leído no es atraso. Al 7/12 la cifra
+  del Centro pasa de 306 a 1: las otras 305 nunca se leyeron (24 con una fecha todavía sin
+  confirmar en la ficha, 281 sin fecha). Quedan en la misma pantalla, cerradas, y el enlace del
+  Centro a los procesos sin fecha las abre. 648 pruebas.
 
 - **2026-12-07 (navegación).** Willy pidió simplificar Convocatorias. Salen las pestañas Cartera /
   Registro del barrido / Fichas por leer. El registro del barrido se entra desde Configuración.

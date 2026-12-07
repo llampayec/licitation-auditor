@@ -22,6 +22,10 @@ import type { DB } from '@/lib/db';
  * Una ficha leída no sale de la cola para siempre: las entidades prorrogan. Vuelve a tocar cada día
  * si es urgente, cada 3 días si es próxima y cada 7 en los demás casos. Lo que no toca hoy se cuenta
  * aparte, para que se vea que está al día y no que falta.
+ *
+ * «Procesos sin actualizar» son sólo las fichas leídas a las que les toca volver (Willy,
+ * 2026-12-07): actualizar es volver a leer algo que ya se leyó. Las nunca leídas no son atraso de
+ * nadie —al 7/12 eran 305 de 306, porque el radar trae decenas por día— y van aparte.
  */
 
 export type Urgencia = 'URGENTE' | 'PROXIMO' | 'SIN_LEER' | 'PLANIFICAR' | 'SIN_FECHA';
@@ -61,7 +65,12 @@ export interface FichaPorLeer {
 }
 
 export interface Cola {
+  /** Todo lo que toca abrir hoy, en orden: la suma de las dos de abajo. */
   hoy: FichaPorLeer[];
+  /** Procesos sin actualizar: la ficha ya se leyó y toca volver a leerla. */
+  porActualizar: FichaPorLeer[];
+  /** La ficha nunca se leyó. */
+  nuncaLeidas: FichaPorLeer[];
   /** Leídas hace poco: no tocan hoy. */
   alDia: number;
 }
@@ -121,5 +130,5 @@ export function colaDeFichas(db: DB, hoy: string): Cola {
       (b.integracion ?? '').localeCompare(a.integracion ?? '') ||
       (a.publicada_en ?? '').localeCompare(b.publicada_en ?? ''),
   );
-  return { hoy: cola, alDia };
+  return { hoy: cola, porActualizar: cola.filter((f) => f.ficha_leida_en), nuncaLeidas: cola.filter((f) => !f.ficha_leida_en), alDia };
 }
