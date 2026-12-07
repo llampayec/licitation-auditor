@@ -22,8 +22,6 @@ export const dynamic = 'force-dynamic';
 const COLOR: Record<Urgencia, string> = {
   URGENTE: 'bg-[var(--rojo-suave)] text-[var(--rojo)]',
   PROXIMO: 'bg-[var(--ambar-suave)] text-[var(--ambar)]',
-  SIN_LEER: 'bg-[var(--acento-suave)] text-[var(--acento)]',
-  PLANIFICAR: 'bg-stone-100 text-stone-600',
   SIN_FECHA: 'bg-stone-100 text-stone-600',
 };
 
@@ -56,8 +54,11 @@ function Fila({ f }: { f: FichaPorLeer }) {
         <p className="text-[var(--suave)]">Valor referencial</p>
         <p className="tabular font-medium text-[var(--marino)]">{f.valor_referencial ? soles(f.valor_referencial, f.moneda) : 'Sin monto'}</p>
       </div>
+      {/* Si se leyó la ficha va siempre en esta columna, aparte de la etiqueta, que sólo dice cuándo
+          presenta: mezclarlas hacía creer que lo «Próximo» ya se había leído (Willy, 7/12). */}
       <div className="w-36 shrink-0 text-xs text-[var(--suave)]">
-        {f.ficha_leida_en ? `Ficha leída el ${fechaCorta(f.ficha_leida_en.slice(0, 10))}` : f.integracion ? `Bases integradas el ${fechaCorta(f.integracion)}` : 'Ficha nunca leída'}
+        <p className={f.ficha_leida_en ? '' : 'font-medium text-[var(--marino)]'}>{f.ficha_leida_en ? `Ficha leída el ${fechaCorta(f.ficha_leida_en.slice(0, 10))}` : 'Ficha nunca leída'}</p>
+        {f.integracion && <p>Bases integradas el {fechaCorta(f.integracion)}</p>}
       </div>
       <BotonVerProceso id={f.id} />
     </li>

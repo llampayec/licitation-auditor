@@ -45,17 +45,16 @@ beforeEach(() => {
   n = 0;
 });
 
-describe('la urgencia, como la define el prompt', () => {
-  it('hasta 72 horas urgente, de 4 a 7 días próximo, más de 7 planificar', () => {
-    expect(urgenciaDe('2026-12-09', true, HOY)).toEqual({ urgencia: 'URGENTE', dias: 3 });
-    expect(urgenciaDe('2026-12-10', true, HOY)).toEqual({ urgencia: 'PROXIMO', dias: 4 });
-    expect(urgenciaDe('2026-12-13', true, HOY)).toEqual({ urgencia: 'PROXIMO', dias: 7 });
-    expect(urgenciaDe('2026-12-14', true, HOY)).toEqual({ urgencia: 'PLANIFICAR', dias: 8 });
+describe('la urgencia: urgente, próximo o sin fecha', () => {
+  it('hasta 72 horas urgente; desde el cuarto día, próximo, por lejos que esté', () => {
+    expect(urgenciaDe('2026-12-09', HOY)).toEqual({ urgencia: 'URGENTE', dias: 3 });
+    expect(urgenciaDe('2026-12-10', HOY)).toEqual({ urgencia: 'PROXIMO', dias: 4 });
+    expect(urgenciaDe('2026-12-14', HOY)).toEqual({ urgencia: 'PROXIMO', dias: 8 });
+    expect(urgenciaDe('2027-02-01', HOY)).toEqual({ urgencia: 'PROXIMO', dias: 57 });
   });
 
-  it('sin presentación se distingue «nunca se leyó» de «se leyó y no la traía»', () => {
-    expect(urgenciaDe(null, false, HOY).urgencia).toBe('SIN_LEER');
-    expect(urgenciaDe(null, true, HOY).urgencia).toBe('SIN_FECHA');
+  it('sin presentación es sin fecha, se haya leído la ficha o no', () => {
+    expect(urgenciaDe(null, HOY)).toEqual({ urgencia: 'SIN_FECHA', dias: null });
   });
 });
 
@@ -94,7 +93,7 @@ describe('la cola de fichas', () => {
     expect(cola()).toEqual([pConsultoria, pObra]);
   });
 
-  it('dentro de la consultoría: urgente, próximo, sin leer, planificar', () => {
+  it('dentro de la consultoría: urgente, próximo por cercanía, y al final lo sin fecha', () => {
     const sinLeer = oportunidad();
     const planificar = oportunidad();
     const urgente = oportunidad();
@@ -103,7 +102,7 @@ describe('la cola de fichas', () => {
     leer(urgente.id, '08/12/2026', '2026-12-05T15:00:00.000Z');
     leer(proximo.id, '11/12/2026', '2026-12-02T15:00:00.000Z');
     const [pSinLeer, pPlanificar, pUrgente, pProximo] = aLaCartera(sinLeer, planificar, urgente, proximo);
-    expect(cola()).toEqual([pUrgente, pProximo, pSinLeer, pPlanificar]);
+    expect(cola()).toEqual([pUrgente, pProximo, pPlanificar, pSinLeer]);
   });
 
   it('a igual urgencia, el monto mayor primero', () => {

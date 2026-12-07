@@ -245,8 +245,9 @@ construye sin su visto bueno.
 4. **Hecho el 6/12 (decidido por Willy): la extensión también para lo detectado.** Pantalla
    «Fichas por leer» (desde el 7/12, «Procesos sin actualizar», en `/convocatorias/sin-actualizar`
    y con su cuenta en el Centro, debajo de lo próximo a vencer): radar principal sin decidir y sin señal de
-   cierre, consultoría primero y, dentro, la urgencia del prompt —URGENTE hasta 3 días, PRÓXIMO de
-   4 a 7, después lo nunca leído, PLANIFICAR más de 7—. «Revisar en el SEACE» abre el buscador con
+   cierre, consultoría primero y, dentro, la urgencia —desde el 7/12 tres, por decisión de Willy:
+   URGENTE hasta 3 días, PRÓXIMO desde el cuarto día y SIN FECHA; el prompt separa además
+   PLANIFICAR, más de 7 días, que en pantalla queda dentro de PRÓXIMO—. «Revisar en el SEACE» abre el buscador con
    la nomenclatura; la persona busca y abre la ficha y la extensión la manda. La captura ya acepta
    oportunidades: guarda la lectura (tabla nueva, migración 048), la presentación con hora, el fin
    de consultas y la integración, y desde ahí los datos abiertos dejan de escribir esas fechas. Una
@@ -537,6 +538,14 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-07 (tres urgencias).** En procesos sin actualizar la etiqueta queda en Urgente (3 días
+  o menos), Próximo (4 o más) y Sin fecha. Salen «Sin leer» y «Planificar»: la etiqueta mezclaba
+  cuándo presenta con si alguien leyó la ficha, y «Sin leer» hacía creer que las demás se habían
+  leído (las tres «Planificar» de la captura de Willy tenían la fecha del Excel y la ficha nunca
+  leída). Si se leyó lo dice siempre la columna de la derecha. Es una desviación consciente del
+  prompt, que separa PLANIFICAR. El orden pasa a ser urgente, próximo por cercanía y al final lo
+  sin fecha; antes lo nunca leído sin fecha iba antes de lo que presenta en más de 7 días.
 
 - **2026-12-07 (filtros de fecha).** Las dos listas que abre el Centro se filtran por fecha.
   Detectadas, por el día de detección: Hoy, Ayer, 7 días (por omisión, igual que la cifra), 30

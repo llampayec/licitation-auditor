@@ -9,35 +9,36 @@ import type { DB } from '@/lib/db';
  * hoy. Desde que el radar principal entra solo a la cartera (2026-12-06), la cola sale de la
  * cartera: las convocatorias del SEACE abiertas que GBO no descartó ni presentó todavía. La
  * consultoría va antes que la obra, porque es de lo que vive GBO; dentro de cada una manda la
- * urgencia del prompt, y a igual urgencia el monto mayor:
+ * urgencia, y a igual urgencia la fecha más cercana y el monto mayor:
  *
  *   URGENTE      la presentación es en 3 días o menos (el prompt dice 72 horas)
- *   PROXIMO      de 4 a 7 días
- *   SIN_LEER     nunca se abrió la ficha: no se sabe cuándo presenta
- *   PLANIFICAR   más de 7 días
- *   SIN_FECHA    se leyó la ficha y no traía presentación
+ *   PROXIMO      la presentación es en 4 días o más
+ *   SIN_FECHA    no se sabe cuándo presenta: primero lo nunca leído, después lo que se leyó y la
+ *                ficha no traía la fecha
  *
- * Lo que nunca se leyó va antes que lo que sólo hay que planificar: puede presentar mañana.
+ * Son tres y no las cinco de antes (Willy, 2026-12-07). El prompt separa PRÓXIMO (4 a 7 días) de
+ * PLANIFICAR (más de 7), y la cola separaba «sin leer» de «ficha sin presentación»: en pantalla
+ * eso mezclaba cuándo presenta con si alguien leyó la ficha, y «Sin leer» hacía creer que las demás
+ * se habían leído. Si se leyó o no lo dice la pantalla aparte. Los 7 días siguen contando para
+ * releer: una próxima a 7 días o menos vuelve cada 3, una más lejana cada 7.
  *
  * Una ficha leída no sale de la cola para siempre: las entidades prorrogan. Vuelve a tocar cada día
- * si es urgente, cada 3 días si es próxima y cada 7 en los demás casos. Lo que no toca hoy se cuenta
+ * si es urgente, cada 3 días si presenta dentro de una semana y cada 7 en los demás casos. Lo que no toca hoy se cuenta
  * aparte, para que se vea que está al día y no que falta.
  */
 
-export type Urgencia = 'URGENTE' | 'PROXIMO' | 'SIN_LEER' | 'PLANIFICAR' | 'SIN_FECHA';
+export type Urgencia = 'URGENTE' | 'PROXIMO' | 'SIN_FECHA';
 
 export const NOMBRE_URGENCIA: Record<Urgencia, string> = {
   URGENTE: 'Urgente',
   PROXIMO: 'Próximo',
-  SIN_LEER: 'Sin leer',
-  PLANIFICAR: 'Planificar',
-  SIN_FECHA: 'Ficha sin presentación',
+  SIN_FECHA: 'Sin fecha',
 };
 
-const ORDEN: Urgencia[] = ['URGENTE', 'PROXIMO', 'SIN_LEER', 'PLANIFICAR', 'SIN_FECHA'];
+const ORDEN: Urgencia[] = ['URGENTE', 'PROXIMO', 'SIN_FECHA'];
 
 /** Días que pasan antes de volver a abrir una ficha ya leída. */
-const RELECTURA: Record<Exclude<Urgencia, 'SIN_LEER'>, number> = { URGENTE: 1, PROXIMO: 3, PLANIFICAR: 7, SIN_FECHA: 7 };
+const relectura = (urgencia: Urgencia, dias: number | null) => (urgencia === 'URGENTE' ? 1 : urgencia === 'PROXIMO' && dias !== null && dias <= 7 ? 3 : 7);
 
 export interface FichaPorLeer {
   /** El proceso de la cartera (PRO-xxxx). */
@@ -69,12 +70,10 @@ export interface Cola {
 const diasEntre = (desde: string, hasta: string) =>
   Math.round((Date.parse(`${hasta.slice(0, 10)}T00:00:00Z`) - Date.parse(`${desde.slice(0, 10)}T00:00:00Z`)) / 86_400_000);
 
-export function urgenciaDe(presentacion: string | null, fichaLeida: boolean, hoy: string): { urgencia: Urgencia; dias: number | null } {
-  if (!presentacion) return { urgencia: fichaLeida ? 'SIN_FECHA' : 'SIN_LEER', dias: null };
+export function urgenciaDe(presentacion: string | null, hoy: string): { urgencia: Urgencia; dias: number | null } {
+  if (!presentacion) return { urgencia: 'SIN_FECHA', dias: null };
   const dias = diasEntre(hoy, presentacion);
-  if (dias <= 3) return { urgencia: 'URGENTE', dias };
-  if (dias <= 7) return { urgencia: 'PROXIMO', dias };
-  return { urgencia: 'PLANIFICAR', dias };
+  return { urgencia: dias <= 3 ? 'URGENTE' : 'PROXIMO', dias };
 }
 
 export function colaDeFichas(db: DB, hoy: string): Cola {
@@ -101,8 +100,9 @@ export function colaDeFichas(db: DB, hoy: string): Cola {
   const cola: FichaPorLeer[] = [];
   let alDia = 0;
   for (const f of filas) {
-    const { urgencia, dias } = urgenciaDe(f.presentacion ? f.presentacion.slice(0, 10) : null, !!f.ficha_leida_en, hoy);
-    if (f.ficha_leida_en && urgencia !== 'SIN_LEER' && diasEntre(f.ficha_leida_en, hoy) < RELECTURA[urgencia]) {
+    const { urgencia, dias } = urgenciaDe(f.presentacion ? f.presentacion.slice(0, 10) : null, hoy);
+    // Lo nunca leído toca siempre; lo leído, cuando pasa su plazo de relectura.
+    if (f.ficha_leida_en && diasEntre(f.ficha_leida_en, hoy) < relectura(urgencia, dias)) {
       alDia++;
       continue;
     }
@@ -115,8 +115,10 @@ export function colaDeFichas(db: DB, hoy: string): Cola {
       rolPrimero(a.rol) - rolPrimero(b.rol) ||
       ORDEN.indexOf(a.urgencia) - ORDEN.indexOf(b.urgencia) ||
       (a.dias ?? 999) - (b.dias ?? 999) ||
+      // Sin fecha, primero lo nunca leído: la ficha leída ya dijo que no traía la fecha.
+      Number(!!a.ficha_leida_en) - Number(!!b.ficha_leida_en) ||
       // A igual urgencia, el monto mayor primero (decisión de Willy, 6/12: ver radar.ts). Entre
-      // las sin leer pesa más que la integración: hay 218 y no se leen todas el mismo día.
+      // las sin fecha pesa más que la integración: son cientos y no se leen todas el mismo día.
       (b.valor_referencial ?? 0) - (a.valor_referencial ?? 0) ||
       (b.integracion ?? '').localeCompare(a.integracion ?? '') ||
       (a.publicada_en ?? '').localeCompare(b.publicada_en ?? ''),
