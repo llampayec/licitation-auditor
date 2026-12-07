@@ -9,7 +9,6 @@ import { FormProfesional } from '@/components/repositorio/formularios';
 import { Plegable } from '@/components/repositorio/ui';
 import { CabeceraRepositorio, botonCabecera, botonCabeceraPrincipal } from '@/components/repositorio/Cabecera';
 import { ORDENES, TablaPersonal, ordenar, type FilaPersonal, type Orden } from '@/components/repositorio/TablaPersonal';
-import { TarjetasPersonal } from '@/components/repositorio/TarjetasPersonal';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,18 +22,18 @@ const SIN_SECTOR = 'sin';
 export default async function Personal({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; s?: string; o?: string; c?: string; r?: string; v?: string; anadir?: string }>;
+  searchParams: Promise<{ q?: string; s?: string; o?: string; c?: string; r?: string; anadir?: string }>;
 }) {
   const sp = await searchParams;
   const q = (sp.q ?? '').trim().slice(0, 100);
   const sector = sp.s === SIN_SECTOR || (sp.s && sp.s in NOMBRE_SECTOR) ? sp.s : '';
   const cargo = sp.c ?? '';
   const soloRiesgo = sp.r === '1';
-  const tabla = sp.v === 'tabla';
+  // Por defecto, primero el riesgo de descalificación; las flechas de la tabla ordenan por otra columna.
   const orden: Orden = ORDENES.some((x) => x.id === sp.o) ? (sp.o as Orden) : 'reparos';
 
   /** Una dirección que cambia un filtro y conserva los demás. */
-  const filtros = { q, s: sector, c: cargo, r: soloRiesgo ? '1' : '', o: sp.o && orden !== 'reparos' ? orden : '', v: tabla ? 'tabla' : '' };
+  const filtros = { q, s: sector, c: cargo, r: soloRiesgo ? '1' : '', o: sp.o && orden !== 'reparos' ? orden : '' };
   const enlace = (cambios: Record<string, string>) => {
     const p = new URLSearchParams({ ...filtros, ...cambios });
     for (const [k, v] of [...p.entries()]) if (!v) p.delete(k);
@@ -96,7 +95,7 @@ export default async function Personal({
 
   return (
     <div className="space-y-7">
-      <CabeceraRepositorio actual="personal" cuentas={cuentasRepositorio(base)} buscar={{ q, texto: 'Nombre, profesión o colegiatura', conservar: { s: sector, c: cargo, v: filtros.v } }}>
+      <CabeceraRepositorio actual="personal" cuentas={cuentasRepositorio(base)} buscar={{ q, texto: 'Nombre, profesión o colegiatura', conservar: { s: sector, c: cargo, o: filtros.o } }}>
         <Link href="/plantel" className={botonCabecera}>
           Armar plantel
         </Link>
@@ -132,7 +131,7 @@ export default async function Personal({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
             <p className="text-sm text-[var(--suave)]">
               {resumen}
               {(sector || cargo || soloRiesgo) && (
@@ -144,22 +143,9 @@ export default async function Personal({
                 </>
               )}
             </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Segmentos
-                etiqueta="Ordenar"
-                opciones={ORDENES.map((x) => ({ texto: x.texto, activo: x.id === orden, href: enlace({ o: x.id === 'reparos' ? '' : x.id }) }))}
-              />
-              <Segmentos
-                etiqueta="Ver como"
-                opciones={[
-                  { texto: 'Tarjetas', activo: !tabla, href: enlace({ v: '' }) },
-                  { texto: 'Tabla', activo: tabla, href: enlace({ v: 'tabla' }) },
-                ]}
-              />
-            </div>
           </div>
 
-          {tabla ? <TablaPersonal filas={ordenar(filas, orden)} orden={orden} enlace={enlace} /> : <TarjetasPersonal filas={ordenar(filas, orden)} />}
+          <TablaPersonal filas={ordenar(filas, orden)} orden={orden} enlace={enlace} />
 
           <div id="anadir" className="scroll-mt-24">
             <Plegable titulo="Añadir profesional" abierto={sp.anadir === '1'}>
@@ -207,25 +193,5 @@ function Cifra({ href, valor, texto, tono = 'normal', activo }: { href: string; 
       <span className="block text-[26px] font-bold leading-tight tabular-nums">{valor}</span>
       <span className={`text-[13px] ${tono === 'normal' ? 'text-[var(--suave)]' : ''}`}>{texto}</span>
     </Link>
-  );
-}
-
-function Segmentos({ etiqueta, opciones }: { etiqueta: string; opciones: { texto: string; activo: boolean; href: string }[] }) {
-  return (
-    <div className="flex items-center gap-2 text-xs text-[var(--suave)]">
-      <span>{etiqueta}</span>
-      <div role="group" aria-label={etiqueta} className="inline-flex overflow-hidden rounded-lg border border-[var(--borde)] bg-white">
-        {opciones.map((o, i) => (
-          <Link
-            key={o.texto}
-            href={o.href}
-            aria-current={o.activo ? 'true' : undefined}
-            className={`px-2.5 py-1.5 text-[13px] ${i > 0 ? 'border-l border-[var(--borde)]' : ''} ${o.activo ? 'bg-[var(--marino)] font-medium text-white' : 'text-[var(--marino)] hover:bg-[var(--fondo)]'}`}
-          >
-            {o.texto}
-          </Link>
-        ))}
-      </div>
-    </div>
   );
 }

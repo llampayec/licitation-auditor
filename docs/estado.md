@@ -546,6 +546,10 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-07 (personal sólo en tabla).** Personal se muestra sólo como tabla: salen las tarjetas,
+  el selector «Ver como» y los botones de orden (Willy). Sigue abriendo con el riesgo de
+  descalificación primero, y las flechas de las columnas ordenan por nombre, cargo o años.
+
 - **2026-12-07 (repositorio en tres secciones).** El repositorio deja de ser una sola página larga
   y parecida a la cartera (Willy). Al pasar el cursor sobre «Repositorio» se despliegan Personal,
   Propuestas presentadas y Empresas con su cifra; un clic en «Repositorio» abre una portada con
