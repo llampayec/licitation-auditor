@@ -92,7 +92,6 @@ export function colaDeFichas(db: DB, hoy: string): Cola {
        LEFT JOIN hitos pr ON pr.proceso_id = p.id AND pr.tipo = 'PRESENTACION'
        WHERE p.cerrado_en IS NULL AND p.origen = 'SEACE' AND p.nomenclatura IS NOT NULL
          AND p.decision IN ('POR_REVISAR', 'EVALUANDO', 'PARTICIPAR')
-         AND NOT EXISTS (SELECT 1 FROM postulaciones po WHERE po.proceso_id = p.id AND po.situacion IN ('PRESENTADA', 'GANADA', 'NO_GANADA'))
          AND (pr.fecha IS NULL OR substr(pr.fecha, 1, 10) >= ?)`,
     )
     .all(hoy) as Omit<FichaPorLeer, 'urgencia' | 'dias'>[];

@@ -1,18 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { GRACIA_DIAS, clasificar, diasVencida, type Hechos } from '@/core/cartera/clasificacion';
+import { GRACIA_DIAS, diasVencida } from '@/core/cartera/clasificacion';
 
 const HOY = '2026-11-20';
-
-const h = (x: Partial<Hechos> = {}): Hechos => ({
-  estado: 'EVALUANDO',
-  activa: true,
-  presentacion: null,
-  buenaPro: null,
-  cronogramaCambio: null,
-  elevado: null,
-  revisadaHoy: false,
-  ...x,
-});
 
 describe('la ventana de gracia', () => {
   it('se mide en días corridos', () => {
@@ -36,55 +25,6 @@ describe('la ventana de gracia', () => {
 
   it('sin fecha no hay nada que medir', () => {
     expect(diasVencida(null, HOY)).toBeNull();
-  });
-});
-
-describe('qué le pasa a una convocatoria, y qué va primero', () => {
-  it('nada que mirar: ninguna condición se cumple', () => {
-    expect(clasificar(h({ activa: false }), HOY)).toBeNull();
-  });
-
-  it('en preparación con la fecha pasada no pide nada: ya no se pregunta si se presentó', () => {
-    expect(clasificar(h({ estado: 'PREPARANDO', presentacion: '2026-11-18' }), HOY)).toBeNull();
-    expect(clasificar(h({ estado: 'PREPARANDO', presentacion: '2026-11-18', elevado: '2026-11-17' }), HOY)).toBe('ELEVADO');
-  });
-
-  it('vencida dentro de la gracia', () => {
-    expect(clasificar(h({ estado: 'VENCIDA', presentacion: '2026-11-18' }), HOY)).toBe('VENCIO');
-  });
-
-  it('vencida fuera de la gracia ya no pide nada', () => {
-    expect(clasificar(h({ estado: 'VENCIDA', presentacion: '2026-10-01' }), HOY)).toBeNull();
-  });
-
-  it('presentada con la buena pro pasada: falta el resultado', () => {
-    expect(clasificar(h({ estado: 'PRESENTADA', buenaPro: '2026-07-03' }), HOY)).toBe('RESULTADO');
-  });
-
-  it('vencida le gana al cronograma movido: es la misma prioridad que usa el tablero', () => {
-    expect(clasificar(h({ estado: 'VENCIDA', presentacion: '2026-11-18', cronogramaCambio: '2026-11-19' }), HOY)).toBe('VENCIO');
-  });
-
-  it('con la fecha por delante, el cronograma movido sí manda', () => {
-    expect(clasificar(h({ presentacion: '2026-12-10', cronogramaCambio: '2026-11-19' }), HOY)).toBe('CRONOGRAMA');
-  });
-
-  it('elevada al OECE va después del cronograma', () => {
-    expect(clasificar(h({ elevado: '2026-11-10', cronogramaCambio: '2026-11-19' }), HOY)).toBe('CRONOGRAMA');
-    expect(clasificar(h({ elevado: '2026-11-10' }), HOY)).toBe('ELEVADO');
-  });
-
-  it('revisar la ficha es lo último: cualquier otra cosa pesa más', () => {
-    expect(clasificar(h({ presentacion: '2026-12-10' }), HOY)).toBe('REVISAR');
-    expect(clasificar(h({ presentacion: '2026-12-10', elevado: '2026-11-10' }), HOY)).toBe('ELEVADO');
-  });
-
-  it('revisada hoy, nada que mirar', () => {
-    expect(clasificar(h({ presentacion: '2026-12-10', revisadaHoy: true }), HOY)).toBeNull();
-  });
-
-  it('una convocatoria cerrada no pide que se revise su ficha', () => {
-    expect(clasificar(h({ activa: false, presentacion: '2026-12-10' }), HOY)).toBeNull();
   });
 });
 

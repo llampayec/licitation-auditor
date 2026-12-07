@@ -68,15 +68,6 @@ select, input[type='text'], input[type='date'], input[type='datetime-local'], in
 }
 input[type='date'], input[type='datetime-local'] { padding-right: 0.5rem; }
 
-/* Filas de resultado con barra de estado a la izquierda */
-.fila-estado { position: relative; transition: background 0.12s ease; }
-.fila-estado:hover { background: #F6F9FD; }
-.fila-estado > td:first-child { box-shadow: inset 4px 0 0 var(--barra, transparent); }
-
-@media (prefers-reduced-motion: reduce) {
-  .barrido::after { animation: none; display: none; }
-}
-
 /* ------------------------------------------------------------------ impresión
    El reporte de verificación se lee en pantalla y se guarda en PDF desde el navegador. Al
    imprimir se va la navegación de la plataforma y queda la hoja: los enlaces siguen vivos en el

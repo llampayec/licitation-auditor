@@ -136,7 +136,6 @@ describe('notificaciones por correo', () => {
     ejecucionId: 'EJEC-TEST-1',
     cobertura: 0.95,
     appPublicUrl: 'https://licitaciones.gbo.pe',
-    porRevisarCount: 3,
     vencenEstaSemana: [
       {
         id: 'PRO-0001',
@@ -149,7 +148,6 @@ describe('notificaciones por correo', () => {
         semaforo: 'ROJO',
         etapa: 'PRESENTACION',
         cliente: 'Maximize',
-        responsable_id: 'u-admin',
         decision: 'PARTICIPAR',
         revision_pendiente: 0,
         motivo_revision: null,
@@ -168,7 +166,6 @@ describe('notificaciones por correo', () => {
           semaforo: 'ROJO',
           etapa: 'PRESENTACION',
           cliente: 'Maximize',
-          responsable_id: 'u-admin',
           decision: 'PARTICIPAR',
           revision_pendiente: 0,
           motivo_revision: null,
@@ -208,6 +205,7 @@ describe('notificaciones por correo', () => {
     expect(html).toContain('Cambios de cronograma detectados (1)');
     expect(html).toContain('2026-11-04');
     expect(html).toContain('2026-11-07');
-    expect(html).toContain('Hay <strong>3 convocatorias</strong> en la bandeja');
+    expect(html).toContain('/convocatorias/');
+    expect(html).not.toContain('/cartera/');
   });
 });

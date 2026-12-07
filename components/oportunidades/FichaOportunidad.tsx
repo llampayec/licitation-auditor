@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { db } from '@/lib/db';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { diasHabiles, hoyLima } from '@/core/cartera/engine/deadlines';
-import { contextoDecision } from '@/core/postulaciones/db/consultas';
+import { antecedentesEntidad } from '@/core/postulaciones/db/consultas';
+import { estadoDe, motivoCierre, NOMBRE_ESTADO } from '@/core/cartera/estado';
 import { obtenerOportunidad } from '@/core/postulaciones/db/repo';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { BotonEnvio } from '@/components/BotonEnvio';
@@ -10,12 +11,6 @@ import { BotonSeace, fechaCorta, soles } from '@/components/cartera/ui';
 import { llevarACartera } from '@/app/(plataforma)/oportunidades/acciones';
 import { FormAccion } from '@/components/FormAccion';
 
-const RESULTADO: Record<string, string> = {
-  GANO: 'Ganó el cliente', NO_GANO: 'No ganó', DESCALIFICADO_ERROR_FORMAL: 'Descalificada por error formal', DESIERTO: 'Desierto', NULO: 'Nulo',
-};
-const SITUACION: Record<string, string> = {
-  EN_PREPARACION: 'En preparación', PRESENTADA: 'Presentada, sin resultado', GANADA: 'Ganada', NO_GANADA: 'No ganada', CERRADA: 'Cerrada',
-};
 
 const CATEGORIA: Record<string, string> = { services: 'Servicios', works: 'Obras', goods: 'Bienes', consultingServices: 'Consultoría' };
 
@@ -25,11 +20,9 @@ export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarH
   if (!o) return null;
   const hoy = hoyLima();
   const cfg = leerConfiguracion(base);
-  const ctx = contextoDecision(base, o, hoy, cfg.feriadosSet);
+  const ctx = antecedentesEntidad(base, o);
   const faltan = o.presentacion && o.presentacion >= hoy ? diasHabiles(hoy, o.presentacion, cfg.feriadosSet) : null;
   const pendiente = o.estado === 'NUEVA';
-  const otrasEnSemana = ctx.semana.filter((s) => s.nomenclatura !== o.nomenclatura);
-  const mismoDia = otrasEnSemana.filter((s) => s.fecha === o.presentacion).length;
 
   return (
     <>
@@ -41,7 +34,7 @@ export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarH
               <h2 className="text-xl font-bold leading-snug text-[var(--marino)]">{tituloConvocatoria(o.objeto, 400) ?? o.nomenclatura ?? o.ocid}</h2>
               <p className="mt-0.5 text-sm text-[var(--suave)]">{[o.nomenclatura, o.entidad].filter(Boolean).join(" · ")}</p>
             </div>
-            <Link href={cerrarHref} scroll={false} className="shrink-0 rounded-lg px-3 py-1.5 text-sm text-[var(--suave)] hover:bg-stone-100">Cerrar ✕</Link>
+            <Link href={cerrarHref} scroll={false} className="shrink-0 rounded-lg px-3 py-1.5 text-sm text-[var(--suave)] hover:bg-[var(--fondo)]">Cerrar ✕</Link>
           </div>
         </header>
 
@@ -67,7 +60,7 @@ export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarH
               <dt className="text-[var(--suave)]">Entidad</dt><dd>{o.entidad ?? '—'}</dd>
               <dt className="text-[var(--suave)]">Región</dt><dd>{o.region ?? '—'}</dd>
               <dt className="text-[var(--suave)]">Tipo</dt><dd>{[o.tipo, o.categoria ? (CATEGORIA[o.categoria] ?? o.categoria) : null].filter(Boolean).join(' · ') || '—'}</dd>
-              <dt className="text-[var(--suave)]">Línea sugerida</dt><dd>{o.linea_sugerida ?? 'Sin línea: se elige al postular'}</dd>
+              <dt className="text-[var(--suave)]">Línea sugerida</dt><dd>{o.linea_sugerida ?? 'Sin línea'}</dd>
               <dt className="text-[var(--suave)]">Publicada</dt><dd>{o.publicada_en ? fechaCorta(o.publicada_en) : '—'}</dd>
               <dt className="text-[var(--suave)]">Objeto completo</dt><dd className="leading-snug">{o.objeto ?? '—'}</dd>
             </dl>
@@ -93,11 +86,11 @@ export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarH
           <section className="panel space-y-3 p-5">
             <h3 className="text-sm font-semibold text-[var(--marino)]">Antecedentes con esta entidad</h3>
             {ctx.antecedentes.length === 0 ? (
-              <p className="text-sm text-[var(--suave)]">GBO no tiene postulaciones registradas con esta entidad.</p>
+              <p className="text-sm text-[var(--suave)]">GBO no dijo GO a ninguna convocatoria de esta entidad.</p>
             ) : (
               <>
                 <p className="text-sm">
-                  <b>{ctx.antecedentes.length}</b> {ctx.antecedentes.length === 1 ? 'postulación' : 'postulaciones'} · <b className="text-[var(--verde)]">{ctx.ganadas}</b> {ctx.ganadas === 1 ? 'ganada' : 'ganadas'} · <b>{ctx.noGanadas}</b> sin ganar
+                  <b>{ctx.antecedentes.length}</b> con GO · <b className="text-[var(--verde)]">{ctx.ganadas}</b> {ctx.ganadas === 1 ? 'ganada' : 'ganadas'} · <b>{ctx.noGanadas}</b> sin ganar
                 </p>
                 <ul className="divide-y divide-[var(--borde)] text-sm">
                   {ctx.antecedentes.slice(0, 6).map((a) => (
@@ -106,36 +99,13 @@ export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarH
                         <p className="line-clamp-2 font-medium text-[var(--marino)]">{tituloConvocatoria(a.objeto) ?? a.nomenclatura}</p>
                         <p className="text-xs text-[var(--suave)]">{a.nomenclatura}{a.presentacion ? ` · ${fechaCorta(a.presentacion)}` : ''}</p>
                       </div>
-                      <span className="shrink-0 rounded-md bg-stone-100 px-2 py-0.5 text-xs text-stone-700">{a.resultado ? RESULTADO[a.resultado] : SITUACION[a.situacion]}</span>
+                      <span className="shrink-0 rounded-md bg-[var(--fondo)] px-2 py-0.5 text-xs text-[var(--suave)]">
+                        {a.cerrado_en ? motivoCierre(a.decision, a.resultado, null) : NOMBRE_ESTADO[estadoDe(a.decision, a.cerrado_en)]}
+                      </span>
                     </li>
                   ))}
                 </ul>
               </>
-            )}
-          </section>
-
-          <section className="panel space-y-3 p-5">
-            <h3 className="text-sm font-semibold text-[var(--marino)]">Carga del equipo</h3>
-            <p className="text-sm"><b>{ctx.enPreparacion}</b> {ctx.enPreparacion === 1 ? 'propuesta en preparación' : 'propuestas en preparación'} ahora.</p>
-            {o.presentacion && (
-              otrasEnSemana.length === 0 ? (
-                <p className="text-sm text-[var(--suave)]">Ninguna otra presentación la semana del {fechaCorta(o.presentacion)}.</p>
-              ) : (
-                <>
-                  <p className="text-sm">
-                    {otrasEnSemana.length} {otrasEnSemana.length === 1 ? 'presentación más' : 'presentaciones más'} esa misma semana
-                    {mismoDia > 0 && <>, <b className="text-[var(--rojo)]">{mismoDia} el mismo día</b></>}:
-                  </p>
-                  <ul className="space-y-1.5 text-sm">
-                    {otrasEnSemana.map((s) => (
-                      <li key={s.proceso_id} className="flex justify-between gap-3">
-                        <span className="min-w-0 truncate">{tituloConvocatoria(s.objeto, 80) ?? s.nomenclatura}</span>
-                        <span className="tabular shrink-0 text-[var(--suave)]">{fechaCorta(s.fecha)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )
             )}
           </section>
 
@@ -162,7 +132,7 @@ export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarH
               ) : o.estado === 'EN_CARTERA' ? (
                 'Está en la cartera.'
               ) : (
-                `Descartada · ${o.motivo_descarte ?? ''}`
+                `NO GO · ${o.motivo_descarte ?? ''}`
               )}
               {o.nota ? ` · ${o.nota}` : ''}
             </p>

@@ -95,15 +95,20 @@ core/postulaciones/engine/umbral.ts        tramo guardado (único sitio de los c
 core/postulaciones/engine/clasificacion.ts clasificar(): tramo, rol, sector, vigencia (90 días)
 core/postulaciones/engine/reclasificacion.ts señales de cierre de a poco y reclasificación diaria
 core/postulaciones/engine/radar.ts         qué es el radar y su orden (primero el monto): registro del barrido y entrada a la cartera
-core/postulaciones/engine/incorporacion.ts el radar principal entra solo a la cartera («Por evaluar») y sale solo al cerrarse sin GBO
+core/postulaciones/engine/incorporacion.ts pasada de 15 min: el radar principal entra a la cartera, lo que cierra sin GBO sale, la GO vencida pasa a Presentada
 core/postulaciones/engine/colaFichas.ts    fichas del SEACE por leer hoy, sacadas de la cartera (pantalla /oportunidades/fichas)
 core/postulaciones/engine/fichaOportunidad.ts la ficha leída aplicada a una oportunidad detectada
 core/postulaciones/engine/cierre.ts        señal de cierre en el registro OCDS
 core/postulaciones/engine/ubicacion.ts     departamento desde /record
 core/postulaciones/engine/fuentesWeb.ts    portales fuera del SEACE (tabla fuentes_web)
 core/postulaciones/engine/montoBases.ts    monto leído de las bases (abreviados sin monto)
-core/postulaciones/db/repo.ts              alta y actualización de oportunidades
+core/postulaciones/db/repo.ts              alta y actualización de oportunidades; la propuesta de una GO y sus tareas
+core/postulaciones/engine/transiciones.ts  sincronizarPostulacion: abre la propuesta al decir GO y le carga la lista de tareas
+core/postulaciones/checklist.ts            la lista de tareas (pantalla: components/postulaciones/ListaTareas.tsx)
 core/centro/inicio.ts                      Centro de control: presentaciones por fecha, en preparación, detectadas hoy, notificaciones
+core/cartera/estado.ts                     el único estado (Por evaluar, REVISAR, GO, Presentada, Cerrada), desde decision y cerrado_en
+core/cartera/decision.ts                   GO / REVISAR / NO GO, el resultado que cierra, y la GO vencida que pasa sola a Presentada
+core/cartera/cronograma.ts                 corregir y confirmar las fechas desde la ficha; color de la última revisión
 extension/                                 lectura de la ficha del SEACE, operada por una persona
 scripts/                                   sondeos y recálculos
 ```

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { db } from '@/lib/db';
-import { usuariosActivos, valoresFiltro } from '@/core/cartera/db/consultas';
-import { DECISIONES } from '@/core/cartera/db/schema';
-import { NOMBRE_DECISION } from '@/components/cartera/ui';
+import { valoresFiltro } from '@/core/cartera/db/consultas';
+import { NOMBRE_ESTADO } from '@/core/cartera/estado';
+import { claseBoton } from '@/components/ui/estilos';
 import { registrarProceso } from './acciones';
 import { CampoMonto } from '@/components/ui/CampoMonto';
 import { FormAccion } from '@/components/FormAccion';
@@ -17,10 +17,9 @@ const LINEAS_BASE = ['Hospitales', 'Carreteras', 'Colegios', 'Agua y saneamiento
 
 export default async function Nueva({ searchParams }: { searchParams: Promise<{ desde?: string }> }) {
   const sp = await searchParams;
-  const volver = sp.desde === 'oportunidades' ? '/oportunidades' : '/cartera/procesos';
+  const volver = sp.desde === 'oportunidades' ? '/oportunidades' : '/convocatorias';
   const base = db();
   const { lineas } = valoresFiltro(base);
-  const usuarios = usuariosActivos(base);
   const todas = [...new Set([...LINEAS_BASE, ...lineas])].sort();
 
   return (
@@ -28,11 +27,7 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
       <div>
         <h1 className="text-2xl font-semibold text-[var(--marino)]">Registrar una licitación</h1>
         <p className="text-sm text-[var(--suave)]">
-          Para lo que el equipo encuentra por su cuenta. Lo que trae la búsqueda diaria se decide en{' '}
-          <Link href="/oportunidades" className="text-[var(--acento)] underline">
-            Oportunidades
-          </Link>
-          .
+          Para lo que el equipo encuentra por su cuenta. Lo que trae la búsqueda diaria ya entra solo a la cartera.
         </p>
       </div>
 
@@ -130,27 +125,14 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
 
         <section className="panel space-y-4 p-5">
           <h2 className="font-semibold">Seguimiento del equipo</h2>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2">
             <label className={etiqueta}>
-              <span className={titulo}>Decisión</span>
-              <select name="decision" defaultValue="OPORTUNIDADES" className={campo}>
-                <option value="OPORTUNIDADES">Enviar a Oportunidades para decidir</option>
-                {DECISIONES.map((d) => (
-                  <option key={d} value={d}>
-                    {NOMBRE_DECISION[d]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className={etiqueta}>
-              <span className={titulo}>Responsable</span>
-              <select name="responsable_id" defaultValue="" className={campo}>
-                <option value="">Sin asignar</option>
-                {usuarios.map((u) => (
-                  <option key={u.id} value={u.id}>
-                    {u.nombre}
-                  </option>
-                ))}
+              <span className={titulo}>Estado</span>
+              <select name="decision" defaultValue="POR_REVISAR" className={campo}>
+                <option value="POR_REVISAR">{NOMBRE_ESTADO.POR_REVISAR}</option>
+                <option value="EVALUANDO">{NOMBRE_ESTADO.EVALUANDO}</option>
+                <option value="PARTICIPAR">GO</option>
+                <option value="PRESENTADO">{NOMBRE_ESTADO.PRESENTADA}, para el histórico</option>
               </select>
             </label>
             <label className={etiqueta}>
@@ -168,9 +150,7 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
           <Link href={volver} className="text-sm text-[var(--suave)] underline">
             Cancelar
           </Link>
-          <button className="rounded-lg bg-[var(--marino)] px-5 py-2.5 text-sm font-medium text-white hover:bg-[var(--marino-2)]">
-            Registrar
-          </button>
+          <button className={claseBoton('primario')}>Registrar</button>
         </div>
       </FormAccion>
     </div>

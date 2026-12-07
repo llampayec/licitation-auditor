@@ -5,7 +5,7 @@ import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { recalcular, marcarRevision } from '@/core/cartera/engine/recalculo';
 import { aplicarFuente } from '@/core/cartera/engine/diff';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
-import { pasosDe, postulacionDe } from '@/core/postulaciones/db/repo';
+import { postulacionDe } from '@/core/postulaciones/db/repo';
 
 /**
  * Alta manual de una licitación (pantalla «Registrar licitación»). La acción del servidor hace estos
@@ -68,13 +68,9 @@ describe('registrar una licitación a mano', () => {
     expect(p.revision_pendiente).toBe(0);
   });
 
-  it('abre su postulación con el paso 1 cerrado y el paso 2 en curso', () => {
+  it('marcada REVISAR no abre propuesta: eso pasa recién al decir GO', () => {
     const id = alta('CP CON-SM-9-2026-GRP-1', 'SEACE', [['PRESENTACION', '2026-11-20']]);
-    const post = postulacionDe(db, id)!;
-    const pasos = pasosDe(db, post.id);
-    expect(pasos).toHaveLength(12);
-    expect(pasos.find((x) => x.numero === 1)!.estado).toBe('TERMINADO');
-    expect(pasos.find((x) => x.numero === 2)!.estado).toBe('EN_CURSO');
+    expect(postulacionDe(db, id)).toBeUndefined();
   });
 
   it('la ficha del SEACE reemplaza después lo cargado a mano', () => {

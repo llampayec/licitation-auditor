@@ -2,28 +2,9 @@
 
 export type EstadoPaso = 'PENDIENTE' | 'EN_CURSO' | 'TERMINADO' | 'NO_APLICA';
 export type OrigenMarca = 'SISTEMA' | 'EQUIPO' | 'CORRECCION' | 'RECONSTRUIDO';
-export type CondicionPaso = 'SIEMPRE' | 'POSTULA' | 'PRESENTADA' | 'GANADA' | 'GANADA_A' | 'GANADA_B';
-export type SituacionPostulacion =
-  | 'EVALUANDO'
-  | 'EN_PREPARACION'
-  | 'PRESENTADA'
-  | 'GANADA'
-  | 'NO_GANADA'
-  | 'NO_POSTULADA'
-  | 'CERRADA';
 export type ResultadoPostulacion = 'GANO' | 'NO_GANO' | 'DESCALIFICADO_ERROR_FORMAL' | 'DESIERTO' | 'NULO';
 /** Una oportunidad sólo responde si entra a la cartera. Lo que pasa después es procesos.decision. */
 export type EstadoOportunidad = 'NUEVA' | 'EN_CARTERA' | 'DESCARTADA';
-
-/** Motivos de descarte que ofrece la bandeja (R0.5). */
-export const MOTIVOS_DESCARTE = [
-  'Fuera de nuestras líneas',
-  'Monto fuera de rango',
-  'Plazo insuficiente',
-  'Sin cliente postor disponible',
-  'Experiencia insuficiente',
-  'Otro',
-] as const;
 
 export interface CriterioBusqueda {
   id: number;
@@ -88,8 +69,7 @@ export interface PasoCatalogo {
   /** Etiqueta breve para el riel de etapas; el nombre largo es el que se lee en la etapa abierta. */
   corto: string | null;
   responsable_propuesto: string | null;
-  condicion: CondicionPaso;
-  puntos_control: string; // JSON
+  condicion: string;
 }
 
 export interface Postulacion {
@@ -98,7 +78,8 @@ export interface Postulacion {
   oportunidad_id: string | null;
   cliente_postor: string | null;
   modalidad: 'A' | 'B' | null;
-  situacion: SituacionPostulacion;
+  // `situacion` sigue en la tabla (migraciones sólo hacia adelante) pero no se lee ni se escribe:
+  // el estado sale de procesos.decision y procesos.cerrado_en (core/cartera/estado.ts).
   resultado: ResultadoPostulacion | null;
   resultado_fuente: 'SEACE' | 'MANUAL' | null;
   resultado_nota: string | null;
@@ -126,18 +107,9 @@ export interface PasoPostulacion {
   origen_fin: OrigenMarca | null;
 }
 
-export interface PuntoControl {
-  id: number;
-  paso_id: number;
-  orden: number;
-  marcado_en: string;
-  marcado_por: string | null;
-}
-
-/** Pasos que se abren al decidir postular. */
-export const PASOS_PREPARACION = [3, 4, 5] as const;
-export const PASO_BUSQUEDA = 1;
-export const PASO_DECISION = 2;
-export const PASO_CALIDAD = 6;
-export const PASO_SEGUIMIENTO = 7;
-export const PASO_CONTRATO = 8;
+/**
+ * Los pasos donde cuelga la lista de tareas de la propuesta (requisitos, armado del expediente y
+ * envío). Las tareas necesitan un paso porque `actividades.paso_id` no admite nulos; los pasos ya no
+ * tienen estado que se muestre.
+ */
+export const PASOS_CHECKLIST = [3, 4, 6] as const;

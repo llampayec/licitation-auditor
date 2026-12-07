@@ -16,6 +16,19 @@ import type { DB } from '@/lib/db';
  * una cabecera marcada con tareas sin hacer debajo, y es lo que permite contar bien.
  */
 
+/** Una tarea de la lista de una propuesta, como la dibuja la ficha. */
+export interface ItemChecklist {
+  id: number;
+  nombre: string;
+  hecha_en: string | null;
+  hecha_por: string | null;
+  delChecklist: boolean;
+  opcional: boolean;
+  no_aplica_en: string | null;
+  padreId: number | null;
+  esTitulo: boolean;
+}
+
 export interface ItemCatalogo {
   id: number;
   paso: number;
@@ -206,10 +219,10 @@ export function sangrarActividad(db: DB, id: number): boolean {
 export function reordenarChecklist(db: DB, pasoId: number, lista: { id: number; padre: number | null }[]): void {
   const actuales = db.prepare('SELECT id FROM actividades WHERE paso_id = ?').all(pasoId) as { id: number }[];
   const esperados = new Set(actuales.map((x) => x.id));
-  if (lista.length !== esperados.size) throw new Error('La lista no tiene los mismos ítems que el paso.');
+  if (lista.length !== esperados.size) throw new Error('La lista mandada no coincide con la guardada. Recargue la página.');
   const vistos = new Set<number>();
   for (const x of lista) {
-    if (!esperados.has(x.id)) throw new Error('Esa tarea no es de este paso.');
+    if (!esperados.has(x.id)) throw new Error('Esa tarea es de otro grupo de la lista. Recargue la página.');
     if (vistos.has(x.id)) throw new Error('La lista repite una tarea.');
     vistos.add(x.id);
   }
@@ -217,7 +230,7 @@ export function reordenarChecklist(db: DB, pasoId: number, lista: { id: number; 
   for (const x of lista) {
     if (x.padre === null) continue;
     if (x.id === x.padre) throw new Error('Una tarea no puede colgar de sí misma.');
-    if (!padres.has(x.padre)) throw new Error('El checklist tiene dos niveles: no se puede colgar de una tarea que ya cuelga.');
+    if (!padres.has(x.padre)) throw new Error('La lista tiene dos niveles: no se puede colgar de una tarea que ya cuelga.');
   }
   const set = db.prepare('UPDATE actividades SET padre_id = ?, orden = ? WHERE id = ?');
   db.transaction(() => lista.forEach((x, i) => set.run(x.padre, (i + 1) * 10, x.id)))();

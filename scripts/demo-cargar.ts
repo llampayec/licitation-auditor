@@ -13,7 +13,7 @@ import path from 'node:path';
 import { abrirBase } from '../lib/db';
 import { contarTarjetas } from '../core/cartera/db/consultas';
 import { sincronizarPostulacion } from '../core/postulaciones/engine/transiciones';
-import { actualizarPostulacion, crearOportunidad, criteriosActivos, postulacionDe, terminarPaso } from '../core/postulaciones/db/repo';
+import { actualizarPostulacion, crearOportunidad, criteriosActivos, postulacionDe } from '../core/postulaciones/db/repo';
 import { criterioQueAcepta, lineaSugerida } from '../core/postulaciones/engine/busqueda';
 import { contarBandeja } from '../core/postulaciones/db/consultas';
 import { crearProceso, editarEquipo, escribirSistema, procesoPorNomenclatura } from '../core/cartera/db/repo';
@@ -313,13 +313,12 @@ for (const f of semilla) {
   evaluarRevision(db, id, hoy, cfg);
 }
 
-// Postulaciones: los procesos con decisión tomada entran al seguimiento de los 12 pasos (decisión 36).
-// En la demostración se simula el avance de las que están en preparación para que la matriz se vea con datos.
-interface AvanceDemo { decidida: number; paso4?: number; paso5?: number; cliente?: string }
+// Propuestas: las GO de la demostración reciben su lista de tareas, como al decir GO en la ficha.
+interface AvanceDemo { decidida: number; cliente?: string }
 const DEMO_AVANCE: Record<string, AvanceDemo> = {
   'CP CON-SM-25-2026-CS/GR PUNO-1': { decidida: 6, cliente: 'TONGJI' },
-  'CP CON-SM-30-2026-GRU-GR-C-1': { decidida: 7, paso4: 2, cliente: 'MJIPM' },
-  'CP CON-SM-17-2026-GRU-GR-C-1': { decidida: 9, paso4: 3, paso5: 1, cliente: 'BICC' },
+  'CP CON-SM-30-2026-GRU-GR-C-1': { decidida: 7, cliente: 'MJIPM' },
+  'CP CON-SM-17-2026-GRU-GR-C-1': { decidida: 9, cliente: 'BICC' },
   'CP SER-SM-47-2026-SEDAPAL-1': { decidida: 4, cliente: 'TIANG YU' },
   'CP CON-SM-45-2026-GRU-GR-C-1': { decidida: 3, cliente: 'TONGJI' },
   'CP CON-SM-38-2026-GRU-GR-C-1': { decidida: 2, cliente: 'MJIPM' },
@@ -327,24 +326,7 @@ const DEMO_AVANCE: Record<string, AvanceDemo> = {
 let postulaciones = 0;
 for (const proc of db.prepare('SELECT id, nomenclatura, decision FROM procesos').all() as { id: string; nomenclatura: string; decision: string }[]) {
   if (proc.decision === 'POR_REVISAR') continue;
-  sincronizarPostulacion(db, proc.id, { ahora: diaHabilAtras(4) });
-  postulaciones++;
-  // El paso 1 va de la convocatoria a la detección, como lo haría la búsqueda diaria; el paso 2
-  // empieza ahí. Sin esto, la demostración arrancaría todas las cadenas el día de la carga.
-  const convocada = (db.prepare(`SELECT fecha FROM hitos WHERE proceso_id = ? AND tipo = 'CONVOCATORIA'`).get(proc.id) as
-    | { fecha: string }
-    | undefined)?.fecha;
-  if (convocada) {
-    const postInicial = postulacionDe(db, proc.id)!;
-    const deteccion = `${siguienteHabil(convocada)}T15:20:00.000Z`;
-    db.prepare(
-      `UPDATE pasos_postulacion SET inicio = ?, fin = ?, origen_inicio = 'RECONSTRUIDO', origen_fin = 'RECONSTRUIDO'
-       WHERE postulacion_id = ? AND numero = 1`,
-    ).run(`${convocada}T15:00:00.000Z`, deteccion, postInicial.id);
-    db.prepare(
-      `UPDATE pasos_postulacion SET inicio = ?, origen_inicio = 'RECONSTRUIDO' WHERE postulacion_id = ? AND numero = 2`,
-    ).run(deteccion, postInicial.id);
-  }
+  if (sincronizarPostulacion(db, proc.id, { ahora: diaHabilAtras(4) })) postulaciones++;
   const participada = DEMO_PARTICIPADAS[proc.nomenclatura];
   if (participada) {
     // El lector del Excel no alcanzó a separar la fecha de presentación en la hoja de suelos:
@@ -364,18 +346,15 @@ for (const proc of db.prepare('SELECT id, nomenclatura, decision FROM procesos')
     editarEquipo(db, proc.id, { decision: 'PRESENTADO' }, 'sistema');
     sincronizarPostulacion(db, proc.id, { ahora: participada.envio });
     const post = postulacionDe(db, proc.id)!;
-    const ctx = { autor: 'sistema', procesoId: proc.id };
     actualizarPostulacion(db, post.id, {
-      situacion: 'NO_GANADA',
       resultado: 'NO_GANO',
       resultado_fuente: 'SEACE',
       resultado_nota: participada.nota,
       monto_adjudicado: participada.monto,
       reconstruida: 1,
     });
-    sincronizarPostulacion(db, proc.id, { ahora: participada.buenaPro });
-    // Cadena terminada: no hay nada que confirmar en el SEACE.
-    escribirSistema(db, proc.id, { revision_pendiente: 0, motivo_revision: null });
+    // Con el resultado, la convocatoria se cierra; y no hay nada que confirmar en el SEACE.
+    escribirSistema(db, proc.id, { cerrado_en: participada.buenaPro.slice(0, 10), revision_pendiente: 0, motivo_revision: null });
     continue;
   }
 
@@ -384,12 +363,6 @@ for (const proc of db.prepare('SELECT id, nomenclatura, decision FROM procesos')
   // El equipo decidió postular hace unos días: así la matriz muestra tiempo en cancha real.
   editarEquipo(db, proc.id, { decision: 'PARTICIPAR', cliente: avance.cliente ?? null }, 'sistema');
   sincronizarPostulacion(db, proc.id, { ahora: diaHabilAtras(avance.decidida) });
-  const post = postulacionDe(db, proc.id);
-  if (!post) continue;
-  const ctx = { autor: 'sistema', procesoId: proc.id };
-  if (avance.paso4) terminarPaso(db, post.id, 4, diaHabilAtras(avance.paso4), 'EQUIPO', ctx);
-  if (avance.paso5) terminarPaso(db, post.id, 5, diaHabilAtras(avance.paso5), 'EQUIPO', ctx);
-  sincronizarPostulacion(db, proc.id, { ahora: diaHabilAtras(0) });
 }
 
 // Las diferencias entre el Excel y el OECE de esta carga quedan en el historial (DIFERENCIA), pero no son

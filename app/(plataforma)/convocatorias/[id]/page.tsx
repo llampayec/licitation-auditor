@@ -2,54 +2,54 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { obtenerProceso } from '@/core/cartera/db/repo';
-import { usuariosActivos } from '@/core/cartera/db/consultas';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { diasHabiles, hoyLima } from '@/core/cartera/engine/deadlines';
 import { veredictoDe, type ClaveFaltante } from '@/core/cartera/faltantes';
-import { estadoRevision } from '@/core/centro/plan';
+import { estadoRevision, FECHAS_CRONOGRAMA } from '@/core/cartera/cronograma';
+import { estadoDe, faltaResultado, motivoCierre, NOMBRE_ESTADO, NOMBRE_RESULTADO, RESULTADOS, TONO_ESTADO } from '@/core/cartera/estado';
+import { procesosElevados } from '@/core/cartera/acciones_seace';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
+import { postulacionDe } from '@/core/postulaciones/db/repo';
+import { vencidaSinGbo } from '@/core/cartera/decision';
 import { listarEmpresas, resumenPostor } from '@/core/repositorio/repo';
 import { filas as filasDelPlantel, plantelDe } from '@/core/plantel/repo';
-import { PasosPostulacion } from '@/components/postulaciones/FichaPostulacion';
-import { Tuberia } from '@/components/postulaciones/Tuberia';
-import { etapas as etapasDe } from '@/core/postulaciones/tuberia';
+import { ListaTareas } from '@/components/postulaciones/ListaTareas';
 import { BloquePostor } from '@/components/cartera/BloquePostor';
-import { enlaceSeace, faltanTexto, fechaCorta, fechaHora, soles } from '@/components/cartera/ui';
+import { BotonSeace, HITO_CORTO, faltanTexto, fechaCorta, fechaHora, soles } from '@/components/cartera/ui';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { FormAccion } from '@/components/FormAccion';
+import { CampoMonto } from '@/components/ui/CampoMonto';
 import { Chip } from '@/components/ui/Boton';
-import { decidir } from '@/app/(plataforma)/convocatorias/acciones';
-import { fichaConfirmada } from '@/app/(plataforma)/acciones-centro';
+import { claseBoton } from '@/components/ui/estilos';
+import { anotarResultado, corregirCronograma, decidir, fichaConfirmada } from '@/app/(plataforma)/convocatorias/acciones';
 
 /**
  * La convocatoria, con página propia.
  *
- * Preparar una licitación de millones durante tres semanas no es el detalle de una fila de una
- * lista, así que deja de vivir en un cajón que se abre encima de otra pantalla: tiene dirección,
- * se puede dejar abierta, mandar por correo y volver sabiendo dónde se quedó.
+ * A la izquierda lo que se hace: el estado con sus botones, el resultado cuando ya se presentó y la
+ * lista de tareas de la propuesta. A la derecha lo que hay que saber mientras se hace: el
+ * cronograma, con quién se presenta y el plantel.
  *
- * El reparto es el del trabajo: a la izquierda lo que se hace —el expediente, que crece— y a la
- * derecha lo que hay que saber mientras se hace, cada bloque diciendo su propio vacío en voz alta
- * y terminando en una acción. «El plantel no está armado» con el botón al lado no se puede
- * ignorar; la ausencia de un dato en otra pantalla, sí.
+ * El estado es uno solo (`estado.ts`) y el panel lo dice siempre, también cuando está cerrada: antes
+ * la decisión se escondía al decir GO y una cerrada no se veía como tal.
  */
 
-const NOMBRE_HITO: [string, string][] = [
-  ['CONSULTAS', 'Consultas'],
-  ['INTEGRACION', 'Integración'],
-  ['PRESENTACION', 'Presentación'],
-  ['BUENA_PRO', 'Buena pro'],
-];
+const EXPLICACION: Record<string, string> = {
+  POR_REVISAR:
+    'Nadie la tomó todavía y nadie está obligado a evaluarla. GO la pasa a preparación con su lista de tareas; REVISAR avisa que alguien la está mirando. Si GBO no la toma, pasa sola a Cerradas una semana después de la presentación.',
+  EVALUANDO: 'Alguien la está mirando. GO la pasa a preparación con su lista de tareas; NO GO la saca a Cerradas.',
+  PREPARANDO: 'GBO prepara la propuesta. El día después de la presentación pasa sola a Presentada.',
+  PRESENTADA: 'Se dio por presentada el día después de la fecha de presentación. Si GBO no llegó a presentarla, márquela NO GO.',
+};
 
-export default async function ConvocatoriaPagina({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ paso?: string }>;
-}) {
+const DECISIONES = [
+  ['PARTICIPAR', 'GO'],
+  ['EVALUANDO', 'REVISAR'],
+  ['DESCARTADO', 'NO GO'],
+] as const;
+
+export default async function ConvocatoriaPagina({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { paso: pasoPedido } = await searchParams;
   const base = db();
   const p = obtenerProceso(base, id);
   if (!p) notFound();
@@ -69,68 +69,53 @@ export default async function ConvocatoriaPagina({
   const plantel = plantelDe(base, id);
   const puestos = plantel ? filasDelPlantel(base, plantel.id) : [];
   const porCubrir = puestos.filter((f) => !f.persona).length;
-  const responsable = p.responsable_id ? (usuariosActivos(base).find((u) => u.id === p.responsable_id)?.nombre ?? p.responsable_id) : null;
-  const decidida = p.decision === 'PARTICIPAR' || p.decision === 'PRESENTADO';
+  const post = postulacionDe(base, id);
+  const estado = estadoDe(p.decision, p.cerrado_en);
+  const elevada = procesosElevados(base).has(id);
+  const falta = faltaResultado({ decision: p.decision, resultado: post?.resultado ?? null, buenaPro: hitos.get('BUENA_PRO') ?? null, cerradoEn: p.cerrado_en }, hoy);
+  const presentada = p.decision === 'PRESENTADO';
+  // Una cerrada que ya terminó en el registro o por fecha no se reabre con REVISAR: la pasada de 15
+  // minutos la volvería a cerrar. Sólo GO, que dice que GBO la presentó.
+  const terminada = estado === 'CERRADA' && !presentada && vencidaSinGbo(base, id, hoy);
+  const explicacion =
+    estado === 'CERRADA'
+      ? presentada
+        ? post?.resultado
+          ? 'Se presentó y el proceso terminó.'
+          : 'El proceso terminó en el registro. Falta anotar el resultado; si GBO no llegó a presentarla, márquela NO GO.'
+        : terminada
+          ? 'Ya terminó en el registro o por fecha. Si GBO la presentó, GO la reabre y pasa sola a Presentada.'
+          : 'GO o REVISAR la reabren.'
+      : estado === 'PREPARANDO' && elevada
+        ? 'GBO prepara la propuesta. Está elevada al OECE: no pasa a Presentada hasta que haya pronunciamiento y una fecha nueva.'
+        : EXPLICACION[estado];
 
-  // El riel manda: elige la etapa que se mira, y por omisión la que se está trabajando.
-  // Solo lo que es preparar y esperar la buena pro: firma, expediente, supervisión y cierre no son
-  // parte de armar una propuesta y en el riel solo ocupan lugar.
-  const tub = decidida ? etapasDe(base, id, hoy, cfg.feriadosSet) : null;
-  const pedido = Number(pasoPedido);
-  const abierta = tub?.etapas.some((e) => e.numero === pedido) ? pedido : (tub?.actual ?? null);
-
-  // Dónde lleva el botón principal del veredicto: cada faltante se resuelve en un sitio distinto.
-  const donde: Record<ClaveFaltante, string> = {
-    DECIDIR: '#decidir',
-    POSTOR: '#postor',
-    RESPONSABLE: `/convocatorias?id=${id}`,
-    PLANTEL: plantel ? `/plantel/${plantel.id}` : `/plantel?proceso=${id}`,
-    EXPEDIENTE: '#expediente',
-    REVISAR_SEACE: enlaceSeace(p.nomenclatura),
-    VERIFICAR_VENCIDA: enlaceSeace(p.nomenclatura),
-    CONFIRMAR_FECHAS: '#cronograma',
-  };
+  // Dónde lleva el botón principal del veredicto.
+  const donde: Record<ClaveFaltante, string> = { DECIDIR: '#decidir', EXPEDIENTE: '#tareas' };
 
   return (
     <div className="space-y-6">
       <Link href="/convocatorias" className="text-sm text-[var(--acento)] hover:underline">
-        ← Convocatorias
+        ← Cartera
       </Link>
 
       <header>
-        <h1 className="max-w-[52ch] text-[27px] leading-snug font-bold text-[var(--marino)]">
-          {tituloConvocatoria(p.objeto) ?? p.nomenclatura ?? p.id}
-        </h1>
+        <h1 className="max-w-[52ch] text-[27px] leading-snug font-bold text-[var(--marino)]">{tituloConvocatoria(p.objeto) ?? p.nomenclatura ?? p.id}</h1>
         <p className="mt-1.5 text-sm text-[var(--suave)]">
           {[p.nomenclatura, p.entidad, p.valor_referencial ? `Valor referencial ${soles(p.valor_referencial, p.moneda)}` : null].filter(Boolean).join(' · ')}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <a
-              href={enlaceSeace(p.nomenclatura)}
-              target="_blank"
-              rel="noreferrer"
-              className={`order-last inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium sm:order-none ${
-                revisadaHoy
-                  ? 'border border-[var(--borde)] bg-white text-[var(--marino)] hover:bg-[var(--fondo)]'
-                  : 'bg-[var(--marino)] text-white hover:opacity-90'
-              }`}
-            >
-              {p.nomenclatura ? 'Abrir la ficha en el SEACE ↗' : 'Buscar en el SEACE ↗'}
-            </a>
+          <span className={`inline-flex rounded-md px-2 py-0.5 text-xs font-semibold ${TONO_ESTADO[estado]}`}>{NOMBRE_ESTADO[estado]}</span>
           {presentacion && (
-            <Chip tono={faltan !== null && faltan <= 3 ? 'ambar' : 'neutro'}>
+            <Chip tono={estado !== 'CERRADA' && faltan !== null && faltan <= 3 ? 'rojo' : 'neutro'}>
               Se presenta el {fechaCorta(presentacion)}
               {faltan !== null ? ` · ${faltanTexto(faltan)}` : ''}
             </Chip>
           )}
           {p.cambio_cronograma_en && <Chip tono="ambar">Cronograma cambiado</Chip>}
-          {revision.ultima ? <Chip>Revisada {fechaHora(revision.ultima)}</Chip> : <Chip tono="ambar">Nunca revisada</Chip>}
+          {revision.ultima ? <Chip>Ficha leída {fechaHora(revision.ultima)}</Chip> : <Chip tono="ambar">Ficha nunca leída</Chip>}
         </div>
       </header>
-
-      {tub && abierta !== null && (
-        <Tuberia etapas={tub.etapas} abierta={abierta} hoy={hoy} href={(n) => `/convocatorias/${id}?paso=${n}#expediente`} />
-      )}
 
       {v.advertencias.map((a) => (
         <p key={a} className="panel border-l-[3px] border-l-[var(--ambar)] px-6 py-4 text-[var(--marino)]">
@@ -144,112 +129,144 @@ export default async function ConvocatoriaPagina({
             <p className="text-sm text-[var(--suave)]">Le falta</p>
             <p className="mt-1 max-w-[60ch] text-[17px] leading-relaxed text-[var(--marino)]">{v.texto}</p>
           </div>
-          <Link
-            href={donde[v.siguiente.clave]}
-            className="rounded-full bg-[var(--marino)] px-6 py-2.5 text-sm font-medium text-white hover:opacity-90"
-          >
+          <Link href={donde[v.siguiente.clave]} className={claseBoton('primario')}>
             {v.siguiente.accion}
           </Link>
         </section>
       )}
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start">
-        <div id="expediente" className="space-y-5">
-          {decidida ? (
-            <PasosPostulacion procesoId={id} soloPaso={abierta ?? undefined} />
-          ) : (
-            <section id="decidir" className="panel space-y-3 p-6">
-              <h2 className="font-semibold text-[var(--marino)]">
-                {p.decision === 'DESCARTADO' ? 'NO GO' : p.decision === 'EVALUANDO' ? 'En revisión' : 'Por evaluar'}
-              </h2>
-              <p className="text-sm text-[var(--suave)]">
-                {p.decision === 'DESCARTADO'
-                  ? 'GBO decidió no presentarse. Si cambia de idea, márquela GO o REVISAR.'
-                  : 'GO abre la preparación de la propuesta con su checklist. REVISAR la marca como que alguien la está mirando. Nadie está obligado a evaluarla: si GBO no la toma, pasa sola al histórico cuando se cierra.'}
-              </p>
+        <div className="space-y-5">
+          <section id="decidir" className="panel scroll-mt-20 space-y-3 p-6">
+            <h2 className="flex flex-wrap items-baseline gap-x-2 font-semibold text-[var(--marino)]">
+              {NOMBRE_ESTADO[estado]}
+              {estado === 'CERRADA' && <span className="text-sm font-normal text-[var(--suave)]">· {motivoCierre(p.decision, post?.resultado ?? null, p.etapa)}</span>}
+            </h2>
+            <p className="max-w-[70ch] text-sm text-[var(--suave)]">{explicacion}</p>
+            {/* Presentada no se elige: la pone el sistema. Una presentada sólo puede corregirse a NO GO;
+                una cerrada por su resultado ya no tiene decisión que tomar. */}
+            {!(presentada && post?.resultado) && (
               <FormAccion accion={decidir} className="flex flex-wrap gap-2 pt-1">
                 <input type="hidden" name="id" value={id} />
-                {(
-                  [
-                    ['PARTICIPAR', 'GO'],
-                    ['EVALUANDO', 'REVISAR'],
-                    ['DESCARTADO', 'NO GO'],
-                  ] as const
-                ).map(([valor, texto]) => {
-                  // La decisión vigente se muestra marcada y no se vuelve a enviar.
-                  if (p.decision === valor)
-                    return (
-                      <span key={valor} className="rounded-full bg-[var(--fondo)] px-5 py-2 text-sm font-medium text-[var(--suave)] ring-1 ring-inset ring-[var(--borde)]">
-                        {texto} ✓
-                      </span>
-                    );
-                  return (
-                    <BotonEnvio
-                      key={valor}
-                      name="decision"
-                      value={valor}
-                      enCurso="Guardando…"
-                      className={`rounded-full px-5 py-2 text-sm font-medium ${
-                        valor === 'PARTICIPAR'
-                          ? 'bg-[var(--marino)] text-white hover:opacity-90'
-                          : 'border border-[var(--borde)] bg-white text-[var(--marino)] hover:bg-[var(--fondo)]'
-                      }`}
-                    >
-                      {texto}
+                {DECISIONES.filter(([valor]) => (!presentada || valor === 'DESCARTADO') && !(terminada && valor === 'EVALUANDO')).map(([valor, texto]) =>
+                  p.decision === valor && estado !== 'CERRADA' ? (
+                    <span key={valor} className={claseBoton('secundario', 'normal', 'pointer-events-none text-[var(--suave)]')}>
+                      {texto} ✓
+                    </span>
+                  ) : (
+                    <BotonEnvio key={valor} name="decision" value={valor} enCurso="Guardando…" className={claseBoton(valor === 'PARTICIPAR' ? 'primario' : 'secundario')}>
+                      {presentada ? 'No se presentó: NO GO' : texto}
                     </BotonEnvio>
-                  );
-                })}
+                  ),
+                )}
+              </FormAccion>
+            )}
+          </section>
+
+          {presentada && (
+            <section id="resultado" className={`panel scroll-mt-20 space-y-3 p-6 ${falta ? 'border-l-[3px] border-l-[var(--ambar)]' : ''}`}>
+              <h2 className="font-semibold text-[var(--marino)]">Resultado</h2>
+              <p className="text-sm text-[var(--suave)]">
+                {post?.resultado
+                  ? `${NOMBRE_RESULTADO[post.resultado as keyof typeof NOMBRE_RESULTADO] ?? post.resultado}${post.monto_adjudicado ? ` por ${soles(post.monto_adjudicado, p.moneda)}` : ''}${post.resultado_fuente === 'SEACE' ? ', leído del SEACE' : ''}. Si está mal, anote el correcto: el historial guarda los dos.`
+                  : falta
+                    ? 'La buena pro ya pasó y nadie anotó en qué terminó. Anotarlo cierra la convocatoria.'
+                    : 'Todavía no hay buena pro. Cuando salga, anote en qué terminó.'}
+              </p>
+              <FormAccion accion={anotarResultado} confirmacion="Resultado anotado." className="space-y-3">
+                <input type="hidden" name="id" value={id} />
+                <div className="flex flex-wrap gap-2">
+                  {RESULTADOS.map((r) => (
+                    <label key={r} className="cursor-pointer">
+                      <input type="radio" name="resultado" value={r} required defaultChecked={post?.resultado === r} className="peer sr-only" />
+                      <span className="block rounded-lg border border-[var(--borde)] bg-white px-3.5 py-1.5 text-sm text-[var(--marino)] peer-checked:border-[var(--marino)] peer-checked:bg-[var(--marino)] peer-checked:text-white hover:bg-[var(--fondo)]">
+                        {NOMBRE_RESULTADO[r]}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                <div className="grid gap-3 sm:grid-cols-[12rem_minmax(0,1fr)]">
+                  <label className="space-y-1">
+                    <span className="text-xs text-[var(--suave)]">Monto adjudicado, si ganó</span>
+                    <CampoMonto name="monto_adjudicado" defaultValue={post?.monto_adjudicado} className="w-full rounded-lg border border-[var(--borde)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--acento)]" />
+                  </label>
+                  <label className="space-y-1">
+                    <span className="text-xs text-[var(--suave)]">Nota</span>
+                    <input name="nota" defaultValue={post?.resultado_nota ?? ''} maxLength={500} className="w-full rounded-lg border border-[var(--borde)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--acento)]" />
+                  </label>
+                </div>
+                <BotonEnvio enCurso="Guardando…" className={claseBoton('primario')}>
+                  Anotar el resultado
+                </BotonEnvio>
               </FormAccion>
             </section>
+          )}
+
+          {/* Sólo con GO o presentada: el flujo anterior abrió propuestas para procesos que hoy están
+              «Por evaluar», y esas filas no deben aparecer como una lista vacía. */}
+          {(p.decision === 'PARTICIPAR' || presentada) && (
+            <div id="tareas" className="scroll-mt-20">
+              <ListaTareas procesoId={id} />
+            </div>
           )}
         </div>
 
         <aside className="space-y-4">
-          <section id="cronograma" className="panel p-5">
+          <section id="cronograma" className="panel scroll-mt-20 p-5">
             <h2 className="text-sm font-semibold text-[var(--marino)]">Cronograma</h2>
             <dl className="mt-2">
-              {NOMBRE_HITO.map(([tipo, nombre]) => (
+              {FECHAS_CRONOGRAMA.map((tipo) => (
                 <div key={tipo} className="flex items-baseline gap-3 py-1 text-sm">
-                  <dt className="w-28 shrink-0 text-[var(--suave)]">{nombre}</dt>
-                  <dd className="font-medium tabular-nums text-[var(--marino)]">{hitos.get(tipo) ? fechaCorta(hitos.get(tipo)!) : '—'}</dd>
+                  <dt className="w-28 shrink-0 text-[var(--suave)]">{HITO_CORTO[tipo]}</dt>
+                  <dd className="font-medium tabular-nums text-[var(--marino)]">{hitos.get(tipo) ? fechaCorta(hitos.get(tipo)!) : 'Por confirmar'}</dd>
                 </div>
               ))}
             </dl>
-            {/* El aviso de «nunca revisada» tiene que traer su salida al lado: avisar sin ofrecer el
-                camino deja a quien lee buscando dónde se hace. Estas fechas solo son ciertas si
-                alguien abrió la ficha del SEACE, así que el botón vive junto a ellas. */}
-            {!revisadaHoy && (
-              <div className="mt-3 border-t border-[var(--borde)] pt-3">
+            {/* Estas fechas sólo son ciertas si alguien leyó la ficha del SEACE, así que el botón vive
+                junto a ellas, con la razón al lado. */}
+            <div className="mt-3 space-y-2.5 border-t border-[var(--borde)] pt-3">
+              {!revisadaHoy && (
                 <p className="text-xs text-[var(--suave)]">
                   {p.cambio_cronograma_en
                     ? 'El SEACE movió el cronograma y las fechas nuevas todavía no se confirmaron.'
                     : revision.ultima
-                      ? `Estas fechas son las de la última revisión, del ${fechaHora(revision.ultima)}. El cronograma vigente solo está en el SEACE.`
-                      : `Nadie abrió todavía la ficha del SEACE. Estas fechas vienen ${p.creado_por === 'sistema' && !p.origen_migracion ? 'de los datos abiertos' : 'del Excel o de quien la registró'} y pueden no ser las vigentes: la presentación sólo está en la ficha.`}
+                      ? `Son las fechas de la última lectura de la ficha, del ${fechaHora(revision.ultima)}. El cronograma vigente sólo está en el SEACE.`
+                      : `Nadie leyó todavía la ficha del SEACE. Estas fechas vienen ${p.creado_por === 'sistema' && !p.origen_migracion ? 'de los datos abiertos' : 'del Excel o de quien la registró'} y pueden no ser las vigentes.`}
                 </p>
-                <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                                      <a
-                      href={enlaceSeace(p.nomenclatura)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-full bg-[var(--marino)] px-4 py-1.5 text-sm font-medium text-white hover:opacity-90"
-                    >
-                      {p.nomenclatura ? 'Abrir la ficha en el SEACE ↗' : 'Buscar en el SEACE ↗'}
-                    </a>
-                  {p.cambio_cronograma_en && (
-                    <FormAccion accion={fichaConfirmada} confirmacion="Confirmado." className="contents">
-                      <input type="hidden" name="id" value={id} />
-                      <BotonEnvio
-                        enCurso="…"
-                        className="rounded-full border border-[var(--borde)] bg-white px-4 py-1.5 text-sm font-medium text-[var(--marino)] hover:bg-[var(--fondo)]"
-                      >
-                        Confirmar las fechas
-                      </BotonEnvio>
-                    </FormAccion>
-                  )}
-                </div>
+              )}
+              <div className="flex flex-wrap items-center gap-2">
+                {p.nomenclatura && <BotonSeace nomenclatura={p.nomenclatura} tono={revisadaHoy ? 'secundario' : 'primario'} compacto />}
+                {p.cambio_cronograma_en && (
+                  <FormAccion accion={fichaConfirmada} confirmacion="Confirmado." className="contents">
+                    <input type="hidden" name="id" value={id} />
+                    <BotonEnvio enCurso="…" className={claseBoton('secundario', 'compacto')}>
+                      Confirmar las fechas
+                    </BotonEnvio>
+                  </FormAccion>
+                )}
               </div>
-            )}
+              {/* Lo registrado a mano no tiene ficha de donde leer: sus fechas sólo se corrigen aquí. */}
+              <details open={!p.nomenclatura || p.origen === 'MANUAL'}>
+                <summary className="cursor-pointer text-xs font-medium text-[var(--acento)] hover:underline">Corregir las fechas</summary>
+                <FormAccion accion={corregirCronograma} className="mt-2.5 space-y-2">
+                  <input type="hidden" name="id" value={id} />
+                  {FECHAS_CRONOGRAMA.map((tipo) => (
+                    <label key={tipo} className="flex items-center gap-3 text-sm">
+                      <span className="w-28 shrink-0 text-[var(--suave)]">{HITO_CORTO[tipo]}</span>
+                      <input
+                        type="date"
+                        name={tipo}
+                        defaultValue={hitos.get(tipo)?.slice(0, 10) ?? ''}
+                        className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1 text-sm outline-none focus:border-[var(--acento)]"
+                      />
+                    </label>
+                  ))}
+                  <BotonEnvio enCurso="Guardando…" className={claseBoton('primario', 'compacto')}>
+                    Guardar las fechas
+                  </BotonEnvio>
+                </FormAccion>
+              </details>
+            </div>
           </section>
 
           <section id="postor" className="panel overflow-hidden">
@@ -258,31 +275,15 @@ export default async function ConvocatoriaPagina({
 
           <section className="panel p-5">
             <h2 className="text-sm font-semibold text-[var(--marino)]">Plantel</h2>
-            {!plantel ? (
-              <p className="mt-1.5 text-sm text-[var(--ambar)]">El plantel no está armado.</p>
-            ) : porCubrir > 0 ? (
-              <p className="mt-1.5 text-sm text-[var(--ambar)]">
-                {porCubrir} de {puestos.length} {puestos.length === 1 ? 'puesto' : 'puestos'} sin cubrir.
-              </p>
-            ) : (
-              <p className="mt-1.5 text-sm text-[var(--verde)]">Los {puestos.length} puestos están cubiertos.</p>
-            )}
-            <Link
-              href={plantel ? `/plantel/${plantel.id}` : `/plantel?proceso=${id}`}
-              className="mt-3 inline-block rounded-full border border-[var(--borde)] px-4 py-1.5 text-sm font-medium text-[var(--marino)] hover:bg-[var(--fondo)]"
-            >
+            <p className="mt-1.5 text-sm text-[var(--suave)]">
+              {!plantel
+                ? 'Sin plantel armado.'
+                : porCubrir > 0
+                  ? `${porCubrir} de ${puestos.length} ${puestos.length === 1 ? 'puesto' : 'puestos'} sin cubrir.`
+                  : `Los ${puestos.length} puestos están cubiertos.`}
+            </p>
+            <Link href={plantel ? `/plantel/${plantel.id}` : `/plantel?proceso=${id}`} className={claseBoton('secundario', 'compacto', 'mt-3')}>
               {plantel ? 'Abrir el plantel' : 'Armar el plantel'}
-            </Link>
-          </section>
-
-          <section className="panel p-5">
-            <h2 className="text-sm font-semibold text-[var(--marino)]">Responsable</h2>
-            <p className={`mt-1.5 text-sm ${responsable ? 'text-[var(--marino)]' : 'text-[var(--ambar)]'}`}>{responsable ?? 'Sin responsable.'}</p>
-            <Link
-              href={`/convocatorias?id=${id}`}
-              className="mt-3 inline-block rounded-full border border-[var(--borde)] px-4 py-1.5 text-sm font-medium text-[var(--marino)] hover:bg-[var(--fondo)]"
-            >
-              {responsable ? 'Cambiar' : 'Asignar'}
             </Link>
           </section>
         </aside>

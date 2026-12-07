@@ -1,37 +1,19 @@
 import type { DB } from '@/lib/db';
 import { obtenerProceso } from '@/core/cartera/db/repo';
-import {
-  actualizarPostulacion,
-  catalogoPasos,
-  crearPostulacion,
-  iniciarPaso,
-  noAplicaPaso,
-  pasosDe,
-  postulacionDe,
-  reabrirPaso,
-  terminarPaso,
-  type ContextoPaso,
-} from '../db/repo';
-import {
-  PASOS_PREPARACION,
-  PASO_BUSQUEDA,
-  PASO_CALIDAD,
-  PASO_CONTRATO,
-  PASO_DECISION,
-  PASO_SEGUIMIENTO,
-  type CondicionPaso,
-  type Postulacion,
-  type SituacionPostulacion,
-} from '../db/schema';
+import { aplicarChecklist } from '@/core/postulaciones/checklist';
+import { crearPostulacion, paso, postulacionDe } from '../db/repo';
+import { PASOS_CHECKLIST, type Postulacion } from '../db/schema';
 
 /**
- * Mantiene la postulación de un proceso al día con lo que dice la cartera (decisión 35).
+ * La propuesta de una convocatoria: existe sólo si GBO dijo GO.
  *
- * Reglas que no se rompen:
- *  - Una transición automática nunca pisa una marca ya hecha: `iniciarPaso` y `terminarPaso`
- *    no tocan un paso que ya tiene esa fecha.
- *  - Deshacer una decisión no borra nada: los pasos vuelven a PENDIENTE y el historial queda.
- *  - El paso 6 (control de calidad y envío) se abre cuando terminan la técnica y la económica.
+ * Hasta el 2026-12-06 esto movía doce pasos (búsqueda, decisión, técnica, económica, calidad,
+ * seguimiento, contrato…) y una «situación» paralela a la decisión. Ninguna marca de paso de la base
+ * la había puesto una persona, y la corrida diaria abría una postulación con sus doce pasos para
+ * cada convocatoria «Por evaluar». Willy dejó sólo la lista de tareas de la propuesta.
+ *
+ * Los pasos siguen en la base como el lugar donde cuelga cada tarea (`actividades.paso_id`), pero
+ * ya no tienen estado que mostrar: al decir GO entra la lista completa de una vez.
  */
 
 export interface OpcionesSync {
@@ -40,95 +22,34 @@ export interface OpcionesSync {
   ahora?: string;
 }
 
-/** Pasos que aplican según la situación de la postulación. */
-function aplica(condicion: CondicionPaso, p: Postulacion): boolean | null {
-  switch (condicion) {
-    case 'SIEMPRE':
-      return true;
-    case 'POSTULA':
-      return p.situacion === 'NO_POSTULADA' ? false : p.situacion !== 'EVALUANDO' ? true : null;
-    case 'PRESENTADA':
-      return ['PRESENTADA', 'GANADA', 'NO_GANADA', 'CERRADA'].includes(p.situacion) ? true : p.situacion === 'NO_POSTULADA' ? false : null;
-    case 'GANADA':
-      return p.situacion === 'GANADA' ? true : ['NO_GANADA', 'NO_POSTULADA'].includes(p.situacion) ? false : null;
-    case 'GANADA_A':
-      return p.situacion === 'GANADA' ? (p.modalidad === 'A' ? true : p.modalidad === 'B' ? false : null) : ['NO_GANADA', 'NO_POSTULADA'].includes(p.situacion) ? false : null;
-    case 'GANADA_B':
-      return p.situacion === 'GANADA' ? (p.modalidad === 'B' ? true : p.modalidad === 'A' ? false : null) : ['NO_GANADA', 'NO_POSTULADA'].includes(p.situacion) ? false : null;
-  }
-}
-
-function situacionPorDecision(decision: string, actual: SituacionPostulacion): SituacionPostulacion {
-  if (decision === 'DESCARTADO') return 'NO_POSTULADA';
-  if (decision === 'PRESENTADO') return ['GANADA', 'NO_GANADA', 'CERRADA'].includes(actual) ? actual : 'PRESENTADA';
-  if (decision === 'PARTICIPAR') return ['EVALUANDO', 'NO_POSTULADA'].includes(actual) ? 'EN_PREPARACION' : actual;
-  // POR_REVISAR o EVALUANDO
-  return ['EVALUANDO', 'NO_POSTULADA'].includes(actual) ? 'EVALUANDO' : actual;
-}
+const CON_PROPUESTA = new Set(['PARTICIPAR', 'PRESENTADO']);
 
 export function sincronizarPostulacion(db: DB, procesoId: string, opciones: OpcionesSync = {}): Postulacion | undefined {
   const proceso = obtenerProceso(db, procesoId);
   if (!proceso) return undefined;
-  const ahora = opciones.ahora ?? new Date().toISOString();
-  const ctx: ContextoPaso = { autor: opciones.autor ?? 'sistema', procesoId, ejecucionId: opciones.ejecucionId ?? null };
+  const existente = postulacionDe(db, procesoId);
+  // Sin GO no hay propuesta que preparar. Una que ya existe no se borra: si la decisión vuelve a
+  // GO, su lista sigue donde quedó.
+  if (!CON_PROPUESTA.has(proceso.decision)) return existente;
+  const post = existente ?? crearPostulacion(db, procesoId);
+  cargarLista(db, post.id, opciones.ahora ?? new Date().toISOString());
+  return post;
+}
 
-  let post = postulacionDe(db, procesoId);
-  if (!post) {
-    post = crearPostulacion(db, procesoId);
-    // Paso 1: la búsqueda. Para un proceso registrado a mano empieza y termina en su alta.
-    terminarPaso(db, post.id, PASO_BUSQUEDA, proceso.creado_en, 'SISTEMA', ctx);
-    iniciarPaso(db, post.id, PASO_DECISION, proceso.creado_en, 'SISTEMA', ctx);
-  }
-
-  const situacion = situacionPorDecision(proceso.decision, post.situacion);
-  if (situacion !== post.situacion) actualizarPostulacion(db, post.id, { situacion });
-  post = { ...post, situacion };
-
-  // Paso 2: la decisión se cierra cuando deja de estar en evaluación.
-  if (situacion !== 'EVALUANDO') {
-    const cerro = terminarPaso(db, post.id, PASO_DECISION, ahora, 'SISTEMA', ctx);
-    if (cerro && !post.decidida_en) {
-      const fin = pasosDe(db, post.id).find((p) => p.numero === PASO_DECISION)?.fin ?? ahora;
-      actualizarPostulacion(db, post.id, { decidida_en: fin });
-      post = { ...post, decidida_en: fin };
+/**
+ * La lista de tareas estándar. Cada grupo se carga una sola vez: cuando nace, o cuando a una
+ * propuesta vieja le falta (nadie «abrió el paso 6» y quedó sin la parte del envío). Un grupo que
+ * ya tiene tareas no se toca: si el estándar cambia después, no aparecen tareas nuevas en propuestas
+ * ya presentadas.
+ */
+export function cargarLista(db: DB, postulacionId: string, cuando: string): void {
+  for (const n of PASOS_CHECKLIST) {
+    let p = paso(db, postulacionId, n);
+    if (!p) {
+      db.prepare('INSERT INTO pasos_postulacion (postulacion_id, numero) VALUES (?, ?)').run(postulacionId, n);
+      p = paso(db, postulacionId, n)!;
     }
+    const tiene = db.prepare('SELECT 1 FROM actividades WHERE paso_id = ? AND catalogo_id IS NOT NULL LIMIT 1').get(p.id);
+    if (!tiene) aplicarChecklist(db, p.id, n, cuando, null);
   }
-
-  // Pasos 3, 4 y 5: se abren al decidir postular.
-  if (['EN_PREPARACION', 'PRESENTADA', 'GANADA', 'NO_GANADA', 'CERRADA'].includes(situacion)) {
-    const desde = post.decidida_en ?? ahora;
-    for (const n of PASOS_PREPARACION) iniciarPaso(db, post.id, n, desde, 'SISTEMA', ctx);
-  }
-
-  // Paso 6: lo abre el fin de la técnica y la económica; lo cierra el envío (decisión «Presentado»).
-  const pasos = pasosDe(db, post.id);
-  const tecnica = pasos.find((p) => p.numero === 4);
-  const economica = pasos.find((p) => p.numero === 5);
-  if (tecnica?.fin && economica?.fin) {
-    const desde = tecnica.fin > economica.fin ? tecnica.fin : economica.fin;
-    iniciarPaso(db, post.id, PASO_CALIDAD, desde, 'SISTEMA', ctx);
-  }
-  if (['PRESENTADA', 'GANADA', 'NO_GANADA', 'CERRADA'].includes(situacion)) {
-    for (const n of PASOS_PREPARACION) terminarPaso(db, post.id, n, ahora, 'SISTEMA', ctx);
-    terminarPaso(db, post.id, PASO_CALIDAD, ahora, 'SISTEMA', ctx);
-    iniciarPaso(db, post.id, PASO_SEGUIMIENTO, ahora, 'SISTEMA', ctx);
-  }
-
-  // Resultado de la buena pro: cierra el seguimiento y abre (o descarta) lo que viene después.
-  if (situacion === 'GANADA') {
-    terminarPaso(db, post.id, PASO_SEGUIMIENTO, post.resultado ? ahora : ahora, 'SISTEMA', ctx);
-    iniciarPaso(db, post.id, PASO_CONTRATO, ahora, 'SISTEMA', ctx);
-  }
-  if (situacion === 'NO_GANADA') {
-    terminarPaso(db, post.id, PASO_SEGUIMIENTO, ahora, 'SISTEMA', ctx);
-  }
-
-  // Pasos que no aplican según la situación, y los que vuelven a aplicar si se deshace una decisión.
-  const final = postulacionDe(db, procesoId)!;
-  for (const c of catalogoPasos(db)) {
-    const estado = aplica(c.condicion, final);
-    if (estado === false) noAplicaPaso(db, final.id, c.numero, ctx);
-    else if (estado === true || estado === null) reabrirPaso(db, final.id, c.numero, ctx);
-  }
-  return postulacionDe(db, procesoId);
 }

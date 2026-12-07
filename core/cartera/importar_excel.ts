@@ -3,6 +3,7 @@ import type { DB } from '@/lib/db';
 import type { TipoHito } from '@/core/cartera/engine/deadlines';
 import { ahoraISO, crearProceso, procesoPorNomenclatura, registrarHistorial } from '@/core/cartera/db/repo';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
+import { ETAPAS_CERRADAS, type Etapa } from '@/core/cartera/engine/lifecycle';
 import { crearEmpresa, guardarCandidato } from '@/core/repositorio/repo';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { recalcular } from '@/core/cartera/engine/recalculo';
@@ -352,6 +353,20 @@ export function importarFilas(db: DB, filas: FilaExcel[], usuario: string, hoy =
         if (!decidido && vigente !== 'POR_REVISAR') {
           db.prepare('UPDATE procesos SET decision = ?, actualizado_en = ? WHERE id = ?').run(vigente, ahoraISO(), id);
           registrarHistorial(db, { autor: usuario, proceso_id: id, campo: 'decision', valor_anterior: existente.decision, valor_nuevo: vigente, tipo: 'MIGRACION' });
+          // Lo mismo que GO en la ficha: si la pasada sin GBO la había cerrado, el Excel dice que GBO la
+          // tomó y vuelve a abrirse. Lo que cerró el registro (consentida, desierta, cancelada) sigue
+          // cerrado: una presentada así pide su resultado y una GO así se cerró sin presentarse.
+          if (existente.cerrado_en && !(existente.etapa && ETAPAS_CERRADAS.has(existente.etapa as Etapa))) {
+            db.prepare('UPDATE procesos SET cerrado_en = NULL, actualizado_en = ? WHERE id = ?').run(ahoraISO(), id);
+            registrarHistorial(db, {
+              autor: usuario,
+              proceso_id: id,
+              campo: 'cierre',
+              valor_anterior: existente.cerrado_en,
+              valor_nuevo: `Reabierta: ${vigente === 'PARTICIPAR' ? 'GO' : 'Presentada'} según el Excel`,
+              tipo: 'MIGRACION',
+            });
+          }
           sincronizarPostulacion(db, id, { autor: usuario });
           r.estadosCambiados++;
           cambiados.add(id);

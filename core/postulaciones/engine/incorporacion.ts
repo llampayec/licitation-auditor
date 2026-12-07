@@ -5,6 +5,7 @@ import { recalcular } from '@/core/cartera/engine/recalculo';
 import { sumarDias } from '@/core/cartera/engine/deadlines';
 import { GRACIA_DIAS } from '@/core/cartera/clasificacion';
 import type { Oportunidad } from '../db/schema';
+import { pasarAPresentadas, VENCIDA_SIN_GBO } from '@/core/cartera/decision';
 import { crearProcesoDesde } from './oportunidades';
 import { condicionVista } from './radar';
 
@@ -34,6 +35,8 @@ export interface Incorporacion {
   enlazadas: number;
   /** Procesos que se cerraron porque la convocatoria se cerró sin GBO. */
   cerradas: number;
+  /** GO cuya presentación pasó: pasaron solas a Presentadas (`pasarAPresentadas`). */
+  presentadas: number;
 }
 
 /** Decisiones con las que GBO no tomó la convocatoria: por evaluar, revisar o NO GO. */
@@ -86,17 +89,11 @@ export function incorporarOportunidad(
 }
 
 export function incorporarRadar(db: DB, hoy: string): Incorporacion {
-  const r: Incorporacion = { nuevas: 0, enlazadas: 0, cerradas: 0 };
+  const r: Incorporacion = { nuevas: 0, enlazadas: 0, cerradas: 0, presentadas: 0 };
   const cfg = leerConfiguracion(db);
   const pendientes = db
     .prepare(`SELECT * FROM oportunidades o WHERE ${condicionVista('radar')} AND o.proceso_id IS NULL ORDER BY o.detectada_en, o.id`)
     .all() as Oportunidad[];
-
-  for (const o of pendientes) {
-    const e = incorporarOportunidad(db, o, 'sistema', hoy, cfg);
-    if (e.nueva) r.nuevas++;
-    else r.enlazadas++;
-  }
 
   // Cerradas sin GBO, vengan del radar o del Excel: una fila del Excel que nadie tomó tampoco pide
   // nada. La señal la anota cada día la revisión del registro (`reclasificacion.ts`), que sigue
@@ -105,14 +102,9 @@ export function incorporarRadar(db: DB, hoy: string): Incorporacion {
   // detección puede ser la de antes de una postergación.
   const porCerrar = db
     .prepare(
-      `SELECT p.id, MAX(o.senal_cierre) senal_cierre
-       FROM procesos p LEFT JOIN oportunidades o ON o.proceso_id = p.id
-       WHERE p.cerrado_en IS NULL AND p.decision IN ${SIN_GBO}
-         AND NOT EXISTS (SELECT 1 FROM postulaciones po WHERE po.proceso_id = p.id AND po.situacion IN ('EN_PREPARACION', 'PRESENTADA', 'GANADA', 'NO_GANADA'))
-       GROUP BY p.id
-       HAVING MAX(o.senal_cierre) IS NOT NULL
-           OR (SELECT substr(h.fecha, 1, 10) FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION'
-                 AND h.fecha GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*') < ?`,
+      `SELECT p.id, (SELECT MAX(o.senal_cierre) FROM oportunidades o WHERE o.proceso_id = p.id) senal_cierre
+       FROM procesos p
+       WHERE p.cerrado_en IS NULL AND p.decision IN ${SIN_GBO} AND ${VENCIDA_SIN_GBO}`,
     )
     .all(sumarDias(hoy, -GRACIA_DIAS)) as { id: string; senal_cierre: string | null }[];
   const MOTIVO: Record<string, string> = {
@@ -128,6 +120,17 @@ export function incorporarRadar(db: DB, hoy: string): Incorporacion {
       registrarHistorial(db, { autor: 'sistema', proceso_id: p.id, campo: 'cierre', valor_nuevo: `Cerrada sin GBO: ${motivo}`, tipo: 'CAMBIO' });
       r.cerradas++;
     })();
+  }
+
+  // Corre en el mismo cuarto de hora para que el Centro y la cartera nunca muestren un GO vencido
+  // como si todavía se preparara. Va antes de traer lo nuevo: si una detección falla al entrar, el
+  // error sube igual, pero lo de siempre ya quedó hecho.
+  r.presentadas = pasarAPresentadas(db, hoy).length;
+
+  for (const o of pendientes) {
+    const e = incorporarOportunidad(db, o, 'sistema', hoy, cfg);
+    if (e.nueva) r.nuevas++;
+    else r.enlazadas++;
   }
   return r;
 }

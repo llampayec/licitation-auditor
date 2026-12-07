@@ -86,9 +86,3 @@ export function MensajeAccion({ className, confirmacion }: { className?: string;
     </p>
   );
 }
-
-/** Si el último envío falló por este campo, para marcarlo en rojo. */
-export function useCampoConError(nombre: string): boolean {
-  const estado = useContext(Estado);
-  return !!estado && !estado.ok && estado.campo === nombre;
-}

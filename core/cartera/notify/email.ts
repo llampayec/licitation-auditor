@@ -14,7 +14,6 @@ export interface DatosCorreoProceso {
   semaforo: string | null;
   etapa: string | null;
   cliente: string | null;
-  responsable_id: string | null;
   decision: string;
   revision_pendiente: number;
   motivo_revision: string | null;
@@ -34,7 +33,6 @@ export interface DatosResumenCorreo {
   errorEjecucion?: string | null;
   appPublicUrl: string;
   // Bloques
-  porRevisarCount: number;
   vencenEstaSemana: DatosCorreoProceso[]; // ROJO y AMBAR
   cambiosCronograma: CambioCronogramaCorreo[];
   buenasPro: DatosCorreoProceso[];
@@ -93,7 +91,7 @@ export function generarAsuntoCorreo(datos: DatosResumenCorreo): string {
  * Genera el cuerpo HTML completo del correo según los 7 bloques del §9.
  */
 export function generarHtmlCorreo(datos: DatosResumenCorreo): string {
-  const urlProceso = (id: string) => `${datos.appPublicUrl}/cartera/procesos?id=${encodeURIComponent(id)}`;
+  const urlProceso = (id: string) => `${datos.appPublicUrl}/convocatorias/${encodeURIComponent(id)}`;
 
   return `<!DOCTYPE html>
 <html lang="es">
@@ -124,12 +122,6 @@ export function generarHtmlCorreo(datos: DatosResumenCorreo): string {
   ${
     datos.errorEjecucion
       ? `<div class="alerta"><strong>Error en la ejecución:</strong> ${datos.errorEjecucion}</div>`
-      : ''
-  }
-
-  ${
-    datos.porRevisarCount > 0
-      ? `<div class="aviso">Hay <strong>${datos.porRevisarCount} convocatoria${datos.porRevisarCount === 1 ? '' : 's'}</strong> en la bandeja <a class="link" href="${datos.appPublicUrl}/cartera/procesos?decision=POR_REVISAR">«Por revisar»</a> pendientes de evaluación.</div>`
       : ''
   }
 
@@ -205,14 +197,13 @@ export function generarHtmlCorreo(datos: DatosResumenCorreo): string {
     datos.buenasPro.length === 0
       ? '<p style="color: #6b7280; font-size: 13px;">No hay nuevas buenas pro otorgadas.</p>'
       : `<table class="tabla">
-      <thead><tr><th>Proceso</th><th>Entidad</th><th>Responsable</th></tr></thead>
+      <thead><tr><th>Proceso</th><th>Entidad</th></tr></thead>
       <tbody>
         ${datos.buenasPro
           .map(
             (p) => `<tr>
             <td><a class="link" href="${urlProceso(p.id)}">${p.nomenclatura ?? p.id}</a></td>
             <td>${p.entidad ?? '—'}</td>
-            <td>${p.responsable_id ?? '—'}</td>
           </tr>`,
           )
           .join('')}
@@ -291,7 +282,7 @@ export function generarHtmlCorreo(datos: DatosResumenCorreo): string {
         ? `<p style="color: #dc2626;"><strong>Errores detectados:</strong> ${datos.estadisticas.errores.join('; ')}</p>`
         : ''
     }
-    <p style="margin-top: 12px;"><a class="link" href="${datos.appPublicUrl}/cartera/plazos">Ir al tablero de plazos y calendario →</a></p>
+    <p style="margin-top: 12px;"><a class="link" href="${datos.appPublicUrl}/">Ir al Centro de control →</a></p>
   </div>
 </div>
 </body>

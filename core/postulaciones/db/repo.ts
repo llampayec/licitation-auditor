@@ -3,26 +3,10 @@ import { clasificarFila } from '../engine/clasificacion';
 import { normalizarLugar } from '../engine/ubicacion';
 import { raizNomenclatura } from '@/core/cartera/engine/lifecycle';
 import { mismaEntidad } from '@/core/cartera/db/repo';
-import { aplicarChecklist } from '../checklist';
 import { ahoraISO, registrarHistorial } from '@/core/cartera/db/repo';
-import type {
-  CriterioBusqueda,
-  EstadoPaso,
-  Oportunidad,
-  OrigenMarca,
-  PasoCatalogo,
-  PasoPostulacion,
-  Postulacion,
-  PuntoControl,
-} from './schema';
+import { PASOS_CHECKLIST, type CriterioBusqueda, type Oportunidad, type PasoCatalogo, type PasoPostulacion, type Postulacion } from './schema';
 
-/**
- * Escritura del módulo de postulaciones. Todo cambio de un paso queda en el historial de la cartera
- * (tabla `historial`, de solo agregado): `tipo` CAMBIO cuando lo mueve el sistema y EDICION cuando lo
- * marca una persona; `campo` lleva el paso afectado, por ejemplo `paso.4.fin` (decisión 35).
- */
-
-const campoPaso = (numero: number, parte: string) => `paso.${numero}.${parte}`;
+/** Escritura del módulo de postulaciones: oportunidades detectadas, la propuesta y su lista de tareas. */
 
 function siguienteId(db: DB, tabla: string, prefijo: string): string {
   const fila = db.prepare(`SELECT MAX(CAST(SUBSTR(id, ${prefijo.length + 2}) AS INTEGER)) AS n FROM ${tabla}`).get() as {
@@ -32,14 +16,6 @@ function siguienteId(db: DB, tabla: string, prefijo: string): string {
 }
 
 // ---------------------------------------------------------------- catálogo y criterios
-
-export function catalogoPasos(db: DB): PasoCatalogo[] {
-  return db.prepare('SELECT * FROM pasos_catalogo ORDER BY numero').all() as PasoCatalogo[];
-}
-
-export function puntosDelCatalogo(paso: PasoCatalogo): string[] {
-  return JSON.parse(paso.puntos_control) as string[];
-}
 
 export function criteriosActivos(db: DB): CriterioBusqueda[] {
   return db.prepare('SELECT * FROM criterios_busqueda WHERE activo = 1 ORDER BY id').all() as CriterioBusqueda[];
@@ -238,12 +214,6 @@ export function obtenerPostulacion(db: DB, id: string): Postulacion | undefined 
   return db.prepare('SELECT * FROM postulaciones WHERE id = ?').get(id) as Postulacion | undefined;
 }
 
-export function pasosDe(db: DB, postulacionId: string): PasoPostulacion[] {
-  return db
-    .prepare('SELECT * FROM pasos_postulacion WHERE postulacion_id = ? ORDER BY numero')
-    .all(postulacionId) as PasoPostulacion[];
-}
-
 export function paso(db: DB, postulacionId: string, numero: number): PasoPostulacion | undefined {
   return db
     .prepare('SELECT * FROM pasos_postulacion WHERE postulacion_id = ? AND numero = ?')
@@ -264,8 +234,9 @@ export function crearPostulacion(
     `INSERT INTO postulaciones (id, proceso_id, oportunidad_id, cliente_postor, reconstruida, creado_en, actualizado_en)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
   ).run(id, procesoId, datos.oportunidad_id ?? null, datos.cliente_postor ?? null, datos.reconstruida ? 1 : 0, ahora, ahora);
+  // Sólo los pasos donde cuelga la lista de tareas: los otros nueve eran un riel que nadie movía.
   const inserta = db.prepare('INSERT INTO pasos_postulacion (postulacion_id, numero) VALUES (?, ?)');
-  for (const p of catalogoPasos(db)) inserta.run(id, p.numero);
+  for (const n of PASOS_CHECKLIST) inserta.run(id, n);
   return obtenerPostulacion(db, id)!;
 }
 
@@ -277,243 +248,12 @@ export function actualizarPostulacion(db: DB, id: string, campos: Partial<Postul
   ).run({ ...campos, id, actualizado_en: ahoraISO() });
 }
 
-// ---------------------------------------------------------------- pasos
+// ---------------------------------------------------------------- lista de tareas
 
 export interface ContextoPaso {
   autor: string; // id de usuario o 'sistema'
   procesoId: string;
   ejecucionId?: string | null;
-}
-
-function escribirPaso(
-  db: DB,
-  p: PasoPostulacion,
-  campos: Partial<PasoPostulacion>,
-  ctx: ContextoPaso,
-  parte: 'inicio' | 'fin' | 'estado' | 'responsable',
-  valorAnterior: unknown,
-  valorNuevo: unknown,
-): void {
-  const claves = Object.keys(campos);
-  db.prepare(`UPDATE pasos_postulacion SET ${claves.map((c) => `${c} = @${c}`).join(', ')} WHERE id = @id`).run({
-    ...campos,
-    id: p.id,
-  });
-  registrarHistorial(db, {
-    autor: ctx.autor,
-    proceso_id: ctx.procesoId,
-    ejecucion_id: ctx.ejecucionId ?? null,
-    campo: campoPaso(p.numero, parte),
-    valor_anterior: valorAnterior,
-    valor_nuevo: valorNuevo,
-    tipo: ctx.autor === 'sistema' ? 'CAMBIO' : 'EDICION',
-  });
-}
-
-/** Inicia un paso. No hace nada si ya tiene inicio (una marca previa nunca se pisa). */
-export function iniciarPaso(
-  db: DB,
-  postulacionId: string,
-  numero: number,
-  cuando: string,
-  origen: OrigenMarca,
-  ctx: ContextoPaso,
-): boolean {
-  const p = paso(db, postulacionId, numero);
-  if (!p || p.inicio) return false;
-  escribirPaso(db, p, { estado: 'EN_CURSO', inicio: cuando, origen_inicio: origen }, ctx, 'inicio', null, cuando);
-  // Al abrirse el paso entra su checklist estándar, con la fecha del paso: no hay que escribirlo a mano cada vez.
-  aplicarChecklist(db, p.id, numero, cuando, null);
-  return true;
-}
-
-/** Termina un paso. Si no tenía inicio, lo abre y lo cierra en el mismo momento. */
-export function terminarPaso(
-  db: DB,
-  postulacionId: string,
-  numero: number,
-  cuando: string,
-  origen: OrigenMarca,
-  ctx: ContextoPaso,
-): boolean {
-  const p = paso(db, postulacionId, numero);
-  if (!p || p.fin) return false;
-  const campos: Partial<PasoPostulacion> = { estado: 'TERMINADO', fin: cuando, origen_fin: origen };
-  if (!p.inicio) {
-    campos.inicio = cuando;
-    campos.origen_inicio = origen;
-  }
-  escribirPaso(db, p, campos, ctx, 'fin', null, cuando);
-  return true;
-}
-
-/** Marca un paso como no aplicable. Respeta los pasos que ya tienen marcas. */
-export function noAplicaPaso(db: DB, postulacionId: string, numero: number, ctx: ContextoPaso): boolean {
-  const p = paso(db, postulacionId, numero);
-  if (!p || p.inicio || p.fin || p.estado === 'NO_APLICA') return false;
-  escribirPaso(db, p, { estado: 'NO_APLICA' }, ctx, 'estado', p.estado, 'NO_APLICA');
-  return true;
-}
-
-/** Devuelve un paso a PENDIENTE sin borrar su historial (al deshacer una decisión). */
-export function reabrirPaso(db: DB, postulacionId: string, numero: number, ctx: ContextoPaso): boolean {
-  const p = paso(db, postulacionId, numero);
-  if (!p || p.estado !== 'NO_APLICA') return false;
-  escribirPaso(db, p, { estado: 'PENDIENTE' }, ctx, 'estado', 'NO_APLICA', 'PENDIENTE');
-  return true;
-}
-
-export class ErrorCorreccion extends Error {}
-
-/** Corrige una fecha ya registrada. Exige motivo y conserva el valor anterior en el historial (R2.4). */
-export function corregirFecha(
-  db: DB,
-  postulacionId: string,
-  numero: number,
-  parte: 'inicio' | 'fin',
-  cuando: string | null,
-  motivo: string,
-  ctx: ContextoPaso,
-): void {
-  const p = paso(db, postulacionId, numero);
-  if (!p) throw new ErrorCorreccion('El paso no existe');
-  if (!motivo.trim()) throw new ErrorCorreccion('El cambio necesita un motivo');
-  if (parte === 'fin' && cuando && p.inicio && cuando < p.inicio) {
-    throw new ErrorCorreccion('El fin no puede ser anterior al inicio');
-  }
-  if (parte === 'inicio' && cuando && p.fin && cuando > p.fin) {
-    throw new ErrorCorreccion('El inicio no puede ser posterior al fin');
-  }
-  const anterior = parte === 'inicio' ? p.inicio : p.fin;
-  const campos: Partial<PasoPostulacion> =
-    parte === 'inicio'
-      ? { inicio: cuando, origen_inicio: 'CORRECCION' }
-      : { fin: cuando, origen_fin: 'CORRECCION' };
-  const estado: EstadoPaso =
-    parte === 'fin'
-      ? cuando
-        ? 'TERMINADO'
-        : p.inicio
-          ? 'EN_CURSO'
-          : 'PENDIENTE'
-      : cuando
-        ? p.fin
-          ? 'TERMINADO'
-          : 'EN_CURSO'
-        : p.fin
-          ? 'TERMINADO'
-          : 'PENDIENTE';
-  campos.estado = estado;
-  db.prepare(
-    `UPDATE pasos_postulacion SET ${Object.keys(campos)
-      .map((c) => `${c} = @${c}`)
-      .join(', ')} WHERE id = @id`,
-  ).run({ ...campos, id: p.id });
-  registrarHistorial(db, {
-    autor: ctx.autor,
-    proceso_id: ctx.procesoId,
-    campo: `${campoPaso(numero, parte)}.correccion`,
-    valor_anterior: anterior,
-    valor_nuevo: `${cuando ?? '(sin fecha)'} · ${motivo.trim()}`,
-    tipo: 'EDICION',
-  });
-}
-
-export function asignarResponsable(
-  db: DB,
-  postulacionId: string,
-  numero: number,
-  nombre: string | null,
-  ctx: ContextoPaso,
-): void {
-  const p = paso(db, postulacionId, numero);
-  if (!p) return;
-  const nuevo = nombre?.trim() || null;
-  escribirPaso(db, p, { responsable_nombre: nuevo, responsable_id: null }, ctx, 'responsable', p.responsable_nombre, nuevo);
-}
-
-export function responsablesActivos(db: DB): string[] {
-  return (db.prepare('SELECT nombre FROM responsables WHERE activo = 1 ORDER BY id').all() as { nombre: string }[]).map((r) => r.nombre);
-}
-
-// ---------------------------------------------------------------- puntos de control
-
-export function puntosDe(db: DB, pasoId: number): PuntoControl[] {
-  return db.prepare('SELECT * FROM puntos_control WHERE paso_id = ? ORDER BY orden').all(pasoId) as PuntoControl[];
-}
-
-export function marcarPunto(
-  db: DB,
-  postulacionId: string,
-  numero: number,
-  orden: number,
-  cuando: string,
-  ctx: ContextoPaso,
-  nombre?: string,
-): void {
-  const p = paso(db, postulacionId, numero);
-  if (!p) return;
-  db.prepare('INSERT OR IGNORE INTO puntos_control (paso_id, orden, marcado_en, marcado_por) VALUES (?, ?, ?, ?)').run(
-    p.id,
-    orden,
-    cuando,
-    ctx.autor === 'sistema' ? null : ctx.autor,
-  );
-  registrarHistorial(db, {
-    autor: ctx.autor,
-    proceso_id: ctx.procesoId,
-    campo: `${campoPaso(numero, 'punto')}.${orden}`,
-    valor_anterior: null,
-    valor_nuevo: nombre ?? String(orden),
-    tipo: 'EDICION',
-  });
-}
-
-export function desmarcarPunto(db: DB, postulacionId: string, numero: number, orden: number, ctx: ContextoPaso): void {
-  const p = paso(db, postulacionId, numero);
-  if (!p) return;
-  const info = db.prepare('DELETE FROM puntos_control WHERE paso_id = ? AND orden = ?').run(p.id, orden);
-  if (info.changes === 0) return;
-  registrarHistorial(db, {
-    autor: ctx.autor,
-    proceso_id: ctx.procesoId,
-    campo: `${campoPaso(numero, 'punto')}.${orden}`,
-    valor_anterior: 'marcado',
-    valor_nuevo: null,
-    tipo: 'EDICION',
-  });
-}
-
-/** Actividades que el equipo agrega a mano dentro de un paso. */
-export function agregarActividad(
-  db: DB,
-  postulacionId: string,
-  numero: number,
-  nombre: string,
-  fechaLimite: string,
-  cuando: string,
-  ctx: ContextoPaso,
-): void {
-  const p = paso(db, postulacionId, numero);
-  const limpio = nombre.trim();
-  if (!p || !limpio) return;
-  // La fecha límite es obligatoria: sin ella no se registra la actividad.
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaLimite)) throw new Error('La actividad necesita una fecha límite');
-  db.prepare('INSERT INTO actividades (paso_id, nombre, fecha_limite, creada_en, creada_por) VALUES (?, ?, ?, ?, ?)').run(
-    p.id,
-    limpio,
-    fechaLimite,
-    cuando,
-    ctx.autor === 'sistema' ? null : ctx.autor,
-  );
-  registrarHistorial(db, {
-    autor: ctx.autor,
-    proceso_id: ctx.procesoId,
-    campo: `${campoPaso(numero, 'actividad')}`,
-    valor_anterior: null,
-    valor_nuevo: `${limpio} (límite ${fechaLimite.split('-').reverse().join('/')})`,
-    tipo: 'EDICION',
-  });
 }
 
 export function alternarActividad(db: DB, id: number, hecha: boolean, cuando: string, ctx: ContextoPaso): void {
@@ -526,22 +266,4 @@ export function alternarActividad(db: DB, id: number, hecha: boolean, cuando: st
 
 export function quitarActividad(db: DB, id: number): void {
   db.prepare('DELETE FROM actividades WHERE id = ?').run(id);
-}
-
-/** Cambia la fecha límite de una actividad; sigue siendo obligatoria. */
-export function cambiarFechaLimite(db: DB, id: number, fechaLimite: string, ctx: ContextoPaso): void {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaLimite)) throw new Error('La actividad necesita una fecha límite');
-  const a = db
-    .prepare('SELECT a.nombre, a.fecha_limite, pp.numero FROM actividades a JOIN pasos_postulacion pp ON pp.id = a.paso_id WHERE a.id = ?')
-    .get(id) as { nombre: string; fecha_limite: string | null; numero: number } | undefined;
-  if (!a || a.fecha_limite === fechaLimite) return;
-  db.prepare('UPDATE actividades SET fecha_limite = ? WHERE id = ?').run(fechaLimite, id);
-  registrarHistorial(db, {
-    autor: ctx.autor,
-    proceso_id: ctx.procesoId,
-    campo: campoPaso(a.numero, 'actividad'),
-    valor_anterior: a.fecha_limite,
-    valor_nuevo: `${a.nombre}: nuevo límite ${fechaLimite.split('-').reverse().join('/')}`,
-    tipo: 'EDICION',
-  });
 }

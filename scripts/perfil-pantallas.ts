@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * Cuánto tarda cada consulta con la que se arman las pantallas (inicio, bandeja, cola de fichas),
+ * Cuánto tarda cada consulta con la que se arman las pantallas (inicio, cartera, bandeja, cola de fichas),
  * medido directo contra la base, sin Next. Sólo lectura; no escribe nada.
  *
  * Sirve para separar dos causas de lentitud que se confunden: la base (estas consultas) y el
@@ -19,14 +19,10 @@ import { cargarEntorno } from '@/lib/entorno';
 import { db } from '@/lib/db';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
-import { centroDeControl } from '@/core/centro/plan';
-import { tablero } from '@/core/centro/tablero';
-import { desdeCuando, novedades } from '@/core/centro/novedades';
-import { dineroPostulado } from '@/core/centro/dinero';
 import { detectadas, enPreparacion, notificaciones, presentaciones } from '@/core/centro/inicio';
 import { resumenAviso } from '@/core/centro/aviso';
 import { ultimaBusqueda } from '@/core/postulaciones/engine/diaria';
-import { resumenPostor } from '@/core/repositorio/repo';
+import { filasCartera } from '@/core/cartera/vista';
 import { bandejaOportunidades, contarBandeja } from '@/core/postulaciones/db/consultas';
 import { colaDeFichas } from '@/core/postulaciones/engine/colaFichas';
 import { oportunidadParaFicha } from '@/core/postulaciones/engine/fichaOportunidad';
@@ -61,14 +57,10 @@ const notif = medir('notificaciones', () => notificaciones(base, usuario, hoy));
 medir('resumenAviso (layout)', () => resumenAviso(base, usuario, hoy));
 medir('ultimaBusqueda', () => ultimaBusqueda(base));
 console.log(`  presentaciones=${pres.filas.length} detectadasHoy=${det.hoy} notificaciones=${notif.filas.length}`);
-const desde = desdeCuando(base, usuario);
 
-// Lo que consultaba el Centro de control anterior (hasta el 6/12), para comparar.
-console.log('\n— Inicio anterior (ya no se usa en la pantalla) —');
-const c = medir('centroDeControl', () => centroDeControl(base, hoy, cfg));
-medir('novedades(desdeVisto)', () => novedades(base, desde));
-medir('tablero', () => tablero(base, hoy, cfg.feriadosSet));
-medir(`resumenPostor × ${c.planes.length} planes`, () => c.planes.map((p) => resumenPostor(base, p.proceso)));
+console.log('\n— Cartera (/convocatorias) —');
+const cartera = medir('filasCartera', () => filasCartera(base, hoy, cfg.feriadosSet));
+console.log(`  filas=${cartera.length}`);
 
 console.log('\n— Bandeja (/oportunidades) —');
 const filas = medir('bandejaOportunidades', () => bandejaOportunidades(base));

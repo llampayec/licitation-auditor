@@ -11,12 +11,11 @@ interface Props {
 }
 
 /**
- * Barra superior: clara arriba de todo y oscura en cuanto el contenido empieza a pasar por debajo.
- * La pestaña activa lleva una línea de acento.
+ * Barra superior, siempre oscura: la versión clara se probó y se dejó, así que no queda en el
+ * código. La pestaña activa lleva una línea blanca.
  */
 export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
   const ruta = usePathname();
-  const oscura = true;
 
   const iniciales = nombre
     .split(' ')
@@ -27,19 +26,13 @@ export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
 
   return (
     <header
-      className={`sticky top-0 z-30 transition-colors duration-200 ${
-        oscura ? 'bg-[var(--marino-3)]/95 text-white shadow-[0_1px_0_rgba(255,255,255,0.08)] backdrop-blur' : 'border-b border-[var(--borde)] bg-white/85 text-[var(--marino)] backdrop-blur'
-      }`}
+      className="sticky top-0 z-30 bg-[var(--marino-3)]/95 text-white shadow-[0_1px_0_rgba(255,255,255,0.08)] backdrop-blur"
     >
       <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 px-4">
         <Link href="/" className="flex shrink-0 items-center gap-3 py-3">
-          <span className="relative block h-8 w-[82px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/maximize-logo-marino.png" alt="Maximize Consultora" className={`absolute inset-0 h-8 w-auto transition-opacity duration-200 ${oscura ? 'opacity-0' : 'opacity-100'}`} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/maximize-logo.png" alt="" aria-hidden className={`absolute inset-0 h-8 w-auto transition-opacity duration-200 ${oscura ? 'opacity-100' : 'opacity-0'}`} />
-          </span>
-          <span style={{ fontFamily: 'var(--font-titulo, inherit)' }} className={`border-l pl-3 text-base font-bold tracking-tight transition-colors duration-200 ${oscura ? 'border-white/25 text-white' : 'border-[var(--borde)] text-[var(--marino)]'}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/maximize-logo.png" alt="Maximize Consultora" className="h-8 w-auto" />
+          <span style={{ fontFamily: 'var(--font-titulo, inherit)' }} className={`border-l pl-3 text-base font-bold tracking-tight transition-colors duration-200 border-white/25 text-white`}>
             GBO
           </span>
         </Link>
@@ -53,18 +46,14 @@ export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
                 href={e.href}
                 className={`relative flex shrink-0 items-center whitespace-nowrap px-3 py-2 text-sm transition-colors duration-150 sm:py-0 ${
                   activa
-                    ? oscura
-                      ? 'font-semibold text-white'
-                      : 'font-semibold text-[var(--marino)]'
-                    : oscura
-                      ? 'text-white/70 hover:text-white'
-                      : 'text-[var(--suave)] hover:text-[var(--marino)]'
+                    ? 'font-semibold text-white'
+                    : 'text-white/70 hover:text-white'
                 }`}
               >
                 {e.texto}
                 <span
                   className={`absolute inset-x-3 bottom-0 h-0.5 rounded-lg transition-all duration-200 ${
-                    activa ? (oscura ? 'bg-white' : 'bg-[var(--acento)]') : 'bg-transparent'
+                    activa ? 'bg-white' : 'bg-transparent'
                   }`}
                 />
               </Link>
@@ -79,8 +68,8 @@ export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
               title="Configuración"
               className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors duration-150 ${
                 ruta.startsWith(config)
-                  ? oscura ? 'bg-white/15 text-white' : 'bg-[var(--acento-suave)] text-[var(--acento)]'
-                  : oscura ? 'text-white/70 hover:bg-white/10 hover:text-white' : 'text-[var(--suave)] hover:bg-stone-100 hover:text-[var(--marino)]'
+                  ? 'bg-white/15 text-white'
+                  : 'text-white/70 hover:bg-white/10 hover:text-white'
               }`}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -90,17 +79,13 @@ export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
             </Link>
           )}
           <span
-            className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold transition-colors duration-200 ${
-              oscura ? 'bg-white/15 text-white' : 'bg-[var(--acento-suave)] text-[var(--acento)]'
-            }`}
+            className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold transition-colors duration-200 bg-white/15 text-white`}
           >
             {iniciales}
           </span>
-          <span className={`hidden md:inline ${oscura ? 'text-white/85' : 'text-[var(--texto)]'}`}>{nombre}</span>
+          <span className={`hidden md:inline text-white/85`}>{nombre}</span>
           <button
-            className={`rounded-lg border px-3 py-1 transition-colors duration-150 ${
-              oscura ? 'border-white/30 text-white/85 hover:bg-white/10' : 'border-[var(--borde)] text-[var(--suave)] hover:bg-stone-50'
-            }`}
+            className={`rounded-lg border px-3 py-1 transition-colors duration-150 border-white/30 text-white/85 hover:bg-white/10`}
           >
             Salir
           </button>

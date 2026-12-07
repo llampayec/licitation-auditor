@@ -5,7 +5,7 @@ import { useEffect, useTransition } from 'react';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { CajaAlerta, guardar as apartarTanda } from '@/components/CajaAlerta';
 import { FormAccion, MensajeAccion } from '@/components/FormAccion';
-import { cerrarAvisoCambios } from '@/app/(plataforma)/acciones-centro';
+import { cerrarAvisoCambios } from '@/app/(plataforma)/acciones-aviso';
 import type { ResumenAviso } from '@/core/centro/aviso';
 
 /**

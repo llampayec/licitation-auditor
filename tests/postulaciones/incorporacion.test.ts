@@ -46,7 +46,7 @@ const presentacion = (procesoId: string, fecha: string) =>
 describe('el radar principal entra solo a la cartera', () => {
   it('cada detección del radar principal es un proceso «Por evaluar», sin que nadie pulse nada', () => {
     const o = detectada({ presentacion: '2026-12-20' });
-    expect(incorporarRadar(db, HOY)).toEqual({ nuevas: 1, enlazadas: 0, cerradas: 0 });
+    expect(incorporarRadar(db, HOY)).toEqual({ nuevas: 1, enlazadas: 0, cerradas: 0, presentadas: 0 });
     const p = proceso(procesoDe(o));
     expect(p).toMatchObject({ decision: 'POR_REVISAR', origen: 'SEACE', entidad: 'GOBIERNO REGIONAL DE PASCO', familia: 'CONSULTORIA', sector: 'HOSPITALES', creado_por: 'sistema' });
     expect(obtenerOportunidad(db, o.id)!.estado).toBe('EN_CARTERA');
@@ -69,7 +69,7 @@ describe('el radar principal entra solo a la cartera', () => {
   it('correrla dos veces no duplica nada', () => {
     detectada();
     incorporarRadar(db, HOY);
-    expect(incorporarRadar(db, HOY)).toEqual({ nuevas: 0, enlazadas: 0, cerradas: 0 });
+    expect(incorporarRadar(db, HOY)).toEqual({ nuevas: 0, enlazadas: 0, cerradas: 0, presentadas: 0 });
   });
 
   it('si la convocatoria ya estaba en la cartera, se enlaza a ese proceso y queda el rastro', () => {

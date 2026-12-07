@@ -56,20 +56,3 @@ describe('búsqueda diaria', () => {
     vi.unstubAllEnvs();
   });
 });
-
-describe('decidir una oportunidad', () => {
-  it('evaluar la pasa a la cartera en evaluación y postular después usa el mismo proceso', async () => {
-    const { evaluarOportunidad, postularOportunidad, descartarOportunidad } = await import('@/core/postulaciones/engine/oportunidades');
-    guardarHallazgosOxi(db, [hallazgo('Supervisión de la obra Mejoramiento de la I.E. 501 en Cusco'), hallazgo('Supervisión del hospital de Sicuani', 'PS 7')], '2026-11-16T13:00:00Z');
-    const [a, b] = (db.prepare('SELECT id FROM oportunidades ORDER BY id').all() as { id: string }[]).map((x) => x.id);
-    const pro = evaluarOportunidad(db, a!, 'u');
-    const p = db.prepare('SELECT decision, entidad, valor_referencial, linea FROM procesos WHERE id = ?').get(pro) as Record<string, unknown>;
-    expect(p).toMatchObject({ decision: 'EVALUANDO', entidad: 'Gobierno Regional de Cusco', valor_referencial: 25_000_000 });
-    expect((db.prepare(`SELECT fecha FROM hitos WHERE proceso_id = ? AND tipo = 'PRESENTACION'`).get(pro) as { fecha: string }).fecha).toBe('2026-11-28');
-    expect(postularOportunidad(db, a!, 'u')).toBe(pro);
-    expect((db.prepare('SELECT decision FROM procesos WHERE id = ?').get(pro) as { decision: string }).decision).toBe('PARTICIPAR');
-    expect(db.prepare('SELECT COUNT(*) n FROM procesos').get()).toEqual({ n: 1 });
-    descartarOportunidad(db, b!, 'Plazo insuficiente', 'u', 'Presenta en 3 días');
-    expect(db.prepare('SELECT estado, motivo_descarte, nota FROM oportunidades WHERE id = ?').get(b)).toEqual({ estado: 'DESCARTADA', motivo_descarte: 'Plazo insuficiente', nota: 'Presenta en 3 días' });
-  });
-});

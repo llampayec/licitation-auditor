@@ -3,7 +3,8 @@ import type { ConfigCartera } from '../db/configuracion';
 import { escribirSistema, hitosDe, obtenerProceso, registrarHistorial } from '../db/repo';
 import { sqlAbierto } from '../db/consultas';
 import { calcularPlazo } from './deadlines';
-import { ETAPAS_CERRADAS, type ResultadoCicloVida } from './lifecycle';
+import { vencidaSinGbo } from '@/core/cartera/decision';
+import { ETAPAS_CERRADAS, type Etapa, type ResultadoCicloVida } from './lifecycle';
 
 /**
  * Recalcula próximo plazo, días hábiles, semáforo y estado de los hitos de un proceso.
@@ -36,7 +37,20 @@ export function recalcular(
       }
       const cerrado = !ciclo.activo || ETAPAS_CERRADAS.has(ciclo.etapa);
       if (cerrado && !p.cerrado_en) valores.cerrado_en = hoy;
-      if (!cerrado && p.cerrado_en) {
+      // Sólo se reabre lo que cerró el registro, o lo que el registro retrotrae. Desde el 6/12 también
+      // cierran una persona (NO GO), el resultado y la pasada sin GBO (`incorporacion.ts`), y que el
+      // registro siga activo no los deshace: si no, la corrida diaria reabría cada mañana lo que la
+      // pasada de 15 minutos volvía a cerrar. Con resultado anotado no se reabre nunca.
+      const cerroElRegistro = !!p.etapa && ETAPAS_CERRADAS.has(p.etapa as Etapa);
+      const conResultado =
+        !cerrado && p.cerrado_en
+          ? !!(db.prepare('SELECT 1 FROM postulaciones WHERE proceso_id = ? AND resultado IS NOT NULL').get(procesoId))
+          : false;
+      // Una retrotracción no reabre lo que GBO no tomó y que igual ya terminó (señal publicada o fecha
+      // vencida): la pasada sin GBO lo volvería a cerrar a los 15 minutos, cada día que dure el estado.
+      const sinGbo = p.decision === 'POR_REVISAR' || p.decision === 'EVALUANDO' || p.decision === 'DESCARTADO';
+      const porRetrotraer = ciclo.reactivacion && !(sinGbo && vencidaSinGbo(db, procesoId, hoy));
+      if (!cerrado && p.cerrado_en && !conResultado && (porRetrotraer || cerroElRegistro)) {
         // Proceso cerrado que vuelve a una etapa activa (nulidad que retrotrae).
         valores.cerrado_en = null;
         registrarHistorial(db, { ejecucion_id: ejecucionId, autor: 'sistema', proceso_id: procesoId, campo: 'etapa', valor_anterior: p.etapa, valor_nuevo: ciclo.etapa, tipo: 'REACTIVACION' });

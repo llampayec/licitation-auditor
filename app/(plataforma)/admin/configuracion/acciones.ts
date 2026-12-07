@@ -24,26 +24,6 @@ const palabras = (v: string) =>
       .filter(Boolean),
   );
 
-export async function guardarPostulacionConfig(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const usuario = await admin();
-    const d = z
-      .object({ fecha_corte: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), rucs: z.string().max(400) })
-      .parse(Object.fromEntries(form));
-    const base = db();
-    guardarConfiguracion(base, 'postulacion_fecha_corte', d.fecha_corte, usuario);
-    guardarConfiguracion(
-      base,
-      'postulacion_ruc_clientes',
-      JSON.stringify(d.rucs.split(/[\s,]+/).filter((x) => /^\d{11}$/.test(x))),
-      usuario,
-    );
-    revalidatePath('/admin/configuracion');
-    revalidatePath('/postulaciones', 'layout');
-    return 'Guardado.';
-  });
-}
-
 /** Criterios de la búsqueda diaria. Cada cambio queda en el historial con el usuario (R0.2). */
 export async function guardarCriterio(form: FormData): Promise<Resultado> {
   return accion(async () => {
@@ -113,61 +93,6 @@ export async function tiposDisponibles(): Promise<string[]> {
     'Comparación de Precios',
     'Contratación Directa',
   ];
-}
-
-export async function guardarResponsablePaso(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const usuario = await admin();
-    const d = z
-      .object({ numero: z.coerce.number().int().min(1).max(12), responsable: z.string().max(80) })
-      .parse(Object.fromEntries(form));
-    const base = db();
-    const anterior = (
-      base.prepare('SELECT responsable_propuesto v FROM pasos_catalogo WHERE numero = ?').get(d.numero) as { v: string } | undefined
-    )?.v;
-    base.prepare('UPDATE pasos_catalogo SET responsable_propuesto = ? WHERE numero = ?').run(d.responsable.trim() || null, d.numero);
-    registrarHistorial(base, {
-      autor: usuario,
-      proceso_id: null,
-      campo: `paso_catalogo.${d.numero}.responsable`,
-      valor_anterior: anterior,
-      valor_nuevo: d.responsable.trim(),
-      tipo: 'CONFIGURACION',
-    });
-    revalidatePath('/admin/configuracion');
-    revalidatePath('/postulaciones', 'layout');
-    return 'Responsable del paso guardado.';
-  });
-}
-
-export async function agregarResponsable(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const usuario = await admin();
-    const d = z.object({ nombre: z.string().trim().min(1).max(60) }).parse(Object.fromEntries(form));
-    const base = db();
-    const yaEstaba = base.prepare('SELECT activo FROM responsables WHERE nombre = ?').get(d.nombre) as { activo: number } | undefined;
-    base
-      .prepare('INSERT INTO responsables (nombre) VALUES (?) ON CONFLICT(nombre) DO UPDATE SET activo = 1')
-      .run(d.nombre);
-    registrarHistorial(base, { autor: usuario, proceso_id: null, campo: 'responsables', valor_anterior: null, valor_nuevo: d.nombre, tipo: 'EDICION' });
-    revalidatePath('/admin/configuracion');
-    revalidatePath('/postulaciones', 'layout');
-    return yaEstaba?.activo ? `${d.nombre} ya estaba en la lista.` : `${d.nombre} añadido.`;
-  });
-}
-
-/** Quita el nombre de los menús. Lo ya asignado en las postulaciones se conserva. */
-export async function quitarResponsable(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const usuario = await admin();
-    const d = z.object({ nombre: z.string().trim().min(1).max(60) }).parse(Object.fromEntries(form));
-    const base = db();
-    base.prepare('UPDATE responsables SET activo = 0 WHERE nombre = ?').run(d.nombre);
-    registrarHistorial(base, { autor: usuario, proceso_id: null, campo: 'responsables', valor_anterior: d.nombre, valor_nuevo: null, tipo: 'EDICION' });
-    revalidatePath('/admin/configuracion');
-    revalidatePath('/postulaciones', 'layout');
-    return `${d.nombre} ya no aparece en los menús.`;
-  });
 }
 
 /** Palabras que reconocen las acciones del SEACE (elevación, pronunciamiento…). Al guardar se reclasifica lo ya leído. */

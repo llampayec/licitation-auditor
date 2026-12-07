@@ -1,128 +1,48 @@
 import type { DB } from '@/lib/db';
-import { GRACIA_DIAS } from '@/core/cartera/clasificacion';
 import { procesosElevados } from '@/core/cartera/acciones_seace';
-import { resumenPostor } from '@/core/repositorio/repo';
-import { filas as filasDelPlantel, plantelDe } from '@/core/plantel/repo';
+import { estadoDe } from '@/core/cartera/estado';
 
 /**
- * Qué le falta a una convocatoria para poder presentarse, en una frase.
+ * Qué le falta a una convocatoria, en una frase.
  *
- * La plataforma ya sabía las piezas sueltas —si tiene responsable, si hay candidato a postor, si el
- * plantel está armado, cuántas tareas del expediente están hechas, si las fechas se verificaron—
- * repartidas en cinco pantallas distintas. Nunca las sumaba. Esto las suma.
- *
- * Es la misma frase en el inicio y en la página de la convocatoria, calculada una sola vez acá: si
- * cada pantalla la arma a su manera, dicen cosas distintas de lo mismo y ninguna se vuelve confiable.
- *
- * El orden de la lista es el orden del trabajo, no el de la urgencia: primero se decide, después se
- * ve con quién, después quién la lleva, después el equipo y recién entonces el expediente. Así la
- * frase se lee como se trabaja.
+ * Willy lo redujo el 2026-12-06 a dos cosas: decidir una que alguien marcó REVISAR y terminar la
+ * lista de tareas de una GO. Antes también pedía responsable, postor, plantel, revisar la ficha,
+ * confirmar fechas y confirmar si venció; se lo pedía incluso a las cientos «Por evaluar» que nadie
+ * está obligado a mirar, y el botón de varios llevaba a ninguna parte. El postor y el plantel
+ * siguen a la vista en la ficha como datos; la revisión de la ficha tiene su cola propia.
  */
 
-export type ClaveFaltante =
-  | 'DECIDIR'
-  | 'POSTOR'
-  | 'RESPONSABLE'
-  | 'PLANTEL'
-  | 'EXPEDIENTE'
-  | 'REVISAR_SEACE'
-  | 'CONFIRMAR_FECHAS'
-  | 'VERIFICAR_VENCIDA';
+export type ClaveFaltante = 'DECIDIR' | 'EXPEDIENTE';
 
 export interface Faltante {
   clave: ClaveFaltante;
-  /** En infinitivo y en minúscula, para encadenarse en la frase: «elegir con quién se presenta». */
+  /** En infinitivo y en minúscula: «decir GO o NO GO». */
   frase: string;
   /** El texto del botón. */
   accion: string;
-  /** Una o dos palabras para la tabla densa del centro, donde no se lee: se reconoce. */
-  token: string;
-  /** Si impide presentar la propuesta, o solo conviene resolverlo. */
-  bloquea: boolean;
 }
 
 export interface Veredicto {
   proceso: string;
   faltantes: Faltante[];
-  /**
-   * Nada de lo que falta impide presentar.
-   *
-   * Es la distinción que hace la lista de verificaciones de un cambio de código: unas cosas
-   * bloquean y otras solo conviene resolverlas. Sin ella, «le faltan tres cosas» no dice si la
-   * propuesta se puede presentar mañana o no, que es la única pregunta que importa el día anterior.
-   */
-  listo: boolean;
-  /** Lo que impide presentar, de lo que falta. */
-  bloqueantes: Faltante[];
   /** La frase lista para mostrar, o null cuando no le falta nada. */
   texto: string | null;
   /** Lo primero que conviene hacer, que es el botón principal de la pantalla. */
   siguiente: Faltante | null;
   /**
-   * Hechos que explican el estado y no son tareas de nadie: una elevación al OECE, por ejemplo,
-   * deja el cronograma en suspenso y no hay nada que hacer hasta el pronunciamiento.
+   * Hechos que explican el estado y no son tareas de nadie: una elevación al OECE deja el
+   * cronograma en suspenso y no hay nada que hacer hasta el pronunciamiento.
    */
   advertencias: string[];
-  /** Nada que hacer porque la convocatoria está cerrada, resuelta o en suspenso. */
-  enSuspenso: boolean;
 }
-
-interface Fila {
-  id: string;
-  decision: string | null;
-  responsable_id: string | null;
-  cerrado_en: string | null;
-  cambio_cronograma_en: string | null;
-  ultima_revision_ficha: string | null;
-  situacion: string | null;
-  resultado: string | null;
-  presentacion: string | null;
-}
-
-const DECIDIDAS = new Set(['PARTICIPAR', 'PRESENTADO']);
-
-/**
- * Días que una convocatoria recién vencida sigue a la vista.
- *
- * Una fecha de presentación puede estar mal: el cronograma se movió y nadie leyó la ficha, o el
- * dato vino torcido del Excel. Durante una semana la convocatoria sigue apareciendo con el aviso,
- * para que se corrija si fue un error administrativo. Pasada esa semana, venció de verdad.
- */
-
-
-/** Días corridos desde una fecha. La ventana de gracia la define `clasificacion.ts`. */
-const diasDesde = (f: string, hoy: string): number => {
-  const a = Date.parse(`${f.slice(0, 10)}T00:00:00Z`);
-  const b = Date.parse(`${hoy}T00:00:00Z`);
-  return Number.isNaN(a) || Number.isNaN(b) ? 0 : Math.round((b - a) / 86_400_000);
-};
 
 const dia = (f: string | null): string => (f && /^\d{4}-\d{2}-\d{2}/.test(f) ? `${f.slice(8, 10)}/${f.slice(5, 7)}` : '');
 
-/**
- * «a, b y c». Con más de tres, las tres primeras separadas por comas y el resto contado:
- * «a, b, c y dos cosas más». Encadenar cuatro cosas con «y» dos veces se lee mal y se entiende peor.
- */
-function enUnaFrase(fs: Faltante[]): string | null {
-  if (fs.length === 0) return null;
-  const visibles = fs.slice(0, 3).map((f) => f.frase);
-  const resto = fs.length - visibles.length;
-  const cuerpo =
-    resto > 0
-      ? `${visibles.join(', ')} y ${resto === 1 ? 'una cosa más' : `${resto} cosas más`}`
-      : visibles.length === 1
-        ? visibles[0]!
-        : `${visibles.slice(0, -1).join(', ')} y ${visibles[visibles.length - 1]}`;
-  return `${cuerpo.charAt(0).toUpperCase()}${cuerpo.slice(1)}.`;
-}
-
-/** Cuántas tareas del expediente quedan, sin contar las opcionales ni las marcadas como que no aplican. */
-function expediente(db: DB, procesoId: string): { total: number; hechas: number; pendientes: number } {
+/** Cuántas tareas de la lista quedan, sin contar las «si aplica» sin tocar ni las que no aplican. */
+function tareasPendientes(db: DB, procesoId: string): number {
   const r = db
     .prepare(
-      `SELECT COUNT(*) total,
-              SUM(a.hecha_en IS NOT NULL) hechas,
-              SUM(a.hecha_en IS NULL AND a.opcional = 1) opcionales
+      `SELECT COUNT(*) total, SUM(a.hecha_en IS NOT NULL) hechas, SUM(a.hecha_en IS NULL AND a.opcional = 1) opcionales
        FROM actividades a
          JOIN pasos_postulacion pp ON pp.id = a.paso_id
          JOIN postulaciones po ON po.id = pp.postulacion_id
@@ -130,142 +50,40 @@ function expediente(db: DB, procesoId: string): { total: number; hechas: number;
          AND NOT EXISTS (SELECT 1 FROM actividades h WHERE h.padre_id = a.id AND h.no_aplica_en IS NULL)`,
     )
     .get(procesoId) as { total: number; hechas: number | null; opcionales: number | null };
-  const total = r.total ?? 0;
-  const hechas = r.hechas ?? 0;
-  return { total, hechas, pendientes: Math.max(0, total - hechas - (r.opcionales ?? 0)) };
+  return Math.max(0, (r.total ?? 0) - (r.hechas ?? 0) - (r.opcionales ?? 0));
 }
 
-/**
- * El veredicto de una convocatoria.
- *
- * `elevados` se pasa ya calculado cuando se piden varios veredicos seguidos, para no repetir la
- * misma consulta una vez por convocatoria.
- */
-export function veredictoDe(db: DB, procesoId: string, hoy: string, elevados?: Map<string, string | null>): Veredicto {
+export function veredictoDe(db: DB, procesoId: string, hoy: string): Veredicto {
   const p = db
     .prepare(
-      `SELECT p.id, p.decision, p.responsable_id, p.cerrado_en, p.cambio_cronograma_en, p.ultima_revision_ficha,
-              po.situacion, po.resultado,
+      `SELECT p.id, p.decision, p.cerrado_en,
               (SELECT fecha FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION') presentacion
-       FROM procesos p LEFT JOIN postulaciones po ON po.proceso_id = p.id
-       WHERE p.id = ?`,
+       FROM procesos p WHERE p.id = ?`,
     )
-    .get(procesoId) as Fila | undefined;
+    .get(procesoId) as { id: string; decision: string; cerrado_en: string | null; presentacion: string | null } | undefined;
 
-  const vacio: Veredicto = { proceso: procesoId, faltantes: [], listo: true, bloqueantes: [], texto: null, siguiente: null, advertencias: [], enSuspenso: true };
+  const vacio: Veredicto = { proceso: procesoId, faltantes: [], texto: null, siguiente: null, advertencias: [] };
   if (!p) return vacio;
+  const estado = estadoDe(p.decision, p.cerrado_en);
+  if (estado === 'CERRADA' || estado === 'PRESENTADA') return vacio;
 
-  // Cerrada, ganada o perdida: ya no hay trabajo por delante.
-  if (p.cerrado_en || p.resultado || p.situacion === 'GANADA' || p.situacion === 'NO_GANADA' || p.decision === 'DESCARTADO') return vacio;
-
-  const advertencias: string[] = [];
-  const elev = (elevados ?? procesosElevados(db)).get(p.id);
+  const elev = procesosElevados(db).get(p.id);
   if (elev !== undefined) {
     const f = dia(elev);
-    advertencias.push(`Está elevada al OECE${f ? ` desde el ${f}` : ''}: el cronograma queda en suspenso hasta el pronunciamiento.`);
-    // Mientras no haya pronunciamiento no corre ninguna fecha, así que pedir tareas sería pedir
-    // trabajo sobre un cronograma que no existe.
-    return { ...vacio, advertencias };
+    // Mientras no haya pronunciamiento no corre ninguna fecha: pedir tareas sería pedir trabajo
+    // sobre un cronograma que no existe.
+    return { ...vacio, advertencias: [`Está elevada al OECE${f ? ` desde el ${f}` : ''}: el cronograma queda en suspenso hasta el pronunciamiento.`] };
   }
 
+  // Lo que nadie tomó no pide nada, y lo que ya venció tampoco: se cierra solo.
+  const pasada = !!p.presentacion && p.presentacion.slice(0, 10) < hoy;
   const fs: Faltante[] = [];
-  const decidida = DECIDIDAS.has(p.decision ?? '');
-  const presentada = p.situacion === 'PRESENTADA' || p.decision === 'PRESENTADO';
-
-  if (presentada) {
-    return { ...vacio, advertencias };
+  if (estado === 'EVALUANDO' && !pasada) fs.push({ clave: 'DECIDIR', frase: 'decir GO o NO GO', accion: 'Decidir' });
+  if (estado === 'PREPARANDO') {
+    const n = tareasPendientes(db, p.id);
+    if (n > 0) fs.push({ clave: 'EXPEDIENTE', frase: `terminar ${n} ${n === 1 ? 'tarea de la lista' : 'tareas de la lista'}`, accion: 'Ver la lista' });
   }
-
-  const paso = Boolean(p.presentacion && p.presentacion.slice(0, 10) < hoy);
-
-  // La presentación pasó y nadie había decidido postular: el tren ya salió. Pedir que se decida
-  // ahora es pedir trabajo sobre una convocatoria que cerró, y son justo las que llenan la cartera
-  // con años viejos. No pide nada; queda dicho por qué, para que se pueda cerrar.
-  if (paso && !decidida) {
-    const dias = diasDesde(p.presentacion!, hoy);
-    if (dias > GRACIA_DIAS) {
-      advertencias.push(`La presentación pasó el ${dia(p.presentacion)} sin que se decidiera: ya no se puede postular.`);
-      return { ...vacio, advertencias };
-    }
-    // Dentro de la semana de gracia: puede ser que la fecha esté mal y el cronograma se haya movido.
-    const f: Faltante = {
-      clave: 'VERIFICAR_VENCIDA',
-      frase: 'confirmar que venció, o corregir la fecha si se movió',
-      accion: 'Revisar en el SEACE',
-      token: '¿Venció?',
-      bloquea: false,
-    };
-    advertencias.push(
-      `Figura vencida desde el ${dia(p.presentacion)}${dias === 0 ? '' : `, hace ${dias} ${dias === 1 ? 'día' : 'días'}`}, y nadie decidió. Si la fecha está mal, se corrige revisando la ficha.`,
-    );
-    return { proceso: p.id, faltantes: [f], listo: false, bloqueantes: [], texto: enUnaFrase([f]), siguiente: f, advertencias, enSuspenso: false };
-  }
-
-  // Ya pasó la fecha: pedir tareas para una propuesta cuyo plazo terminó es pedir trabajo que no
-  // sirve. Antes se preguntaba si se presentó; Willy lo sacó (2026-12-06) por ruido.
-  if (decidida && paso) return { ...vacio, advertencias };
-
-  if (!decidida) fs.push({ clave: 'DECIDIR', frase: 'decir GO, REVISAR o NO GO', accion: 'Evaluar', token: 'Evaluar', bloquea: true });
-
-  if (resumenPostor(db, p.id).candidatos.length === 0) {
-    fs.push({ clave: 'POSTOR', frase: 'elegir con quién se presenta', accion: 'Elegir la empresa', token: 'Postor', bloquea: true });
-  }
-
-  if (!p.responsable_id) fs.push({ clave: 'RESPONSABLE', frase: 'asignar responsable', accion: 'Asignar responsable', token: 'Responsable', bloquea: false });
-
-  const plantel = plantelDe(db, p.id);
-  if (!plantel) {
-    fs.push({ clave: 'PLANTEL', frase: 'armar el plantel', accion: 'Armar el plantel', token: 'Plantel', bloquea: true });
-  } else {
-    const puestos = filasDelPlantel(db, plantel.id);
-    const faltan = puestos.filter((f) => !f.persona).length;
-    if (faltan > 0) {
-      fs.push({
-        clave: 'PLANTEL',
-        frase: `cubrir ${faltan} ${faltan === 1 ? 'puesto del plantel' : 'puestos del plantel'}`,
-        accion: 'Completar el plantel',
-        token: `Plantel ${puestos.length - faltan}/${puestos.length}`,
-        bloquea: true,
-      });
-    }
-  }
-
-  if (decidida) {
-    const e = expediente(db, p.id);
-    if (e.pendientes > 0) {
-      fs.push({
-        clave: 'EXPEDIENTE',
-        frase: `terminar ${e.pendientes} ${e.pendientes === 1 ? 'tarea del expediente' : 'tareas del expediente'}`,
-        accion: 'Abrir el expediente',
-        token: `${e.pendientes} ${e.pendientes === 1 ? 'tarea' : 'tareas'}`,
-        bloquea: true,
-      });
-    }
-  }
-
-  // Las fechas van al final de la frase y nunca bloquean: no impiden presentar, pero si están mal
-  // todo lo anterior se planifica contra un cronograma viejo.
-  if (!p.ultima_revision_ficha) {
-    fs.push({ clave: 'REVISAR_SEACE', frase: 'revisar la ficha en el SEACE', accion: 'Revisar en el SEACE', token: 'Revisar SEACE', bloquea: false });
-  } else if (p.cambio_cronograma_en) {
-    fs.push({ clave: 'CONFIRMAR_FECHAS', frase: 'confirmar las fechas que se movieron', accion: 'Confirmar las fechas', token: 'Fechas', bloquea: false });
-  }
-
-  const bloqueantes = fs.filter((f) => f.bloquea);
-  return {
-    proceso: p.id,
-    faltantes: fs,
-    listo: bloqueantes.length === 0,
-    bloqueantes,
-    texto: enUnaFrase(fs),
-    siguiente: bloqueantes[0] ?? fs[0] ?? null,
-    advertencias,
-    enSuspenso: false,
-  };
-}
-
-/** Los veredictos de varias convocatorias, con una sola consulta de elevaciones para todas. */
-export function veredictos(db: DB, procesos: string[], hoy: string): Map<string, Veredicto> {
-  const elevados = procesosElevados(db);
-  return new Map(procesos.map((id) => [id, veredictoDe(db, id, hoy, elevados)]));
+  if (fs.length === 0) return vacio;
+  const frase = fs.map((f) => f.frase).join(' y ');
+  return { proceso: p.id, faltantes: fs, texto: `${frase.charAt(0).toUpperCase()}${frase.slice(1)}.`, siguiente: fs[0]!, advertencias: [] };
 }

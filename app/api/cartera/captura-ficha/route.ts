@@ -171,6 +171,6 @@ export async function POST(req: Request) {
     etapas_no_reconocidas: analisis.desconocidas,
     reinicio: reinicio?.texto ?? null,
     bases_integradas: reinicio?.basesIntegradas ?? false,
-    advertencia: proceso.decision === 'DESCARTADO' ? 'Este proceso está DESCARTADO en la cartera; se guardó igual.' : undefined,
+    advertencia: proceso.decision === 'DESCARTADO' ? 'Esta convocatoria está marcada NO GO en la cartera; se guardó igual.' : undefined,
   });
 }

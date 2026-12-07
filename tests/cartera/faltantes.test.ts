@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { abrirBase, type DB } from '@/lib/db';
 import { crearProceso } from '@/core/cartera/db/repo';
-import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
-import { veredictoDe, veredictos } from '@/core/cartera/faltantes';
+import { decidirProceso } from '@/core/cartera/decision';
+import { veredictoDe } from '@/core/cartera/faltantes';
 
 let db: DB;
 const U = 'u-monica';
@@ -23,220 +23,74 @@ function convocatoria(presentacion: string | null = '2026-11-24'): string {
   if (presentacion) {
     db.prepare(`INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, 'PRESENTACION', ?, 'SEACE', 'CONFIRMADO', 'sistema')`).run(id, presentacion);
   }
-  db.prepare('UPDATE procesos SET ultima_revision_ficha = ? WHERE id = ?').run('2026-11-19T09:00:00Z', id);
   return id;
 }
 
-const postular = (id: string) => {
-  db.prepare("UPDATE procesos SET decision = 'PARTICIPAR' WHERE id = ?").run(id);
-  sincronizarPostulacion(db, id, { autor: U });
-};
-
-const conPostor = (id: string) => {
-  db.prepare(`INSERT INTO rep_empresas (id, nombre, creado_en) VALUES ('EMP-0001', 'CONSORCIO PRUEBA', '2026-11-01')`).run();
-  db.prepare(`INSERT INTO candidatos_postor (proceso_id, empresa_id, estado, creado_en) VALUES (?, 'EMP-0001', 'CONFIRMADO', '2026-11-01')`).run(id);
-};
-
-const conPlantel = (id: string, cubiertos: number, porCubrir: number) => {
-  db.prepare(`INSERT INTO planteles (id, proceso_id, nombre, creado_en) VALUES ('PLA-0001', ?, 'Plantel', '2026-11-01')`).run(id);
-  db.prepare(`INSERT INTO rep_profesionales (id, nombres, creado_en) VALUES ('PRF-0001', 'Juan Pérez', '2026-11-01')`).run();
-  let i = 0;
-  for (let k = 0; k < cubiertos; k++)
-    db.prepare(`INSERT INTO plantel_filas (id, plantel_id, orden, cargo, profesional_id) VALUES (?, 'PLA-0001', ?, 'Jefe de supervisión', 'PRF-0001')`).run(`PLF-${++i}`, i);
-  for (let k = 0; k < porCubrir; k++)
-    db.prepare(`INSERT INTO plantel_filas (id, plantel_id, orden, cargo) VALUES (?, 'PLA-0001', ?, 'Especialista')`).run(`PLF-${++i}`, i);
-};
-
-const hechasTodas = (id: string) => db.prepare(`UPDATE actividades SET hecha_en = '2026-11-18T10:00:00Z' WHERE paso_id IN (SELECT pp.id FROM pasos_postulacion pp JOIN postulaciones po ON po.id = pp.postulacion_id WHERE po.proceso_id = ?)`).run(id);
-
-const claves = (id: string) => veredictoDe(db, id, HOY).faltantes.map((f) => f.clave);
+const hechasTodas = (id: string) =>
+  db
+    .prepare(
+      `UPDATE actividades SET hecha_en = '2026-11-18T10:00:00Z' WHERE paso_id IN (SELECT pp.id FROM pasos_postulacion pp JOIN postulaciones po ON po.id = pp.postulacion_id WHERE po.proceso_id = ?)`,
+    )
+    .run(id);
 
 describe('qué le falta a una convocatoria', () => {
-  it('sin decidir: lo primero es decidir, y lo dice en una frase', () => {
+  it('una por evaluar no pide nada: nadie está obligado a mirarla', () => {
+    expect(veredictoDe(db, convocatoria(), HOY).texto).toBeNull();
+  });
+
+  it('una marcada REVISAR pide decir GO o NO GO mientras la fecha está por delante', () => {
     const p = convocatoria();
+    decidirProceso(db, p, 'EVALUANDO', U, HOY);
     const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes[0]!.clave).toBe('DECIDIR');
-    expect(v.siguiente!.accion).toBe('Evaluar');
-    expect(v.texto).toBe('Decir GO, REVISAR o NO GO, elegir con quién se presenta, asignar responsable y una cosa más.');
+    expect(v.faltantes.map((f) => f.clave)).toEqual(['DECIDIR']);
+    expect(v.texto).toBe('Decir GO o NO GO.');
   });
 
-  it('encadena hasta tres y resume el resto', () => {
+  it('una marcada REVISAR con la fecha pasada ya no pide nada', () => {
+    const p = convocatoria('2026-11-18');
+    decidirProceso(db, p, 'EVALUANDO', U, HOY);
+    expect(veredictoDe(db, p, HOY).faltantes).toEqual([]);
+  });
+
+  it('una GO pide terminar las tareas de la lista y dice cuántas quedan', () => {
     const p = convocatoria();
-    postular(p); // suma las tareas del expediente
+    decidirProceso(db, p, 'PARTICIPAR', U, HOY);
     const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes.length).toBeGreaterThan(3);
-    expect(v.texto).toMatch(/ y (una cosa|\d+ cosas) más\.$/);
+    expect(v.faltantes.map((f) => f.clave)).toEqual(['EXPEDIENTE']);
+    expect(v.texto).toMatch(/^Terminar \d+ tareas de la lista\.$/);
   });
 
-  it('el orden es el del trabajo: primero con quién, después quién la lleva, al final el expediente', () => {
+  it('una GO con la lista terminada no pide nada', () => {
     const p = convocatoria();
-    postular(p);
-    const c = claves(p);
-    expect(c.indexOf('POSTOR')).toBeLessThan(c.indexOf('RESPONSABLE'));
-    expect(c.indexOf('RESPONSABLE')).toBeLessThan(c.indexOf('PLANTEL'));
-    expect(c.indexOf('PLANTEL')).toBeLessThan(c.indexOf('EXPEDIENTE'));
-  });
-
-  it('cuando ya está todo resuelto no le falta nada', () => {
-    const p = convocatoria();
-    postular(p);
-    conPostor(p);
-    conPlantel(p, 3, 0);
+    decidirProceso(db, p, 'PARTICIPAR', U, HOY);
     hechasTodas(p);
-    db.prepare('UPDATE procesos SET responsable_id = ? WHERE id = ?').run(U, p);
-    const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes).toEqual([]);
-    expect(v.texto).toBeNull();
-    expect(v.siguiente).toBeNull();
-  });
-
-  it('cuenta los puestos del plantel que siguen sin cubrir', () => {
-    const p = convocatoria();
-    postular(p);
-    conPlantel(p, 2, 3);
-    const f = veredictoDe(db, p, HOY).faltantes.find((x) => x.clave === 'PLANTEL')!;
-    expect(f.frase).toBe('cubrir 3 puestos del plantel');
-  });
-
-  it('el botón principal es el primero que impide presentar, no el primero de la lista', () => {
-    const p = convocatoria();
-    postular(p);
-    conPostor(p);
-    conPlantel(p, 2, 0);
-    hechasTodas(p);
-    // Solo queda el responsable, que no bloquea: igual es lo único que hay para hacer.
-    const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes.map((x) => x.clave)).toEqual(['RESPONSABLE']);
-    expect(v.siguiente!.clave).toBe('RESPONSABLE');
-  });
-});
-
-describe('lista para presentar', () => {
-  it('con cosas que bloquean, no está lista y las señala aparte', () => {
-    const p = convocatoria();
-    postular(p);
-    const v = veredictoDe(db, p, HOY);
-    expect(v.listo).toBe(false);
-    expect(v.bloqueantes.map((f) => f.clave)).toContain('POSTOR');
-    // El responsable falta, pero no impide presentar.
-    expect(v.bloqueantes.map((f) => f.clave)).not.toContain('RESPONSABLE');
-  });
-
-  it('cuando lo único que falta no bloquea, queda lista para presentar', () => {
-    const p = convocatoria();
-    postular(p);
-    conPostor(p);
-    conPlantel(p, 2, 0);
-    hechasTodas(p);
-    const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes.map((f) => f.clave)).toEqual(['RESPONSABLE']);
-    expect(v.listo).toBe(true);
-    expect(v.bloqueantes).toEqual([]);
-  });
-
-  it('sin nada pendiente también está lista', () => {
-    const p = convocatoria();
-    postular(p);
-    conPostor(p);
-    conPlantel(p, 2, 0);
-    hechasTodas(p);
-    db.prepare('UPDATE procesos SET responsable_id = ? WHERE id = ?').run(U, p);
-    expect(veredictoDe(db, p, HOY).listo).toBe(true);
+    expect(veredictoDe(db, p, HOY).texto).toBeNull();
   });
 });
 
 describe('cuando no hay nada que hacer', () => {
   it('elevada al OECE: no pide tareas y explica por qué', () => {
     const p = convocatoria();
-    postular(p);
+    decidirProceso(db, p, 'PARTICIPAR', U, HOY);
     db.prepare(
       `INSERT INTO acciones_seace (proceso_id, categoria, fecha, accion, leida_en, autor) VALUES (?, 'ELEVACION', '2026-11-16', 'Elevacion de observaciones', '2026-11-19T09:00:00Z', 'sistema')`,
     ).run(p);
     const v = veredictoDe(db, p, HOY);
     expect(v.faltantes).toEqual([]);
-    expect(v.enSuspenso).toBe(true);
     expect(v.advertencias[0]).toContain('elevada al OECE');
     expect(v.advertencias[0]).toContain('16/11');
   });
 
-  it('descartada o cerrada: silencio', () => {
+  it('con NO GO queda cerrada y en silencio', () => {
     const p = convocatoria();
-    db.prepare("UPDATE procesos SET decision = 'DESCARTADO' WHERE id = ?").run(p);
+    decidirProceso(db, p, 'DESCARTADO', U, HOY);
     expect(veredictoDe(db, p, HOY).texto).toBeNull();
   });
 
   it('ya presentada: se espera la buena pro y no se pide nada', () => {
     const p = convocatoria();
-    postular(p);
-    db.prepare("UPDATE postulaciones SET situacion = 'PRESENTADA' WHERE proceso_id = ?").run(p);
+    decidirProceso(db, p, 'PARTICIPAR', U, HOY);
+    db.prepare("UPDATE procesos SET decision = 'PRESENTADO' WHERE id = ?").run(p);
     expect(veredictoDe(db, p, HOY).faltantes).toEqual([]);
-  });
-});
-
-describe('cuando la fecha ya pasó', () => {
-  it('recién vencida sin decidir: sigue a la vista una semana, por si la fecha está mal', () => {
-    const p = convocatoria('2026-11-17');
-    const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes.map((f) => f.clave)).toEqual(['VERIFICAR_VENCIDA']);
-    expect(v.bloqueantes).toEqual([]);
-    expect(v.advertencias[0]).toContain('hace 2 días');
-    expect(v.advertencias[0]).toContain('Si la fecha está mal');
-  });
-
-  it('pasada la semana de gracia ya no pide nada: el tren salió', () => {
-    const p = convocatoria('2026-11-10');
-    const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes).toEqual([]);
-    expect(v.enSuspenso).toBe(true);
-    expect(v.advertencias[0]).toContain('ya no se puede postular');
-  });
-
-  it('sin haber decidido postular, no pide nada: el tren ya salió', () => {
-    const p = convocatoria('2025-11-17');
-    const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes).toEqual([]);
-    expect(v.texto).toBeNull();
-    expect(v.enSuspenso).toBe(true);
-    expect(v.advertencias[0]).toContain('ya no se puede postular');
-  });
-
-  it('decidida y con la fecha pasada ya no pide nada: ni tareas ni confirmar si se presentó', () => {
-    const p = convocatoria('2026-11-17');
-    postular(p);
-    const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes).toEqual([]);
-    expect(v.texto).toBeNull();
-  });
-});
-
-describe('las fechas', () => {
-  it('nunca revisada en el SEACE: lo pide, y no bloquea', () => {
-    const p = convocatoria();
-    db.prepare('UPDATE procesos SET ultima_revision_ficha = NULL WHERE id = ?').run(p);
-    const f = veredictoDe(db, p, HOY).faltantes.find((x) => x.clave === 'REVISAR_SEACE')!;
-    expect(f.bloquea).toBe(false);
-  });
-
-  it('revisada pero con el cronograma movido: pide confirmarlas', () => {
-    const p = convocatoria();
-    db.prepare("UPDATE procesos SET cambio_cronograma_en = '2026-11-19' WHERE id = ?").run(p);
-    expect(claves(p)).toContain('CONFIRMAR_FECHAS');
-  });
-
-  it('las fechas van al final de la frase, después del trabajo', () => {
-    const p = convocatoria();
-    db.prepare("UPDATE procesos SET cambio_cronograma_en = '2026-11-19' WHERE id = ?").run(p);
-    const c = claves(p);
-    expect(c[c.length - 1]).toBe('CONFIRMAR_FECHAS');
-  });
-});
-
-describe('varios veredictos de una vez', () => {
-  it('devuelve uno por convocatoria pedida', () => {
-    const a = convocatoria();
-    const b = convocatoria();
-    const r = veredictos(db, [a, b], HOY);
-    expect(r.size).toBe(2);
-    expect(r.get(a)!.texto).not.toBeNull();
   });
 });

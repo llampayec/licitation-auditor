@@ -79,11 +79,9 @@ describe('al decidir postular', () => {
     const proceso = db.transaction(() =>
       crearProceso(db, { nomenclatura: 'CP-2-2026', origen: 'SEACE', linea: 'COLEGIOS', objeto: 'MEJORAMIENTO' }, U),
     )();
-    const post = sincronizarPostulacion(db, proceso, { autor: U });
-    const n = db
-      .prepare('SELECT COUNT(*) c FROM actividades a JOIN pasos_postulacion pp ON pp.id = a.paso_id WHERE pp.postulacion_id = ?')
-      .get(post!.id) as { c: number };
-    expect(n.c).toBe(0);
+    // Ni siquiera la propuesta: sin GO no hay nada que preparar.
+    expect(sincronizarPostulacion(db, proceso, { autor: U })).toBeUndefined();
+    expect(db.prepare('SELECT COUNT(*) c FROM actividades').get()).toEqual({ c: 0 });
   });
 
   it('volver a sincronizar no duplica el checklist', () => {
@@ -275,7 +273,7 @@ describe('guardar el orden entero después de arrastrar', () => {
     const lista = arbol(postulacion, 3)
       .slice(1)
       .map((x) => ({ id: x.id, padre: null }));
-    expect(() => reordenarChecklist(db, pasoId(postulacion, 3), lista)).toThrow(/mismos ítems/);
+    expect(() => reordenarChecklist(db, pasoId(postulacion, 3), lista)).toThrow(/no coincide con la guardada/);
   });
 
   it('rechaza una tarea de otro paso', () => {
@@ -283,7 +281,7 @@ describe('guardar el orden entero después de arrastrar', () => {
     const lista = arbol(postulacion, 3).map((x) => ({ id: x.id, padre: null }));
     const ajeno = arbol(postulacion, 4)[0]!.id;
     lista[0] = { id: ajeno, padre: null };
-    expect(() => reordenarChecklist(db, pasoId(postulacion, 3), lista)).toThrow(/no es de este paso/);
+    expect(() => reordenarChecklist(db, pasoId(postulacion, 3), lista)).toThrow(/otro grupo de la lista/);
   });
 
   it('rechaza un tercer nivel', () => {

@@ -60,88 +60,6 @@ export function contarTarjetas(db: DB, hoy: string) {
   };
 }
 
-/** Procesos abiertos a postulación marcados para revisar en el SEACE. */
-export function bandejaRevision(db: DB, hoy: string): FilaCartera[] {
-  return db
-    .prepare(
-      `SELECT p.*, u.nombre AS responsable_nombre FROM procesos p LEFT JOIN users u ON u.id = p.responsable_id
-       WHERE p.revision_pendiente = 1 AND ${sqlAbierto(hoy)}
-       ORDER BY ${URGENTE} DESC, p.dias_habiles IS NULL, p.dias_habiles, p.proximo_plazo, p.nomenclatura`,
-    )
-    .all() as FilaCartera[];
-}
-
-/** Presentaciones de propuestas próximas (fecha de presentación de cada proceso abierto). */
-export function proximosPlazos(db: DB, hoy: string, limite = 25): (FilaCartera & { presentacion: string })[] {
-  return db
-    .prepare(
-      `SELECT p.*, u.nombre AS responsable_nombre, hp.fecha AS presentacion FROM procesos p
-       JOIN hitos hp ON hp.proceso_id = p.id AND hp.tipo = 'PRESENTACION'
-       LEFT JOIN users u ON u.id = p.responsable_id
-       WHERE ${sqlAbierto(hoy)}
-       ORDER BY hp.fecha, p.nomenclatura LIMIT ?`,
-    )
-    .all(limite) as (FilaCartera & { presentacion: string })[];
-}
-
-export interface HitoCalendario {
-  proceso_id: string;
-  nomenclatura: string | null;
-  tipo: Hito['tipo'];
-  fecha: string;
-  semaforo: Proceso['semaforo'];
-  cambio_cronograma_en: string | null;
-  objeto: string | null;
-  revision_pendiente: number;
-}
-
-export interface HitoAgenda extends HitoCalendario {
-  entidad: string | null;
-  cliente: string | null;
-}
-
-/** Fechas de todos los procesos abiertos desde hoy hasta dentro de `dias` días, para la agenda. */
-export function hitosProximos(db: DB, hoy: string, hasta: string): HitoAgenda[] {
-  return db
-    .prepare(
-      `SELECT h.proceso_id, p.nomenclatura, h.tipo, h.fecha, p.semaforo, p.cambio_cronograma_en, p.objeto, p.entidad, p.cliente, p.revision_pendiente
-       FROM hitos h JOIN procesos p ON p.id = h.proceso_id
-       WHERE h.fecha >= ? AND h.fecha <= ? AND h.tipo IN ('CONSULTAS','INTEGRACION','PRESENTACION','BUENA_PRO')
-         AND ${sqlAbierto(hoy)}
-       ORDER BY h.fecha, CASE h.tipo WHEN 'PRESENTACION' THEN 0 WHEN 'BUENA_PRO' THEN 1 WHEN 'CONSULTAS' THEN 2 ELSE 3 END, p.nomenclatura`,
-    )
-    .all(hoy, hasta) as HitoAgenda[];
-}
-
-/**
- * Presentaciones VENCIDAS: la fecha pasó (hasta 14 días atrás) y GBO todavía no marcó la propuesta como presentada.
- */
-export function hitosVencidos(db: DB, hoy: string, desde: string): HitoAgenda[] {
-  return db
-    .prepare(
-      `SELECT h.proceso_id, p.nomenclatura, h.tipo, h.fecha, p.semaforo, p.cambio_cronograma_en, p.objeto, p.entidad, p.cliente, p.revision_pendiente
-       FROM hitos h JOIN procesos p ON p.id = h.proceso_id
-       JOIN postulaciones po ON po.proceso_id = p.id
-       WHERE h.tipo = 'PRESENTACION' AND h.fecha < ? AND h.fecha >= ?
-         AND po.situacion IN ('EVALUANDO', 'EN_PREPARACION')
-         AND ${sqlActivo()}
-       ORDER BY h.fecha DESC, p.nomenclatura`,
-    )
-    .all(hoy, desde) as HitoAgenda[];
-}
-
-export function hitosDelMes(db: DB, mes: string, hoy: string): HitoCalendario[] {
-  return db
-    .prepare(
-      `SELECT h.proceso_id, p.nomenclatura, h.tipo, h.fecha, p.semaforo, p.cambio_cronograma_en, p.objeto, p.revision_pendiente
-       FROM hitos h JOIN procesos p ON p.id = h.proceso_id
-       WHERE h.fecha LIKE ? AND h.tipo IN ('CONSULTAS','INTEGRACION','PRESENTACION','BUENA_PRO')
-         AND ${sqlAbierto(hoy)}
-       ORDER BY h.fecha, h.tipo`,
-    )
-    .all(`${mes}-%`) as HitoCalendario[];
-}
-
 export function listarCartera(db: DB, f: Filtros, hoy: string): FilaCartera[] {
   const cond: string[] = [];
   if (!f.vista || f.vista === 'abiertos') cond.push(sqlAbierto(hoy));
@@ -180,23 +98,4 @@ export interface FilaHistorial {
   valor_anterior: string | null;
   valor_nuevo: string | null;
   tipo: string;
-}
-
-export function historialProceso(db: DB, procesoId: string, limite = 40): FilaHistorial[] {
-  return db
-    .prepare(
-      `SELECT h.*, u.nombre AS autor_nombre FROM historial h LEFT JOIN users u ON u.id = h.autor
-       WHERE h.proceso_id = ? ORDER BY h.id DESC LIMIT ?`,
-    )
-    .all(procesoId, limite) as FilaHistorial[];
-}
-
-export function usuariosActivos(db: DB) {
-  return db.prepare(`SELECT id, nombre FROM users WHERE activo = 1 ORDER BY nombre`).all() as { id: string; nombre: string }[];
-}
-
-export function ultimaEjecucion(db: DB) {
-  return db.prepare(`SELECT * FROM ejecuciones WHERE resultado != 'EN_CURSO' ORDER BY inicio DESC LIMIT 1`).get() as
-    | { inicio: string; resultado: string; consultados: number; cobertura: number | null; modo: string }
-    | undefined;
 }

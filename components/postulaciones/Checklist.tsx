@@ -4,18 +4,16 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { FormAccion } from '@/components/FormAccion';
 import { fechaHora } from '@/components/cartera/ui';
-import {
-  acomodarActividad,
-  cambiarActividad,
-  cambiarLimiteActividad,
-  nuevaTareaChecklist,
-  reordenarPasoChecklist,
-} from '@/app/(plataforma)/postulaciones/acciones';
+import { acomodarActividad, cambiarActividad, nuevaTareaChecklist, reordenarPasoChecklist } from '@/app/(plataforma)/convocatorias/acciones-tareas';
 import { acomodar, sitioValido } from '@/core/postulaciones/orden';
-import { DateAuto } from './DateAuto';
+import type { ItemChecklist } from '@/core/postulaciones/checklist';
 
 /**
- * El checklist del paso: dos niveles, el texto se edita donde está y el orden se arrastra.
+ * La lista de tareas de la propuesta: dos niveles, el texto se edita donde está y el orden se arrastra.
+ *
+ * La ficha dibuja una por cada parte de la lista (requisitos, armado, envío) una debajo de otra, sin
+ * encabezado entre ellas: para quien la usa es una sola lista. Sólo la última ofrece agregar abajo,
+ * para que no haya tres campos iguales.
  *
  * Un ítem con tareas debajo es un título: no se tilda y no cuenta, porque una cabecera marcada con
  * cosas pendientes adentro no significa nada.
@@ -25,18 +23,7 @@ import { DateAuto } from './DateAuto';
  * grupo en dos con otro grupo en medio no es algo que nadie quiera hacer sin darse cuenta.
  */
 
-export interface ItemChecklist {
-  id: number;
-  nombre: string;
-  fecha_limite: string | null;
-  hecha_en: string | null;
-  hecha_por: string | null;
-  delChecklist: boolean;
-  opcional: boolean;
-  no_aplica_en: string | null;
-  padreId: number | null;
-  esTitulo: boolean;
-}
+export type { ItemChecklist };
 
 const BOTON = 'rounded px-1.5 py-0.5 text-[11px] leading-none text-[var(--suave)] hover:bg-[var(--fondo)] hover:text-[var(--marino)]';
 const OCULTO = 'opacity-0 transition group-hover/act:opacity-100 focus-within:opacity-100';
@@ -88,7 +75,7 @@ function Nombre({ item, guardar, mover }: { item: ItemChecklist; guardar: (n: st
   );
 }
 
-export function Checklist({ items, postulacion, numero, hoy }: { items: ItemChecklist[]; postulacion: string; numero: number; hoy: string }) {
+export function Checklist({ items, postulacion, numero, agregar = true }: { items: ItemChecklist[]; postulacion: string; numero: number; agregar?: boolean }) {
   const [lista, setLista] = useState(items);
   const [arrastra, setArrastra] = useState<number | null>(null);
   const [corte, setCorte] = useState<number | null>(null);
@@ -141,16 +128,7 @@ export function Checklist({ items, postulacion, numero, hoy }: { items: ItemChec
     pedir(f, reordenarPasoChecklist);
   };
 
-  if (lista.length === 0) {
-    return (
-      <>
-        <p className="rounded-xl border border-dashed border-[var(--borde)] px-4 py-4 text-center text-xs text-[var(--suave)]">
-          Este paso no tiene checklist. Agregue abajo lo que haga falta.
-        </p>
-        <Agregar postulacion={postulacion} numero={numero} />
-      </>
-    );
-  }
+  if (lista.length === 0) return agregar ? <Agregar postulacion={postulacion} numero={numero} /> : null;
 
   const marca = arrastra !== null && corte !== null ? sitioValido(lista, corte, lista.find((x) => x.id === arrastra)!.esTitulo) : null;
 
@@ -245,23 +223,6 @@ export function Checklist({ items, postulacion, numero, hoy }: { items: ItemChec
                 </span>
               )}
 
-              {!a.esTitulo && !a.delChecklist && !a.hecha_en && (
-                <FormAccion accion={cambiarLimiteActividad} className="flex items-center gap-1 text-xs text-[var(--suave)]" silencioso>
-                  <Campos postulacion={postulacion} numero={numero} id={a.id} />
-                  Límite
-                  <DateAuto
-                    name="fecha_limite"
-                    defaultValue={a.fecha_limite ?? ''}
-                    label={`Fecha límite de ${a.nombre}`}
-                    className={`rounded-lg border px-2 py-0.5 text-xs outline-none focus:border-[var(--acento)] ${
-                      a.fecha_limite && a.fecha_limite < hoy
-                        ? 'border-[var(--rojo)]/30 bg-[var(--rojo-suave)] text-[var(--rojo)]'
-                        : 'border-[var(--borde)] bg-white text-[var(--texto)]'
-                    }`}
-                  />
-                </FormAccion>
-              )}
-
               <div className={`ml-auto flex items-center gap-1 ${OCULTO}`}>
                 {a.esTitulo ? (
                   agregandoEn === a.id ? (
@@ -303,7 +264,7 @@ export function Checklist({ items, postulacion, numero, hoy }: { items: ItemChec
         })}
       </ul>
       {aviso && <p className="mt-2 rounded-lg bg-[var(--rojo-suave)] px-3 py-1.5 text-xs text-[var(--rojo)]">{aviso}</p>}
-      <Agregar postulacion={postulacion} numero={numero} />
+      {agregar && <Agregar postulacion={postulacion} numero={numero} />}
     </div>
   );
 }
@@ -327,7 +288,7 @@ function Agregar({ postulacion, numero }: { postulacion: string; numero: number 
         name="nombre"
         required
         maxLength={200}
-        placeholder="Agregar una tarea a este paso…"
+        placeholder="Agregar una tarea…"
         className="min-w-48 flex-1 rounded-lg border border-[var(--borde)] bg-white px-4 py-1.5 text-sm outline-none focus:border-[var(--acento)]"
       />
       <BotonEnvio enCurso="Agregando…" className="rounded-lg bg-[var(--marino)] px-4 py-1.5 text-sm font-medium text-white hover:bg-[var(--marino-2)]">

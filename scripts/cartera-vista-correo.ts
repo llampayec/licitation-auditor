@@ -26,16 +26,11 @@ async function main() {
     )
     .all() as DatosCorreoProceso[];
 
-  const porRevisar = base
-    .prepare(`SELECT COUNT(*) as n FROM procesos WHERE decision = 'POR_REVISAR'`)
-    .get() as { n: number };
-
   const datos: DatosResumenCorreo = {
     fecha: hoy,
     ejecucionId: 'EJEC-PREVIEW-001',
     cobertura: 0.98,
     appPublicUrl: appUrl,
-    porRevisarCount: porRevisar.n,
     vencenEstaSemana,
     cambiosCronograma: [],
     buenasPro: [],

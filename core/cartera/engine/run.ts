@@ -371,16 +371,11 @@ export async function ejecutarCarteraDiario(
       )
       .all() as DatosCorreoProceso[];
 
-    const porRevisar = db
-      .prepare(`SELECT COUNT(*) as n FROM procesos WHERE decision = 'POR_REVISAR'`)
-      .get() as { n: number };
-
     res.datosCorreo = {
       fecha: hoy,
       ejecucionId,
       cobertura: res.cobertura,
       appPublicUrl: appUrl,
-      porRevisarCount: porRevisar.n,
       vencenEstaSemana,
       cambiosCronograma,
       buenasPro,

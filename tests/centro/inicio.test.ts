@@ -103,7 +103,7 @@ describe('las presentaciones del período', () => {
     incorporarRadar(db, HOY);
     const p = presentaciones(db, HOY);
     expect(p.filas).toHaveLength(1);
-    expect(p.filas[0]).toMatchObject({ estado: 'POR_EVALUAR', revisadaEn: '2026-11-19T10:00:00.000Z', fecha: '2026-11-26' });
+    expect(p.filas[0]).toMatchObject({ estado: 'POR_REVISAR', revisadaEn: '2026-11-19T10:00:00.000Z', fecha: '2026-11-26' });
     expect(p.filas[0]!.href).toMatch(/^\/convocatorias\/PRO-/);
     expect(p.sinFecha).toEqual({ seace: 1, otras: 1 });
   });
@@ -112,7 +112,7 @@ describe('las presentaciones del período', () => {
     const revisar = convocatoria({ PRESENTACION: '2026-11-25' });
     db.prepare("UPDATE procesos SET decision = 'EVALUANDO' WHERE id = ?").run(revisar);
     convocatoria({ PRESENTACION: '2026-11-25' });
-    expect(presentaciones(db, HOY).filas.map((f) => f.estado)).toEqual(['EN_REVISION', 'POR_EVALUAR']);
+    expect(presentaciones(db, HOY).filas.map((f) => f.estado)).toEqual(['EVALUANDO', 'POR_REVISAR']);
   });
 
   it('el mismo día, primero lo que se prepara y después el monto mayor', () => {
@@ -122,7 +122,7 @@ describe('las presentaciones del período', () => {
     postular(nuestra);
     const p = presentaciones(db, HOY);
     expect(p.filas.map((f) => f.clave)).toEqual([nuestra, grande, chica]);
-    expect(p.filas.map((f) => f.estado)).toEqual(['EN_PREPARACION', 'POR_EVALUAR', 'POR_EVALUAR']);
+    expect(p.filas.map((f) => f.estado)).toEqual(['PREPARANDO', 'POR_REVISAR', 'POR_REVISAR']);
   });
 
   it('trae la última revisión de la ficha y si está elevada', () => {
@@ -159,7 +159,7 @@ describe('en preparación', () => {
     db.prepare("UPDATE procesos SET moneda = 'USD' WHERE id = ?").run(dolares);
     postular(dolares);
     convocatoria({}, 9_000_000);
-    expect(enPreparacion(db, HOY)).toEqual({ n: 4, monto: 5_000_000, sinMonto: 1, otraMoneda: 1, fechaPasada: 1 });
+    expect(enPreparacion(db, HOY)).toEqual({ n: 4, monto: 5_000_000, sinMonto: 1, otraMoneda: 1, fechaPasada: { elevadas: 0, porPasar: 1 } });
   });
 });
 

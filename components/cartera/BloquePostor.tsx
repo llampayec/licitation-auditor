@@ -1,7 +1,7 @@
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { millones } from '@/components/repositorio/ui';
 import type { ResumenPostor } from '@/core/repositorio/repo';
-import { agregarCandidato, estadoCandidato, experienciaExigida } from '@/app/(plataforma)/acciones-centro';
+import { agregarCandidato, estadoCandidato, experienciaExigida } from '@/app/(plataforma)/convocatorias/acciones';
 import { CampoMonto } from '@/components/ui/CampoMonto';
 import { FormAccion } from '@/components/FormAccion';
 

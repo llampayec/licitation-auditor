@@ -1,6 +1,7 @@
 /**
  * Tareas que corren solas mientras la plataforma está encendida: el respaldo diario de la base, la búsqueda
- * diaria de oportunidades (SEACE y Obras por Impuestos) y el paso del radar principal a la cartera. Se revisa
+ * diaria de oportunidades (SEACE y Obras por Impuestos), el paso del radar principal a la cartera y el de los GO
+ * vencidos a Presentadas. Se revisa
  * cada 15 minutos si ya toca.
  */
 export async function register() {
@@ -29,7 +30,8 @@ export async function register() {
     // Va después del respaldo, que así queda hecho antes del primer cambio del día.
     try {
       const c = incorporarRadar(base, hoyLima());
-      if (c.nuevas || c.enlazadas || c.cerradas) console.log(`Cartera: ${c.nuevas} entraron del radar principal, ${c.enlazadas} enlazadas, ${c.cerradas} cerradas sin GBO.`);
+      if (c.nuevas || c.enlazadas || c.cerradas || c.presentadas)
+        console.log(`Cartera: ${c.nuevas} entraron del radar principal, ${c.enlazadas} enlazadas, ${c.cerradas} cerradas sin GBO, ${c.presentadas} GO pasaron a Presentadas.`);
     } catch (e) {
       console.error('Paso del radar a la cartera:', e);
     }

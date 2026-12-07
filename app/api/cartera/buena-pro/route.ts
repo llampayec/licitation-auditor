@@ -5,8 +5,9 @@ import { db } from '@/lib/db';
 import { auth } from '@/auth';
 import { ahoraISO, buscarProceso, registrarHistorial } from '@/core/cartera/db/repo';
 import { usuarioDeClave } from '@/core/cartera/db/claves';
+import { hoyLima } from '@/core/cartera/engine/deadlines';
+import { anotarResultadoProceso } from '@/core/cartera/decision';
 import { actualizarPostulacion, postulacionDe } from '@/core/postulaciones/db/repo';
-import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 
 const esquema = z.object({
   nomenclatura: z.string().trim().min(5).max(120),
@@ -23,7 +24,11 @@ const RESULTADO = { GANAMOS: 'GANO', NO_GANAMOS: 'NO_GANO', DESIERTO: 'DESIERTO'
 
 /**
  * La persona revisó la buena pro en la ficha del SEACE con la extensión y dijo qué encontró.
- * Con resultado, queda registrado en la propuesta; si aún no sale, se anota la revisión y el aviso vuelve el siguiente día hábil.
+ * Con resultado, se anota como lo haría desde la ficha y la convocatoria pasa a Cerradas; si aún no
+ * sale, sólo se anota la revisión.
+ *
+ * El campo se llama `decision` porque es el contrato con la extensión ya instalada: renombrarlo
+ * obligaría a publicar otra versión sólo por eso.
  */
 export async function POST(req: Request) {
   const base = db();
@@ -43,6 +48,18 @@ export async function POST(req: Request) {
       { status: 409 },
     );
   const proceso = busqueda.proceso;
+  // Sólo lo presentado tiene buena pro que anotar. El flujo anterior abrió propuestas también para
+  // lo que nadie tomó, así que tener la fila no alcanza.
+  if (proceso.decision !== 'PRESENTADO')
+    return NextResponse.json(
+      {
+        error:
+          proceso.decision === 'PARTICIPAR'
+            ? 'Esta convocatoria figura con GO y todavía no como presentada: pasa sola a Presentada el día después de su presentación (salvo que esté elevada al OECE). Vuelva a intentarlo entonces.'
+            : 'Esta convocatoria no figura como presentada en la plataforma. Si GBO la presentó, márquela GO en la ficha: pasa sola a Presentada cuando su fecha de presentación ya pasó. Luego vuelva a intentarlo.',
+      },
+      { status: 409 },
+    );
   const post = postulacionDe(base, proceso.id);
   if (!post) return NextResponse.json({ error: 'Esta convocatoria no tiene una propuesta registrada en la plataforma.' }, { status: 404 });
 
@@ -55,26 +72,16 @@ export async function POST(req: Request) {
     } else {
       const resultado = RESULTADO[d.decision];
       const nota = [d.ganador ? `Ganador según el SEACE: ${d.ganador}` : null, d.estado_ficha ? `Estado en la ficha: ${d.estado_ficha}` : null].filter(Boolean).join('. ') || null;
-      actualizarPostulacion(base, post.id, {
-        resultado,
-        resultado_nota: nota,
-        resultado_fuente: 'SEACE',
-        monto_adjudicado: d.decision === 'GANAMOS' ? (d.monto ?? null) : (post.monto_adjudicado ?? null),
-        situacion: resultado === 'GANO' ? 'GANADA' : 'NO_GANADA',
-        buena_pro_revisada_en: ahora,
-        buena_pro_hallazgo: hallazgo,
-      });
-      registrarHistorial(base, { autor: usuario, proceso_id: proceso.id, campo: 'resultado', valor_anterior: post.resultado ?? null, valor_nuevo: resultado, tipo: 'EDICION' });
-      sincronizarPostulacion(base, proceso.id, { autor: usuario });
+      anotarResultadoProceso(base, proceso.id, { resultado, nota, monto_adjudicado: d.decision === 'GANAMOS' ? (d.monto ?? null) : null, fuente: 'SEACE' }, usuario, hoyLima());
+      actualizarPostulacion(base, post.id, { buena_pro_revisada_en: ahora, buena_pro_hallazgo: hallazgo });
     }
   })();
-  revalidatePath('/');
-  revalidatePath('/convocatorias');
+  revalidatePath('/', 'layout');
   return NextResponse.json({
     ok: true,
     mensaje:
       d.decision === 'AUN_NO'
-        ? 'Registrado: la buena pro aún no se publica. El aviso vuelve el siguiente día hábil.'
+        ? 'Registrado: la buena pro aún no se publica.'
         : d.decision === 'GANAMOS'
           ? 'Resultado registrado: ganamos la buena pro.'
           : 'Resultado registrado en la propuesta.',

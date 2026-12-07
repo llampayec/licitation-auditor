@@ -732,6 +732,58 @@ y `npx tsx scripts/cartera-unica-medir.ts /tmp/copia.db 2026-12-06`. Las pruebas
 
 ---
 
+## 18 · Un solo estado y menos acciones (2026-12-06)
+
+Medido el 2026-12-06 sobre la base real (sólo lectura) y sobre una copia con la plataforma de
+prueba encendida, que corrió una vez la pasada de 15 minutos. Unidad: procesos de la cartera.
+Incluye obras y cerradas donde se dice. Clasificador: el de §17, sin cambios.
+
+**El código, antes y después.** El estado de una convocatoria salía de tres sitios: cinco
+decisiones, siete situaciones de la postulación y siete estados calculados. Ahora sale de dos
+columnas (`decision` y `cerrado_en`) y son cinco: Por evaluar, REVISAR, GO · en preparación,
+Presentada y Cerrada; el resultado es el motivo del cierre (`core/cartera/estado.ts`). Las
+acciones inmediatas pasan de cinco a una (falta el resultado). Los faltantes, de nueve a dos
+(decidir una REVISAR y terminar la lista de tareas de una GO). Los 12 pasos, sus puntos de
+control y el tiempo en cancha quedan en una lista de tareas de tres grupos. Las acciones del
+servidor de la cartera, el Centro y la configuración pasan de 30 a 18. Cinco pantallas retiradas,
+con redirección: `/postulaciones`, `/cartera/procesos`, `/cartera/plazos`, `/cartera/migracion` y
+`/fila/…`. El cambio quita 9 164 líneas y agrega 2 020, contadas con `git diff HEAD --shortstat` antes de confirmar.
+
+**La base real, por estado:** 419 procesos: 326 Por evaluar, 0 REVISAR abiertos, 8 GO, 13
+Presentadas y 72 Cerradas. De las 8 GO, 4 tienen la presentación ya pasada.
+
+**La copia, después de una pasada:** 3 de esas 4 GO pasan a Presentada, con la línea del sistema
+en el historial (PRO-0033, PRO-0037, PRO-0045). La cuarta, PRO-0042
+(`CP CON-SM-1-2026-GRL/UELS/CS-1`), queda en GO porque está elevada al OECE desde el 18/11 sin
+pronunciamiento. Quedan 5 GO por S/ 47,9 M. Ninguna convocatoria se cerró ni entró en esa pasada.
+
+**La base real:** la plataforma compilada a las 19:00 del 6/12 hizo la misma pasada a las 19:02
+(hora de Lima) sobre la base real, con el mismo resultado: tres líneas `decision` del sistema en
+el historial, PARTICIPAR a PRESENTADO, y ningún otro cambio. «Falta el resultado» pasa de 8 a 11
+presentadas: las tres que acaban de pasar ya tienen la buena pro publicada (1, 3 y 4 de
+diciembre). Dos de las 11 están cerradas por el registro (PRO-0079 y PRO-0098).
+
+**Lo que no cambia:** `postulaciones.situacion` sigue en la tabla (las migraciones sólo van
+hacia adelante) pero nada la lee ni la escribe fuera del repositorio. Las 29 postulaciones
+que el flujo anterior abrió para procesos que hoy están «Por evaluar» y abiertos quedan donde
+están: nada las muestra, porque la lista de tareas sólo aparece con GO.
+
+**Cómo repetirlo:** `sqlite3 -readonly data/licitation-auditor.db "SELECT CASE WHEN cerrado_en IS
+NOT NULL THEN 'CERRADA' ELSE decision END, COUNT(*) FROM procesos GROUP BY 1"`. Para la pasada,
+copiar la base y correr `incorporarRadar` sobre la copia (lo hace
+`npx tsx scripts/cartera-unica-medir.ts /tmp/copia.db 2026-12-06`, que ahora informa también
+`presentadas`). Las pruebas: `npm test -- estado faltantes cronograma incorporacion inicio importar_excel`.
+
+**Revisión antes de cerrar.** Dos revisiones independientes y después una tercera de cuatro
+miradas (estado, pantallas, acoples, documentos), con un escéptico por hallazgo: 20 hallazgos, 18
+confirmados y corregidos. Los de fondo: la corrida diaria reabría cada mañana lo que la pasada sin
+GBO cerraba (42 procesos de la base real expuestos; todavía no había pasado); la extensión podía
+anotar un resultado en una convocatoria que GBO no presentó; REVISAR reabría lo que el registro ya
+dio por terminado; una presentada cerrada por el registro sin resultado no se podía marcar NO GO;
+el Excel dejaba una GO escondida en Cerradas.
+
+---
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

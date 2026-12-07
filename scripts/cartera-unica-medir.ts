@@ -11,7 +11,7 @@
 import path from 'node:path';
 import { abrirBase } from '@/lib/db';
 import { incorporarRadar } from '@/core/postulaciones/engine/incorporacion';
-import { filasCartera, accionInmediata } from '@/core/cartera/vista';
+import { filasCartera } from '@/core/cartera/vista';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { colaDeFichas } from '@/core/postulaciones/engine/colaFichas';
 import { presentaciones, detectadas, notificaciones, enPreparacion } from '@/core/centro/inicio';
@@ -48,7 +48,7 @@ const cfg = leerConfiguracion(db);
 const filas = filasCartera(db, hoy, cfg.feriadosSet);
 console.log('filas cartera por estado:', contar(filas, (f) => f.estado), 'total', filas.length);
 console.log('abiertas (filtro por omisión):', filas.filter((f) => ['POR_REVISAR', 'EVALUANDO', 'PREPARANDO', 'PRESENTADA'].includes(f.estado) || f.venciendo !== null).length);
-console.log('acciones inmediatas:', contar(filas.map((f) => accionInmediata(f, hoy)).filter(Boolean) as { clave: string }[], (a) => a.clave));
+console.log('falta el resultado:', filas.filter((f) => f.faltaResultado).length);
 const cola = colaDeFichas(db, hoy);
 console.log('cola de fichas:', cola.hoy.length, 'al día', cola.alDia, contar(cola.hoy, (f) => f.urgencia), contar(cola.hoy, (f) => f.rol ?? 'sin rol'));
 const p = presentaciones(db, hoy, 14);

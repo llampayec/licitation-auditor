@@ -10,7 +10,7 @@ import { requerirSesion, signOut } from '@/auth';
 // Lo que toca hoy, todas las convocatorias, el control de calidad y el repositorio que alimenta las propuestas.
 const enlaces = [
   { href: '/', texto: 'Centro de control' },
-  { href: '/convocatorias', texto: 'Convocatorias', prefijos: ['/postulaciones', '/oportunidades', '/cartera', '/plantel'] },
+  { href: '/convocatorias', texto: 'Convocatorias', prefijos: ['/oportunidades', '/cartera', '/plantel'] },
   { href: '/control-calidad', texto: 'Control de calidad' },
   { href: '/repositorio', texto: 'Repositorio' },
 ];

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { claseBoton } from '@/components/ui/estilos';
 import { PestanasConvocatorias } from '@/components/centro/PestanasConvocatorias';
 import { db } from '@/lib/db';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
@@ -67,8 +68,8 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
             {explicacion} {!decididas && 'Primero las de mayor monto.'}
           </p>
         </div>
-        <Link href="/cartera/nueva?desde=oportunidades" className="rounded-lg border border-[var(--borde)] bg-white px-4 py-2 text-sm font-medium text-[var(--marino)] shadow-sm transition hover:bg-[var(--acento-suave)]">
-          + Registrar oportunidad
+        <Link href="/cartera/nueva?desde=oportunidades" className={claseBoton('secundario')}>
+          + Registrar una licitación
         </Link>
       </div>
 
@@ -83,7 +84,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
           );
         })}
         <Link href={qs({ estado: 'decididas', vista: undefined, rol: undefined, pagina: undefined })} className={pastilla(decididas)}>
-          En la cartera o descartadas <span className={numero(decididas)}>{yaDecididas}</span>
+          En la cartera o con NO GO <span className={numero(decididas)}>{yaDecididas}</span>
         </Link>
       </nav>
 
@@ -150,14 +151,13 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
                     {[o.nomenclatura ?? o.ocid, o.entidad, o.tipo, o.decidida_por_nombre ? `Decidió ${o.decidida_por_nombre}` : null].filter(Boolean).join(' · ')}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
-                    {o.rol && <span className={`rounded-md px-2.5 py-0.5 ${o.rol === 'CONSULTORIA' ? 'bg-[var(--acento-suave)] text-[var(--acento)]' : 'bg-stone-100 text-stone-700'}`}>{NOMBRE_ROL[o.rol] ?? o.rol}</span>}
-                    {nombreSector(o.sector) && <span className="rounded-md bg-stone-100 px-2.5 py-0.5 text-stone-700">{nombreSector(o.sector)}</span>}
+                    {o.rol && <span className={`rounded-md px-2.5 py-0.5 ${o.rol === 'CONSULTORIA' ? 'bg-[var(--acento-suave)] text-[var(--acento)]' : 'bg-[var(--fondo)] text-[var(--texto)]'}`}>{NOMBRE_ROL[o.rol] ?? o.rol}</span>}
+                    {nombreSector(o.sector) && <span className="rounded-md bg-[var(--fondo)] px-2.5 py-0.5 text-[var(--texto)]">{nombreSector(o.sector)}</span>}
                     {o.region && <span className="text-[var(--suave)]">{o.region}</span>}
                     {o.vigencia === 'POR_CONFIRMAR' && !o.senal_cierre && <span className="rounded-md bg-[var(--ambar-suave)] px-2.5 py-0.5 text-[var(--ambar)]" title="Publicada hace más de 90 días y sin señal de cierre">Vigencia por confirmar</span>}
-                    {o.senal_cierre && <span className="rounded-md bg-stone-100 px-2.5 py-0.5 text-stone-600">{CIERRE[o.senal_cierre] ?? 'Cerrada'}</span>}
+                    {o.senal_cierre && <span className="rounded-md bg-[var(--fondo)] px-2.5 py-0.5 text-[var(--suave)]">{CIERRE[o.senal_cierre] ?? 'Cerrada'}</span>}
                     {o.estado === 'EN_CARTERA' && <span className="rounded-md bg-[var(--acento-suave)] px-2.5 py-0.5 text-[var(--acento)]">En la cartera</span>}
-                    
-                    {o.estado === 'DESCARTADA' && <span className="rounded-md bg-stone-100 px-2.5 py-0.5 text-stone-600">Descartada · {o.motivo_descarte}</span>}
+                    {o.estado === 'DESCARTADA' && <span className="rounded-md bg-[var(--fondo)] px-2.5 py-0.5 text-[var(--suave)]">NO GO · {o.motivo_descarte}</span>}
                   </div>
                 </div>
 

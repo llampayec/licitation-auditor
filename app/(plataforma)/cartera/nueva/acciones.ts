@@ -9,10 +9,10 @@ import { crearProceso, procesoPorNomenclatura, registrarHistorial } from '@/core
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { recalcular, marcarRevision } from '@/core/cartera/engine/recalculo';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
-import { DECISIONES } from '@/core/cartera/db/schema';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
-import { crearOportunidad } from '@/core/postulaciones/db/repo';
 import { accion, errorDeUso, SESION_VENCIDA, type Resultado } from '@/core/resultado';
+
+const DECISIONES_REGISTRO = ['POR_REVISAR', 'EVALUANDO', 'PARTICIPAR', 'PRESENTADO'] as const;
 
 const fecha = z
   .string()
@@ -30,9 +30,8 @@ const esquema = z.object({
   valor_referencial: z.string().max(18).transform((v) => (v.trim() ? Number(v.replace(/[^\d.]/g, '')) : null)),
   moneda: z.enum(['PEN', 'USD']),
   cliente: z.string().max(200).transform((v) => v.trim() || null),
-  responsable_id: z.string().max(64).transform((v) => v || null),
-  // «OPORTUNIDADES» (por defecto): entra a la bandeja de Oportunidades y allí se decide si se postula.
-  decision: z.enum(['OPORTUNIDADES', ...DECISIONES]).default('OPORTUNIDADES'),
+  // Sin NO GO: lo que GBO no va a tomar no se registra. Presentada sirve para cargar el histórico.
+  decision: z.enum(DECISIONES_REGISTRO).default('POR_REVISAR'),
   enlace_bases: z.string().max(500).transform((v) => v.trim() || null),
   observaciones: z.string().max(4000).transform((v) => v.trim() || null),
   convocatoria: fecha,
@@ -43,7 +42,8 @@ const esquema = z.object({
 });
 
 /**
- * Registra a mano una licitación que el equipo encontró por fuera de la búsqueda diaria (R0.10).
+ * Registra a mano una licitación que el equipo encontró por fuera de la búsqueda diaria (R0.10). Entra
+ * directo a la cartera, con el estado que se elija.
  * El cronograma que se escriba aquí entra como MANUAL: la ficha del SEACE lo reemplaza en cuanto
  * alguien la revise, porque esa fuente manda sobre lo cargado a mano.
  */
@@ -63,47 +63,6 @@ export async function registrarProceso(form: FormData): Promise<Resultado> {
     const hoy = hoyLima();
     const cfg = leerConfiguracion(base);
 
-    if (d.decision === 'OPORTUNIDADES') {
-      if (!d.nomenclatura && !d.objeto) errorDeUso('Escriba la nomenclatura o el objeto de la licitación.');
-      if (d.nomenclatura && base.prepare('SELECT 1 FROM oportunidades WHERE nomenclatura = ?').get(d.nomenclatura)) {
-        errorDeUso(`${d.nomenclatura} ya está en Oportunidades.`);
-      }
-      const opo = base.transaction(() => {
-        const nueva = crearOportunidad(
-          base,
-          {
-            ocid: `MANUAL-${Date.now()}`,
-            nomenclatura: d.nomenclatura || null,
-            entidad: d.entidad,
-            objeto: d.objeto,
-            tipo: d.tipo,
-            valor_referencial: d.valor_referencial,
-            moneda: d.moneda,
-            publicada_en: d.convocatoria,
-            presentacion: d.presentacion,
-            linea_sugerida: d.linea,
-          },
-          new Date().toISOString(),
-        )!;
-        base
-          .prepare('UPDATE oportunidades SET manual = ? WHERE id = ?')
-          .run(
-            JSON.stringify({
-              origen: d.origen,
-              cronograma: { CONVOCATORIA: d.convocatoria, CONSULTAS: d.consultas, INTEGRACION: d.integracion, PRESENTACION: d.presentacion, BUENA_PRO: d.buena_pro },
-              cliente: d.cliente,
-              responsable_id: d.responsable_id,
-              enlace_bases: d.enlace_bases,
-              observaciones: d.observaciones,
-            }),
-            nueva.id,
-          );
-        return nueva.id;
-      })();
-      revalidatePath('/oportunidades', 'layout');
-      redirect(`/oportunidades?id=${opo}`);
-    }
-    const decisionDirecta = d.decision;
 
     const hitos = (
       [
@@ -128,8 +87,7 @@ export async function registrarProceso(form: FormData): Promise<Resultado> {
           valor_referencial: d.valor_referencial,
           moneda: d.moneda,
           cliente: d.cliente,
-          responsable_id: d.responsable_id,
-          decision: decisionDirecta,
+          decision: d.decision,
           enlace_bases: d.enlace_bases,
           observaciones: d.observaciones,
         },
@@ -161,8 +119,7 @@ export async function registrarProceso(form: FormData): Promise<Resultado> {
       return nuevo;
     })();
 
-    revalidatePath('/cartera', 'layout');
-    revalidatePath('/postulaciones', 'layout');
-    redirect(`/cartera/procesos?id=${id}`);
+    revalidatePath('/', 'layout');
+    redirect(`/convocatorias/${id}`);
   });
 }

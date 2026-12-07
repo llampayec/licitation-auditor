@@ -4,11 +4,11 @@ import { db } from '@/lib/db';
 import { requerirSesion } from '@/auth';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
+import { NOMBRE_ESTADO, TONO_ESTADO } from '@/core/cartera/estado';
 import { diaDe, fechaHora, relativo } from '@/core/formato/fecha';
 import {
   detectadas,
   enPreparacion,
-  NOMBRE_ESTADO,
   NOMBRE_NOTIFICACION,
   notificaciones,
   presentaciones,
@@ -71,15 +71,20 @@ function Panel({ id, titulo, icono, detalle, accion, children, className = '' }:
   );
 }
 
-function Cifra({ etiqueta, valor, unidad, detalle, icono, pie }: { etiqueta: string; valor: string; unidad?: string; detalle: React.ReactNode; icono: React.ReactNode; pie?: React.ReactNode }) {
+/**
+ * `urgente` pinta la cifra en rojo: la usa sólo lo que vence pronto, para que el rojo siga
+ * significando «el plazo corre» y no se vuelva decoración.
+ */
+function Cifra({ etiqueta, valor, unidad, detalle, icono, pie, urgente = false }: { etiqueta: string; valor: string; unidad?: string; detalle: React.ReactNode; icono: React.ReactNode; pie?: React.ReactNode; urgente?: boolean }) {
+  const rojo = urgente && valor !== '0';
   return (
-    <article className="flex min-w-0 flex-col rounded-2xl border border-[var(--borde)] bg-white p-5 shadow-[0_1px_2px_rgba(0,31,61,0.04)]">
+    <article className={`flex min-w-0 flex-col rounded-2xl border bg-white p-5 shadow-[0_1px_2px_rgba(0,31,61,0.04)] ${rojo ? 'border-[var(--rojo)]/30 border-t-4 border-t-[var(--rojo)]' : 'border-[var(--borde)]'}`}>
       <div className="flex items-center gap-2 text-xs font-medium text-[var(--suave)]">
-        <span className="grid h-7 w-7 place-items-center rounded-lg bg-[var(--acento-suave)] text-[var(--acento)]">{icono}</span>
+        <span className={`grid h-7 w-7 place-items-center rounded-lg ${rojo ? 'bg-[var(--rojo-suave)] text-[var(--rojo)]' : 'bg-[var(--acento-suave)] text-[var(--acento)]'}`}>{icono}</span>
         {etiqueta}
       </div>
       <div className="mt-3 flex items-baseline gap-2">
-        <span className="text-[34px] font-semibold leading-none tracking-tight text-[var(--marino)] tabular-nums">{valor}</span>
+        <span className={`text-[34px] font-semibold leading-none tracking-tight tabular-nums ${rojo ? 'text-[var(--rojo)]' : 'text-[var(--marino)]'}`}>{valor}</span>
         {unidad && <span className="text-sm text-[var(--suave)]">{unidad}</span>}
       </div>
       <div className="mt-2 flex-1 text-xs leading-relaxed text-[var(--suave)]">{detalle}</div>
@@ -87,12 +92,6 @@ function Cifra({ etiqueta, valor, unidad, detalle, icono, pie }: { etiqueta: str
     </article>
   );
 }
-
-const TONO_ESTADO: Record<FilaProceso['estado'], string> = {
-  EN_PREPARACION: 'bg-[var(--acento-suave)] text-[var(--acento)]',
-  EN_REVISION: 'bg-[var(--ambar-suave)] text-[var(--ambar)]',
-  POR_EVALUAR: 'bg-[var(--fondo)] text-[var(--suave)]',
-};
 
 function FilaTabla({ f, hoy, primera }: { f: FilaProceso; hoy: string; primera: boolean }) {
   const cerca = f.dias <= 3;
@@ -109,7 +108,7 @@ function FilaTabla({ f, hoy, primera }: { f: FilaProceso; hoy: string; primera: 
       </td>
       <td className="py-3 pr-3 text-right text-[13px] font-medium whitespace-nowrap tabular-nums text-[var(--texto)]">{compacto(f.monto, f.moneda)}</td>
       <td className="py-3 pr-3">
-        <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${TONO_ESTADO[f.estado]}`}>{NOMBRE_ESTADO[f.estado]}</span>
+        <span className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${TONO_ESTADO[f.estado]}`}>{NOMBRE_ESTADO[f.estado]}</span>
         {f.elevadaEl !== null && <div className="mt-1 text-[11px] whitespace-nowrap text-[var(--ambar)]">Elevada{f.elevadaEl ? ` el ${ddmm(f.elevadaEl)}` : ''}</div>}
       </td>
       <td className="py-3 pr-3 whitespace-nowrap">
@@ -198,7 +197,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   const ultima = ultimaBusqueda(base);
 
   const hoyMismo = p.filas.filter((f) => f.dias <= 0).length;
-  const deGbo = p.filas.filter((f) => f.estado !== 'POR_EVALUAR').length;
+  const deGbo = p.filas.filter((f) => f.estado !== 'POR_REVISAR').length;
   const nombreRango = RANGOS.find((r) => r.dias === rango)!.nombre;
   const [, m, d] = hoy.split('-').map(Number) as [number, number, number];
   const busquedaFallo = !!ultima && (!!ultima.seace.error || !!ultima.oxi.error || !!ultima.oxi.omitida);
@@ -223,13 +222,14 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
 
       <div className="grid gap-4 md:grid-cols-3">
         <Cifra
-          etiqueta={`Próximos a vencer · ${nombreRango}`}
+          etiqueta={`Presentación en ${nombreRango === '1 mes' ? 'el próximo mes' : `los próximos ${nombreRango}`}`}
           icono={<I.Calendario className="h-4 w-4" />}
           valor={String(p.filas.length)}
-          unidad={p.filas.length === 1 ? 'presentación' : 'presentaciones'}
+          unidad={p.filas.length === 1 ? 'proceso próximo a vencer' : 'procesos próximos a vencer'}
+          urgente
           detalle={
             <>
-              {deGbo} con GO o en revisión y {p.filas.length - deGbo} por evaluar, las que todavía no se presentaron.
+              {deGbo} con GO o REVISAR y {p.filas.length - deGbo} por evaluar, todavía sin presentar.
               {hoyMismo > 0 && <b className="ml-1 font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b>}
             </>
           }
@@ -244,7 +244,8 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
               Suman <b className="font-semibold text-[var(--marino)]">{compacto(prep.monto)}</b>
               {prep.sinMonto > 0 && <b className="font-medium text-[var(--ambar)]">. {plural(prep.sinMonto, 'no tiene monto', 'no tienen monto')}: el total es un piso</b>}
               {prep.otraMoneda > 0 && <>. {prep.otraMoneda} en otra moneda, fuera de la suma</>}.
-              {prep.fechaPasada > 0 && <span className="mt-1 block">{plural(prep.fechaPasada, 'tiene', 'tienen')} la fecha de presentación ya pasada y {prep.fechaPasada === 1 ? 'sigue' : 'siguen'} contando hasta que cambie la decisión.</span>}
+              {prep.fechaPasada.porPasar > 0 && <span className="mt-1 block">{plural(prep.fechaPasada.porPasar, 'ya se presentó: pasa', 'ya se presentaron: pasan')} a Presentadas en el próximo cuarto de hora.</span>}
+              {prep.fechaPasada.elevadas > 0 && <span className="mt-1 block">{plural(prep.fechaPasada.elevadas, 'tiene', 'tienen')} la presentación ya pasada y {prep.fechaPasada.elevadas === 1 ? 'está elevada' : 'están elevadas'} al OECE: {prep.fechaPasada.elevadas === 1 ? 'espera' : 'esperan'} el pronunciamiento.</span>}
             </>
           }
           pie={

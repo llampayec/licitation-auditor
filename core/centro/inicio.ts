@@ -1,6 +1,7 @@
 import type { DB } from '@/lib/db';
 import { procesosElevados, NOMBRE_CATEGORIA, type CategoriaAccion } from '@/core/cartera/acciones_seace';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
+import { estadoDe, type EstadoCartera } from '@/core/cartera/estado';
 
 /**
  * El Centro de control, según el boceto de Willy del 2026-12-06.
@@ -33,10 +34,11 @@ export const corta = (f: string | null) => (f && ES_FECHA.test(f) ? `${f.slice(8
 const inicioDelDia = (dia: string) => `${dia}T05:00:00.000Z`;
 const montoDe = (v: number | null) => (v && v > 0 ? v : null);
 
-/** Abierta y sin resolver: lo que todavía puede pedir algo. */
-const ABIERTA = `p.cerrado_en IS NULL AND COALESCE(p.decision, '') <> 'DESCARTADO'
-  AND COALESCE(po.situacion, '') NOT IN ('GANADA', 'NO_GANADA', 'NO_POSTULADA', 'CERRADA')`;
-const NO_PRESENTADA = `COALESCE(po.situacion, '') <> 'PRESENTADA' AND COALESCE(p.decision, '') <> 'PRESENTADO'`;
+/**
+ * Abierta y todavía por presentar: Por evaluar, REVISAR o GO. Una presentada ya no vence y una
+ * con NO GO se cierra al decirlo, así que basta con la decisión y la fecha de cierre.
+ */
+const ABIERTA = `p.cerrado_en IS NULL AND COALESCE(p.decision, 'POR_REVISAR') IN ('POR_REVISAR', 'EVALUANDO', 'PARTICIPAR')`;
 
 // ---------------------------------------------------------------------------------------------
 // 1 · Las presentaciones del período
@@ -51,13 +53,8 @@ export const RANGOS: readonly { dias: Rango; nombre: string }[] = [
 /** 14 días si no se pidió otra cosa: es lo que Willy marcó en el boceto. */
 export const rangoDe = (v: string | undefined): Rango => (v === '7' ? 7 : v === '30' ? 30 : 14);
 
-/** Qué dijo GBO de cada proceso de la tabla. Desde el 6/12 todo es cartera: no hay «detectada» aparte. */
-export type EstadoProceso = 'EN_PREPARACION' | 'EN_REVISION' | 'POR_EVALUAR';
-export const NOMBRE_ESTADO: Record<EstadoProceso, string> = {
-  EN_PREPARACION: 'GO · en preparación',
-  EN_REVISION: 'REVISAR',
-  POR_EVALUAR: 'Por evaluar',
-};
+/** Los estados que puede tener algo que todavía vence: los nombres y colores son los de la cartera. */
+export type EstadoProceso = Extract<EstadoCartera, 'PREPARANDO' | 'EVALUANDO' | 'POR_REVISAR'>;
 
 export interface FilaProceso {
   clave: string;
@@ -105,15 +102,14 @@ export function presentaciones(db: DB, hoy: string, rango: Rango = 14): Presenta
   const cartera = db
     .prepare(
       `SELECT p.id, p.nomenclatura, p.objeto, p.entidad, p.valor_referencial, p.moneda, p.decision, p.ultima_revision_ficha,
-              po.situacion, substr(h.fecha, 1, 10) fecha, h.hora, h.fuente, h.estado_dato
+              substr(h.fecha, 1, 10) fecha, h.hora, h.fuente, h.estado_dato
        FROM hitos h
          JOIN procesos p ON p.id = h.proceso_id
-         LEFT JOIN postulaciones po ON po.proceso_id = p.id
-       WHERE h.tipo = 'PRESENTACION' AND substr(h.fecha, 1, 10) BETWEEN ? AND ? AND ${ABIERTA} AND ${NO_PRESENTADA}`,
+       WHERE h.tipo = 'PRESENTACION' AND substr(h.fecha, 1, 10) BETWEEN ? AND ? AND ${ABIERTA}`,
     )
     .all(hoy, hasta) as {
     id: string; nomenclatura: string | null; objeto: string | null; entidad: string | null; valor_referencial: number | null; moneda: string | null;
-    decision: string | null; ultima_revision_ficha: string | null; situacion: string | null; fecha: string; hora: string | null; fuente: string; estado_dato: string;
+    decision: string | null; ultima_revision_ficha: string | null; fecha: string; hora: string | null; fuente: string; estado_dato: string;
   }[];
 
   const filas: FilaProceso[] = cartera
@@ -125,7 +121,7 @@ export function presentaciones(db: DB, hoy: string, rango: Rango = 14): Presenta
       entidad: p.entidad,
       monto: montoDe(p.valor_referencial),
       moneda: p.moneda,
-      estado: p.situacion === 'EN_PREPARACION' || p.decision === 'PARTICIPAR' ? 'EN_PREPARACION' : p.decision === 'EVALUANDO' ? 'EN_REVISION' : 'POR_EVALUAR',
+      estado: estadoDe(p.decision ?? 'POR_REVISAR', null) as EstadoProceso,
       fecha: p.fecha,
       hora: p.hora,
       dias: diasEntre(hoy, p.fecha),
@@ -136,12 +132,12 @@ export function presentaciones(db: DB, hoy: string, rango: Rango = 14): Presenta
     }));
 
   // Por fecha; el mismo día, primero lo que se prepara y después el monto mayor.
-  const PESO: Record<EstadoProceso, number> = { EN_PREPARACION: 0, EN_REVISION: 1, POR_EVALUAR: 2 };
+  const PESO: Record<EstadoProceso, number> = { PREPARANDO: 0, EVALUANDO: 1, POR_REVISAR: 2 };
   filas.sort((a, b) => a.fecha.localeCompare(b.fecha) || PESO[a.estado] - PESO[b.estado] || (b.monto ?? 0) - (a.monto ?? 0));
 
   const n = (sql: string) => (db.prepare(sql).get() as { n: number }).n;
-  const sinFecha = `SELECT COUNT(*) n FROM procesos p LEFT JOIN postulaciones po ON po.proceso_id = p.id
-         WHERE ${ABIERTA} AND ${NO_PRESENTADA}
+  const sinFecha = `SELECT COUNT(*) n FROM procesos p
+         WHERE ${ABIERTA}
            AND NOT EXISTS (SELECT 1 FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION' AND h.fecha GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*')`;
   return {
     rango,
@@ -168,24 +164,26 @@ export interface EnPreparacion {
   /** En otra moneda: se cuentan pero no se suman. */
   otraMoneda: number;
   /**
-   * Con la presentación ya pasada. Siguen contando: sin la pregunta «¿se presentó?», que Willy
-   * sacó, nadie las mueve hasta que cambie la decisión o llegue el resultado. Se dice cuántas.
+   * Con la presentación ya pasada. Pasan solas a Presentadas al día siguiente (`pasarAPresentadas`),
+   * salvo las elevadas al OECE, que esperan el pronunciamiento. Se cuentan aparte porque dicen cosas
+   * distintas: unas se mueven en el próximo cuarto de hora y las otras no se mueven.
    */
-  fechaPasada: number;
+  fechaPasada: { elevadas: number; porPasar: number };
 }
 
 export function enPreparacion(db: DB, hoy: string): EnPreparacion {
   const filas = db
     .prepare(
-      `SELECT p.valor_referencial, p.moneda,
+      `SELECT p.id, p.valor_referencial, p.moneda,
               (SELECT substr(h.fecha, 1, 10) FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION') presentacion
-       FROM postulaciones po JOIN procesos p ON p.id = po.proceso_id
-       WHERE po.situacion = 'EN_PREPARACION' AND p.cerrado_en IS NULL`,
+       FROM procesos p
+       WHERE p.decision = 'PARTICIPAR' AND p.cerrado_en IS NULL`,
     )
-    .all() as { valor_referencial: number | null; moneda: string | null; presentacion: string | null }[];
-  const r: EnPreparacion = { n: filas.length, monto: 0, sinMonto: 0, otraMoneda: 0, fechaPasada: 0 };
+    .all() as { id: string; valor_referencial: number | null; moneda: string | null; presentacion: string | null }[];
+  const elevados = procesosElevados(db);
+  const r: EnPreparacion = { n: filas.length, monto: 0, sinMonto: 0, otraMoneda: 0, fechaPasada: { elevadas: 0, porPasar: 0 } };
   for (const f of filas) {
-    if (f.presentacion && ES_FECHA.test(f.presentacion) && f.presentacion < hoy) r.fechaPasada++;
+    if (f.presentacion && ES_FECHA.test(f.presentacion) && f.presentacion < hoy) r.fechaPasada[elevados.has(f.id) ? 'elevadas' : 'porPasar']++;
     if ((f.moneda ?? 'PEN') !== 'PEN') r.otraMoneda++;
     else if (montoDe(f.valor_referencial) == null) r.sinMonto++;
     else r.monto += f.valor_referencial!;
