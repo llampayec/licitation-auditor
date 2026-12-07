@@ -32,7 +32,7 @@ function Fila({ f }: { f: FichaPorLeer }) {
       ? 'La ficha no la traía'
       : 'Por confirmar';
   return (
-    <li className="panel flex flex-wrap items-center gap-x-6 gap-y-3 p-4">
+    <li data-proceso={f.id} className="panel flex flex-wrap items-center gap-x-6 gap-y-3 p-4">
       <span className={`w-28 shrink-0 rounded-md px-2.5 py-1 text-center text-xs font-medium ${COLOR[f.urgencia]}`}>{NOMBRE_URGENCIA[f.urgencia]}</span>
       <div className="min-w-64 flex-1">
         <p className="line-clamp-1 text-sm font-semibold text-[var(--marino)]" title={f.objeto ?? undefined}>

@@ -10,7 +10,7 @@ import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { obtenerProceso } from '@/core/cartera/db/repo';
 import { recalcular } from '@/core/cartera/engine/recalculo';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
-import { confirmarFechasSeace, corregirFechas } from '@/core/cartera/cronograma';
+import { apagarCronogramaCambiado, corregirFechas } from '@/core/cartera/cronograma';
 import { anotarResultadoProceso, decidirProceso, DECISIONES_PERSONA } from '@/core/cartera/decision';
 import { RESULTADOS } from '@/core/cartera/estado';
 import { cambiarExperienciaExigida, registrarCambioPostor } from '@/core/cartera/ficha';
@@ -95,18 +95,6 @@ export async function anotarResultado(form: FormData): Promise<Resultado> {
   });
 }
 
-/** «Las fechas coinciden con el SEACE»: apaga el aviso de cronograma cambiado. */
-export async function fichaConfirmada(form: FormData): Promise<Resultado> {
-  return accion(async () => {
-    const u = await usuario();
-    const id = PRO.parse(form.get('id'));
-    const base = db();
-    confirmarFechasSeace(base, id, u);
-    recalcular(base, id, hoyLima(), leerConfiguracion(base));
-    refrescar();
-  });
-}
-
 const FECHA = z.union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Fecha no válida'), z.literal('')]).optional();
 
 /**
@@ -123,7 +111,9 @@ export async function corregirCronograma(form: FormData): Promise<Resultado> {
     const base = db();
     const { id, ...fechas } = d;
     const n = corregirFechas(base, id, fechas, u);
-    if (n > 0) recalcular(base, id, hoyLima(), leerConfiguracion(base));
+    // Guardar es decidir las fechas, también si quedaron iguales: el aviso de cronograma cambiado se apaga.
+    const apagado = apagarCronogramaCambiado(base, id, u);
+    if (n > 0 || apagado) recalcular(base, id, hoyLima(), leerConfiguracion(base));
     refrescar();
     return n === 0 ? 'Sin cambios: las fechas ya eran esas.' : n === 1 ? 'Fecha corregida.' : `${n} fechas corregidas.`;
   });

@@ -98,7 +98,7 @@ function Cifra({ etiqueta, valor, unidad, detalle, icono, pie, urgente = false }
 function FilaTabla({ f, hoy, primera }: { f: FilaProceso; hoy: string; primera: boolean }) {
   const cerca = f.dias <= 3;
   return (
-    <tr id={primera ? `dia-${f.fecha}` : undefined} className="scroll-mt-24 align-top hover:bg-[var(--fondo)]/50">
+    <tr id={primera ? `dia-${f.fecha}` : undefined} data-proceso={f.clave} className="scroll-mt-24 align-top hover:bg-[var(--fondo)]/50">
       <td className="py-3 pr-3 pl-5">
         <Link href={f.href} className="line-clamp-2 text-[13px] font-medium leading-snug text-[var(--texto)] hover:underline" title={f.titulo}>
           {f.titulo}

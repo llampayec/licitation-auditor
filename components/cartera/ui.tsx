@@ -37,10 +37,10 @@ export function enlaceSeace(nomenclatura: string | null): string {
  * ficha» porque el enlace abre el buscador con la nomenclatura: la ficha la abre la persona, y al
  * abrirla la extensión la lee.
  */
-export function BotonSeace({ nomenclatura, compacto, tono = 'primario', texto = 'Revisar en el SEACE' }: { nomenclatura: string | null; compacto?: boolean; tono?: 'primario' | 'secundario'; texto?: string }) {
+export function BotonSeace({ nomenclatura, compacto, tono = 'primario' }: { nomenclatura: string | null; compacto?: boolean; tono?: 'primario' | 'secundario' }) {
   return (
     <a href={enlaceSeace(nomenclatura)} target="_blank" rel="noopener noreferrer" className={claseBoton(tono, compacto ? 'compacto' : 'normal', 'shrink-0')}>
-      {texto} ↗
+      Revisar en el SEACE ↗
     </a>
   );
 }

@@ -1,12 +1,17 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { BotonEnvio } from '@/components/BotonEnvio';
-import { CajaAlerta, guardar as apartarTanda } from '@/components/CajaAlerta';
+import { CajaAlerta, apartada, guardar as apartarTanda } from '@/components/CajaAlerta';
 import { FormAccion, MensajeAccion } from '@/components/FormAccion';
 import { cerrarAvisoCambios } from '@/app/(plataforma)/acciones-aviso';
 import type { ResumenAviso } from '@/core/centro/aviso';
+import { EVENTO_LECTURA } from '@/components/AvisoLecturas';
+import type { LecturaRecibida } from '@/core/cartera/lecturas';
+
+/** Cuánto después de una lectura propia una tanda nueva se toma como suya. */
+const TRAS_LECTURA_MS = 20_000;
 
 /**
  * El resumen de las notificaciones nuevas, delante de cualquier pantalla, con un enlace a la lista.
@@ -23,7 +28,31 @@ export function AvisoCambios({ resumen }: { resumen: ResumenAviso | null }) {
   useEffect(() => {
     if (resumen && ruta === '/') apartarTanda(resumen.firma);
   }, [resumen, ruta]);
-  if (!resumen || ruta === '/') return null;
+
+  // La ficha que esta persona acaba de leer mueve fechas, y eso llega como notificación nueva. El
+  // aviso de la lectura ya lo dice abajo a la derecha: tapar la pantalla con lo mismo sobra. La tanda
+  // que aparece justo después se aparta en esta pestaña; en el Centro sigue en la lista.
+  //
+  // Sólo si esa tanda no trae nada más: la anterior estaba vista o no había, y lo único que creció
+  // son las fechas movidas, no más que los procesos que la lectura cambió. Una buena pro o una
+  // suspensión que llegó en el mismo momento se muestra igual.
+  const previo = useRef(resumen);
+  const [tras, setTras] = useState<{ hasta: number; antes: ResumenAviso | null; procesos: number } | null>(null);
+  useEffect(() => {
+    const alLeer = (e: Event) => {
+      const procesos = new Set((e as CustomEvent<LecturaRecibida[]>).detail.filter((l) => l.cambios.length > 0).map((l) => l.procesoId)).size;
+      if (procesos > 0) setTras({ hasta: Date.now() + TRAS_LECTURA_MS, antes: previo.current, procesos });
+    };
+    window.addEventListener(EVENTO_LECTURA, alLeer);
+    return () => window.removeEventListener(EVENTO_LECTURA, alLeer);
+  }, []);
+  const propia = !!resumen && !!tras && Date.now() < tras.hasta && soloLasPropias(tras.antes, resumen, tras.procesos);
+  useEffect(() => {
+    previo.current = resumen;
+    if (propia && resumen) apartarTanda(resumen.firma);
+  }, [propia, resumen]);
+
+  if (!resumen || ruta === '/' || propia) return null;
   const r = resumen;
   const lineas = [
     { n: r.fechas, uno: 'convocatoria con fechas movidas', varios: 'convocatorias con fechas movidas', fuerte: true },
@@ -55,5 +84,19 @@ export function AvisoCambios({ resumen }: { resumen: ResumenAviso | null }) {
         </FormAccion>
       </div>
     </CajaAlerta>
+  );
+}
+
+function soloLasPropias(antes: ResumenAviso | null, ahora: ResumenAviso, procesos: number): boolean {
+  if (antes && (antes.firma === ahora.firma || !apartada(antes.firma))) return false;
+  const base = antes ?? { fechas: 0, elevaciones: 0, bases: 0, buenaPro: 0, otras: 0 };
+  return (
+    ahora.elevaciones === base.elevaciones &&
+    ahora.bases === base.bases &&
+    ahora.buenaPro === base.buenaPro &&
+    ahora.otras === base.otras &&
+    // Igual también cuenta: si el proceso ya estaba en la tanda, la lectura sólo renueva su fila.
+    ahora.fechas >= base.fechas &&
+    ahora.fechas - base.fechas <= procesos
   );
 }

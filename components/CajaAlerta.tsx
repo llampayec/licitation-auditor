@@ -20,6 +20,9 @@ const leer = (): string | null => {
   }
 };
 
+/** Si la tanda ya está apartada en esta pestaña: cerrada, o vista por otro lado. */
+export const apartada = (firma: string): boolean => leer() === firma;
+
 /** Aparta una tanda en esta pestaña sin mostrarla: la usa quien ya la tiene a la vista por otro lado. */
 export const guardar = (firma: string): void => {
   try {

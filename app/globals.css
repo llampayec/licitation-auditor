@@ -44,7 +44,20 @@ h1, h2, h3, .titulo {
 @keyframes desliza { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 .entra { animation: entra 0.22s ease both; }
 aside[aria-label] { animation: desliza 0.22s ease both; }
+/* La ficha que la extensión acaba de mandar (components/AvisoLecturas.tsx): el aviso entra desde abajo,
+   el visto se dibuja, y lo que cambió destella en verde. Sin 100 %: al terminar vuelve a su propio fondo. */
+@keyframes sube { from { transform: translateY(16px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes traza { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes agota { from { width: 100%; } to { width: 0; } }
+@keyframes destello { 0%, 35% { background-color: var(--verde-suave); box-shadow: inset 0 0 0 2px var(--verde); } }
+@keyframes destello-fecha { 0%, 40% { background-color: var(--verde-suave); color: var(--verde); } }
+.aviso-lectura { animation: sube 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.trazo-visto { stroke-dasharray: 24; animation: traza 0.45s 0.18s ease-out both; }
+.tiempo-aviso { animation-name: agota; animation-timing-function: linear; animation-fill-mode: forwards; }
+.destello { animation: destello 3.5s ease-out; }
+.destello-fecha { animation: destello-fecha 3.5s ease-out; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) {
+  .aviso-lectura, .trazo-visto { animation: none; }
   .entra, aside[aria-label] { animation: none; }
   * { transition-duration: 0.01ms !important; }
 }

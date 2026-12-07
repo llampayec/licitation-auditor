@@ -50,14 +50,23 @@ export function corregirFechas(db: DB, procesoId: string, fechas: Partial<Record
   })();
 }
 
-/** «Las fechas coinciden con el SEACE»: deja confirmadas las fechas y apaga el aviso de revisión y de cronograma cambiado. */
-export function confirmarFechasSeace(db: DB, procesoId: string, usuario: string): void {
-  const ahora = ahoraISO();
-  const antes = db.prepare('SELECT motivo_revision FROM procesos WHERE id = ?').get(procesoId) as { motivo_revision: string | null } | undefined;
+/**
+ * Apaga el aviso de «cronograma cambiado» cuando una persona puso las fechas a mano.
+ *
+ * Antes había un botón «Confirmar las fechas» para decir «coinciden con el SEACE»; Willy lo quitó
+ * (2026-12-07): en el cronograma quedan editar a mano y actualizar desde el SEACE. Las dos dejan
+ * las fechas decididas por una persona, así que las dos apagan el aviso (la lectura de la ficha lo
+ * apaga en `app/api/cartera/captura-ficha`). Editar a mano no cuenta como revisión de la ficha.
+ */
+export function apagarCronogramaCambiado(db: DB, procesoId: string, usuario: string): boolean {
+  const antes = db.prepare('SELECT cambio_cronograma_en, motivo_revision FROM procesos WHERE id = ?').get(procesoId) as
+    | { cambio_cronograma_en: string | null; motivo_revision: string | null }
+    | undefined;
   if (!antes) throw new Error('La convocatoria no existe');
-  db.prepare(`UPDATE hitos SET estado_dato = 'CONFIRMADO', confirmado_en = ? WHERE proceso_id = ? AND fecha IS NOT NULL AND estado_dato <> 'CONFIRMADO'`).run(ahora, procesoId);
-  db.prepare('UPDATE procesos SET revision_pendiente = 0, motivo_revision = NULL, cambio_cronograma_en = NULL, ultima_revision_ficha = ?, actualizado_en = ? WHERE id = ?').run(ahora, ahora, procesoId);
-  registrarHistorial(db, { autor: usuario, proceso_id: procesoId, campo: 'revision_pendiente', valor_anterior: antes.motivo_revision, valor_nuevo: 'Confirmada manualmente en el SEACE', tipo: 'EDICION' });
+  if (!antes.cambio_cronograma_en) return false;
+  db.prepare('UPDATE procesos SET revision_pendiente = 0, motivo_revision = NULL, cambio_cronograma_en = NULL, actualizado_en = ? WHERE id = ?').run(ahoraISO(), procesoId);
+  registrarHistorial(db, { autor: usuario, proceso_id: procesoId, campo: 'revision_pendiente', valor_anterior: antes.motivo_revision ?? 'Cronograma cambiado', valor_nuevo: 'Fechas puestas a mano', tipo: 'EDICION' });
+  return true;
 }
 
 export interface EstadoRevision {

@@ -83,7 +83,9 @@ export function Checklist({ items, postulacion, numero, agregar = true }: { item
   const [agregandoEn, setAgregandoEn] = useState<number | null>(null);
   const [enCurso, empezar] = useTransition();
 
-  const huella = items.map((x) => `${x.id}:${x.padreId ?? 0}:${x.nombre}`).join('|');
+  // La huella incluye lo hecho y lo que no aplica: sin eso, marcar una tarea no cambiaba la huella,
+  // la lista no tomaba lo que volvía del servidor y la casilla quedaba vacía (Willy, 7/12).
+  const huella = items.map((x) => `${x.id}:${x.padreId ?? 0}:${x.nombre}:${x.hecha_en ?? ''}:${x.no_aplica_en ?? ''}`).join('|');
   useEffect(() => setLista(items), [huella]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pedir = (form: FormData, accion: (f: FormData) => Promise<{ ok: boolean; mensaje?: string }>) => {
@@ -105,6 +107,17 @@ export function Checklist({ items, postulacion, numero, agregar = true }: { item
     f.set('que', 'RENOMBRAR');
     f.set('nombre', nombre);
     pedir(f, acomodarActividad);
+  };
+
+  // Se marca en el acto y el servidor confirma después: esperar la vuelta para ver el visto hacía
+  // pensar que el clic no había llegado. Si falla, la lista vuelve a como estaba y lo dice.
+  const alternar = (a: ItemChecklist) => {
+    const hecha = !a.hecha_en;
+    setLista((l) => l.map((x) => (x.id === a.id ? { ...x, hecha_en: hecha ? new Date().toISOString() : null, hecha_por: hecha ? x.hecha_por : null } : x)));
+    const f = new FormData();
+    f.set('id', String(a.id));
+    f.set('accion', hecha ? 'HECHA' : 'PENDIENTE');
+    pedir(f, cambiarActividad);
   };
 
   const teclado = (id: number, que: 'ARRIBA' | 'ABAJO' | 'SANGRAR' | 'DESANGRAR') => {
@@ -188,18 +201,23 @@ export function Checklist({ items, postulacion, numero, agregar = true }: { item
               </button>
 
               {a.esTitulo ? null : (
-                <FormAccion accion={cambiarActividad} silencioso>
-                  <Campos postulacion={postulacion} numero={numero} id={a.id} />
-                  <input type="hidden" name="accion" value={a.hecha_en ? 'PENDIENTE' : 'HECHA'} />
-                  <button
-                    className={`flex h-5 w-5 items-center justify-center rounded-md border text-[11px] ${
-                      a.hecha_en ? 'border-[var(--acento)] bg-[var(--marino)] text-white' : 'border-[var(--borde)] hover:border-[var(--acento)]'
-                    }`}
-                    aria-label={a.hecha_en ? 'Desmarcar' : 'Marcar como hecha'}
-                  >
-                    {a.hecha_en ? '✓' : ''}
-                  </button>
-                </FormAccion>
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={!!a.hecha_en}
+                  aria-label={a.nombre}
+                  title={a.hecha_en ? 'Desmarcar' : 'Marcar como hecha'}
+                  onClick={() => alternar(a)}
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                    a.hecha_en ? 'border-[var(--marino)] bg-[var(--marino)] text-white' : 'border-[var(--gris)] bg-white hover:border-[var(--acento)]'
+                  }`}
+                >
+                  {a.hecha_en && (
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path className="trazo-visto" d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                  )}
+                </button>
               )}
 
               <span className="-mx-1 flex-1">

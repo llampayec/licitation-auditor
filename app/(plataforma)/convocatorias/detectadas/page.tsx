@@ -33,7 +33,7 @@ const ATAJOS = [
 function Fila({ f, hoy }: { f: FilaDetectada; hoy: string }) {
   const presenta = f.presentacion ? `${fechaCorta(f.presentacion)}${f.hora ? ` ${f.hora.slice(0, 5)}` : ''} · ${relativo(f.presentacion, hoy)}` : 'Por confirmar';
   return (
-    <li className="panel flex flex-wrap items-center gap-x-6 gap-y-3 p-4">
+    <li data-proceso={f.clave} className="panel flex flex-wrap items-center gap-x-6 gap-y-3 p-4">
       <span className={`w-28 shrink-0 rounded-md px-2.5 py-1 text-center text-xs font-semibold ${TONO_ESTADO[f.estado]}`}>{NOMBRE_ESTADO[f.estado]}</span>
       <div className="min-w-64 flex-1">
         <p className="line-clamp-1 text-sm font-semibold text-[var(--marino)]" title={f.titulo}>

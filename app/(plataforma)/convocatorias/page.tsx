@@ -412,7 +412,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
               // La experiencia exigida solo se muestra cuando alguien registró una distinta del valor referencial.
               const exigidaPropia = p && !p.exigidaPorDefecto && p.exigida !== p.valorReferencial;
               return (
-                <tr key={f.clave} className={`align-top hover:bg-[var(--acento-suave)]/30 ${f.estado === 'CERRADA' ? 'text-[var(--suave)]' : ''}`}>
+                <tr key={f.clave} data-proceso={f.id} className={`align-top hover:bg-[var(--acento-suave)]/30 ${f.estado === 'CERRADA' ? 'text-[var(--suave)]' : ''}`}>
                   <td className={`max-w-[26rem] border-l-[3px] py-3 pl-5 pr-3 ${urgencia || 'border-transparent'}`}>
                     <Link href={abrir(f)} scroll={false} className="group block">
                       <span className="line-clamp-2 font-semibold leading-snug text-[var(--marino)] group-hover:underline">{f.titulo}</span>

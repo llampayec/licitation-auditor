@@ -1,6 +1,7 @@
 import { BarraSuperior } from '@/components/BarraSuperior';
 import { RecargaSiCambia } from '@/components/RecargaSiCambia';
 import { AvisoCambios } from '@/components/AvisoCambios';
+import { AvisoLecturas } from '@/components/AvisoLecturas';
 import { db } from '@/lib/db';
 import { resumenAviso } from '@/core/centro/aviso';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
@@ -35,6 +36,8 @@ export default async function Plataforma({ children }: { children: React.ReactNo
       <BarraSuperior enlaces={enlaces} config={config} nombre={sesion.user.name ?? ''} salir={salir} />
       <RecargaSiCambia />
       <AvisoCambios resumen={aviso} />
+      {/* Desde cuándo preguntar: la hora del servidor al abrir, para que el reloj de la computadora no cuente. */}
+      <AvisoLecturas desde={new Date().toISOString()} />
       <main className="mx-auto max-w-7xl px-4 py-8">{children}</main>
     </div>
   );

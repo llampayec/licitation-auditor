@@ -539,6 +539,21 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-07 (aviso de la ficha recibida).** La plataforma abierta avisa cuando llega una ficha
+  que la persona acaba de leer con la extensión: un aviso abajo a la derecha con el proceso y cada
+  fecha de antes a después, la página se pone al día sola y lo que cambió destella. La ficha del
+  proceso queda «esperando» al pulsar «Actualizar fechas en el SEACE» y dice qué recibió. Sale de
+  `capturas_ficha` y del historial, sin tabla nueva. Pregunta cada 5 s sólo con la pestaña a la
+  vista. El modal de notificaciones calla la tanda que traen sólo las fechas de esa lectura. Las
+  fichas leídas de convocatorias que todavía no están en la cartera no se avisan.
+
+- **2026-12-07 (cronograma y lista de tareas).** El cronograma de la ficha deja dos acciones:
+  «Actualizar fechas en el SEACE» y «Editar fechas». Sale «Confirmar las fechas»: leer la ficha o
+  editarlas a mano ya apaga «Cronograma cambiado». En la lista de tareas la casilla no mostraba la
+  marca al hacer clic: la página no volvía a dibujar la lista porque su huella no incluía si la
+  tarea estaba hecha. Ahora se marca, se tacha y se desmarca al instante, y el conteo baja. 654
+  pruebas.
+
 - **2026-12-07 (tres urgencias).** En procesos sin actualizar la etiqueta queda en Urgente (3 días
   o menos), Próximo (4 o más) y Sin fecha. Salen «Sin leer» y «Planificar»: la etiqueta mezclaba
   cuándo presenta con si alguien leyó la ficha, y «Sin leer» hacía creer que las demás se habían

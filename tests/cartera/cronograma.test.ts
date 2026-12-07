@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { abrirBase, type DB } from '@/lib/db';
 import { crearProceso } from '@/core/cartera/db/repo';
-import { confirmarFechasSeace, corregirFechas, estadoRevision } from '@/core/cartera/cronograma';
+import { apagarCronogramaCambiado, corregirFechas, estadoRevision } from '@/core/cartera/cronograma';
 import { filtrarCartera } from '@/core/cartera/vista';
 
 let db: DB;
@@ -47,16 +47,17 @@ describe('corregir las fechas desde la ficha', () => {
     expect(fecha(id, 'PRESENTACION')).toBe('2026-11-23T10:00');
   });
 
-  it('confirmar las fechas apaga el aviso y cuenta como revisión de la ficha', () => {
+  it('poner las fechas a mano apaga el aviso de cronograma cambiado, sin contar como lectura de la ficha', () => {
     const id = proceso('CP-4', '2026-11-23');
     db.prepare(`UPDATE procesos SET revision_pendiente = 1, motivo_revision = 'Cronograma cambiado', cambio_cronograma_en = ? WHERE id = ?`).run('2026-11-11', id);
-    confirmarFechasSeace(db, id, U);
-    expect(db.prepare('SELECT revision_pendiente, motivo_revision, cambio_cronograma_en FROM procesos WHERE id = ?').get(id)).toEqual({
+    expect(apagarCronogramaCambiado(db, id, U)).toBe(true);
+    expect(db.prepare('SELECT revision_pendiente, motivo_revision, cambio_cronograma_en, ultima_revision_ficha FROM procesos WHERE id = ?').get(id)).toEqual({
       revision_pendiente: 0,
       motivo_revision: null,
       cambio_cronograma_en: null,
+      ultima_revision_ficha: null,
     });
-    expect(estadoRevision(db, id, new Date(Date.now() - 5 * 3600_000).toISOString().slice(0, 10), new Set()).quien).toBe('Mónica');
+    expect(apagarCronogramaCambiado(db, id, U)).toBe(false); // sin aviso, no escribe nada
   });
 });
 

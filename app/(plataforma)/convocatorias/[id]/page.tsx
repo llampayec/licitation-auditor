@@ -15,13 +15,14 @@ import { listarEmpresas, resumenPostor } from '@/core/repositorio/repo';
 import { filas as filasDelPlantel, plantelDe } from '@/core/plantel/repo';
 import { ListaTareas } from '@/components/postulaciones/ListaTareas';
 import { BloquePostor } from '@/components/cartera/BloquePostor';
-import { BotonSeace, HITO_CORTO, faltanTexto, fechaCorta, fechaHora, soles } from '@/components/cartera/ui';
+import { HITO_CORTO, enlaceSeace, faltanTexto, fechaCorta, fechaHora, soles } from '@/components/cartera/ui';
+import { AccionesCronograma } from '@/components/cartera/AccionesCronograma';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { FormAccion } from '@/components/FormAccion';
 import { CampoMonto } from '@/components/ui/CampoMonto';
 import { Chip } from '@/components/ui/Boton';
 import { claseBoton } from '@/components/ui/estilos';
-import { anotarResultado, corregirCronograma, decidir, fichaConfirmada } from '@/app/(plataforma)/convocatorias/acciones';
+import { anotarResultado, corregirCronograma, decidir } from '@/app/(plataforma)/convocatorias/acciones';
 
 /**
  * La convocatoria, con página propia.
@@ -222,9 +223,10 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
         <aside className="space-y-4">
           <section id="cronograma" className="panel scroll-mt-20 p-5">
             <h2 className="text-sm font-semibold text-[var(--marino)]">Cronograma</h2>
-            <dl className="mt-2">
+            {/* data-proceso y data-hito: lo que cambie al llegar una lectura destella (components/AvisoLecturas.tsx). */}
+            <dl className="-mx-2 mt-2 rounded-lg px-2" data-proceso={id}>
               {FECHAS_CRONOGRAMA.map((tipo) => (
-                <div key={tipo} className="flex items-baseline gap-3 py-1 text-sm">
+                <div key={tipo} data-hito={tipo} className="-mx-1 flex items-baseline gap-3 px-1 py-1 text-sm">
                   <dt className="w-28 shrink-0 text-[var(--suave)]">{HITO_CORTO[tipo]}</dt>
                   <dd className="font-medium tabular-nums text-[var(--marino)]">{hitos.get(tipo) ? fechaCorta(hitos.get(tipo)!) : 'Por confirmar'}</dd>
                 </div>
@@ -236,44 +238,39 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
               {!revisadaHoy && (
                 <p className="text-xs text-[var(--suave)]">
                   {p.cambio_cronograma_en
-                    ? 'El SEACE movió el cronograma y las fechas nuevas todavía no se confirmaron.'
+                    ? 'El cronograma cambió en el SEACE. Las fechas quedan decididas al actualizarlas desde la ficha o al editarlas.'
                     : revision.ultima
                       ? `Son las fechas de la última lectura de la ficha, del ${fechaHora(revision.ultima)}. El cronograma vigente sólo está en el SEACE.`
                       : `Nadie leyó todavía la ficha del SEACE. Estas fechas vienen ${p.creado_por === 'sistema' && !p.origen_migracion ? 'de los datos abiertos' : 'del Excel o de quien la registró'} y pueden no ser las vigentes.`}
                 </p>
               )}
-              <div className="flex flex-wrap items-center gap-2">
-                {p.nomenclatura && <BotonSeace nomenclatura={p.nomenclatura} tono={revisadaHoy ? 'secundario' : 'primario'} texto="Actualizar fechas en el SEACE" compacto />}
-                {p.cambio_cronograma_en && (
-                  <FormAccion accion={fichaConfirmada} confirmacion="Confirmado." className="contents">
+              {/* Actualizar desde el SEACE o editar a mano: las dos únicas acciones del cronograma (Willy, 7/12).
+                  Lo registrado a mano no tiene ficha de donde leer: abre con el formulario a la vista. */}
+              <AccionesCronograma
+                procesoId={id}
+                href={p.nomenclatura ? enlaceSeace(p.nomenclatura) : null}
+                tono={revisadaHoy ? 'secundario' : 'primario'}
+                editarAbierto={!p.nomenclatura || p.origen === 'MANUAL'}
+                formulario={
+                  <FormAccion accion={corregirCronograma} className="space-y-2">
                     <input type="hidden" name="id" value={id} />
-                    <BotonEnvio enCurso="…" className={claseBoton('secundario', 'compacto')}>
-                      Confirmar las fechas
+                    {FECHAS_CRONOGRAMA.map((tipo) => (
+                      <label key={tipo} className="flex items-center gap-3 text-sm">
+                        <span className="w-28 shrink-0 text-[var(--suave)]">{HITO_CORTO[tipo]}</span>
+                        <input
+                          type="date"
+                          name={tipo}
+                          defaultValue={hitos.get(tipo)?.slice(0, 10) ?? ''}
+                          className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1 text-sm outline-none focus:border-[var(--acento)]"
+                        />
+                      </label>
+                    ))}
+                    <BotonEnvio enCurso="Guardando…" className={claseBoton('primario', 'compacto')}>
+                      Guardar las fechas
                     </BotonEnvio>
                   </FormAccion>
-                )}
-              </div>
-              {/* Lo registrado a mano no tiene ficha de donde leer: sus fechas sólo se corrigen aquí. */}
-              <details open={!p.nomenclatura || p.origen === 'MANUAL'}>
-                <summary className="cursor-pointer text-xs font-medium text-[var(--acento)] hover:underline">Corregir las fechas</summary>
-                <FormAccion accion={corregirCronograma} className="mt-2.5 space-y-2">
-                  <input type="hidden" name="id" value={id} />
-                  {FECHAS_CRONOGRAMA.map((tipo) => (
-                    <label key={tipo} className="flex items-center gap-3 text-sm">
-                      <span className="w-28 shrink-0 text-[var(--suave)]">{HITO_CORTO[tipo]}</span>
-                      <input
-                        type="date"
-                        name={tipo}
-                        defaultValue={hitos.get(tipo)?.slice(0, 10) ?? ''}
-                        className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1 text-sm outline-none focus:border-[var(--acento)]"
-                      />
-                    </label>
-                  ))}
-                  <BotonEnvio enCurso="Guardando…" className={claseBoton('primario', 'compacto')}>
-                    Guardar las fechas
-                  </BotonEnvio>
-                </FormAccion>
-              </details>
+                }
+              />
             </div>
           </section>
 

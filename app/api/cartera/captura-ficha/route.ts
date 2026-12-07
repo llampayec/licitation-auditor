@@ -134,7 +134,10 @@ export async function POST(req: Request) {
     // todavía no tenía y las que coinciden se informan aparte, pero no cuentan como cambio.
     const actualizadas = rDiff.detalle.filter((d) => d.clase === 'CAMBIO' || d.clase === 'DIFERENCIA').length;
     recalcular(base, proceso.id, hoy, cfg);
-    escribirSistema(base, proceso.id, { revision_pendiente: 0, motivo_revision: null, ultima_revision_ficha: ahora });
+    // La ficha leída por una persona es el cronograma vigente: el aviso de «cronograma cambiado» queda
+    // apagado, aunque la misma lectura haya movido fechas. Lo que movió lo dice el aviso de la lectura
+    // en la plataforma (core/cartera/lecturas.ts) y, para el resto, las notificaciones.
+    escribirSistema(base, proceso.id, { revision_pendiente: 0, motivo_revision: null, ultima_revision_ficha: ahora, cambio_cronograma_en: null });
 
     // La ficha es una fuente: la lectura se registra como CAMBIO con la persona que la abrió como autora.
     registrarHistorial(base, {
