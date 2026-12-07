@@ -110,8 +110,9 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   OECE sin pronunciamiento; si GBO no llegó a presentarla, se descarta en la ficha. Anotar el
   resultado la cierra. El filtro de estado de la cartera son esos cuatro estados, con el nombre y
   el color de la pastilla de la tabla; cada uno se prende o se apaga y la lista se abre con los
-  tres abiertos. La única acción inmediata que queda es «Falta el resultado», que va aparte de los
-  estados, con el formulario en cada fila. Lo único pendiente que la ficha
+  tres abiertos. «Falta el resultado» salió: una presentada cuya buena pro pasó sin resultado
+  anotado se cierra sola al día siguiente, y el resultado se puede anotar igual en su ficha; si la
+  buena pro se posterga, vuelve sola a Presentada. Sin fecha de buena pro queda Presentada. Lo único pendiente que la ficha
   señala es terminar la lista de tareas de una en preparación. Los textos de la plataforma son
   impersonales y nombran de qué hablan: nada de «usted» ni de «le falta». Los 12 pasos, los puntos de control, el tiempo en cancha y el responsable se
   retiraron: queda una lista de tareas de tres grupos. Se retiraron cinco pantallas, con
@@ -119,7 +120,7 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   quedan en la base). Registrar una licitación a mano la deja directo en la cartera con el estado
   que se elija. Al 6/12, sobre una copia: de las 4 en preparación con la fecha pasada, 3 pasaron a
   Presentadas y la elevada se quedó (evidencia §18).
-- 636 pruebas automáticas, todas pasando (2026-12-06, `npm run verificar`, 56 archivos). Son
+- 644 pruebas automáticas, todas pasando (2026-12-06, `npm run verificar`, 56 archivos). Son
   menos que las 768 de antes porque se borraron las de los módulos retirados.
 - **Lo que cierra GBO no lo deshace el registro** (2026-12-06; `recalculo.ts`). La corrida diaria
   reabre sólo lo que el propio registro cerró (consentida, desierta, cancelada) o lo que el registro
@@ -183,6 +184,10 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
 - PRO-0042 (GRL/UELS) y PRO-0015 (GRU-GR-C) siguen marcados para revisión con avisos que venían
   de la convocatoria anulada (corregida el 5/12). Ya no aplican; los cierra Mónica.
 - Monto de `CP-ABR-1-2026-MDP/C-1` distinto del radar. Sin explicar.
+- **Una presentada sin fecha de buena pro no se cierra sola**: queda Presentada hasta que la
+  ficha traiga la fecha o el registro cierre el proceso. Al 6/12 son 6 (PRO-0003, PRO-0029,
+  PRO-0065, PRO-0066, PRO-0067 y PRO-0069). PRO-0027 figura NULO en el registro y sigue
+  Presentada: se cierra anotando el resultado «Nulo» en su ficha.
 - **Una en preparación sin fecha de presentación no pasa nunca sola a Presentada**: la pasada
   necesita la fecha. Al 6/12, ninguna de las 5 en preparación está sin fecha.
 - `core/repositorio/semilla.ts` (módulo del repositorio, que no se toca en esta etapa) todavía
@@ -525,10 +530,18 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-06 (sin «Falta el resultado»).** A pedido de Willy, la presentada cuya buena pro pasó
+  sin resultado anotado se cierra sola al día siguiente, en la pasada de 15 minutos, y deja de
+  pedir el resultado. Sale la categoría «Falta el resultado» de la cartera. El resultado se puede
+  anotar igual desde la ficha, y si la buena pro se posterga después del cierre, la convocatoria
+  vuelve sola a Presentada. No se cierra por fecha una elevada, retrotraída, suspendida o anulada.
+  Sobre una copia de la base real: 8 presentadas se cierran; quedan 8 Presentadas, 6 de ellas sin
+  fecha de buena pro (evidencia §20). Revisión independiente: 2 defectos corregidos. 644 pruebas.
+
 - **2026-12-06 (filtro de estado).** El filtro de estado de la cartera queda en los cuatro estados,
   con el nombre y el color de la pastilla: salen «Abiertas», «Todas» e «Histórico», que no eran
   estados. Cada estado se prende o se apaga; por omisión, los tres abiertos. «Falta el resultado»
-  va aparte. En el Centro, la tabla de procesos se ordena por fecha (por omisión) o por monto, con
+  va aparte (salió después, ver arriba). En el Centro, la tabla de procesos se ordena por fecha (por omisión) o por monto, con
   un deslizador de monto mínimo, y la cifra de próximos a vencer ya no repite el desglose por estado.
 
 - **2026-12-06 (sin GO / REVISAR / NO GO).** Willy retiró la clasificación: era otra forma de

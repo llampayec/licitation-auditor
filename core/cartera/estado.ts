@@ -82,17 +82,3 @@ export function motivoCierre(decision: string, resultado: string | null, etapa: 
   if (decision === 'PARTICIPAR') return e ? `En preparación, sin presentar: ${e}` : 'En preparación, sin presentar';
   return e ? `Sin GBO: ${e}` : 'Sin GBO';
 }
-
-/**
- * La única acción inmediata que queda: anotar en qué terminó una propuesta presentada.
- *
- * Se pide cuando la buena pro ya pasó o cuando el registro cerró el proceso, aunque la
- * convocatoria ya figure cerrada: que el OECE la dé por terminada no dice si GBO ganó.
- */
-export function faltaResultado(
-  f: { decision: string; resultado: string | null; buenaPro: string | null; cerradoEn: string | null },
-  hoy: string,
-): boolean {
-  if (f.decision !== 'PRESENTADO' || f.resultado) return false;
-  return !!f.cerradoEn || (f.buenaPro !== null && f.buenaPro.slice(0, 10) < hoy);
-}

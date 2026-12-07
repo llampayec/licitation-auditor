@@ -8,7 +8,6 @@ import { NOMBRE_ESTADO, TONO_ESTADO, filasCartera, filtrarCartera, procesosDetec
 import { NOMBRE_SECTOR } from '@/core/cartera/clasificacion';
 import { PestanasConvocatorias } from '@/components/centro/PestanasConvocatorias';
 import { DETECTADAS, esDetectada } from '@/core/postulaciones/db/consultas';
-import { FaltaResultado } from '@/components/cartera/FaltaResultado';
 import { millones } from '@/components/repositorio/ui';
 import { BotonEnvio } from '@/components/BotonEnvio';
 import { SelectAuto } from '@/components/postulaciones/SelectAuto';
@@ -25,7 +24,8 @@ export const dynamic = 'force-dynamic';
  * que describían en qué parte del flujo estaba cada convocatoria. Eso ya lo dice la columna Estado.
  * Lo que no se podía pedir era «todas las supervisiones de colegios», que es como GBO reparte el
  * trabajo de verdad. La pestaña «Acciones inmediatas» salió el 2026-12-06: de sus cinco motivos
- * quedó uno, «falta el resultado», que va aparte de los estados como lo único pendiente.
+ * quedó uno, «falta el resultado», que también salió: la presentada sin resultado se cierra sola
+ * cuando pasa su buena pro.
  */
 const VISTAS = [
   { id: 'todas', texto: 'Todas', incluye: (_e?: EstadoCartera, _f?: FilaCartera) => true },
@@ -39,8 +39,7 @@ const VISTAS = [
  * El filtro de estado son los cuatro estados, con el mismo nombre y color que la pastilla de la
  * tabla: «Abiertas», «Todas», «Histórico» o «Falta el resultado» no eran estados y confundían
  * (Willy, 2026-12-06). Cada uno se prende o se apaga, y la lista se abre con los tres abiertos: lo
- * descartado y lo terminado queda en Cerrada, apagado. «Falta el resultado» no es un estado sino lo
- * único pendiente de la cartera, y va aparte.
+ * descartado y lo terminado queda en Cerrada, apagado.
  */
 const ESTADOS_ORDEN: readonly EstadoCartera[] = ['POR_REVISAR', 'PREPARANDO', 'PRESENTADA', 'CERRADA'];
 const ABIERTOS: readonly EstadoCartera[] = ['POR_REVISAR', 'PREPARANDO', 'PRESENTADA'];
@@ -57,6 +56,8 @@ const FILTRO_ANTERIOR: Record<string, readonly EstadoCartera[]> = {
   cerradas: ['CERRADA'],
   historico: ['CERRADA'],
   todas: ESTADOS_ORDEN,
+  // «Falta el resultado» salió el mismo día: esas convocatorias se cierran solas.
+  resultado: ['CERRADA'],
 };
 
 function estadosDe(e?: string): readonly EstadoCartera[] {
@@ -105,9 +106,8 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     orden: sp.o === 'monto' ? ('monto' as const) : ('fecha' as const),
     hoy,
   };
-  const pendiente = sp.e === 'resultado';
-  const elegidos = estadosDe(pendiente ? undefined : sp.e);
-  const incluyeEstado = (f: FilaCartera) => (pendiente ? f.faltaResultado : elegidos.includes(f.estado));
+  const elegidos = estadosDe(sp.e);
+  const incluyeEstado = (f: FilaCartera) => elegidos.includes(f.estado);
   const sector = sp.s ?? '';
   const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q || sp.e || sector || detectada);
   // Los filtros finos se abren solos cuando hay alguno puesto: si no, el operador no sabría por qué ve menos filas.
@@ -208,11 +208,10 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
           <div className="flex flex-wrap items-center gap-1">
             <span className="mr-1 text-xs text-[var(--suave)]">Estado</span>
             {ESTADOS_ORDEN.map((k) => {
-              const activo = !pendiente && elegidos.includes(k);
+              const activo = elegidos.includes(k);
               const n = todas.filter((f) => vista.incluye(f.estado, f) && f.estado === k).length;
-              // Desde «Falta el resultado», un estado lleva a ese estado solo. Apagar el último que
-              // queda dejaría la lista vacía: ése no se ofrece.
-              const destino = pendiente ? [k] : activo ? elegidos.filter((x) => x !== k) : [...elegidos, k];
+              // Apagar el último que queda dejaría la lista vacía: ése no se ofrece.
+              const destino = activo ? elegidos.filter((x) => x !== k) : [...elegidos, k];
               const clase = `inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1 text-[13px] ${
                 activo ? `border-transparent font-semibold ${TONO_ESTADO[k]}` : 'border-dashed border-[var(--borde)] bg-white text-[var(--gris)] opacity-75 hover:text-[var(--marino)] hover:opacity-100'
               }`;
@@ -233,21 +232,6 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
                 </Link>
               );
             })}
-            {(() => {
-              // Lo único pendiente de la cartera. Sólo aparece cuando hay alguno: un aviso que siempre da cero es ruido.
-              const n = todas.filter((f) => vista.incluye(f.estado, f) && f.faltaResultado).length;
-              if (n === 0 && !pendiente) return null;
-              return (
-                <Link
-                  href={href({ e: pendiente ? '' : 'resultado' })}
-                  aria-current={pendiente ? 'true' : undefined}
-                  className={`ml-3 inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-[13px] font-medium ${pendiente ? 'bg-[var(--ambar)] text-white' : 'bg-[var(--ambar-suave)] text-[var(--ambar)] hover:opacity-80'}`}
-                >
-                  Falta el resultado <span className="text-xs tabular-nums opacity-80">{n}</span>
-                  {pendiente && <span aria-hidden>✕</span>}
-                </Link>
-              );
-            })()}
           </div>
 
           {detectada && (
@@ -393,9 +377,6 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
         </p>
       </div>
 
-      {pendiente ? (
-        <FaltaResultado filas={filas} />
-      ) : (
       <div className="panel overflow-x-auto">
         <table className="w-full min-w-[52rem] text-sm">
           <thead className="whitespace-nowrap text-left text-xs text-[var(--suave)]">
@@ -486,8 +467,6 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
           </tbody>
         </table>
       </div>
-      )}
-
     </div>
   );
 }

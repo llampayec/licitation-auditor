@@ -48,7 +48,6 @@ const cfg = leerConfiguracion(db);
 const filas = filasCartera(db, hoy, cfg.feriadosSet);
 console.log('filas cartera por estado:', contar(filas, (f) => f.estado), 'total', filas.length);
 console.log('abiertas (filtro por omisión):', filas.filter((f) => ['POR_REVISAR', 'EVALUANDO', 'PREPARANDO', 'PRESENTADA'].includes(f.estado) || f.venciendo !== null).length);
-console.log('falta el resultado:', filas.filter((f) => f.faltaResultado).length);
 const cola = colaDeFichas(db, hoy);
 console.log('cola de fichas:', cola.hoy.length, 'al día', cola.alDia, contar(cola.hoy, (f) => f.urgencia), contar(cola.hoy, (f) => f.rol ?? 'sin rol'));
 const p = presentaciones(db, hoy, 14);

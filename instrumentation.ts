@@ -30,8 +30,8 @@ export async function register() {
     // Va después del respaldo, que así queda hecho antes del primer cambio del día.
     try {
       const c = incorporarRadar(base, hoyLima());
-      if (c.nuevas || c.enlazadas || c.cerradas || c.presentadas)
-        console.log(`Cartera: ${c.nuevas} entraron del radar principal, ${c.enlazadas} enlazadas, ${c.cerradas} cerradas sin GBO, ${c.presentadas} GO pasaron a Presentadas.`);
+      if (c.nuevas || c.enlazadas || c.cerradas || c.presentadas || c.sinResultado || c.postergadas)
+        console.log(`Cartera: ${c.nuevas} entraron del radar principal, ${c.enlazadas} enlazadas, ${c.cerradas} cerradas sin GBO, ${c.presentadas} en preparación pasaron a Presentadas, ${c.sinResultado} presentadas sin resultado se cerraron, ${c.postergadas} reabiertas por buena pro postergada.`);
     } catch (e) {
       console.error('Paso del radar a la cartera:', e);
     }

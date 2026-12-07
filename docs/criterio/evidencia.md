@@ -802,6 +802,20 @@ Unidad: procesos de la cartera, cerrados incluidos.
 - `npm run verificar`: 636 pruebas, 56 archivos. Una menos que en §18: las dos pruebas de REVISAR
   en `faltantes.test.ts` quedaron en una: una Por evaluar no pide nada aparte.
 
+## 20 · La presentada sin resultado se cierra sola (2026-12-06)
+
+Medido sobre una copia de la base real del 6/12 a las 21:15 (`sqlite3 .backup` y una pasada de
+`incorporarRadar` con hoy = 2026-12-06 contra la copia). Unidad: procesos con decisión PRESENTADO.
+
+- Antes: 16 abiertas y 2 cerradas.
+- La pasada cerró 8 cuya buena pro ya pasó sin resultado anotado: PRO-0006, PRO-0012, PRO-0013,
+  PRO-0032, PRO-0033, PRO-0037, PRO-0045 y PRO-0048. Después: 8 abiertas y 10 cerradas.
+- De las 8 que siguen Presentadas: PRO-0005 tiene la buena pro el 15/12; PRO-0027 figura NULO en
+  el registro (una primera versión la cerraba por fecha; la revisión independiente pidió no cerrar
+  por la fecha de una retrotraída, suspendida o anulada, porque la corrida diaria la reabriría cada
+  día); 6 no tienen fecha de buena pro (PRO-0003, PRO-0029, PRO-0065, PRO-0066, PRO-0067, PRO-0069).
+- `npm run verificar`: 644 pruebas, 56 archivos.
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

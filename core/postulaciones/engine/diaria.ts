@@ -55,7 +55,7 @@ export function buscarHoy(db: DB, opciones: { cliente?: ClienteOcds } = {}): Pro
     try {
       r.cartera = incorporarRadar(db, new Date(Date.now() - 5 * 3600_000).toISOString().slice(0, 10));
     } catch (e) {
-      r.cartera = { nuevas: 0, enlazadas: 0, cerradas: 0, presentadas: 0, error: e instanceof Error ? e.message : String(e) };
+      r.cartera = { nuevas: 0, enlazadas: 0, cerradas: 0, presentadas: 0, sinResultado: 0, postergadas: 0, error: e instanceof Error ? e.message : String(e) };
     }
     db.prepare(`INSERT OR REPLACE INTO configuracion (clave, valor) VALUES (?, ?)`).run(CLAVE, JSON.stringify(r));
     return r;

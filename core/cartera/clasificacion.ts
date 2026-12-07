@@ -3,7 +3,8 @@
  *
  * Aquí vivía la lista de «acciones inmediatas» (vencida sin decidir, cronograma movido, elevada,
  * sin revisar hoy, falta el resultado). Willy la redujo el 2026-12-06 a una sola, «falta el
- * resultado», que ahora está junto al estado en `estado.ts`: las otras repetían avisos que la
+ * resultado», y el mismo día la retiró también: la presentada sin resultado se cierra sola el día
+ * después de su buena pro (`cerrarPresentadasSinResultado`). Las otras repetían avisos que la
  * ficha, el Centro o las fichas por leer ya daban, y convertían la cartera en una lista de
  * pendientes que GBO no pidió.
  */

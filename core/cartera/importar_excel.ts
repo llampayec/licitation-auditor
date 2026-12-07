@@ -355,8 +355,8 @@ export function importarFilas(db: DB, filas: FilaExcel[], usuario: string, hoy =
           registrarHistorial(db, { autor: usuario, proceso_id: id, campo: 'decision', valor_anterior: existente.decision, valor_nuevo: vigente, tipo: 'MIGRACION' });
           // Lo mismo que «Preparar propuesta» en la ficha: si la pasada sin GBO la había cerrado, el Excel
           // dice que GBO la tomó y vuelve a abrirse. Lo que cerró el registro (consentida, desierta,
-          // cancelada) sigue cerrado: una presentada así pide su resultado y una en preparación así se
-          // cerró sin presentarse.
+          // cancelada) sigue cerrado: una presentada así queda cerrada y el resultado se anota en la
+          // ficha; una en preparación así se cerró sin presentarse.
           if (existente.cerrado_en && !(existente.etapa && ETAPAS_CERRADAS.has(existente.etapa as Etapa))) {
             db.prepare('UPDATE procesos SET cerrado_en = NULL, actualizado_en = ? WHERE id = ?').run(ahoraISO(), id);
             registrarHistorial(db, {

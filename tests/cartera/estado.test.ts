@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { abrirBase, type DB } from '@/lib/db';
 import { crearProceso, obtenerProceso } from '@/core/cartera/db/repo';
-import { anotarResultadoProceso, decidirProceso, pasarAPresentadas } from '@/core/cartera/decision';
+import { anotarResultadoProceso, cerrarPresentadasSinResultado, decidirProceso, pasarAPresentadas, reabrirPresentadasPostergadas } from '@/core/cartera/decision';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { recalcular } from '@/core/cartera/engine/recalculo';
 import { cicloDeVida } from '@/core/cartera/engine/lifecycle';
-import { estadoDe, faltaResultado, motivoCierre } from '@/core/cartera/estado';
+import { estadoDe, motivoCierre } from '@/core/cartera/estado';
 import { postulacionDe } from '@/core/postulaciones/db/repo';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 import { incorporarRadar } from '@/core/postulaciones/engine/incorporacion';
@@ -55,15 +55,6 @@ describe('un solo estado por convocatoria', () => {
     expect(motivoCierre('PRESENTADO', null, null)).toBe('Presentada, sin resultado');
     expect(motivoCierre('POR_REVISAR', null, null)).toBe('Sin GBO');
     expect(motivoCierre('PARTICIPAR', null, 'CANCELADO')).toBe('En preparación, sin presentar: el proceso se canceló');
-  });
-
-  it('falta el resultado de una presentada cuando pasó la buena pro o se cerró, y nunca de otra', () => {
-    const f = { decision: 'PRESENTADO', resultado: null, buenaPro: '2026-12-05', cerradoEn: null };
-    expect(faltaResultado(f, HOY)).toBe(true);
-    expect(faltaResultado({ ...f, buenaPro: '2026-12-10' }, HOY)).toBe(false);
-    expect(faltaResultado({ ...f, buenaPro: null, cerradoEn: '2026-12-01' }, HOY)).toBe(true);
-    expect(faltaResultado({ ...f, resultado: 'NO_GANO' }, HOY)).toBe(false);
-    expect(faltaResultado({ ...f, decision: 'PARTICIPAR' }, HOY)).toBe(false);
   });
 });
 
@@ -148,6 +139,86 @@ describe('una en preparación pasa sola a Presentada', () => {
     decidirProceso(db, p, 'PARTICIPAR', U, '2026-12-01');
     expect(incorporarRadar(db, HOY).presentadas).toBe(1);
     expect(estado(p)).toBe('PRESENTADA');
+  });
+});
+
+describe('una presentada sin resultado se cierra sola cuando pasa su buena pro', () => {
+  function presentada(buenaPro: string | null): string {
+    const p = convocatoria('2026-12-01');
+    decidirProceso(db, p, 'PARTICIPAR', U, '2026-11-20');
+    pasarAPresentadas(db, '2026-12-02');
+    if (buenaPro) db.prepare(`INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, 'BUENA_PRO', ?, 'SEACE', 'CONFIRMADO', 'sistema')`).run(p, buenaPro);
+    return p;
+  }
+
+  it('al día siguiente de la buena pro, y lo deja en el historial a nombre del sistema', () => {
+    const p = presentada('2026-12-06');
+    expect(cerrarPresentadasSinResultado(db, HOY)).toEqual([p]);
+    expect(estado(p)).toBe('CERRADA');
+    const h = db.prepare(`SELECT autor, valor_nuevo FROM historial WHERE proceso_id = ? AND campo = 'cierre' ORDER BY id DESC LIMIT 1`).get(p);
+    expect(h).toEqual({ autor: 'sistema', valor_nuevo: 'Cerrada: presentada, la buena pro pasó sin resultado anotado' });
+  });
+
+  it('una con resultado anotado y todavía abierta no se toca', () => {
+    const p = presentada('2026-12-06');
+    db.prepare(`UPDATE postulaciones SET resultado = 'GANO' WHERE proceso_id = ?`).run(p);
+    expect(cerrarPresentadasSinResultado(db, HOY)).toEqual([]);
+    expect(estado(p)).toBe('PRESENTADA');
+  });
+
+  it('una elevada al OECE no se cierra: la fecha de buena pro no rige', () => {
+    const p = presentada('2026-12-06');
+    db.prepare(
+      `INSERT INTO acciones_seace (proceso_id, categoria, fecha, accion, leida_en, autor) VALUES (?, 'ELEVACION', '2026-12-05', 'Elevacion de observaciones', '2026-12-05T09:00:00Z', 'sistema')`,
+    ).run(p);
+    expect(cerrarPresentadasSinResultado(db, HOY)).toEqual([]);
+  });
+
+  it('una retrotraída, suspendida o anulada en el registro no se cierra: la corrida diaria la reabriría cada día', () => {
+    const ps = ['RETROTRAIDO_POR_RESOLUCION', 'SUSPENDIDO', 'NULO'].map((e) => {
+      const p = presentada('2026-12-06');
+      db.prepare('UPDATE procesos SET estado = ? WHERE id = ?').run(e, p);
+      return p;
+    });
+    expect(cerrarPresentadasSinResultado(db, HOY)).toEqual([]);
+    expect(ps.map(estado)).toEqual(['PRESENTADA', 'PRESENTADA', 'PRESENTADA']);
+  });
+
+  it('si la buena pro se posterga después del cierre, vuelve a Presentada y no se cierra en la misma pasada', () => {
+    const p = presentada('2026-12-06');
+    cerrarPresentadasSinResultado(db, HOY);
+    db.prepare(`UPDATE hitos SET fecha = '2026-12-15' WHERE proceso_id = ? AND tipo = 'BUENA_PRO'`).run(p);
+    const r = incorporarRadar(db, HOY);
+    expect([r.postergadas, r.sinResultado]).toEqual([1, 0]);
+    expect(estado(p)).toBe('PRESENTADA');
+    expect(historial(p, 'cierre').at(-1)).toBe('Reabierta: la buena pro se postergó');
+  });
+
+  it('no reabre lo que cerró otra cosa, aunque la buena pro esté por delante', () => {
+    const p = presentada('2026-12-15');
+    db.prepare('UPDATE procesos SET cerrado_en = ? WHERE id = ?').run(HOY, p);
+    expect(reabrirPresentadasPostergadas(db, HOY)).toEqual([]);
+    expect(estado(p)).toBe('CERRADA');
+  });
+
+  it('el mismo día de la buena pro todavía no, ni sin fecha de buena pro', () => {
+    const hoyMismo = presentada(HOY);
+    const sinFecha = presentada(null);
+    expect(cerrarPresentadasSinResultado(db, HOY)).toEqual([]);
+    expect([estado(hoyMismo), estado(sinFecha)]).toEqual(['PRESENTADA', 'PRESENTADA']);
+  });
+
+  it('el resultado se puede anotar después de cerrada, y la deja cerrada', () => {
+    const p = presentada('2026-12-06');
+    cerrarPresentadasSinResultado(db, HOY);
+    anotarResultadoProceso(db, p, { resultado: 'NO_GANO', fuente: 'MANUAL' }, U, HOY);
+    expect(estado(p)).toBe('CERRADA');
+    expect(postulacionDe(db, p)?.resultado).toBe('NO_GANO');
+  });
+
+  it('lo hace la misma pasada de 15 minutos, que dice cuántas cerró', () => {
+    presentada('2026-12-05');
+    expect(incorporarRadar(db, HOY).sinResultado).toBe(1);
   });
 });
 

@@ -6,7 +6,7 @@ import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { diasHabiles, hoyLima } from '@/core/cartera/engine/deadlines';
 import { veredictoDe, type ClaveFaltante } from '@/core/cartera/faltantes';
 import { estadoRevision, FECHAS_CRONOGRAMA } from '@/core/cartera/cronograma';
-import { estadoDe, faltaResultado, motivoCierre, NOMBRE_ESTADO, NOMBRE_RESULTADO, RESULTADOS, TONO_ESTADO, type EstadoCartera } from '@/core/cartera/estado';
+import { estadoDe, motivoCierre, NOMBRE_ESTADO, NOMBRE_RESULTADO, RESULTADOS, TONO_ESTADO, type EstadoCartera } from '@/core/cartera/estado';
 import { procesosElevados } from '@/core/cartera/acciones_seace';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { postulacionDe } from '@/core/postulaciones/db/repo';
@@ -86,7 +86,6 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
   const post = postulacionDe(base, id);
   const estado = estadoDe(p.decision, p.cerrado_en);
   const elevada = procesosElevados(base).has(id);
-  const falta = faltaResultado({ decision: p.decision, resultado: post?.resultado ?? null, buenaPro: hitos.get('BUENA_PRO') ?? null, cerradoEn: p.cerrado_en }, hoy);
   const presentada = p.decision === 'PRESENTADO';
   const terminada = estado === 'CERRADA' && !presentada && vencidaSinGbo(base, id, hoy);
   // Con resultado ya no hay nada que decidir: `decidirProceso` lo rechazaría.
@@ -96,7 +95,7 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
       ? presentada
         ? post?.resultado
           ? 'La propuesta se presentó y el proceso terminó.'
-          : 'El proceso terminó en el registro. Falta anotar el resultado; si GBO no llegó a presentar la propuesta, hay que descartar la convocatoria con «No se presentó: descartar».'
+          : 'La convocatoria se cerró sin resultado anotado: pasó la buena pro o el registro cerró el proceso. Si se sabe en qué terminó, se anota en el recuadro Resultado; si GBO no llegó a presentar la propuesta, se descarta con «No se presentó: descartar».'
         : terminada
           ? 'El proceso ya terminó en el registro o por fecha. Si GBO presentó la propuesta, «Preparar propuesta» reabre la convocatoria, que después pasa sola a Presentada.'
           : 'La convocatoria está en el histórico. «Preparar propuesta» o «Volver a evaluar» la devuelven a la cartera abierta.'
@@ -171,14 +170,16 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
           </section>
 
           {presentada && (
-            <section id="resultado" className={`panel scroll-mt-20 space-y-3 p-6 ${falta ? 'border-l-[3px] border-l-[var(--ambar)]' : ''}`}>
+            <section id="resultado" className="panel scroll-mt-20 space-y-3 p-6">
               <h2 className="font-semibold text-[var(--marino)]">Resultado</h2>
               <p className="text-sm text-[var(--suave)]">
                 {post?.resultado
                   ? `${NOMBRE_RESULTADO[post.resultado as keyof typeof NOMBRE_RESULTADO] ?? post.resultado}${post.monto_adjudicado ? ` por ${soles(post.monto_adjudicado, p.moneda)}` : ''}${post.resultado_fuente === 'SEACE' ? ', leído del SEACE' : ''}. Si está mal, se anota el correcto encima: el historial guarda los dos.`
-                  : falta
-                    ? 'La buena pro ya pasó y nadie anotó en qué terminó. Anotarlo cierra la convocatoria.'
-                    : 'Todavía no hay buena pro. Cuando salga, se anota aquí en qué terminó.'}
+                  : p.cerrado_en
+                    ? 'Nadie anotó en qué terminó. El resultado se puede anotar todavía; la convocatoria sigue cerrada.'
+                    : elevada
+                      ? 'Todavía no hay resultado. La convocatoria está elevada al OECE: no se cierra sola mientras espera el pronunciamiento, y el resultado se anota aquí cuando salga.'
+                      : 'Todavía no hay buena pro. Cuando salga, el resultado se anota aquí; si nadie lo anota, la convocatoria se cierra sola el día después de la buena pro y vuelve a abrirse si la buena pro se posterga.'}
               </p>
               <FormAccion accion={anotarResultado} confirmacion="Resultado anotado." className="space-y-3">
                 <input type="hidden" name="id" value={id} />

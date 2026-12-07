@@ -172,3 +172,81 @@ export function pasarAPresentadas(db: DB, hoy: string): string[] {
   }
   return movidas;
 }
+
+/** La línea del historial con que esta regla cierra; también dice qué puede reabrir. */
+export const CIERRE_SIN_RESULTADO = 'Cerrada: presentada, la buena pro pasó sin resultado anotado';
+
+/**
+ * Estados del registro en que la fecha de buena pro publicada no rige: el proceso se retrotrajo por
+ * una resolución, se suspendió o se anuló. Cerrar por esa fecha sería cerrar con un cronograma que
+ * ya no existe, y en el retrotraído la corrida diaria la reabriría cada día.
+ */
+const BUENA_PRO_EN_SUSPENSO = `IFNULL(p.estado, '') IN ('RETROTRAIDO_POR_RESOLUCION', 'SUSPENDIDO', 'NULO') OR IFNULL(p.semaforo, '') = 'SUSPENDIDO'`;
+
+/**
+ * Las presentadas sin resultado cuya buena pro ya pasó se cierran solas al día siguiente (Willy,
+ * 2026-12-06): si nadie anotó en qué terminó, no se queda pidiéndolo. Antes eran «Falta el
+ * resultado», una categoría aparte que nadie atendía.
+ *
+ * Cerrarla no borra la posibilidad de anotarlo: la ficha sigue ofreciendo el resultado de una
+ * presentada, cerrada o no. Sin fecha de buena pro no se cierra por fecha: queda Presentada hasta
+ * que la ficha traiga la fecha o el registro cierre el proceso. Tampoco se cierra una elevada al
+ * OECE ni una retrotraída, suspendida o anulada: en ésas la fecha que figura no rige.
+ */
+export function cerrarPresentadasSinResultado(db: DB, hoy: string): string[] {
+  const candidatas = db
+    .prepare(
+      `SELECT p.id FROM procesos p
+       JOIN hitos h ON h.proceso_id = p.id AND h.tipo = 'BUENA_PRO'
+       WHERE p.decision = 'PRESENTADO' AND p.cerrado_en IS NULL
+         AND h.fecha GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*' AND substr(h.fecha, 1, 10) < ?
+         AND NOT (${BUENA_PRO_EN_SUSPENSO})
+         AND NOT EXISTS (SELECT 1 FROM postulaciones po WHERE po.proceso_id = p.id AND po.resultado IS NOT NULL)`,
+    )
+    .all(hoy) as { id: string }[];
+  if (candidatas.length === 0) return [];
+  const elevados = procesosElevados(db);
+  const cerrar = db.prepare(`UPDATE procesos SET cerrado_en = ?, actualizado_en = ? WHERE id = ? AND cerrado_en IS NULL AND decision = 'PRESENTADO'`);
+  const cerradas: string[] = [];
+  for (const { id } of candidatas) {
+    if (elevados.has(id)) continue;
+    db.transaction(() => {
+      if (!cerrar.run(hoy, ahoraISO(), id).changes) return;
+      registrarHistorial(db, { autor: 'sistema', proceso_id: id, campo: 'cierre', valor_nuevo: CIERRE_SIN_RESULTADO, tipo: 'CAMBIO' });
+      cerradas.push(id);
+    })();
+  }
+  return cerradas;
+}
+
+/**
+ * Lo que `cerrarPresentadasSinResultado` cerró y después vio postergada su buena pro vuelve a
+ * Presentada. Postergar la buena pro es común, y una persona que lee la ficha o corrige la fecha no
+ * tiene otro botón para reabrirla: la ficha de una presentada sólo ofrece descartar.
+ *
+ * Sólo reabre lo que cerró esta regla (la última línea de cierre del historial es la suya) y nunca
+ * lo que el registro dio por terminado ni lo que ya tiene resultado.
+ */
+export function reabrirPresentadasPostergadas(db: DB, hoy: string): string[] {
+  const candidatas = db
+    .prepare(
+      `SELECT p.id FROM procesos p
+       JOIN hitos h ON h.proceso_id = p.id AND h.tipo = 'BUENA_PRO'
+       WHERE p.decision = 'PRESENTADO' AND p.cerrado_en IS NOT NULL
+         AND h.fecha GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*' AND substr(h.fecha, 1, 10) >= ?
+         AND IFNULL(p.etapa, '') NOT IN (${[...ETAPAS_CERRADAS].map((e) => `'${e}'`).join(', ')})
+         AND NOT EXISTS (SELECT 1 FROM postulaciones po WHERE po.proceso_id = p.id AND po.resultado IS NOT NULL)
+         AND (SELECT hi.valor_nuevo FROM historial hi WHERE hi.proceso_id = p.id AND hi.campo = 'cierre' ORDER BY hi.id DESC LIMIT 1) = ?`,
+    )
+    .all(hoy, CIERRE_SIN_RESULTADO) as { id: string }[];
+  const reabrir = db.prepare(`UPDATE procesos SET cerrado_en = NULL, actualizado_en = ? WHERE id = ? AND cerrado_en IS NOT NULL`);
+  const reabiertas: string[] = [];
+  for (const { id } of candidatas) {
+    db.transaction(() => {
+      if (!reabrir.run(ahoraISO(), id).changes) return;
+      registrarHistorial(db, { autor: 'sistema', proceso_id: id, campo: 'cierre', valor_nuevo: 'Reabierta: la buena pro se postergó', tipo: 'CAMBIO' });
+      reabiertas.push(id);
+    })();
+  }
+  return reabiertas;
+}

@@ -4,7 +4,7 @@ import { resumenPostor, type ResumenPostor } from '@/core/repositorio/repo';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { procesosElevados } from '@/core/cartera/acciones_seace';
 import { diasVencida, GRACIA_DIAS } from '@/core/cartera/clasificacion';
-import { estadoDe, faltaResultado, motivoCierre, type EstadoCartera } from '@/core/cartera/estado';
+import { estadoDe, motivoCierre, type EstadoCartera } from '@/core/cartera/estado';
 
 export { ESTADOS, NOMBRE_ESTADO, TONO_ESTADO, estadoDe, type EstadoCartera } from '@/core/cartera/estado';
 
@@ -32,8 +32,6 @@ export interface FilaCartera {
   estado: EstadoCartera;
   /** Por qué se cerró: descartada, el resultado, el registro o sin GBO. Null si sigue abierta. */
   motivo: string | null;
-  /** La propuesta se presentó y nadie anotó en qué terminó: la única acción inmediata. */
-  faltaResultado: boolean;
   postor: ResumenPostor | null;
   clientePostor: string | null;
   valorReferencial: number | null;
@@ -87,14 +85,11 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
     const sinGbo = estado === 'POR_REVISAR';
     const pasada = !!p.presentacion && p.presentacion.slice(0, 10) < hoy;
     const elevado = abierta && elevados.has(p.id) ? (elevados.get(p.id) ?? '') : null;
-    const falta = faltaResultado({ decision: p.decision, resultado: p.resultado, buenaPro: p.buena_pro, cerradoEn: p.cerrado_en }, hoy);
     // Elevado al OECE: el cronograma queda en suspenso hasta el pronunciamiento, así que una
     // presentación pasada no lo vence ni lo da por presentado.
     const venciendo = abierta && sinGbo && elevado === null ? diasVencida(p.presentacion, hoy) : null;
     const hace = venciendo === 0 ? 'hoy' : venciendo === 1 ? 'ayer' : `hace ${venciendo} días`;
-    const aviso = falta
-      ? 'Falta el resultado'
-      : !abierta
+    const aviso = !abierta
         ? null
         : elevado !== null
           ? `Elevado al OECE${elevado ? ` el ${diaMes(elevado)}` : ''}: espera pronunciamiento`
@@ -121,7 +116,6 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       faltan: p.presentacion && p.presentacion >= hoy ? diasHabiles(hoy, p.presentacion, feriados) : null,
       estado,
       motivo: abierta ? null : motivoCierre(p.decision, p.resultado, p.etapa),
-      faltaResultado: falta,
       postor: resumenPostor(db, p.id),
       clientePostor: p.cliente_postor ?? (p.cliente && p.cliente !== 'POR CONFIRMAR' ? p.cliente : null),
       valorReferencial: p.valor_referencial,

@@ -5,7 +5,7 @@ import { recalcular } from '@/core/cartera/engine/recalculo';
 import { sumarDias } from '@/core/cartera/engine/deadlines';
 import { GRACIA_DIAS } from '@/core/cartera/clasificacion';
 import type { Oportunidad } from '../db/schema';
-import { pasarAPresentadas, VENCIDA_SIN_GBO } from '@/core/cartera/decision';
+import { cerrarPresentadasSinResultado, pasarAPresentadas, reabrirPresentadasPostergadas, VENCIDA_SIN_GBO } from '@/core/cartera/decision';
 import { crearProcesoDesde } from './oportunidades';
 import { condicionVista } from './radar';
 
@@ -21,8 +21,8 @@ import { condicionVista } from './radar';
  * Y sale sola: cuando el registro publica la buena pro, el desierto o la cancelación, o cuando su
  * presentación pasó hace más de una semana, la convocatoria que GBO no tomó se cierra y pasa al
  * histórico. La semana es la misma gracia de la cartera: si la fecha estaba mal, la ficha la
- * corrige antes. Las que GBO prepara o presentó no se tocan: de ésas importa el resultado, y lo
- * anota la ficha o una persona.
+ * corrige antes. Las que GBO prepara no se tocan; las presentadas sin resultado se cierran el día
+ * después de su buena pro (`cerrarPresentadasSinResultado`).
  *
  * La tabla `oportunidades` queda como registro del barrido: todo lo que se vio, también lo que no
  * entra (complementario, sin monto, menores). Nadie la trabaja.
@@ -37,6 +37,10 @@ export interface Incorporacion {
   cerradas: number;
   /** En preparación cuya presentación pasó: pasaron solas a Presentadas (`pasarAPresentadas`). */
   presentadas: number;
+  /** Presentadas cuya buena pro pasó sin resultado anotado: se cerraron (`cerrarPresentadasSinResultado`). */
+  sinResultado: number;
+  /** Presentadas que esa regla había cerrado y cuya buena pro se postergó: volvieron a Presentada. */
+  postergadas: number;
 }
 
 /**
@@ -95,7 +99,7 @@ export function incorporarOportunidad(
 }
 
 export function incorporarRadar(db: DB, hoy: string): Incorporacion {
-  const r: Incorporacion = { nuevas: 0, enlazadas: 0, cerradas: 0, presentadas: 0 };
+  const r: Incorporacion = { nuevas: 0, enlazadas: 0, cerradas: 0, presentadas: 0, sinResultado: 0, postergadas: 0 };
   const cfg = leerConfiguracion(db);
   const pendientes = db
     .prepare(`SELECT * FROM oportunidades o WHERE ${condicionVista('radar')} AND o.proceso_id IS NULL ORDER BY o.detectada_en, o.id`)
@@ -132,6 +136,9 @@ export function incorporarRadar(db: DB, hoy: string): Incorporacion {
   // preparación vencida como si todavía se preparara. Va antes de traer lo nuevo: si una detección falla al entrar, el
   // error sube igual, pero lo de siempre ya quedó hecho.
   r.presentadas = pasarAPresentadas(db, hoy).length;
+  // Primero lo postergado: una fecha corregida hoy no debe ver su convocatoria cerrada otra vez.
+  r.postergadas = reabrirPresentadasPostergadas(db, hoy).length;
+  r.sinResultado = cerrarPresentadasSinResultado(db, hoy).length;
 
   for (const o of pendientes) {
     const e = incorporarOportunidad(db, o, 'sistema', hoy, cfg);
