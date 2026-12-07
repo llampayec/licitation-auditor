@@ -74,29 +74,121 @@ function Panel({ id, titulo, icono, detalle, accion, children, className = '' }:
 }
 
 /**
- * Una cifra de la tarjeta de resumen. `urgente` pinta la cifra en rojo: la usa sólo lo que vence
- * pronto, para que el rojo siga significando «el plazo corre» y no se vuelva decoración.
+ * Una cifra de la tarjeta de resumen, en su propio recuadro: el número y su unidad a la izquierda y,
+ * a la derecha, un gráfico mínimo que dice cómo se reparte (Willy, 7/12). `urgente` pinta la cifra
+ * en rojo: la usa sólo lo que vence pronto, para que el rojo siga significando «el plazo corre» y
+ * no se vuelva decoración.
  */
-function Dato({ etiqueta, valor, unidad, detalle, icono, pie, href, urgente = false }: { etiqueta: string; valor: string; unidad?: string; detalle?: React.ReactNode; icono: React.ReactNode; pie?: React.ReactNode; href?: string; urgente?: boolean }) {
+function Dato({ etiqueta, valor, unidad, detalle, icono, grafico, pie, href, urgente = false }: { etiqueta: string; valor: string; unidad?: string; detalle?: React.ReactNode; icono: React.ReactNode; grafico?: React.ReactNode; pie?: React.ReactNode; href?: string; urgente?: boolean }) {
   const rojo = urgente && valor !== '0';
   return (
-    <div className="px-5 py-3.5">
+    <div className="flex flex-1 flex-col justify-center rounded-xl bg-[#F6F8FB] px-4 py-3">
       <div className="flex items-center gap-2 text-xs font-medium text-[var(--suave)]">
-        <span className={`grid h-6 w-6 place-items-center rounded-md ${rojo ? 'bg-[var(--rojo-suave)] text-[var(--rojo)]' : 'bg-[var(--acento-suave)] text-[var(--acento)]'}`}>{icono}</span>
-        <span className="min-w-0 flex-1">{etiqueta}</span>
+        <span className={`grid h-5 w-5 place-items-center rounded-md ${rojo ? 'bg-[var(--rojo-suave)] text-[var(--rojo)]' : 'bg-[var(--acento-suave)] text-[var(--acento)]'}`}>{icono}</span>
+        <span className="min-w-0 flex-1 truncate">{etiqueta}</span>
         {href && (
           <Link href={href} className="inline-flex shrink-0 items-center gap-1 font-medium text-[var(--acento)] hover:underline">
             Ver lista <I.Flecha className="h-3 w-3" />
           </Link>
         )}
       </div>
-      <div className="mt-2 flex items-baseline gap-2">
-        <span className={`text-[28px] font-semibold leading-none tracking-tight tabular-nums ${rojo ? 'text-[var(--rojo)]' : 'text-[var(--marino)]'}`}>{valor}</span>
-        {unidad && <span className="text-sm text-[var(--suave)]">{unidad}</span>}
+      <div className="mt-2 flex items-end gap-4">
+        <div className="min-w-0 shrink-0">
+          <div className={`text-[28px] font-semibold leading-none tracking-tight tabular-nums ${rojo ? 'text-[var(--rojo)]' : 'text-[var(--marino)]'}`}>{valor}</div>
+          {unidad && <div className="mt-1 text-xs text-[var(--suave)]">{unidad}</div>}
+        </div>
+        {grafico && <div className="min-w-0 flex-1">{grafico}</div>}
       </div>
-      {detalle && <div className="mt-1.5 text-xs leading-relaxed text-[var(--suave)]">{detalle}</div>}
+      {detalle && <div className="mt-1.5 text-xs leading-snug text-[var(--suave)]">{detalle}</div>}
       {pie && <div className="mt-2">{pie}</div>}
     </div>
+  );
+}
+
+/* Los gráficos de la tarjeta de resumen. Cada uno es una sola serie, sin ejes: la cifra grande ya
+   dice el total y el gráfico sólo cómo se reparte. El detalle de cada marca va al pasar el cursor y
+   en su nombre accesible, para que nada dependa sólo del color. */
+
+/**
+ * Un punto por proceso que vence en el período; rojo lleno los que vencen en 3 días o menos, el
+ * mismo corte de urgencia de los procesos sin actualizar. Con muchos, una barra: los puntos dejan
+ * de contarse a simple vista.
+ */
+function PuntosUrgencia({ dias }: { dias: number[] }) {
+  const urgentes = dias.filter((d) => d <= 3).length;
+  const leyenda = `${urgentes} en 3 días o menos`;
+  if (dias.length === 0) return null;
+  const marcas = [...dias].sort((a, b) => a - b);
+  return (
+    <figure aria-label={`${leyenda}, de ${dias.length}`} className="flex flex-col items-end gap-1.5">
+      {marcas.length <= 26 ? (
+        <div className="flex max-w-[150px] flex-wrap justify-end gap-[3px]" aria-hidden>
+          {marcas.map((d, i) => (
+            <span
+              key={i}
+              title={d <= 0 ? 'Vence hoy' : `Vence en ${d} ${d === 1 ? 'día' : 'días'}`}
+              className={`h-2 w-2 rounded-full ${d <= 3 ? 'bg-[var(--rojo)]' : 'border-[1.5px] border-[var(--rojo)]/40 bg-white'}`}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="flex h-2 w-[150px] overflow-hidden rounded-full bg-[var(--rojo-suave)]" aria-hidden>
+          <span className="h-full rounded-full bg-[var(--rojo)]" style={{ width: `${(urgentes / dias.length) * 100}%` }} />
+        </div>
+      )}
+      <figcaption className="text-[11px] leading-none text-[var(--suave)]">{leyenda}</figcaption>
+    </figure>
+  );
+}
+
+/** El monto de cada propuesta como parte del total: muestra si la suma es una grande o varias parejas. */
+function BarraPartes({ partes, total }: { partes: { id: string; nombre: string; monto: number }[]; total: number }) {
+  if (partes.length === 0 || total <= 0) return null;
+  const mayor = partes[0]!;
+  return (
+    <figure aria-label={partes.map((x) => `${x.nombre}: ${compacto(x.monto)}`).join('; ')} className="flex flex-col items-end gap-1.5">
+      <div className="flex h-2 w-full max-w-[150px] gap-0.5" aria-hidden>
+        {partes.map((x, i) => (
+          <span
+            key={x.id}
+            title={`${x.nombre} · ${compacto(x.monto)}`}
+            className={`h-full rounded-full ${i === 0 ? 'bg-[var(--acento)]' : 'bg-[var(--acento)]/45'}`}
+            style={{ width: `${(x.monto / total) * 100}%`, minWidth: 4 }}
+          />
+        ))}
+      </div>
+      <figcaption className="text-[11px] leading-none text-[var(--suave)]">
+        La mayor, <b className="font-semibold text-[var(--marino)]">{compacto(mayor.monto)}</b>
+      </figcaption>
+    </figure>
+  );
+}
+
+const INICIAL = ['do', 'lu', 'ma', 'mi', 'ju', 'vi', 'sá'];
+
+/** Lo detectado cada uno de los siete días; hoy en el color de acento y los demás más suaves. */
+function BarrasDias({ porDia, hoy }: { porDia: { dia: string; n: number }[]; hoy: string }) {
+  const max = Math.max(1, ...porDia.map((d) => d.n));
+  return (
+    <figure aria-label={porDia.map((d) => `${d.dia === hoy ? 'hoy' : ddmm(d.dia)}: ${d.n}`).join('; ')} className="flex justify-end">
+      <div className="flex items-end gap-1" aria-hidden>
+        {porDia.map((d) => {
+          const esHoy = d.dia === hoy;
+          return (
+            <div key={d.dia} className="flex w-[15px] flex-col items-center gap-1" title={`${esHoy ? 'Hoy' : ddmm(d.dia)}: ${plural(d.n, 'nueva', 'nuevas')}`}>
+              <div className="flex h-8 w-full items-end">
+                {d.n > 0 ? (
+                  <span className={`w-full rounded-t-[3px] ${esHoy ? 'bg-[var(--acento)]' : 'bg-[var(--acento)]/35'}`} style={{ height: `${Math.max(12, (d.n / max) * 100)}%` }} />
+                ) : (
+                  <span className="h-[2px] w-full rounded-full bg-[var(--borde)]" />
+                )}
+              </div>
+              <span className={`text-[9px] leading-none ${esHoy ? 'font-semibold text-[var(--marino)]' : 'text-[var(--suave)]'}`}>{INICIAL[new Date(`${d.dia}T12:00:00Z`).getUTCDay()]}</span>
+            </div>
+          );
+        })}
+      </div>
+    </figure>
   );
 }
 
@@ -203,7 +295,8 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   const avisos = notificaciones(base, sesion.user.id, hoy);
   const ultima = ultimaBusqueda(base);
   // Los que hay que abrir hoy en el SEACE para saber si la fecha sigue en pie (Willy, 7/12).
-  const sinActualizar = colaDeFichas(base, hoy).hoy.length;
+  const cola = colaDeFichas(base, hoy);
+  const sinActualizar = cola.hoy.length;
 
   const hoyMismo = p.filas.filter((f) => f.dias <= 0).length;
   const nombreRango = RANGOS.find((r) => r.dias === rango)!.nombre;
@@ -264,23 +357,36 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
         </Panel>
         {/* Las cifras en una sola tarjeta, a la derecha y con el ancho de las notificaciones: el gráfico
             sube arriba a la izquierda y los procesos quedan a la vista al entrar (Willy, 7/12). */}
-        <section aria-label="Resumen" className="flex min-w-0 flex-col divide-y divide-[var(--borde)] rounded-2xl border border-[var(--borde)] bg-white shadow-[0_1px_2px_rgba(0,31,61,0.04)]">
+        {/* Cada cifra en su recuadro, separado por aire y no por una línea fina: se distinguen de un
+            vistazo sin que la tarjeta crezca (Willy, 7/12). */}
+        <section aria-label="Resumen" className="flex min-w-0 flex-col gap-1.5 rounded-2xl border border-[var(--borde)] bg-white p-1.5 shadow-[0_1px_2px_rgba(0,31,61,0.04)]">
           <Dato
             etiqueta={`Presentación en ${nombreRango === '1 mes' ? 'el próximo mes' : `los próximos ${nombreRango}`}`}
             icono={<I.Calendario className="h-3.5 w-3.5" />}
             valor={String(p.filas.length)}
             unidad={p.filas.length === 1 ? 'proceso próximo a vencer' : 'procesos próximos a vencer'}
             urgente
+            grafico={<PuntosUrgencia dias={p.filas.map((f) => f.dias)} />}
             // Sin desglose por estado: repetía la cifra de «En preparación» con otro número, porque aquí
             // sólo cuenta lo que vence dentro del rango (Willy, 6/12).
             detalle={hoyMismo > 0 ? <b className="font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b> : undefined}
             // Debajo, los procesos sin actualizar: una fecha de presentación vale lo que la última
             // lectura de su ficha, así que su cuenta va junto a la de lo que vence (Willy, 7/12).
             pie={
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-[var(--fondo)] px-3 py-1.5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5">
                 <span className="text-xs text-[var(--suave)]">
-                  <b className="text-sm font-semibold tabular-nums text-[var(--marino)]">{sinActualizar}</b> {sinActualizar === 1 ? 'proceso sin actualizar' : 'procesos sin actualizar'}
+                  <b className="text-sm font-semibold tabular-nums text-[var(--marino)]">{sinActualizar}</b> sin actualizar
                 </span>
+                {/* Cuánto de lo abierto del SEACE tiene la ficha leída a tiempo: la parte llena es lo que está al día. */}
+                <span
+                  className="h-1.5 w-12 overflow-hidden rounded-full bg-[var(--verde-suave)]"
+                  role="img"
+                  aria-label={`${cola.alDia} al día de ${cola.alDia + sinActualizar}`}
+                  title={`${cola.alDia} al día de ${cola.alDia + sinActualizar}`}
+                >
+                  <span className="block h-full rounded-full bg-[var(--verde)]" style={{ width: `${cola.alDia + sinActualizar ? (cola.alDia / (cola.alDia + sinActualizar)) * 100 : 0}%` }} />
+                </span>
+                <span className="text-[11px] tabular-nums text-[var(--suave)]">{cola.alDia} al día</span>
                 <Link href="/convocatorias/sin-actualizar" className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
                   Ver lista <I.Flecha className="h-3 w-3" />
                 </Link>
@@ -291,15 +397,20 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             etiqueta="En preparación"
             icono={<I.Lista className="h-3.5 w-3.5" />}
             valor={String(prep.n)}
-            unidad={prep.n === 1 ? 'propuesta' : 'propuestas'}
+            unidad={`${prep.n === 1 ? 'propuesta' : 'propuestas'} · ${compacto(prep.monto)}`}
             href="/convocatorias?v=todas&e=preparacion"
+            grafico={<BarraPartes partes={prep.partes} total={prep.monto} />}
             detalle={
               <>
-                Suman <b className="font-semibold text-[var(--marino)]">{compacto(prep.monto)}</b>
-                {prep.sinMonto > 0 && <b className="font-medium text-[var(--ambar)]">. {plural(prep.sinMonto, 'no tiene monto', 'no tienen monto')}: el total es un piso</b>}
-                {prep.otraMoneda > 0 && <>. {prep.otraMoneda} en otra moneda, fuera de la suma</>}.
-                {prep.fechaPasada.porPasar > 0 && <span className="mt-1 block">{plural(prep.fechaPasada.porPasar, 'ya se presentó: pasa', 'ya se presentaron: pasan')} a Presentadas en el próximo cuarto de hora.</span>}
-                {prep.fechaPasada.elevadas > 0 && <span className="mt-1 block">{plural(prep.fechaPasada.elevadas, 'tiene', 'tienen')} la presentación ya pasada y {prep.fechaPasada.elevadas === 1 ? 'está elevada' : 'están elevadas'} al OECE: {prep.fechaPasada.elevadas === 1 ? 'espera' : 'esperan'} el pronunciamiento.</span>}
+                {prep.sinMonto > 0 && <b className="block font-medium text-[var(--ambar)]">{plural(prep.sinMonto, 'no tiene monto', 'no tienen monto')}: el total es un piso.</b>}
+                {prep.otraMoneda > 0 && <span className="block">{prep.otraMoneda} en otra moneda, fuera de la suma.</span>}
+                {prep.fechaPasada.porPasar > 0 && <span className="block">{plural(prep.fechaPasada.porPasar, 'ya se presentó: pasa', 'ya se presentaron: pasan')} a Presentadas en el próximo cuarto de hora.</span>}
+                {prep.fechaPasada.elevadas > 0 && (
+                  <span className="flex items-center gap-1.5 text-[var(--ambar)]">
+                    <I.Pausa className="h-3 w-3 shrink-0" />
+                    {prep.fechaPasada.elevadas === 1 ? '1 con la presentación pasada, elevada al OECE' : `${prep.fechaPasada.elevadas} con la presentación pasada, elevadas al OECE`}
+                  </span>
+                )}
               </>
             }
           />
@@ -311,7 +422,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             valor={String(det.semana)}
             unidad={det.semana === 1 ? 'nueva en la cartera' : 'nuevas en la cartera'}
             href="/convocatorias/detectadas"
-            detalle={`Hoy, ${det.hoy}. Ayer, ${det.ayer}.`}
+            grafico={<BarrasDias porDia={det.porDia} hoy={hoy} />}
           />
         </section>
       </div>

@@ -7,6 +7,7 @@ import { GRACIA_DIAS } from '@/core/cartera/clasificacion';
 import type { Oportunidad } from '../db/schema';
 import { cerrarPresentadasSinResultado, pasarAPresentadas, reabrirPresentadasPostergadas, VENCIDA_SIN_GBO } from '@/core/cartera/decision';
 import { crearProcesoDesde } from './oportunidades';
+import { completarClasificacion } from '@/core/cartera/tipologia';
 import { condicionVista } from './radar';
 
 /**
@@ -86,13 +87,19 @@ export function incorporarOportunidad(
   if (o.proceso_id) return { procesoId: o.proceso_id, nueva: false };
   return db.transaction(() => {
     const ya = procesoExistente(db, o);
-    const procesoId = ya ?? crearProcesoDesde(db, o, o.linea_sugerida, 'POR_REVISAR', autor);
+    // Sin línea: la línea es la hoja del Excel y queda como rastro de él. Lo que antes copiaba de la
+    // detección (CARRETERAS, COLEGIOS…) repetía el sector en mayúsculas (Willy, 2026-12-07).
+    const procesoId = ya ?? crearProcesoDesde(db, o, null, 'POR_REVISAR', autor);
     db.prepare(`UPDATE oportunidades SET estado = 'EN_CARTERA', proceso_id = ?, decidida_en = COALESCE(decidida_en, ?) WHERE id = ?`).run(
       procesoId,
       ahoraISO(),
       o.id,
     );
-    if (ya) registrarHistorial(db, { autor, proceso_id: procesoId, campo: `oportunidad.${o.id}`, valor_anterior: o.estado, valor_nuevo: 'EN_CARTERA', tipo: 'CAMBIO' });
+    if (ya) {
+      registrarHistorial(db, { autor, proceso_id: procesoId, campo: `oportunidad.${o.id}`, valor_anterior: o.estado, valor_nuevo: 'EN_CARTERA', tipo: 'CAMBIO' });
+      // El proceso que ya estaba (casi siempre del Excel) gana lo que el radar sabe y a él le falta.
+      completarClasificacion(db, [procesoId]);
+    }
     else recalcular(db, procesoId, hoy, cfg);
     return { procesoId, nueva: !ya };
   })();
@@ -145,5 +152,8 @@ export function incorporarRadar(db: DB, hoy: string): Incorporacion {
     if (e.nueva) r.nuevas++;
     else r.enlazadas++;
   }
+  // Lo que haya entrado sin tipo, sector o canal por otro camino (alta manual vieja, siembra del
+  // repositorio) se completa aquí, con rastro en el historial.
+  db.transaction(() => completarClasificacion(db))();
   return r;
 }

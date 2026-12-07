@@ -5,7 +5,8 @@ import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { hoyLima, sumarDias } from '@/core/cartera/engine/deadlines';
 import { dia } from '@/core/formato/fecha';
 import { NOMBRE_ESTADO, TONO_ESTADO, filasCartera, filtrarCartera, procesosDetectados, type EstadoCartera, type FilaCartera } from '@/core/cartera/vista';
-import { NOMBRE_SECTOR } from '@/core/cartera/clasificacion';
+import { CANALES, NOMBRE_CANAL, NOMBRE_SECTOR, NOMBRE_TIPO, SECTORES } from '@/core/cartera/clasificacion';
+import { deLaHoja } from '@/core/cartera/tipologia';
 import { DETECTADAS, esDetectada } from '@/core/postulaciones/db/consultas';
 import { millones } from '@/components/repositorio/ui';
 import { BotonEnvio } from '@/components/BotonEnvio';
@@ -28,10 +29,62 @@ export const dynamic = 'force-dynamic';
 const VISTAS = [
   { id: 'todas', texto: 'Todas', incluye: (_e?: EstadoCartera, _f?: FilaCartera) => true },
   { id: 'consultoria', texto: 'Consultoría de obra', incluye: (_e: EstadoCartera, f?: FilaCartera, _h?: string) => f?.familia === 'CONSULTORIA' },
-  { id: 'oxi', texto: 'OXI', incluye: (_e: EstadoCartera, f?: FilaCartera, _h?: string) => f?.familia === 'OXI' },
-  { id: 'obras', texto: 'Obras', incluye: (_e: EstadoCartera, f?: FilaCartera, _h?: string) => f?.familia === 'OBRA' },
+  { id: 'obras', texto: 'Ejecución de obra', incluye: (_e: EstadoCartera, f?: FilaCartera, _h?: string) => f?.familia === 'OBRA' },
   { id: 'servicios', texto: 'Servicios', incluye: (_e: EstadoCartera, f?: FilaCartera, _h?: string) => f?.familia === 'SERVICIO' },
 ] as const;
+
+/**
+ * Sector y canal, los otros dos ejes con que GBO reparte la cartera (Willy, 2026-12-07; ver
+ * db/migrations/051_canal.sql). Las pestañas son el tipo de trabajo; estos dos van en «Más filtros».
+ * «Sin sector» se puede pedir: lo que no se sabe también se busca.
+ */
+const SIN_SECTOR = 'ninguno';
+const pasaSector = (f: FilaCartera, s: string) => !s || (s === SIN_SECTOR ? !f.sector : f.sector === s);
+const pasaCanal = (f: FilaCartera, c: string) => !c || f.canal === c;
+const canalDe = (c?: string) => CANALES.find(([k]) => k.toLowerCase() === (c ?? '').toLowerCase())?.[0] ?? '';
+const sectorDe = (s?: string) => (s === SIN_SECTOR ? SIN_SECTOR : SECTORES.find(([k]) => k === s)?.[0] ?? '');
+
+/** Las líneas que escribía el radar (`linea_sugerida`), que eran un sector. */
+const SECTOR_DE_LINEA_RADAR: Record<string, string> = { CARRETERAS: 'CARRETERA', COLEGIOS: 'COLEGIOS', HOSPITALES: 'HOSPITALES', SANEAMIENTO: 'SANEAMIENTO' };
+
+/** La pestaña de cada tipo de trabajo. */
+const VISTA_DE_TIPO: Record<string, string> = { CONSULTORIA: 'consultoria', OBRA: 'obras', SERVICIO: 'servicios' };
+
+/**
+ * Un enlace guardado antes de los tres ejes, traducido a los filtros de ahora y sin perder el resto
+ * de la dirección; null si no hace falta. Como FILTRO_ANTERIOR con los estados: un filtro viejo que
+ * se ignorara abriría la lista entera sin decir por qué.
+ */
+function enlaceAnterior(sp: Record<string, string | string[] | undefined>): string | null {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(sp)) for (const x of v == null ? [] : [v].flat()) q.append(k, x);
+  let cambio = false;
+  if (q.get('v') === 'oxi') {
+    q.delete('v');
+    q.set('c', 'oxi');
+    cambio = true;
+  }
+  if (q.get('s') === 'INTERNACIONAL') {
+    q.delete('s');
+    q.set('c', 'internacional');
+    cambio = true;
+  } else if (q.get('s') === 'SUELOS') {
+    q.set('s', 'ENERGIA');
+    cambio = true;
+  }
+  const l = q.get('l');
+  if (l !== null) {
+    q.delete('l');
+    cambio = true;
+    // Una línea del radar, en mayúsculas, era sólo un sector; una hoja del Excel dice también tipo y canal.
+    const radar = l === l.toUpperCase();
+    const h = radar ? { sector: SECTOR_DE_LINEA_RADAR[l] } : deLaHoja(l);
+    if (h.sector && !q.get('s')) q.set('s', h.sector);
+    if (!radar && h.canal && h.canal !== 'NACIONAL' && !q.get('c')) q.set('c', h.canal.toLowerCase());
+    if (!radar && h.familia && !q.get('v')) q.set('v', VISTA_DE_TIPO[h.familia]!);
+  }
+  return cambio ? `/convocatorias${q.size ? `?${q}` : ''}` : null;
+}
 
 /**
  * El filtro de estado son los cuatro estados, con el mismo nombre que la pastilla de la tabla:
@@ -79,12 +132,16 @@ function estadosDe(e?: string | string[]): readonly EstadoCartera[] {
 const idsDe = (es: readonly EstadoCartera[]) =>
   es.length === ABIERTOS.length && ABIERTOS.every((x) => es.includes(x)) ? '' : ESTADOS_ORDEN.filter((k) => es.includes(k)).map((k) => ID_ESTADO[k]).join(',');
 
-export default async function Convocatorias({ searchParams }: { searchParams: Promise<{ v?: string; q?: string; ficha?: string; id?: string; d?: string; importado?: string; l?: string; fd?: string; fh?: string; mmin?: string; mmax?: string; o?: string; e?: string | string[]; s?: string }> }) {
+export default async function Convocatorias({ searchParams }: { searchParams: Promise<{ v?: string; q?: string; ficha?: string; id?: string; d?: string; importado?: string; fd?: string; fh?: string; mmin?: string; mmax?: string; o?: string; e?: string | string[]; s?: string; c?: string; l?: string }> }) {
   const sp = await searchParams;
   // El cajón lateral de una convocatoria quedó atrás: ahora tiene página propia. Los enlaces viejos
   // —?id=, que todavía usa el plantel, y ?ficha=— siguen funcionando, pero llevan ahí.
   const suelto = sp.id ?? sp.ficha;
   if (suelto) redirect(`/convocatorias/${suelto}`);
+  // La pestaña OXI pasó a ser el canal Obras por Impuestos, y la línea dejó de ser filtro: un enlace
+  // guardado lleva a lo mismo con los filtros de ahora.
+  const anterior = enlaceAnterior(sp);
+  if (anterior) redirect(anterior);
   const base = db();
   const hoy = hoyLima();
   const cfg = leerConfiguracion(base);
@@ -94,7 +151,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
   // Desde el Centro de control: «detectadas hoy» lleva a esas convocatorias dentro de la cartera.
   const detectada = esDetectada(sp.d) ? sp.d : null;
   const detectadas = detectada ? procesosDetectados(base, hoy, detectada) : null;
-  // Se abre en todas las familias y sólo en lo abierto: ordenada por fecha, lo que vence pronto queda arriba.
+  // Se abre en todos los tipos de trabajo y sólo en lo abierto: ordenada por fecha, lo que vence pronto queda arriba.
   const vista = VISTAS.find((v) => v.id === sp.v) ?? VISTAS[0];
   const q = (sp.q ?? '').trim().toLowerCase();
   const FECHA = /^\d{4}-\d{2}-\d{2}$/;
@@ -114,32 +171,35 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
   // El valor de `e` ya normalizado: vacío si son los tres abiertos de siempre.
   const eIds = idsDe(elegidos);
   const incluyeEstado = (f: FilaCartera) => elegidos.includes(f.estado);
-  const sector = sp.s ?? '';
-  const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q || eIds || sector || detectada);
+  const sector = sectorDe(sp.s);
+  const canal = canalDe(sp.c);
+  const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || q || eIds || sector || canal || detectada);
   // Cuántos filtros de «Más filtros» están puestos: la cifra en el botón dice que hay algo escondido.
   // Las fechas cuentan sólo si no son uno de los botones rápidos, que ya se ven marcados afuera; el
   // monto, sólo si se entendió (un «abc» no filtra y no se cuenta).
   const rangoPropio = !!(filtro.desde || filtro.hasta) && !RAPIDOS.some((n) => filtro.desde === hoy && filtro.hasta === sumarDias(hoy, n));
-  const puestos = [eIds, sector, sp.l, filtro.min != null || filtro.max != null, rangoPropio].filter(Boolean).length;
+  const puestos = [eIds, sector, canal, filtro.min != null || filtro.max != null, rangoPropio].filter(Boolean).length;
   // Todo filtro menos la pestaña. La cifra de cada pestaña usa los mismos, para que diga cuántas
   // filas se ven al abrirla: con estado y sector dentro de «Más filtros», una cifra que no los
   // contara no coincidiría con la lista (Willy, 7/12).
-  const pasaSinEstado = (f: FilaCartera) =>
-    (!detectadas || detectadas.has(f.id)) && (!sector || f.sector === sector) && (!sp.l || f.linea === sp.l) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q)));
+  const pasaBusqueda = (f: FilaCartera) =>
+    (!detectadas || detectadas.has(f.id)) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q)));
+  const pasaSinEstado = (f: FilaCartera) => pasaBusqueda(f) && pasaSector(f, sector) && pasaCanal(f, canal);
   const pasa = (f: FilaCartera) => incluyeEstado(f) && pasaSinEstado(f);
   const enVista = (v: (typeof VISTAS)[number]) => filtrarCartera(todas.filter((f) => v.incluye(f.estado, f) && pasa(f)), filtro);
   const filas = enVista(vista);
-  const lineas = [...new Set(todas.map((f) => f.linea).filter(Boolean) as string[])].sort();
-  // Los sectores que esta pestaña tiene de verdad: ofrecer «Hospitales» en una familia sin hospitales
-  // es un filtro que siempre devuelve cero.
-  const sectores = [...new Set(todas.filter((f) => vista.incluye(f.estado, f)).map((f) => f.sector).filter(Boolean) as string[])].sort();
+  // Cuántas filas daría cada opción de sector y de canal con el resto de lo puesto, igual que las
+  // casillas de estado: la cifra dice lo que se va a ver al elegirla.
+  const cuantas = (prueba: (f: FilaCartera) => boolean) =>
+    filtrarCartera(todas.filter((f) => vista.incluye(f.estado, f) && incluyeEstado(f) && pasaBusqueda(f) && prueba(f)), filtro).length;
 
   const href = (extra: Record<string, string | undefined>) => {
     const p = new URLSearchParams();
     if (sp.v) p.set('v', sp.v);
     if (sp.q) p.set('q', sp.q);
-    if (sp.l) p.set('l', sp.l);
-    for (const k of ['fd', 'fh', 'mmin', 'mmax', 'o', 's', 'd'] as const) if (sp[k]) p.set(k, sp[k]!);
+    for (const k of ['fd', 'fh', 'mmin', 'mmax', 'o', 'd'] as const) if (sp[k]) p.set(k, sp[k]!);
+    if (sector) p.set('s', sector);
+    if (canal) p.set('c', canal.toLowerCase());
     if (eIds) p.set('e', eIds);
     for (const [k, v] of Object.entries(extra)) if (v) p.set(k, v);
     for (const [k, v] of Object.entries(extra)) if (v === '') p.delete(k);
@@ -215,7 +275,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
 
       {/* Lo que está puesto en «Más filtros» fuera de lo de siempre, a la vista y con su ✕: si no, no se
           sabría por qué la lista muestra menos. «Detectadas» llega desde el Centro. */}
-      {(eIds || sector || detectada) && (
+      {(eIds || sector || canal || detectada) && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {eIds && (
             <Link href={href({ e: '' })} className="whitespace-nowrap rounded-full bg-[var(--acento-suave)] px-3 py-1 text-[var(--acento)] hover:opacity-80" title="Volver a los tres estados abiertos">
@@ -224,7 +284,12 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
           )}
           {sector && (
             <Link href={href({ s: '' })} className="whitespace-nowrap rounded-full bg-[var(--acento-suave)] px-3 py-1 text-[var(--acento)] hover:opacity-80" title="Quitar este filtro">
-              {NOMBRE_SECTOR[sector] ?? sector} ✕
+              {sector === SIN_SECTOR ? 'Sin sector' : NOMBRE_SECTOR[sector]} ✕
+            </Link>
+          )}
+          {canal && (
+            <Link href={href({ c: '' })} className="whitespace-nowrap rounded-full bg-[var(--acento-suave)] px-3 py-1 text-[var(--acento)] hover:opacity-80" title="Quitar este filtro">
+              {NOMBRE_CANAL[canal]} ✕
             </Link>
           )}
           {detectada && (
@@ -285,7 +350,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
           {filtro.hasta && <input type="hidden" name="fh" value={filtro.hasta} />}
           {eIds && <input type="hidden" name="e" value={eIds} />}
           {sector && <input type="hidden" name="s" value={sector} />}
-          {sp.l && <input type="hidden" name="l" value={sp.l} />}
+          {canal && <input type="hidden" name="c" value={canal.toLowerCase()} />}
           {sp.mmin && <input type="hidden" name="mmin" value={sp.mmin} />}
           {sp.mmax && <input type="hidden" name="mmax" value={sp.mmax} />}
           {filtro.orden === 'monto' && <input type="hidden" name="o" value="monto" />}
@@ -322,19 +387,30 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
               </div>
               <p className="mt-1 text-[11px] text-[var(--suave)]">Sin ninguno marcado, se muestran los tres abiertos.</p>
             </fieldset>
-            {(sectores.length > 1 || sector) && (
+            <div className="grid grid-cols-2 gap-3">
               <label className="block">
                 <span className="mb-1 block text-xs text-[var(--suave)]">Sector</span>
                 <select name="s" defaultValue={sector} aria-label="Sector" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
-                  <option value="">Todos</option>
-                  {[...new Set([...sectores, ...(sector ? [sector] : [])])].sort().map((x) => (
-                    <option key={x} value={x}>
-                      {NOMBRE_SECTOR[x] ?? x}
+                  <option value="">Todos ({cuantas((f) => pasaCanal(f, canal))})</option>
+                  {[...SECTORES.map(([k, nombre]) => [k, nombre] as const), [SIN_SECTOR, 'Sin sector'] as const].map(([k, nombre]) => (
+                    <option key={k} value={k}>
+                      {nombre} ({cuantas((f) => pasaSector(f, k) && pasaCanal(f, canal))})
                     </option>
                   ))}
                 </select>
               </label>
-            )}
+              <label className="block">
+                <span className="mb-1 block text-xs text-[var(--suave)]">Canal</span>
+                <select name="c" defaultValue={canal.toLowerCase()} aria-label="Canal" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
+                  <option value="">Todos ({cuantas((f) => pasaSector(f, sector))})</option>
+                  {CANALES.map(([k, nombre]) => (
+                    <option key={k} value={k.toLowerCase()}>
+                      {nombre} ({cuantas((f) => pasaCanal(f, k) && pasaSector(f, sector))})
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
             <fieldset>
               <legend className="mb-1 text-xs text-[var(--suave)]">Presentación entre</legend>
               <div className="flex items-center gap-2">
@@ -351,16 +427,6 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
                 <input name="mmax" inputMode="decimal" defaultValue={sp.mmax ?? ''} placeholder="hasta" aria-label="Hasta, en millones" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-right tabular-nums" />
               </div>
             </fieldset>
-            <label className="block">
-              <span className="mb-1 block text-xs text-[var(--suave)]">Línea</span>
-              {/* Sin guardar al elegir: con estado y sector en el mismo cajón, «Aplicar» lo manda todo junto. */}
-              <select name="l" defaultValue={sp.l ?? ''} aria-label="Línea de negocio" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
-                <option value="">Todas</option>
-                {lineas.map((l) => (
-                  <option key={l}>{l}</option>
-                ))}
-              </select>
-            </label>
             <div className="flex items-center justify-between">
               <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 font-medium text-white hover:bg-[var(--marino-2)]">Aplicar</button>
               {conFiltro && (
@@ -417,7 +483,16 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
                     <Link href={abrir(f)} scroll={false} className="group block">
                       <span className="line-clamp-2 font-semibold leading-snug text-[var(--marino)] group-hover:underline">{f.titulo}</span>
                       <span className="mt-0.5 block truncate text-xs text-[var(--suave)]">
-                        {[f.linea, f.entidad, f.nomenclatura ?? 'sin nomenclatura'].filter(Boolean).join(' · ')}
+                        {[
+                          // En «Todas» el tipo de trabajo es lo que distingue una obra de su supervisión; en su pestaña ya se sabe.
+                          vista.id === 'todas' || !f.familia ? (f.familia ? NOMBRE_TIPO[f.familia] : 'Sin tipo de trabajo') : null,
+                          f.sector ? NOMBRE_SECTOR[f.sector] : 'Sin sector',
+                          f.canal ? (f.canal !== 'NACIONAL' ? NOMBRE_CANAL[f.canal] : null) : 'Canal por confirmar',
+                          f.entidad,
+                          f.nomenclatura ?? 'sin nomenclatura',
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
                       </span>
                     </Link>
                     {f.incidenciaTono === 'AVISO' && f.incidencia && (

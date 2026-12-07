@@ -11,6 +11,7 @@ import { recalcular, marcarRevision } from '@/core/cartera/engine/recalculo';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 import { accion, errorDeUso, SESION_VENCIDA, type Resultado } from '@/core/resultado';
+import { CANALES, SECTORES, TIPOS_TRABAJO } from '@/core/cartera/clasificacion';
 
 const DECISIONES_REGISTRO = ['POR_REVISAR', 'PARTICIPAR', 'PRESENTADO'] as const;
 
@@ -23,7 +24,11 @@ const fecha = z
 const esquema = z.object({
   origen: z.enum(['SEACE', 'MANUAL']),
   nomenclatura: z.string().max(120).transform((v) => v.trim()),
-  linea: z.string().min(1, 'Falta elegir la línea').max(60),
+  familia: z.enum(TIPOS_TRABAJO.map(([k]) => k) as [string, ...string[]], { message: 'Falta elegir el tipo de trabajo' }),
+  // '' es «Por confirmar» y 'ninguno' es «Ninguno de estos»: los dos se guardan vacíos, pero sólo el
+  // segundo es una respuesta de la persona (ver el historial más abajo).
+  sector: z.union([z.literal(''), z.literal('ninguno'), z.enum(SECTORES.map(([k]) => k) as [string, ...string[]])]),
+  canal: z.enum(CANALES.map(([k]) => k) as [string, ...string[]]).default('NACIONAL'),
   entidad: z.string().max(300).transform((v) => v.trim() || null),
   objeto: z.string().max(2000).transform((v) => v.trim() || null),
   tipo: z.string().max(120).transform((v) => v.trim() || null),
@@ -80,7 +85,7 @@ export async function registrarProceso(form: FormData): Promise<Resultado> {
         {
           nomenclatura: d.nomenclatura || null,
           origen: d.origen,
-          linea: d.linea,
+          linea: null,
           entidad: d.entidad,
           objeto: d.objeto,
           tipo: d.tipo,
@@ -93,6 +98,14 @@ export async function registrarProceso(form: FormData): Promise<Resultado> {
         },
         sesion.user.id,
       );
+      const sector = d.sector === '' || d.sector === 'ninguno' ? null : d.sector;
+      base.prepare('UPDATE procesos SET familia = ?, sector = ?, canal = ? WHERE id = ?').run(d.familia, sector, d.canal, nuevo);
+      // Lo que eligió la persona queda en el historial con su nombre: la pasada de 15 minutos no lo vuelve
+      // a deducir, ni siquiera un «Ninguno de estos» (completarClasificacion lo lee de ahí). «Por
+      // confirmar» no se anota: es justamente lo que se deja para el radar o el Excel.
+      const elegidos = { familia: d.familia, canal: d.canal, ...(d.sector ? { sector } : {}) };
+      for (const [campo, valor] of Object.entries(elegidos))
+        registrarHistorial(base, { autor: sesion.user.id, proceso_id: nuevo, campo, valor_nuevo: valor, tipo: 'EDICION' });
       const inserta = base.prepare(
         `INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, ?, ?, 'MANUAL', 'MANUAL', ?)`,
       );

@@ -27,7 +27,8 @@ const SENALES: [string, RegExp][] = [
   ['HOSPITALES', /\b(hospital|establecimiento de salud|ee\.?ss\.?|centro de salud|posta|essalud|minsa)\b/i],
   ['SANEAMIENTO', /\b(saneamiento|agua potable|alcantarillado|ptar|ptap|desag[üu]e|agua y)\b/i],
   ['CARRETERA', /\b(carretera|puente|vial|v[ií]a |pavimento|tramo|km\b|camino|transitabilidad|trocha)/i],
-  ['SUELOS', /\b(mec[aá]nica de suelos|estudio de suelos|diamantina|perforacion|calicata)/i],
+  // Suelos y geotecnia van con «Energía y otras infraestructuras», como en el prompt (7/12).
+  ['ENERGIA', /\b(mec[aá]nica de suelos|estudio de suelos|diamantina|perforacion|calicata)/i],
 ];
 
 const db = abrirBase(process.env.DATABASE_PATH ?? './data/licitation-auditor.db');

@@ -32,19 +32,45 @@ export function diasVencida(presentacion: string | null, hoy: string): number | 
  *
  * Los usan las convocatorias para repartirse y los profesionales del repositorio para decir en qué
  * tipo de obra han trabajado. Dos listas separadas se habrían desincronizado al primer sector nuevo.
+ *
+ * Son los cinco del prompt de GBO, en su orden y con sus nombres (Willy, 2026-12-07). «Energía y
+ * otras infraestructuras» reúne también suelos, geotecnia y servicios técnicos, como dice el prompt.
+ * Internacionales y Obras por Impuestos no son sectores sino canales (`CANALES`): adentro hay vías,
+ * colegios y saneamiento.
  */
 export const SECTORES = [
-  ['CARRETERA', 'Carreteras'],
-  ['COLEGIOS', 'Colegios'],
-  ['HOSPITALES', 'Hospitales'],
-  ['SANEAMIENTO', 'Saneamiento'],
-  ['SUELOS', 'Mecánica de suelos'],
-  ['INTERNACIONAL', 'Internacionales'],
+  ['CARRETERA', 'Carreteras y transporte'],
+  ['COLEGIOS', 'Colegios y educación'],
+  ['HOSPITALES', 'Hospitales y salud'],
+  ['SANEAMIENTO', 'Agua, saneamiento y riego'],
+  ['ENERGIA', 'Energía y otras infraestructuras'],
 ] as const satisfies readonly (readonly [string, string])[];
 
 export type Sector = (typeof SECTORES)[number][0];
 
 export const NOMBRE_SECTOR: Record<string, string> = Object.fromEntries(SECTORES);
+
+/**
+ * El tipo de trabajo: la columna CLASE del Excel de Mónica. Se guarda en `procesos.familia`.
+ * OXI dejó de ser un tipo de trabajo el 2026-12-07: es un canal, y sus procesos son supervisiones
+ * o ejecuciones como cualquier otro.
+ */
+export const TIPOS_TRABAJO = [
+  ['CONSULTORIA', 'Consultoría de obra'],
+  ['OBRA', 'Ejecución de obra'],
+  ['SERVICIO', 'Servicio'],
+] as const satisfies readonly (readonly [string, string])[];
+
+export const NOMBRE_TIPO: Record<string, string> = Object.fromEntries(TIPOS_TRABAJO);
+
+/** Cómo se convoca y se financia: las dos hojas del Excel que no son de un sector. */
+export const CANALES = [
+  ['NACIONAL', 'Nacional'],
+  ['OXI', 'Obras por Impuestos'],
+  ['INTERNACIONAL', 'Internacional'],
+] as const satisfies readonly (readonly [string, string])[];
+
+export const NOMBRE_CANAL: Record<string, string> = Object.fromEntries(CANALES);
 
 /** Los sectores de un profesional, guardados como códigos separados por coma. */
 export function leerSectores(csv: string | null): string[] {

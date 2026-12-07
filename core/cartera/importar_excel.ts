@@ -7,6 +7,7 @@ import { ETAPAS_CERRADAS, type Etapa } from '@/core/cartera/engine/lifecycle';
 import { crearEmpresa, guardarCandidato } from '@/core/repositorio/repo';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { recalcular } from '@/core/cartera/engine/recalculo';
+import { aplicarDelExcel, completarClasificacion, esClase } from '@/core/cartera/tipologia';
 
 /**
  * Importa el Excel de cartera de Mónica (CARTERA_PROCESOS_*.xlsx) a la plataforma.
@@ -296,9 +297,22 @@ export function importarFilas(db: DB, filas: FilaExcel[], usuario: string, hoy =
              cliente = COALESCE(cliente, ?),
              observaciones = CASE WHEN observaciones IS NULL THEN ? WHEN ? IS NULL OR instr(observaciones, ?) > 0 THEN observaciones ELSE observaciones || char(10) || ? END,
              origen_migracion = COALESCE(origen_migracion, ?),
+             linea = ?,
+             tipo = ?,
              actualizado_en = ?
            WHERE id = ?`,
-        ).run(f.valor, f.experiencia, f.comite.join(' · ') || null, cliente, observaciones, observaciones, observaciones ?? '', observaciones, `${f.hoja}!B${f.fila}`, ahoraISO(), id);
+        ).run(
+          f.valor, f.experiencia, f.comite.join(' · ') || null, cliente, observaciones, observaciones, observaciones ?? '', observaciones, `${f.hoja}!B${f.fila}`, linea,
+          // La CLASE nueva reemplaza a la de un Excel anterior; el tipo de procedimiento del SEACE se queda.
+          // Si quedara la CLASE vieja, la pasada que corre al final de esta importación la volvería a aplicar.
+          existente.tipo == null || esClase(existente.tipo) ? f.clase : existente.tipo,
+          ahoraISO(), id,
+        );
+        // La hoja es lo último que eligió Mónica: reemplaza la línea que había dejado el radar o un Excel
+        // anterior (nadie la edita en la plataforma). Si quedara la vieja, la pasada de 15 minutos
+        // volvería a leerla y desharía lo que dice la hoja nueva. La hoja y la CLASE corrigen el tipo,
+        // el sector y el canal que había deducido una regla.
+        r.avisos.push(...aplicarDelExcel(db, id, linea, f.clase));
         r.actualizadas++;
       } else {
         id = crearProceso(
@@ -391,6 +405,9 @@ export function importarFilas(db: DB, filas: FilaExcel[], usuario: string, hoy =
     }
     const cfg = leerConfiguracion(db);
     for (const id of cambiados) recalcular(db, id, hoy, cfg);
+    // La hoja dice el tipo de trabajo, el sector y el canal: sin esto, lo importado no cae en
+    // ninguna pestaña (así quedaron 25 procesos del Excel del 4/12 hasta el 7/12).
+    completarClasificacion(db);
   })();
   return r;
 }

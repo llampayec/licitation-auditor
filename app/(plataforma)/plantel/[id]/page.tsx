@@ -13,7 +13,7 @@ import { BotonConfirmar } from '@/components/BotonConfirmar';
 import { FormAccion, MensajeAccion } from '@/components/FormAccion';
 import { SelectAuto } from '@/components/postulaciones/SelectAuto';
 import { Plegable } from '@/components/repositorio/ui';
-import { avance, contrastes, porTipologia, type Contraste } from '@/core/repositorio/contrasteCertificados';
+import { avance, contrastes, porTipologia, tipologiaComparable, type Contraste } from '@/core/repositorio/contrasteCertificados';
 import { Avance, ListaContraste } from '@/components/repositorio/Contraste';
 import { NOMBRE_SECTOR } from '@/core/cartera/clasificacion';
 import {
@@ -54,6 +54,8 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
   // Los certificados de cada persona, una sola vez por pantalla: sirven para elegir —cuántos tiene
   // confirmados contra el registro oficial— y para revisar a los ya elegidos.
   const sector = proceso?.sector ?? null;
+  // Los certificados se ordenan por la tipología de la obra; los candidatos, por el sector del profesional.
+  const tipologia = tipologiaComparable(sector);
   const certificadosDe = new Map<string, Contraste[]>();
   const deQuien = (pid: string) => {
     if (!certificadosDe.has(pid)) certificadosDe.set(pid, contrastes(base, { profesional: pid }));
@@ -61,7 +63,7 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
   };
   const elegidos = [...new Set(fs.map((f) => f.profesional_id).filter((x): x is string => Boolean(x)))];
   const delEquipo = elegidos.flatMap((pid) => deQuien(pid));
-  const { propios, otros } = porTipologia(delEquipo, sector);
+  const { propios, otros } = porTipologia(delEquipo, tipologia);
   const certEquipo = avance(propios);
   const ultimoReporte = new Map(elegidos.map((pid) => [pid, listarVerificaciones(base, pid)[0] ?? null]));
   const conReporte = elegidos.filter((pid) => ultimoReporte.get(pid)).length;
@@ -265,8 +267,8 @@ export default async function PantallaPlantel({ params }: { params: Promise<{ id
           <div>
             <h2 className="text-lg font-semibold text-[var(--marino)]">Certificados del equipo frente al registro oficial</h2>
             <p className="text-sm text-[var(--suave)]">
-              {sector
-                ? `Primero los de ${NOMBRE_SECTOR[sector] ?? sector}, que es la tipología de esta obra. Lo que se confirme aquí cuenta también en el perfil de cada persona.`
+              {tipologia
+                ? `Primero los de ${NOMBRE_SECTOR[tipologia] ?? tipologia}, que es la tipología de esta obra. Lo que se confirme aquí cuenta también en el perfil de cada persona.`
                 : 'Lo que se confirme aquí cuenta también en el perfil de cada persona.'}
             </p>
           </div>

@@ -5,7 +5,7 @@ plan, a los traspasos, a los reportes y a los enunciados de problemas que había
 2026-12-05 (ver «Documentación»). Se actualiza cada vez que cambia algo importante —una medición,
 una decisión, una pieza terminada— y cada cambio se anota al final.
 
-**Última actualización: 2026-12-06.**
+**Última actualización: 2026-12-07.**
 
 Regla para las cifras: cada número dice cuándo se midió y qué cuenta —filas, procesos distintos o
 códigos—, con qué clasificador, si incluye obras y si incluye cerradas. El detalle de cada
@@ -94,11 +94,13 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   evaluar (evidencia §17).
 - **Centro de control según el boceto de Willy** (2026-12-06; `core/centro/inicio.ts`). Arriba a
   la izquierda, las presentaciones por fecha; a la derecha, una tarjeta de resumen con tres
-  cifras: presentaciones próximas a vencer (sigue al filtro), con los procesos sin actualizar
-  debajo y su «Ver lista», propuestas en preparación con
-  la suma de sus montos, y convocatorias que el radar trajo a la cartera en los últimos 7 días (con
-  hoy y ayer debajo), con «Ver lista» que abre `/convocatorias/detectadas`: una fila por proceso,
-  agrupadas por día de detección, con «Ver proceso». El gráfico tiene el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
+  cifras, cada una en su recuadro y con un gráfico mínimo: presentaciones próximas a vencer
+  (sigue al filtro; un punto por proceso, lleno si vence en 3 días o menos), con los procesos sin
+  actualizar debajo, cuántos están al día y su «Ver lista»; propuestas en preparación con la suma
+  de sus montos y una barra con la parte de cada una; y convocatorias que el radar trajo a la
+  cartera en los últimos 7 días, con una barra por día. Su «Ver lista» abre
+  `/convocatorias/detectadas`: una fila por proceso, de mayor a menor monto por omisión o agrupadas
+  por día de detección, con «Ver proceso». El gráfico tiene el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
   también sobre la tabla. Abajo, la tabla de procesos (nombre, nomenclatura, entidad, monto,
   estado, fecha de presentación, botón «Revisión» que abre la ficha del SEACE y la última
   revisión), que se ordena por fecha (por omisión) o por monto, y las notificaciones de los últimos 14 días: elevaciones, pronunciamientos, bases
@@ -146,8 +148,8 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   reiniciarla; primero se apaga, después se compila.
 - **La cartera única no la ha usado nadie todavía.** Se probó contra una copia de la base y en
   pantalla; entra en la base real al encender la plataforma compilada (migración 049). Lo que
-  queda por cuidar: 147 procesos abiertos sin línea (el objeto no delató ninguna) y 82 sin sector
-  (Energía no tiene sector en la cartera, y parte del Excel no lo traía). Lo que se descartó en la
+  queda por cuidar: los procesos abiertos sin sector (42 al 7/12, después de la clasificación
+  por tipo, sector y canal; evidencia §22): el objeto no dice la obra y nadie la anotó. Lo que se descartó en la
   bandeja antes del 6/12 no entra solo: era una decisión de una persona (al 6/12, ninguno seguía
   abierto). `scripts/cartera-diario.ts`, que no está programado, puede reabrir un proceso cerrado
   sólo si lo había cerrado el propio registro o si el registro lo retrotrae (2026-12-06). La extensión necesita pasar a 1.9.0 para desempatar por
@@ -276,8 +278,9 @@ construye sin su visto bueno.
    correcciones del clasificador (evidencia §14): «sanitari» ya no es salud (205 filas pasan a
    saneamiento: «disposición sanitaria de excretas») y quince entidades nacionales con sede en Lima
    dejan de contarse como limeñas (11 filas cambian de tramo). El radar del SEACE queda en 288:
-   59 de consultoría y 229 de obra. **Pendiente:** verla en el navegador con sesión, y la etiqueta de línea al postular, que sigue saliendo de
-   `linea_sugerida`.
+   59 de consultoría y 229 de obra. **Pendiente:** verla en el navegador con sesión. La etiqueta de línea
+   al postular ya no sale de `linea_sugerida`: desde el 7/12 la cartera se reparte por tipo de
+   trabajo, sector y canal, y la línea queda sólo como rastro del Excel.
 6. **Hecho el 5/12 (decidido por Willy): procesos enlazados a convocatorias anuladas.** No era sólo
    GRL/UELS. Cuando una entidad anula y vuelve a convocar con la misma nomenclatura, el
    resolvedor se quedaba con la primera que devolvía la API: GRL/UELS (PRO-0042) y GRU-GR-C
@@ -330,6 +333,10 @@ construye sin su visto bueno.
   una instancia aparte con la base de demostración. Falta decidir: dónde corre, de quién es la
   cuenta del servidor, quién administra `gboingenieros.com`, y si GBO acepta sus datos ahí. El
   dominio `licitaciones.gbo.pe` que trae la extensión parece un supuesto.
+- Si la CLASE de la hoja de internacionales es fiable (a Mónica). PRO-0125 dice «ejecución de
+  obra» en el objeto y «consultoría de obra» en la CLASE; queda consultoría, como lo anotó.
+- Dónde se corrige el tipo de trabajo, el sector y el canal de un proceso (decide Willy): hoy sólo
+  se eligen al registrarlo a mano, y lo que dedujo una regla no se puede cambiar desde la pantalla.
 - Si el Callao cuenta como Lima (mueve 7 convocatorias).
 - Si siguen obras para anticipar su supervisión: listar las 383 o cruzarlas por CUI. La respuesta
   ahora pesa más: hoy sólo se ven las obras por Licitación Pública, y las abreviadas son cinco
@@ -538,6 +545,40 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-07 (resumen con gráficos).** Cada cifra de la tarjeta de resumen del Centro va en su
+  propio recuadro, separado por aire y no por una línea fina, con un gráfico mínimo: un punto por
+  presentación próxima (rojo lleno si vence en 3 días o menos), una barra de cuántos procesos
+  del SEACE tienen la ficha al día, la parte de cada propuesta en la suma, y lo detectado cada uno
+  de los últimos 7 días. La tarjeta no creció: medía 405 px de alto a 1440 × 900 y mide 398.
+
+- **2026-12-07 (detectadas por monto).** `/convocatorias/detectadas` abre ordenada por monto, de
+  mayor a menor y en una sola lista, con el día de detección en cada fila; «Ordenar por fecha»
+  vuelve a agruparla por día. Lo grande de ayer quedaba debajo de lo chico de hoy.
+
+- **2026-12-07 (tipo, sector y canal).** La cartera se reparte como el Excel de Mónica y el
+  prompt de GBO: tres ejes. Tipo de trabajo (la CLASE del Excel: consultoría de obra, ejecución de
+  obra, servicio) son las pestañas; sector (los cinco del prompt, con «Energía y otras
+  infraestructuras», donde van también suelos y geotecnia) y canal (nacional, Obras por Impuestos,
+  internacional) van en «Más filtros», con su cifra y la opción «Sin sector». Sale el filtro
+  Línea: era la hoja del Excel tal cual más lo que escribía el radar en mayúsculas, con 14
+  opciones repetidas. OXI deja de ser tipo de trabajo e Internacionales deja de ser sector
+  (migración 051); sus procesos ganan su tipo y su sector real. `core/cartera/tipologia.ts` llena
+  lo vacío desde la hoja, la clase del Excel, el radar o el objeto, con rastro en el historial, al
+  importar, al enlazar y en la pasada de 15 minutos. El alta manual pide los tres en lugar de la
+  línea. Se clasificaron 25 procesos del Excel del 4/12 que no tenían tipo ni sector y 18 de
+  energía (evidencia §22). Cambió también la lista de sectores del repositorio y del plantel; ningún
+  profesional usaba los sectores que salieron. Dos revisiones independientes llevaron a
+  corregir: lo que dice el Excel (hoja y CLASE, también SERVICIO) corrige lo que dedujo una regla,
+  también en un proceso que el radar trajo antes; el alta manual deja su elección en el historial
+  y ninguna regla la pisa («Por confirmar» sí se deja completar; «Ninguno de estos» no); el Excel
+  sí la corrige, y avisa; el canal de un banco multilateral es internacional y el de una fuente
+  desconocida queda por confirmar; los estudios de suelos del radar son servicio; el plantel con
+  sector energía ya no pliega todos los certificados; los enlaces guardados con OXI, Internacional,
+  Suelos o Línea llevan al filtro de ahora; la fila dice «Sin tipo de trabajo». La 051 la aplicó el
+  servidor de desarrollo al recargar el código, antes del respaldo y del ensayo; cambió 30 valores
+  sin historial (evidencia §22). Queda pendiente dónde corregir el tipo, el sector y el canal
+  desde la plataforma: hoy no hay pantalla.
 
 - **2026-12-07 (centro arriba).** Las tres tarjetas de cifras pasan a una sola tarjeta de resumen
   arriba a la derecha, con el ancho de las notificaciones, y el gráfico de presentaciones sube

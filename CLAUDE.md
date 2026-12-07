@@ -73,6 +73,7 @@ npx tsx scripts/radar-cobertura.ts         # cobertura del radar manual del 19/1
 npx tsx scripts/cierre-sondeo.ts           # señal de cierre: validación y muestra (con red)
 npx tsx scripts/fechas-contraste.ts        # fichas leídas contra datos abiertos (con red)
 npx tsx scripts/clasificacion-recalcular.ts  # recalcula la clasificación guardada (con red; --sin-red)
+npx tsx scripts/clasificacion-cartera.ts      # tipo, sector y canal de la cartera: ensayo; --aplicar escribe (sin red)
 ```
 
 - Código en `github.com/llampayec/licitation-auditor` (privado); respaldos de la base en
@@ -106,6 +107,7 @@ core/postulaciones/db/repo.ts              alta y actualización de oportunidade
 core/postulaciones/engine/transiciones.ts  sincronizarPostulacion: abre la propuesta al preparar la propuesta y le carga la lista de tareas
 core/postulaciones/checklist.ts            la lista de tareas (pantalla: components/postulaciones/ListaTareas.tsx)
 core/centro/inicio.ts                      Centro de control: presentaciones por fecha, en preparación, detectadas en 7 días y su lista, notificaciones
+core/cartera/tipologia.ts                  tipo de trabajo, sector y canal de cada proceso (hoja del Excel, clase, radar, objeto)
 core/cartera/estado.ts                     el único estado (Por evaluar, En preparación, Presentada, Cerrada), desde decision y cerrado_en
 core/cartera/decision.ts                   Preparar propuesta / Descartar / Volver a evaluar, el resultado que cierra, y la vencida en preparación que pasa sola a Presentada
 core/cartera/cronograma.ts                 corregir y confirmar las fechas desde la ficha; color de la última revisión

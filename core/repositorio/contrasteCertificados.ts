@@ -265,9 +265,18 @@ export function tipologiaDeObra(nombre: string | null | undefined): string | nul
   return TIPOLOGIAS.find(([, r]) => r.test(t))?.[0] ?? null;
 }
 
+/**
+ * El sector de la cartera, si los certificados se pueden ordenar por él. «Energía y otras
+ * infraestructuras» no tiene un nombre de obra que lo distinga, así que se trata como sin sector:
+ * todo el equipo primero, en vez de plegarlo entero en «otras tipologías».
+ */
+export function tipologiaComparable(sector: string | null | undefined): string | null {
+  return sector && TIPOLOGIAS.some(([t]) => t === sector) ? sector : null;
+}
+
 /** Separa los certificados de una tipología de los demás, en ese orden. */
 export function porTipologia(lista: Contraste[], sector: string | null | undefined): { propios: Contraste[]; otros: Contraste[] } {
-  if (!sector) return { propios: lista, otros: [] };
+  if (!tipologiaComparable(sector)) return { propios: lista, otros: [] };
   const propios: Contraste[] = [];
   const otros: Contraste[] = [];
   for (const c of lista) (tipologiaDeObra(c.certificado.obra ?? c.objeto) === sector ? propios : otros).push(c);

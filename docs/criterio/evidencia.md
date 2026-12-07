@@ -837,6 +837,36 @@ oportunidades OXI nuevas.
   halladas en la corrida anterior y 3 en ésta: lo que extrae el modelo varía entre corridas.
 - `npm run verificar`: 647 pruebas, 56 archivos.
 
+## 22 · Tipo de trabajo, sector y canal en la cartera (2026-12-07)
+
+Base real, 7/12. Unidad: filas de `procesos`, todas / abiertas (sin `cerrado_en`), obras incluidas.
+Clasificador: `core/cartera/tipologia.ts` (`completarClasificacion`). Repetir con
+`npx tsx scripts/clasificacion-cartera.ts` (ensayo; `--aplicar` escribe). Sin red.
+
+- **Cómo entró.** La migración 051 no la aplicó el script: la aplicó el servidor de desarrollo
+  encendido a las 14:44:14Z (9:44 en Lima), al recargar el código, y la pasada de 15 minutos llenó
+  97 campos en 66 procesos a las 14:45:08Z (historial 3722 a 3818). El respaldo diario del 7/12
+  (09:45) ya trae la 051; la última copia anterior es la del 6/12 a las 23:25.
+- **Lo que la 051 cambió sin rastro.** Contra el respaldo del 6/12 (419 procesos): 19 con tipo
+  OXI, 6 con sector INTERNACIONAL y 5 con SUELOS. La 051 los cambió sin historial, y la pasada
+  anotó después «vacío → valor»: el historial de esos campos dice vacío donde había OXI o
+  INTERNACIONAL. No se pierde el dato: el canal guarda OXI e INTERNACIONAL y SUELOS pasó a ENERGIA.
+  PRO-0321, PRO-0324 y PRO-0326 perdieron el tipo OXI y ninguna fuente les da otro: quedan «Sin
+  tipo de trabajo». Desde la corrección, un valor de antes que aparezca se cambia con su valor
+  anterior en el historial.
+- **Antes de la pasada** (con la 051 ya aplicada): tipo OBRA 243/224, CONSULTORIA 127/80,
+  SERVICIO 5/0, vacío 45/36; sector vacío 98/89; canal NACIONAL 388/316, OXI 23/15,
+  INTERNACIONAL 9/9.
+- **Después**, con la corrección de dos revisiones independientes aplicada a las 15:05Z: tipo
+  OBRA 245/226, CONSULTORIA 166/110, SERVICIO 6/1, vacío 3/3; sector CARRETERA 149/110, COLEGIOS
+  91/71, SANEAMIENTO 79/75, HOSPITALES 35/24, ENERGIA 23/18, vacío 43/42; canal sin cambios. La
+  corrección escribió un solo campo: PRO-0065 de CONSULTORIA a SERVICIO, que es la CLASE de Mónica
+  (la 026 le había puesto consultoría a toda la hoja de internacionales).
+- **Sin resolver.** PRO-0125 dice «PIASAR EJECUCIÓN DE OBRA» en el objeto y CONSULTORIA DE OBRA en
+  la CLASE: queda consultoría, como lo anotó Mónica; hay que preguntárselo. Los 42 abiertos sin
+  sector no nombran la obra en el objeto.
+- `npm run verificar`: 678 pruebas, 57 archivos.
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

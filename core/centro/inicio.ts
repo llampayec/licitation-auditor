@@ -148,8 +148,8 @@ export function presentaciones(db: DB, hoy: string, rango: Rango = 14): Presenta
     hasta,
     filas,
     sinFecha: {
-      seace: n(`${sinFecha} AND p.origen = 'SEACE' AND p.nomenclatura IS NOT NULL AND COALESCE(p.familia, '') <> 'OXI'`),
-      otras: n(`${sinFecha} AND NOT (p.origen = 'SEACE' AND p.nomenclatura IS NOT NULL AND COALESCE(p.familia, '') <> 'OXI')`),
+      seace: n(`${sinFecha} AND p.origen = 'SEACE' AND p.nomenclatura IS NOT NULL AND COALESCE(p.canal, '') <> 'OXI'`),
+      otras: n(`${sinFecha} AND NOT (p.origen = 'SEACE' AND p.nomenclatura IS NOT NULL AND COALESCE(p.canal, '') <> 'OXI')`),
     },
   };
 }
@@ -172,25 +172,34 @@ export interface EnPreparacion {
    * distintas: unas se mueven en el próximo cuarto de hora y las otras no se mueven.
    */
   fechaPasada: { elevadas: number; porPasar: number };
+  /**
+   * Cada propuesta en soles con monto, de mayor a menor: la barra del Centro muestra si la suma es
+   * una propuesta grande o varias parejas.
+   */
+  partes: { id: string; nombre: string; monto: number }[];
 }
 
 export function enPreparacion(db: DB, hoy: string): EnPreparacion {
   const filas = db
     .prepare(
-      `SELECT p.id, p.valor_referencial, p.moneda,
+      `SELECT p.id, p.valor_referencial, p.moneda, COALESCE(p.nomenclatura, p.objeto, p.id) nombre,
               (SELECT substr(h.fecha, 1, 10) FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION') presentacion
        FROM procesos p
        WHERE p.decision = 'PARTICIPAR' AND p.cerrado_en IS NULL`,
     )
-    .all() as { id: string; valor_referencial: number | null; moneda: string | null; presentacion: string | null }[];
+    .all() as { id: string; valor_referencial: number | null; moneda: string | null; nombre: string; presentacion: string | null }[];
   const elevados = procesosElevados(db);
-  const r: EnPreparacion = { n: filas.length, monto: 0, sinMonto: 0, otraMoneda: 0, fechaPasada: { elevadas: 0, porPasar: 0 } };
+  const r: EnPreparacion = { n: filas.length, monto: 0, sinMonto: 0, otraMoneda: 0, fechaPasada: { elevadas: 0, porPasar: 0 }, partes: [] };
   for (const f of filas) {
     if (f.presentacion && ES_FECHA.test(f.presentacion) && f.presentacion < hoy) r.fechaPasada[elevados.has(f.id) ? 'elevadas' : 'porPasar']++;
     if ((f.moneda ?? 'PEN') !== 'PEN') r.otraMoneda++;
     else if (montoDe(f.valor_referencial) == null) r.sinMonto++;
-    else r.monto += f.valor_referencial!;
+    else {
+      r.monto += f.valor_referencial!;
+      r.partes.push({ id: f.id, nombre: f.nombre, monto: f.valor_referencial! });
+    }
   }
+  r.partes.sort((a, b) => b.monto - a.monto);
   return r;
 }
 
@@ -202,6 +211,8 @@ export interface Detectadas {
   hoy: number;
   ayer: number;
   semana: number;
+  /** Los siete días, del más antiguo a hoy, también los que no trajeron nada. */
+  porDia: { dia: string; n: number }[];
 }
 
 /**
@@ -211,14 +222,19 @@ export interface Detectadas {
  * primera detección (día de Lima), el mismo que usa la cartera al filtrar (`procesosDetectados`).
  */
 export function detectadas(db: DB, hoy: string): Detectadas {
-  const r = db
-    .prepare(
-      `SELECT COALESCE(SUM(d = @hoy), 0) hoy, COALESCE(SUM(d = @ayer), 0) ayer, COUNT(*) semana
-       FROM (SELECT date(MIN(o.detectada_en), '-5 hours') d FROM oportunidades o WHERE o.proceso_id IS NOT NULL GROUP BY o.proceso_id)
-       WHERE d >= @semana`,
-    )
-    .get({ hoy, ayer: sumarDias(hoy, -1), semana: sumarDias(hoy, -6) }) as Detectadas;
-  return r;
+  const cuenta = new Map(
+    (
+      db
+        .prepare(
+          `SELECT d, COUNT(*) n
+           FROM (SELECT date(MIN(o.detectada_en), '-5 hours') d FROM oportunidades o WHERE o.proceso_id IS NOT NULL GROUP BY o.proceso_id)
+           WHERE d BETWEEN @semana AND @hoy GROUP BY d`,
+        )
+        .all({ hoy, semana: sumarDias(hoy, -6) }) as { d: string; n: number }[]
+    ).map((f) => [f.d, f.n]),
+  );
+  const porDia = Array.from({ length: 7 }, (_, i) => sumarDias(hoy, i - 6)).map((dia) => ({ dia, n: cuenta.get(dia) ?? 0 }));
+  return { hoy: cuenta.get(hoy) ?? 0, ayer: cuenta.get(sumarDias(hoy, -1)) ?? 0, semana: porDia.reduce((t, d) => t + d.n, 0), porDia };
 }
 
 export interface FilaDetectada {

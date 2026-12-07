@@ -3,20 +3,12 @@ import { ahoraISO, crearProceso, escribirSistema, registrarHistorial } from '@/c
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { marcarRevision, recalcular } from '@/core/cartera/engine/recalculo';
 import type { Oportunidad } from '../db/schema';
+import { clasificacionDe } from '@/core/cartera/tipologia';
 
 /**
  * El proceso de la cartera que nace de una oportunidad detectada. Lo usa la incorporación, que es
  * la única entrada a la cartera desde el 2026-12-06: ya no se decide en la bandeja.
  */
-
-/** El sector de la cartera que corresponde al del radar. Energía no tiene sector en la cartera: queda sin sector. */
-const SECTOR_CARTERA: Record<string, string> = {
-  'CARRETERAS Y TRANSPORTE': 'CARRETERA',
-  'COLEGIOS Y EDUCACION': 'COLEGIOS',
-  'HOSPITALES Y SALUD': 'HOSPITALES',
-  'AGUA, SANEAMIENTO Y RIEGO': 'SANEAMIENTO',
-  'SERVICIOS DE SUELOS Y AFINES': 'SUELOS',
-};
 
 /** Crea en la cartera el proceso de una oportunidad, con lo que se sabe de ella. Va dentro de una transacción. */
 export function crearProcesoDesde(
@@ -96,13 +88,11 @@ export function crearProcesoDesde(
       valor_referencial: o.valor_referencial,
       moneda: o.moneda,
     });
-    // Qué clase de trabajo y de qué sector, desde la clasificación guardada del radar: sin esto, lo
-    // detectado no cae en ninguna pestaña de la cartera.
-    db.prepare(`UPDATE procesos SET familia = COALESCE(familia, ?), sector = COALESCE(sector, ?), ultima_revision_ficha = COALESCE(ultima_revision_ficha, ?) WHERE id = ?`).run(
-      o.fuente === 'OXI' ? 'OXI' : o.rol === 'EJECUCION' ? 'OBRA' : o.rol === 'CONSULTORIA' ? 'CONSULTORIA' : null,
-      (o.sector && SECTOR_CARTERA[o.sector]) ?? null,
-      o.ficha_leida_en ?? null,
-      procesoId,
-    );
+    // Tipo de trabajo, sector y canal desde la clasificación guardada del radar: sin esto, lo
+    // detectado no cae en ninguna pestaña ni filtro de la cartera.
+    const c = clasificacionDe({ linea, tipo: o.tipo, objeto: o.objeto, entidad: o.entidad, rol: o.rol ?? null, sector_radar: o.sector ?? null, fuente: o.fuente ?? null });
+    db.prepare(
+      `UPDATE procesos SET familia = COALESCE(familia, ?), sector = COALESCE(sector, ?), canal = COALESCE(canal, ?), ultima_revision_ficha = COALESCE(ultima_revision_ficha, ?) WHERE id = ?`,
+    ).run(c.familia, c.sector, c.canal, o.ficha_leida_en ?? null, procesoId);
     return procesoId;
 }

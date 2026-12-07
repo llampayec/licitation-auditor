@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { db } from '@/lib/db';
-import { valoresFiltro } from '@/core/cartera/db/consultas';
+import { CANALES, SECTORES, TIPOS_TRABAJO } from '@/core/cartera/clasificacion';
 import { NOMBRE_ESTADO } from '@/core/cartera/estado';
 import { claseBoton } from '@/components/ui/estilos';
 import { registrarProceso } from './acciones';
@@ -13,14 +12,9 @@ const campo = 'w-full rounded-lg border border-[var(--borde)] bg-white px-3 py-2
 const etiqueta = 'block space-y-1';
 const titulo = 'text-xs font-medium text-[var(--suave)]';
 
-const LINEAS_BASE = ['Hospitales', 'Carreteras', 'Colegios', 'Agua y saneamiento', 'Servicios de suelos y afines'];
-
 export default async function Nueva({ searchParams }: { searchParams: Promise<{ desde?: string }> }) {
   const sp = await searchParams;
   const volver = sp.desde === 'oportunidades' ? '/oportunidades' : '/convocatorias';
-  const base = db();
-  const { lineas } = valoresFiltro(base);
-  const todas = [...new Set([...LINEAS_BASE, ...lineas])].sort();
 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
@@ -49,14 +43,41 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
                 Tal como figura en el SEACE. Con ella el sistema consulta los datos abiertos del OECE todos los días.
               </span>
             </label>
+            {/* Los tres ejes con que GBO reparte la cartera, los mismos de sus pestañas y filtros. */}
             <label className={etiqueta}>
-              <span className={titulo}>Línea</span>
-              <select name="linea" required defaultValue="" className={campo}>
+              <span className={titulo}>Tipo de trabajo</span>
+              <select name="familia" required defaultValue="" className={campo}>
                 <option value="" disabled>
-                  Elegir línea
+                  Elegir tipo de trabajo
                 </option>
-                {todas.map((l) => (
-                  <option key={l}>{l}</option>
+                {TIPOS_TRABAJO.map(([k, nombre]) => (
+                  <option key={k} value={k}>
+                    {nombre}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={etiqueta}>
+              <span className={titulo}>Sector</span>
+              {/* «Por confirmar» deja que el radar o el Excel lo digan después; «Ninguno de estos» es una
+                  respuesta de la persona y nadie la vuelve a deducir. */}
+              <select name="sector" defaultValue="" className={campo}>
+                <option value="">Por confirmar</option>
+                {SECTORES.map(([k, nombre]) => (
+                  <option key={k} value={k}>
+                    {nombre}
+                  </option>
+                ))}
+                <option value="ninguno">Ninguno de estos</option>
+              </select>
+            </label>
+            <label className={etiqueta}>
+              <span className={titulo}>Canal</span>
+              <select name="canal" defaultValue="NACIONAL" className={campo}>
+                {CANALES.map(([k, nombre]) => (
+                  <option key={k} value={k}>
+                    {nombre}
+                  </option>
                 ))}
               </select>
             </label>

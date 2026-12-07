@@ -22,9 +22,11 @@ export interface FilaCartera {
   entidad: string | null;
   nomenclatura: string | null;
   linea: string | null;
-  /** Qué clase de trabajo es: consultoría de obra, OXI, obra o servicio. */
+  /** El tipo de trabajo: CONSULTORIA, OBRA o SERVICIO; null si ninguna fuente lo dice. */
   familia: string | null;
-  /** Sobre qué: carretera, colegios, hospitales, saneamiento, suelos. */
+  /** NACIONAL, OXI o INTERNACIONAL; null si la fuente no lo dice. */
+  canal: string | null;
+  /** Sobre qué: CARRETERA, COLEGIOS, HOSPITALES, SANEAMIENTO o ENERGIA (con suelos y geotecnia). */
   sector: string | null;
   presentacion: string | null;
   buenaPro: string | null;
@@ -49,7 +51,7 @@ export interface FilaCartera {
 export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>): FilaCartera[] {
   const procesos = db
     .prepare(
-      `SELECT p.id, p.nomenclatura, p.entidad, p.objeto, p.linea, p.familia, p.sector, p.decision, p.valor_referencial, p.observaciones,
+      `SELECT p.id, p.nomenclatura, p.entidad, p.objeto, p.linea, p.familia, p.canal, p.sector, p.decision, p.valor_referencial, p.observaciones,
               p.revision_pendiente, p.cambio_cronograma_en, p.cerrado_en, p.etapa, p.cliente,
               po.resultado, po.cliente_postor,
               (SELECT fecha FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION') AS presentacion,
@@ -63,6 +65,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
     objeto: string | null;
     linea: string | null;
     familia: string | null;
+    canal: string | null;
     sector: string | null;
     decision: string;
     valor_referencial: number | null;
@@ -110,6 +113,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
       nomenclatura: p.nomenclatura,
       linea: p.linea,
       familia: p.familia,
+      canal: p.canal,
       sector: p.sector,
       presentacion: p.presentacion,
       buenaPro: p.buena_pro,

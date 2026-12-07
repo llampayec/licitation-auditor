@@ -48,7 +48,7 @@ describe('el radar principal entra solo a la cartera', () => {
     const o = detectada({ presentacion: '2026-12-20' });
     expect(incorporarRadar(db, HOY)).toEqual({ nuevas: 1, enlazadas: 0, cerradas: 0, presentadas: 0, sinResultado: 0, postergadas: 0 });
     const p = proceso(procesoDe(o));
-    expect(p).toMatchObject({ decision: 'POR_REVISAR', origen: 'SEACE', entidad: 'GOBIERNO REGIONAL DE PASCO', familia: 'CONSULTORIA', sector: 'HOSPITALES', creado_por: 'sistema' });
+    expect(p).toMatchObject({ decision: 'POR_REVISAR', origen: 'SEACE', entidad: 'GOBIERNO REGIONAL DE PASCO', familia: 'CONSULTORIA', sector: 'HOSPITALES', canal: 'NACIONAL', linea: null, creado_por: 'sistema' });
     expect(obtenerOportunidad(db, o.id)!.estado).toBe('EN_CARTERA');
     expect(filasCartera(db, HOY, SIN_FERIADOS).map((f) => [f.id, f.estado])).toEqual([[p.id, 'POR_REVISAR']]);
   });
@@ -80,6 +80,21 @@ describe('el radar principal entra solo a la cartera', () => {
     expect(incorporarRadar(db, HOY)).toMatchObject({ nuevas: 0, enlazadas: 1 });
     expect(procesoDe(o)).toBe(ya);
     expect(db.prepare(`SELECT valor_nuevo FROM historial WHERE proceso_id = ? AND campo = ?`).get(ya, `oportunidad.${o.id}`)).toEqual({ valor_nuevo: 'EN_CARTERA' });
+  });
+
+  it('el proceso del Excel que se enlaza gana el tipo, el sector y el canal que le faltaban', () => {
+    const ya = db.transaction(() =>
+      crearProceso(db, { nomenclatura: 'CP CON-SM-1-2026-GRP-1', origen: 'SEACE', linea: 'Hospitales', entidad: 'GOBIERNO REGIONAL DE PASCO' }, 'U-1'),
+    )();
+    detectada();
+    incorporarRadar(db, HOY);
+    expect(proceso(ya)).toMatchObject({ familia: 'CONSULTORIA', sector: 'HOSPITALES', canal: 'NACIONAL', linea: 'Hospitales' });
+  });
+
+  it('lo de Obras por Impuestos entra por su canal; la entidad privada supervisora es consultoría', () => {
+    const o = detectada({ fuente: 'OXI', nomenclatura: null, objeto: 'Convocatoria del proceso de selección de la entidad privada supervisora' });
+    incorporarRadar(db, HOY);
+    expect(proceso(procesoDe(o))).toMatchObject({ canal: 'OXI', familia: 'CONSULTORIA' });
   });
 
   it('una fila del Excel sin entidad se reconoce por la nomenclatura', () => {

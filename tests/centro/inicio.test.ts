@@ -159,7 +159,10 @@ describe('en preparación', () => {
     db.prepare("UPDATE procesos SET moneda = 'USD' WHERE id = ?").run(dolares);
     postular(dolares);
     convocatoria({}, 9_000_000);
-    expect(enPreparacion(db, HOY)).toEqual({ n: 4, monto: 5_000_000, sinMonto: 1, otraMoneda: 1, fechaPasada: { elevadas: 0, porPasar: 1 } });
+    const prep = enPreparacion(db, HOY);
+    expect(prep).toMatchObject({ n: 4, monto: 5_000_000, sinMonto: 1, otraMoneda: 1, fechaPasada: { elevadas: 0, porPasar: 1 } });
+    // La barra: sólo las de soles con monto, la mayor primero, y suman lo mismo que la cifra.
+    expect(prep.partes.map((x) => x.monto)).toEqual([3_000_000, 2_000_000]);
   });
 });
 
@@ -172,14 +175,18 @@ describe('detectadas', () => {
     oportunidad({ detectada_en: '2026-11-15T12:00:00.000Z' });
     oportunidad({ detectada_en: '2026-11-20T12:00:00.000Z', tramo: 'COMPLEMENTARIO' });
     incorporarRadar(db, HOY);
-    expect(detectadas(db, HOY)).toEqual({ hoy: 2, ayer: 1, semana: 4 });
+    const d = detectadas(db, HOY);
+    expect(d).toMatchObject({ hoy: 2, ayer: 1, semana: 4 });
+    // Los siete días, con los vacíos, y suman la cifra de la semana.
+    expect(d.porDia.map((x) => x.n)).toEqual([0, 1, 0, 0, 0, 1, 2]);
+    expect(d.porDia[6]!.dia).toBe(HOY);
   });
 
   it('la misma convocatoria detectada dos veces cuenta una, el día de la primera', () => {
     oportunidad({ detectada_en: '2026-11-19T12:00:00.000Z', nomenclatura: 'CP-REPETIDA-2026', ocid: 'ocds-repetida' });
     oportunidad({ detectada_en: '2026-11-20T12:00:00.000Z', nomenclatura: 'CP-REPETIDA-2026', ocid: 'ocds-repetida-2' });
     incorporarRadar(db, HOY);
-    expect(detectadas(db, HOY)).toEqual({ hoy: 0, ayer: 1, semana: 1 });
+    expect(detectadas(db, HOY)).toMatchObject({ hoy: 0, ayer: 1, semana: 1 });
   });
 
   it('la lista de la semana son los mismos procesos que la cifra: el día más reciente primero y, dentro, el monto mayor', () => {

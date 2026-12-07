@@ -33,7 +33,7 @@ describe('los sectores de un profesional', () => {
   });
 
   it('los nombres que ve la persona salen de la misma lista que usa la cartera', () => {
-    expect(NOMBRE_SECTOR.CARRETERA).toBe('Carreteras');
+    expect(NOMBRE_SECTOR.CARRETERA).toBe('Carreteras y transporte');
     expect(Object.keys(NOMBRE_SECTOR)).toContain('SANEAMIENTO');
   });
 });
