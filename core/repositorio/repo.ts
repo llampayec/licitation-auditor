@@ -285,7 +285,18 @@ export function registrarFuente(db: DB, origen: string, d: { nombre: string; des
 }
 
 export const fuente = (db: DB, id: string) => db.prepare('SELECT * FROM rep_fuentes WHERE id = ?').get(id) as Fuente | undefined;
-export const listarFuentes = (db: DB) => db.prepare('SELECT * FROM rep_fuentes ORDER BY creado_en DESC').all() as Fuente[];
+/** Cuántos hay en cada sección del repositorio: el menú de la barra superior los muestra en cada pantalla. */
+export function cuentasRepositorio(db: DB): { personal: number; propuestas: number; empresas: number } {
+  return db
+    .prepare(
+      `SELECT (SELECT COUNT(*) FROM rep_profesionales) AS personal,
+              (SELECT COUNT(*) FROM rep_fuentes) AS propuestas,
+              (SELECT COUNT(*) FROM rep_empresas) AS empresas`,
+    )
+    .get() as { personal: number; propuestas: number; empresas: number };
+}
+
+export const listarFuentes = (db: DB) =>db.prepare('SELECT * FROM rep_fuentes ORDER BY creado_en DESC').all() as Fuente[];
 
 /** Ruta absoluta de una fuente, sin permitir salir de la carpeta del repositorio. */
 export function rutaFuente(f: Fuente): string {

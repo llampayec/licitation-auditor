@@ -26,7 +26,7 @@ export default async function FichaEmpresa({ params }: { params: Promise<{ id: s
 
   return (
     <div className="space-y-6">
-      <Volver href="/repositorio#empresas">Empresas</Volver>
+      <Volver href="/repositorio/empresas">Empresas</Volver>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs text-[var(--suave)]">{NOMBRE_ROL[e.rol]}{e.ruc ? ` · RUC ${e.ruc}` : ''}{e.pais ? ` · ${e.pais}` : ''}</p>
@@ -117,7 +117,7 @@ export default async function FichaEmpresa({ params }: { params: Promise<{ id: s
         <FormAccion accion={borrar} className="mt-4 border-t border-[var(--borde)] pt-4">
           <input type="hidden" name="tabla" value="rep_empresas" />
           <input type="hidden" name="id" value={e.id} />
-          <input type="hidden" name="volver" value="/repositorio#empresas" />
+          <input type="hidden" name="volver" value="/repositorio/empresas" />
           <BotonConfirmar mensaje="¿Eliminar la empresa con todos sus contratos? Los documentos quedan sin titular." className="text-sm text-[var(--rojo)] hover:underline">Eliminar empresa</BotonConfirmar>
         </FormAccion>
       </Plegable>

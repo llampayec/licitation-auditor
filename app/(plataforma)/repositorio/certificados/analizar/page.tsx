@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 export default function Analizar() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Volver href="/repositorio#personal">Repositorio</Volver>
+      <Volver href="/repositorio/personal">Personal</Volver>
       <header>
         <h1 className="text-2xl font-semibold leading-tight text-[var(--marino)]">Analizar un certificado</h1>
         <p className="mt-1 text-sm text-[var(--suave)]">

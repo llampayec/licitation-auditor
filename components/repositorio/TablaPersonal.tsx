@@ -98,7 +98,7 @@ export function TablaPersonal({
                   <span className="text-[var(--ambar)]">sin asignar</span>
                 )}
               </td>
-              <td className={`px-4 py-2.5 text-right tabular-nums ${p.anios ? 'font-semibold text-[var(--marino)]' : 'text-[var(--ambar)]'}`}>
+              <td className={`whitespace-nowrap px-4 py-2.5 text-right tabular-nums ${p.anios ? 'font-semibold text-[var(--marino)]' : 'text-[var(--ambar)]'}`}>
                 {p.anios ? p.anios.toLocaleString('es-PE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : 'sin fechas'}
               </td>
               <td className="px-4 py-2.5">
@@ -106,7 +106,7 @@ export function TablaPersonal({
                 {p.bloquean > 0 ? (
                   <Link
                     href={`/repositorio/profesionales/${p.id}?t=verificacion`}
-                    className="rounded-md bg-[var(--rojo)]/10 px-2 py-0.5 text-xs font-medium text-[var(--rojo)] hover:underline"
+                    className="whitespace-nowrap rounded-md bg-[var(--rojo)]/10 px-2 py-0.5 text-xs font-medium text-[var(--rojo)] hover:underline"
                   >
                     {p.bloquean} con riesgo de descalificación
                   </Link>
@@ -121,7 +121,7 @@ export function TablaPersonal({
                   <span className="text-xs text-[var(--verde)]">sin reparos</span>
                 )}
               </td>
-              <td className="px-4 py-2.5 text-right text-xs">
+              <td className="whitespace-nowrap px-4 py-2.5 text-right text-xs">
                 {p.titulo && (
                   <EnlacePdf fuente={p.titulo.fuente} desde={p.titulo.desde} hasta={p.titulo.hasta}>
                     Título

@@ -67,7 +67,7 @@ export default async function FichaProfesional({
     return (
       <div className="space-y-6">
         <div data-no-imprimir className="flex flex-wrap items-center justify-between gap-4">
-          {alPlantel ? <Volver href={alPlantel}>Volver al plantel</Volver> : <Volver href="/repositorio#personal">Profesionales</Volver>}
+          {alPlantel ? <Volver href={alPlantel}>Volver al plantel</Volver> : <Volver href="/repositorio/personal">Personal</Volver>}
           <FormAccion accion={ejecutarVerificacionProfesional}>
             <input type="hidden" name="profesional" value={id} />
             <BotonEnvio enCurso="Archivando…">Archivar verificación con fecha</BotonEnvio>
@@ -100,7 +100,7 @@ export default async function FichaProfesional({
     return (
       <div className="space-y-6">
         <div data-no-imprimir className="flex flex-wrap items-center justify-between gap-4">
-          <Volver href="/repositorio#personal">Profesionales</Volver>
+          <Volver href="/repositorio/personal">Personal</Volver>
           <div className="flex items-center gap-3">
             <FormAccion accion={ejecutarVerificacionProfesional}>
               <input type="hidden" name="profesional" value={id} />
@@ -144,7 +144,7 @@ export default async function FichaProfesional({
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
-        <Volver href="/repositorio#personal">Profesionales</Volver>
+        <Volver href="/repositorio/personal">Personal</Volver>
         <Link
           href={`/repositorio/profesionales/${id}?t=verificacion`}
           className="rounded-lg border border-[var(--borde)] bg-white px-4 py-2 text-sm font-medium text-[var(--marino)] hover:bg-[var(--fondo)]"
@@ -273,7 +273,7 @@ export default async function FichaProfesional({
         <FormAccion accion={borrar} className="mt-4 border-t border-[var(--borde)] pt-4">
           <input type="hidden" name="tabla" value="rep_profesionales" />
           <input type="hidden" name="id" value={p.id} />
-          <input type="hidden" name="volver" value="/repositorio#personal" />
+          <input type="hidden" name="volver" value="/repositorio/personal" />
           <BotonConfirmar mensaje="¿Eliminar al profesional con toda su experiencia?" className="text-sm text-[var(--rojo)] hover:underline">Eliminar profesional</BotonConfirmar>
         </FormAccion>
       </Plegable>

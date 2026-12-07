@@ -7,14 +7,8 @@ import { resumenAviso } from '@/core/centro/aviso';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
 import { redirect } from 'next/navigation';
 import { requerirSesion, signOut } from '@/auth';
-
-// Lo que toca hoy, todas las convocatorias, el control de calidad y el repositorio que alimenta las propuestas.
-const enlaces = [
-  { href: '/', texto: 'Centro de control' },
-  { href: '/convocatorias', texto: 'Convocatorias', prefijos: ['/cartera', '/plantel'] },
-  { href: '/control-calidad', texto: 'Control de calidad' },
-  { href: '/repositorio', texto: 'Repositorio' },
-];
+import { cuentasRepositorio } from '@/core/repositorio/repo';
+import { SECCIONES } from '@/components/repositorio/Secciones';
 
 export default async function Plataforma({ children }: { children: React.ReactNode }) {
   const sesion = await requerirSesion();
@@ -25,6 +19,20 @@ export default async function Plataforma({ children }: { children: React.ReactNo
 
   // Las notificaciones nuevas, resumidas delante de cualquier pantalla; la lista está en el Centro.
   const aviso = resumenAviso(db(), sesion.user.id, hoyLima());
+
+  // Lo que toca hoy, todas las convocatorias, el control de calidad y el repositorio que alimenta
+  // las propuestas, con sus tres secciones a la mano desde cualquier pantalla.
+  const cuentas = cuentasRepositorio(db());
+  const enlaces = [
+    { href: '/', texto: 'Centro de control' },
+    { href: '/convocatorias', texto: 'Convocatorias', prefijos: ['/cartera', '/plantel'] },
+    { href: '/control-calidad', texto: 'Control de calidad' },
+    {
+      href: '/repositorio',
+      texto: 'Repositorio',
+      hijos: SECCIONES.map((s) => ({ href: s.href, texto: s.titulo, detalle: s.detalle, cifra: cuentas[s.clave], icono: s.clave })),
+    },
+  ];
 
   async function salir() {
     'use server';

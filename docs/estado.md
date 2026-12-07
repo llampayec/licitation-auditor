@@ -546,6 +546,18 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-07 (repositorio en tres secciones).** El repositorio deja de ser una sola página larga
+  y parecida a la cartera (Willy). Al pasar el cursor sobre «Repositorio» se despliegan Personal,
+  Propuestas presentadas y Empresas con su cifra; un clic en «Repositorio» abre una portada con
+  las tres como tarjetas y un buscador que busca en todo. Cada sección es su pantalla
+  (`/repositorio/personal`, `/propuestas`, `/empresas`) con su buscador y pestañas a las otras.
+  Personal: tipo de obra y cargo en una columna a la izquierda, las cifras de riesgo y de obras
+  sin contrastar arriba (filtran al pulsarlas), el personal en tarjetas y la tabla a un clic.
+  Propuestas presentadas: cada oferta como documento, con el código en la portada y atajos al
+  Anexo 1, la promesa y la experiencia. Empresas: tarjetas con la facturación y los cinco papeles
+  que siempre se piden, con el hueco del que falta. Las direcciones viejas con filtros llevan a
+  Personal. Sin cambios en los datos.
+
 - **2026-12-07 (nombres de los reparos).** Los tres niveles de reparo de un certificado se llaman
   «Riesgo de descalificación», «Acredita menos años» y «Por confirmar» (Willy). Antes: «Puede costar
   la propuesta», «Resta años acreditables» y «Falta el dato». Cambia sólo el texto en el

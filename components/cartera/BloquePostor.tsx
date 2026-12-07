@@ -113,7 +113,7 @@ export function BloquePostor({
           p.candidatos.length === 0 && (
             <span className="text-xs text-[var(--suave)]">
               En la ficha figura <span className="font-medium text-[var(--marino)]">{p.cliente}</span> como cliente o socio. Para medir la experiencia de esa empresa, se registra{' '}
-              <a href="/repositorio#empresas" className="text-[var(--acento)] hover:underline">
+              <a href="/repositorio/empresas" className="text-[var(--acento)] hover:underline">
                 en el repositorio
               </a>
               .
@@ -140,7 +140,7 @@ export function BloquePostor({
           </FormAccion>
         ) : (
           empresas.length === 0 && (
-            <a href="/repositorio#empresas" className="text-xs text-[var(--acento)] hover:underline">
+            <a href="/repositorio/empresas" className="text-xs text-[var(--acento)] hover:underline">
               Registrar empresas en el repositorio para proponer postores
             </a>
           )
