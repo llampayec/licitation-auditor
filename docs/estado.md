@@ -99,7 +99,7 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   presentaciones por fecha con el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
   también sobre la tabla. Abajo, la tabla de procesos (nombre, nomenclatura, entidad, monto,
   estado, fecha de presentación, botón «Revisión» que abre la ficha del SEACE y la última
-  revisión) y las notificaciones de los últimos 14 días: elevaciones, pronunciamientos, bases
+  revisión), que se ordena por fecha (por omisión) o por monto, y las notificaciones de los últimos 14 días: elevaciones, pronunciamientos, bases
   integradas, buena pro, lo que detiene un proceso y las fechas movidas, cada una con «Ver
   proceso». «Qué hay que hacer» y «Marcar visto» salieron del Centro. El aviso emergente resume
   las notificaciones nuevas y se cierra con la X, Escape o un clic afuera; cerrarlo de cualquier
@@ -534,6 +534,9 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-06 (sin deslizador).** Willy pidió quitar el deslizador «Monto desde» de la tabla de
+  procesos del Centro; queda el orden por fecha o por monto.
 
 - **2026-12-06 (Obras por Impuestos diaria).** La búsqueda diaria lee Obras por Impuestos en las
   tres búsquedas de gob.pe con Groq, ya configurado, y se retira `oxi.ts`, que dependía de una clave
