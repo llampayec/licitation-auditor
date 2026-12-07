@@ -546,6 +546,14 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-07 (segunda reversión de una prueba).** Willy pidió revertir lo que probó entre 10:43
+  y 10:47: la lectura de la ficha de PRO-0025 y de PRO-0104, y «Preparar propuesta» en PRO-0104,
+  que le cargó 42 tareas sin marcar. Se restauró desde el respaldo de las 10:04, con filas
+  `reversion` en el historial: PRO-0104 vuelve a por evaluar, sin esas tareas, y PRO-0025 a las
+  fechas del Excel. Sólo cambiaron esos dos procesos. La ficha de PRO-0025 decía otra cosa: bases
+  integradas el 2/12, presentación el 18/12 a las 23:59 y buena pro el 21/12 a las 08:30. La de
+  PRO-0104 no cambiaba ninguna fecha.
+
 - **2026-12-07 (franjas, no puntos).** Los puntos de urgencia y los tramos redondeados de las
   propuestas se leían como cuentas sueltas (Willy). Pasan a franjas sólidas: lo que vence, con la
   parte que vence en 3 días o menos en rojo, y la suma de las propuestas, con la parte de cada una
