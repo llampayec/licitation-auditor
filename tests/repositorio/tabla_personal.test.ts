@@ -19,7 +19,7 @@ const gente: FilaPersonal[] = [
 const ids = (f: FilaPersonal[]) => f.map((x) => x.id).join('');
 
 describe('orden de la tabla de personal', () => {
-  it('por defecto manda quien puede costar la propuesta', () => {
+  it('por defecto manda quien tiene riesgo de descalificación', () => {
     expect(ids(ordenar(gente, 'reparos'))).toBe('BCDA');
   });
 

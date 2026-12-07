@@ -13,7 +13,7 @@ import { parecido } from './analisis';
  * información inexacta.
  *
  * Lo que este módulo hace es poner esas reglas sobre los datos del repositorio y decir qué falta,
- * qué resta años y qué puede costar la propuesta. Lo que no hace es decidir: un traslape puede
+ * qué acredita menos años y qué trae riesgo de descalificación. Lo que no hace es decidir: un traslape puede
  * estar perfectamente justificado y solo las personas saben si lo está.
  */
 
@@ -365,7 +365,7 @@ export function reparosDe(db: DB, profesionalId: string): Reparo[] {
         const dias = diasEntre(desde, hasta);
         // Un contrato que termina el 31 y otro que empieza el 30 no es trabajar en dos sitios a la
         // vez: es cómo se escriben las fechas de dos contratos seguidos. Llamar a eso algo que
-        // puede costar la propuesta le quita credibilidad a los traslapes que sí lo son, que se
+        // trae riesgo de descalificación le quita credibilidad a los traslapes que sí lo son, que se
         // cuentan en semanas. Se avisa igual, porque puede ser real; lo que no hace es detener.
         const borde = dias < DIAS_DE_BORDE;
         r.push({

@@ -546,6 +546,11 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-07 (nombres de los reparos).** Los tres niveles de reparo de un certificado se llaman
+  «Riesgo de descalificación», «Acredita menos años» y «Por confirmar» (Willy). Antes: «Puede costar
+  la propuesta», «Resta años acreditables» y «Falta el dato». Cambia sólo el texto en el
+  repositorio, la hoja de verificación y el análisis de un certificado.
+
 - **2026-12-07 (segunda reversión de una prueba).** Willy pidió revertir lo que probó entre 10:43
   y 10:47: la lectura de la ficha de PRO-0025 y de PRO-0104, y «Preparar propuesta» en PRO-0104,
   que le cargó 42 tareas sin marcar. Se restauró desde el respaldo de las 10:04, con filas

@@ -16,9 +16,9 @@ import { FormAccion } from '@/components/FormAccion';
  */
 
 const TONO: Record<Gravedad, { texto: string; nombre: string }> = {
-  BLOQUEA: { texto: 'text-[var(--rojo)]', nombre: 'Puede costar la propuesta' },
-  RESTA: { texto: 'text-[var(--ambar)]', nombre: 'Resta años acreditables' },
-  FALTA_DATO: { texto: 'text-[var(--suave)]', nombre: 'Falta el dato' },
+  BLOQUEA: { texto: 'text-[var(--rojo)]', nombre: 'Riesgo de descalificación' },
+  RESTA: { texto: 'text-[var(--ambar)]', nombre: 'Acredita menos años' },
+  FALTA_DATO: { texto: 'text-[var(--suave)]', nombre: 'Por confirmar' },
 };
 
 const f = (s: string | null | undefined) => (s ? s.split('-').reverse().join('/') : '—');

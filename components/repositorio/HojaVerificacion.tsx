@@ -21,9 +21,9 @@ import type { ClaveManual } from '@/core/repositorio/comprobaciones';
 const f = (s: string | null) => (s ? s.split('-').reverse().join('/') : '—');
 
 const TONO: Record<Gravedad, { texto: string; nombre: string }> = {
-  BLOQUEA: { texto: 'text-[var(--rojo)]', nombre: 'Puede costar la propuesta' },
-  RESTA: { texto: 'text-[var(--ambar)]', nombre: 'Resta años acreditables' },
-  FALTA_DATO: { texto: 'text-[var(--suave)]', nombre: 'Falta el dato' },
+  BLOQUEA: { texto: 'text-[var(--rojo)]', nombre: 'Riesgo de descalificación' },
+  RESTA: { texto: 'text-[var(--ambar)]', nombre: 'Acredita menos años' },
+  FALTA_DATO: { texto: 'text-[var(--suave)]', nombre: 'Por confirmar' },
 };
 
 const SELLO: Record<'CUMPLE' | 'FALLA' | 'NO_COMPROBABLE', { signo: string; color: string; nombre: string }> = {
@@ -44,7 +44,7 @@ export function HojaVerificacion({ r, generadoEn, acciones }: { r: Reporte; gene
   const contrastadas = r.obras.filter((o) => o.oficial).length;
   const veredicto =
     BLOQUEA > 0
-      ? { tono: 'rojo', texto: `No conviene presentarlo así: ${BLOQUEA} ${BLOQUEA === 1 ? 'reparo puede costar' : 'reparos pueden costar'} la propuesta` }
+      ? { tono: 'rojo', texto: `No conviene presentarlo así: ${BLOQUEA} ${BLOQUEA === 1 ? 'reparo' : 'reparos'} con riesgo de descalificación` }
       : contrastadas === 0
         ? { tono: 'ambar', texto: 'Nada se contradice dentro de la oferta, pero ninguna de sus obras se ha contrastado todavía contra el registro público' }
         : FALTA_DATO > 0
@@ -270,7 +270,7 @@ function Obra({ o, n, siguiente }: { o: ObraReporte; n: number; siguiente: strin
           Obra {n}
           {' · '}
           {bloquean > 0 ? (
-            <span className="font-medium text-[var(--rojo)]">{bloquean} {bloquean === 1 ? 'reparo puede costar la propuesta' : 'reparos pueden costar la propuesta'}</span>
+            <span className="font-medium text-[var(--rojo)]">{bloquean} {bloquean === 1 ? 'reparo' : 'reparos'} con riesgo de descalificación</span>
           ) : pendientes > 0 ? (
             <span className="text-[var(--ambar)]">{pendientes} {pendientes === 1 ? 'cosa por confirmar' : 'cosas por confirmar'}</span>
           ) : (

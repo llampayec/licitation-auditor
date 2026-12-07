@@ -128,9 +128,9 @@ export default async function FichaProfesional({
               </Link>
               {v.documento_id && <span className="text-xs text-[var(--suave)]">de un certificado</span>}
               <span className="ml-auto flex gap-3 text-xs tabular-nums">
-                {v.bloquean > 0 && <span className="text-[var(--rojo)]">{v.bloquean} puede costar la propuesta</span>}
-                {v.restan > 0 && <span className="text-[var(--ambar)]">{v.restan} resta años</span>}
-                {v.faltan > 0 && <span className="text-[var(--suave)]">{v.faltan} falta el dato</span>}
+                {v.bloquean > 0 && <span className="text-[var(--rojo)]">{v.bloquean} con riesgo de descalificación</span>}
+                {v.restan > 0 && <span className="text-[var(--ambar)]">{v.restan} {v.restan === 1 ? 'acredita' : 'acreditan'} menos años</span>}
+                {v.faltan > 0 && <span className="text-[var(--suave)]">{v.faltan} por confirmar</span>}
                 {v.bloquean + v.restan + v.faltan === 0 && <span className="text-[var(--verde)]">sin reparos</span>}
               </span>
             </li>

@@ -12,9 +12,9 @@ import type { Gravedad, Reparo } from '@/core/repositorio/verificacion';
  */
 
 const TONO: Record<Gravedad, { marca: string; texto: string; nombre: string }> = {
-  BLOQUEA: { marca: 'bg-[var(--rojo)]', texto: 'text-[var(--rojo)]', nombre: 'Puede costar la propuesta' },
-  RESTA: { marca: 'bg-[var(--ambar)]', texto: 'text-[var(--ambar)]', nombre: 'Resta años acreditables' },
-  FALTA_DATO: { marca: 'bg-[var(--gris)]', texto: 'text-[var(--suave)]', nombre: 'Falta el dato para comprobarlo' },
+  BLOQUEA: { marca: 'bg-[var(--rojo)]', texto: 'text-[var(--rojo)]', nombre: 'Riesgo de descalificación' },
+  RESTA: { marca: 'bg-[var(--ambar)]', texto: 'text-[var(--ambar)]', nombre: 'Acredita menos años' },
+  FALTA_DATO: { marca: 'bg-[var(--gris)]', texto: 'text-[var(--suave)]', nombre: 'Por confirmar' },
 };
 
 const ORDEN: Gravedad[] = ['BLOQUEA', 'RESTA', 'FALTA_DATO'];
@@ -64,7 +64,7 @@ export function Marca({ cuenta }: { cuenta: { bloquean: number; total: number } 
   const bloquea = cuenta.bloquean > 0;
   return (
     <span
-      title={bloquea ? `${cuenta.bloquean} de ${cuenta.total} reparos pueden costar la propuesta` : `${cuenta.total} reparos por revisar`}
+      title={bloquea ? `${cuenta.bloquean} de ${cuenta.total} reparos con riesgo de descalificación` : `${cuenta.total} reparos por revisar`}
       className={`ml-1.5 inline-flex items-center gap-1 align-middle text-xs tabular-nums ${bloquea ? 'text-[var(--rojo)]' : 'text-[var(--ambar)]'}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${bloquea ? 'bg-[var(--rojo)]' : 'bg-[var(--ambar)]'}`} />

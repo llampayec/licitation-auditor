@@ -197,7 +197,7 @@ export default async function Repositorio({ searchParams }: { searchParams: Prom
           <p className="flex flex-wrap gap-x-5 gap-y-1 text-xs">
             {conBloqueo > 0 && (
               <span className="text-[var(--rojo)]">
-                {conBloqueo} con reparos que pueden costar la propuesta ·{' '}
+                {conBloqueo} con riesgo de descalificación ·{' '}
                 <Link href={conFiltros({ o: 'reparos' })} className="underline hover:no-underline">ver primero</Link>
               </span>
             )}

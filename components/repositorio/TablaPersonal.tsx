@@ -9,7 +9,7 @@ import { EnlacePdf } from './ui';
  * carreteras. Las tarjetas lo impiden —no se puede recorrer una columna de años con la vista— y
  * además desperdician la pantalla: cinco de las nueve tarjetas contenían una sola fila.
  *
- * La tabla ordena por lo que puede costar una propuesta, de modo que quien tiene un problema
+ * La tabla ordena por el riesgo de descalificación, de modo que quien tiene un problema
  * aparece arriba sin que nadie lo busque.
  */
 
@@ -108,7 +108,7 @@ export function TablaPersonal({
                     href={`/repositorio/profesionales/${p.id}?t=verificacion`}
                     className="rounded-md bg-[var(--rojo)]/10 px-2 py-0.5 text-xs font-medium text-[var(--rojo)] hover:underline"
                   >
-                    {p.bloquean} puede costar la propuesta
+                    {p.bloquean} con riesgo de descalificación
                   </Link>
                 ) : p.reparos > 0 ? (
                   <Link
