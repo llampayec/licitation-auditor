@@ -417,9 +417,12 @@ export function notificaciones(db: DB, usuario: string, hoy: string, dias = DIAS
   for (const h of historial) {
     const clave = `${h.proceso_id}|${h.campo}`;
     const n = netos.get(clave) ?? { fila: h, realEn: '', antes: null };
-    if (h.tipo !== 'MIGRACION' && esFechaMovida(h, usuario) && h.fecha > n.realEn) n.realEn = h.fecha;
-    // Se recorre de lo más nuevo a lo más viejo: el «anterior» de la última fila leída es el que regía al comienzo.
-    n.antes = SOLO_FECHA(h.valor_anterior);
+    const movida = h.tipo !== 'MIGRACION' && esFechaMovida(h, usuario);
+    if (movida && h.fecha > n.realEn) n.realEn = h.fecha;
+    // Se recorre de lo más nuevo a lo más viejo: el «anterior» es el que regía antes del primer
+    // movimiento que se anuncia. Lo que el Excel movió antes no es noticia; si se tomara, una lectura
+    // revertida (el historial no se borra) anunciaría el cambio de la migración (PRO-0044, 7/12).
+    if (movida) n.antes = SOLO_FECHA(h.valor_anterior);
     netos.set(clave, n);
   }
   const porProceso = new Map<string, { fila: (typeof historial)[number]; cuando: string; cambios: { tipo: string; antes: string; ahora: string | null }[] }>();

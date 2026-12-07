@@ -539,6 +539,15 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-07 (reversión de una prueba).** Willy pidió revertir lo que probó entre 08:40 y 08:45
+  sobre PRO-0044: una lectura real de la ficha, 8 tareas marcadas y el aviso cerrado. Se restauró
+  desde el respaldo del 6/12, con filas `reversion` en el historial, y PRO-0044 volvió a las fechas
+  del Excel. La ficha decía presentación el 7/12 a las 23:59. Al revertir apareció un defecto en las
+  «fechas movidas»: la fecha de antes era la anterior a cualquier fila del período, también la de la
+  migración del Excel, que no se anuncia. Ahora es la anterior al primer cambio que sí se anuncia.
+  Medido el 7/12 en la base real: de 3 procesos con fechas movidas quedan 2. PRO-0044 ya no aparece,
+  y PRO-0049 dice 07/12 → 18/12 en vez de 04/11 → 18/12.
+
 - **2026-12-07 (aviso de la ficha recibida).** La plataforma abierta avisa cuando llega una ficha
   que la persona acaba de leer con la extensión: un aviso abajo a la derecha con el proceso y cada
   fecha de antes a después, la página se pone al día sola y lo que cambió destella. La ficha del

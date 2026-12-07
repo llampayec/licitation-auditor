@@ -272,6 +272,19 @@ describe('notificaciones', () => {
     expect(de()).toMatchObject([{ proceso: dos, detalle: 'Presentación: 24/11 → 02/12' }]);
   });
 
+  it('lo que movió el Excel antes no se suma a la lectura, y una lectura revertida no deja aviso', () => {
+    const [leida, revertida] = [convocatoria(), convocatoria()];
+    const hito = db.prepare(`INSERT INTO hitos (proceso_id, tipo, fecha, fuente, estado_dato, autor) VALUES (?, 'PRESENTACION', ?, 'FICHA_SEACE', 'CONFIRMADO', 'sistema')`);
+    hito.run(leida, '2026-12-07');
+    hito.run(revertida, '2026-12-10');
+    for (const p of [leida, revertida]) {
+      anota(p, 'hito.PRESENTACION', '2026-11-24', '2026-12-10', 'MIGRACION', 'sistema', '2026-11-18T10:00:00.000Z');
+      anota(p, 'hito.PRESENTACION', '2026-12-10', '2026-12-07 23:59', 'DIFERENCIA', U, '2026-11-20T10:00:00.000Z');
+    }
+    anota(revertida, 'hito.PRESENTACION', '2026-12-07 23:59', '2026-12-10', 'CAMBIO', 'reversion', '2026-11-20T11:00:00.000Z');
+    expect(de()).toMatchObject([{ proceso: leida, detalle: 'Presentación: 10/12 → 07/12' }]);
+  });
+
   it('de un proceso cerrado o descartado no se notifican fechas', () => {
     const c = convocatoria();
     mueve(c, 'PRESENTACION', '2026-11-24', '2026-12-02');
