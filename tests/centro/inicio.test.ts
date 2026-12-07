@@ -159,7 +159,10 @@ describe('en preparación', () => {
     db.prepare("UPDATE procesos SET moneda = 'USD' WHERE id = ?").run(dolares);
     postular(dolares);
     convocatoria({}, 9_000_000);
-    expect(enPreparacion(db, HOY)).toEqual({ n: 4, monto: 5_000_000, sinMonto: 1, otraMoneda: 1, fechaPasada: { elevadas: 0, porPasar: 1 } });
+    const prep = enPreparacion(db, HOY);
+    expect(prep).toMatchObject({ n: 4, monto: 5_000_000, sinMonto: 1, otraMoneda: 1, fechaPasada: { elevadas: 0, porPasar: 1 } });
+    // La franja: sólo las de soles con monto, la mayor primero, y suman lo mismo que la cifra.
+    expect(prep.partes.map((x) => x.monto)).toEqual([3_000_000, 2_000_000]);
   });
 });
 

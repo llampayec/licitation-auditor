@@ -78,8 +78,7 @@ function Panel({ id, titulo, icono, detalle, accion, children, className = '' }:
 
 /**
  * Una cifra de la tarjeta de la derecha, en su propio recuadro: el número y su unidad a la izquierda
- * y, si sirve, un gráfico a la derecha (Willy, 7/12). Sólo lo lleva lo detectado por día: los
- * puntos de urgencia y la barra de las propuestas no decían nada que la cifra no dijera, y salieron.
+ * y, a la derecha, un gráfico mínimo de cómo se reparte (Willy, 7/12).
  */
 function Dato({ etiqueta, valor, unidad, detalle, icono, grafico, href }: { etiqueta: string; valor: string; unidad?: string; detalle?: React.ReactNode; icono: React.ReactNode; grafico?: React.ReactNode; href?: string }) {
   return (
@@ -105,8 +104,24 @@ function Dato({ etiqueta, valor, unidad, detalle, icono, grafico, href }: { etiq
   );
 }
 
-/* Lo detectado cada día: una sola serie, sin ejes, porque la cifra grande ya dice el total. El
-   detalle de cada barra va al pasar el cursor y en su nombre accesible. */
+/* Los gráficos del resumen: franjas sólidas y barras, sin ejes, porque la cifra grande ya dice el
+   total. Los puntos y los tramos redondeados se leían como cuentas sueltas y no como partes de un
+   todo (Willy, 7/12). El detalle de cada parte va al pasar el cursor y en su nombre accesible. */
+
+/** Una franja continua partida en tramos: sólo los extremos van redondeados y entre tramos queda una línea blanca. */
+function Franja({ partes, etiqueta, ancho = 'w-40' }: { partes: { valor: number; clase: string; titulo: string }[]; etiqueta: string; ancho?: string }) {
+  const total = partes.reduce((t, x) => t + x.valor, 0);
+  if (total <= 0) return null;
+  return (
+    <div role="img" aria-label={etiqueta} className={`flex h-2.5 ${ancho} overflow-hidden rounded-full`}>
+      {partes
+        .filter((x) => x.valor > 0)
+        .map((x, i) => (
+          <span key={i} title={x.titulo} className={`h-full ${x.clase} ${i > 0 ? 'border-l-2 border-white' : ''}`} style={{ width: `${(x.valor / total) * 100}%`, minWidth: 3 }} />
+        ))}
+    </div>
+  );
+}
 
 const INICIAL = ['do', 'lu', 'ma', 'mi', 'ju', 'vi', 'sá'];
 
@@ -310,14 +325,24 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                 {p.filas.length === 1 ? 'proceso próximo a vencer' : 'procesos próximos a vencer'}
                 <br />
                 en {nombreRango === '1 mes' ? 'el próximo mes' : `los próximos ${nombreRango}`}
-                {/* Lo urgente, en palabras: el corte de 3 días es el mismo de los procesos sin actualizar. */}
-                {hoyMismo > 0 ? (
-                  <b className="font-medium text-[var(--rojo)]"> · {plural(hoyMismo, 'vence hoy', 'vencen hoy')}</b>
-                ) : urgentes > 0 ? (
-                  <b className="font-medium text-[var(--rojo)]"> · {urgentes} en 3 días o menos</b>
-                ) : null}
+                {hoyMismo > 0 && <b className="font-medium text-[var(--rojo)]"> · {plural(hoyMismo, 'vence hoy', 'vencen hoy')}</b>}
               </span>
             </div>
+            {/* Lo urgente dentro de lo que vence: el corte de 3 días es el mismo de los procesos sin actualizar. */}
+            {p.filas.length > 0 && (
+              <div className="flex flex-col gap-1.5">
+                <Franja
+                  etiqueta={`${urgentes} de ${p.filas.length} vencen en 3 días o menos`}
+                  partes={[
+                    { valor: urgentes, clase: 'bg-[var(--rojo)]', titulo: `${urgentes} en 3 días o menos` },
+                    { valor: p.filas.length - urgentes, clase: 'bg-[var(--rojo)]/25', titulo: `${p.filas.length - urgentes} después` },
+                  ]}
+                />
+                <span className="text-[11px] leading-none text-[var(--suave)]">
+                  <b className="font-semibold text-[var(--rojo)]">{urgentes}</b> en 3 días o menos
+                </span>
+              </div>
+            )}
             <div className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-[var(--fondo)] px-3 py-2">
               <span className="text-xs text-[var(--suave)]">
                 <b className="text-sm font-semibold tabular-nums text-[var(--marino)]">{sinActualizar}</b> {sinActualizar === 1 ? 'proceso sin actualizar' : 'procesos sin actualizar'}
@@ -349,6 +374,21 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             valor={String(prep.n)}
             unidad={`${prep.n === 1 ? 'propuesta' : 'propuestas'} · ${compacto(prep.monto)}`}
             href="/convocatorias?v=todas&e=preparacion"
+            grafico={
+              prep.partes.length > 0 && (
+                <div className="flex flex-col items-end gap-1.5">
+                  {/* La parte de cada propuesta en la suma: la mayor en el tono fuerte. */}
+                  <Franja
+                    ancho="w-full max-w-[150px]"
+                    etiqueta={prep.partes.map((x) => `${x.nombre}: ${compacto(x.monto)}`).join('; ')}
+                    partes={prep.partes.map((x, i) => ({ valor: x.monto, clase: i === 0 ? 'bg-[var(--acento)]' : 'bg-[var(--acento)]/40', titulo: `${x.nombre} · ${compacto(x.monto)}` }))}
+                  />
+                  <span className="text-[11px] leading-none text-[var(--suave)]">
+                    La mayor, <b className="font-semibold text-[var(--marino)]">{compacto(prep.partes[0]!.monto)}</b>
+                  </span>
+                </div>
+              )
+            }
             detalle={
               <>
                 {prep.sinMonto > 0 && <b className="block font-medium text-[var(--ambar)]">{plural(prep.sinMonto, 'no tiene monto', 'no tienen monto')}: el total es un piso.</b>}
