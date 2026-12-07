@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { BotonVerProceso, fechaCorta, soles } from '@/components/cartera/ui';
 import { Copiar } from '@/components/repositorio/Copiar';
 import { db } from '@/lib/db';
-import { hoyLima } from '@/core/cartera/engine/deadlines';
+import { hoyLima, sumarDias } from '@/core/cartera/engine/deadlines';
 import { colaDeFichas, NOMBRE_URGENCIA, type FichaPorLeer, type Urgencia } from '@/core/postulaciones/engine/colaFichas';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 
@@ -64,9 +64,39 @@ function Fila({ f }: { f: FichaPorLeer }) {
   );
 }
 
-export default function ProcesosSinActualizar() {
+const FECHA = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * El filtro es por la fecha de presentación, la que esta pantalla muestra (Willy, 7/12). La cola
+ * sólo trae presentaciones de hoy en adelante, así que los atajos miran hacia adelante. Lo que no
+ * tiene fecha no cae en ningún período: tiene su propio botón y, con un período puesto, se dice
+ * cuántas quedaron fuera.
+ */
+const ATAJOS = [
+  { id: '7', texto: 'Esta semana', dias: 7 },
+  { id: '14', texto: '2 semanas', dias: 14 },
+  { id: '30', texto: '30 días', dias: 30 },
+] as const;
+
+export default async function ProcesosSinActualizar({ searchParams }: { searchParams: Promise<{ desde?: string; hasta?: string; sinfecha?: string }> }) {
+  const sp = await searchParams;
   const hoy = hoyLima();
-  const { hoy: cola, alDia } = colaDeFichas(db(), hoy);
+  const { hoy: todas, alDia } = colaDeFichas(db(), hoy);
+  const sinFecha = !!sp.sinfecha;
+  let desde = sp.desde && FECHA.test(sp.desde) ? sp.desde : null;
+  let hasta = sp.hasta && FECHA.test(sp.hasta) ? sp.hasta : null;
+  if (desde && hasta && desde > hasta) [desde, hasta] = [hasta, desde];
+  const conPeriodo = !sinFecha && !!(desde || hasta);
+  const cola = sinFecha
+    ? todas.filter((f) => !f.presentacion)
+    : todas.filter((f) => {
+        if (!conPeriodo) return true;
+        const p = f.presentacion?.slice(0, 10);
+        return !!p && (!desde || p >= desde) && (!hasta || p <= hasta);
+      });
+  const fueraSinFecha = conPeriodo ? todas.filter((f) => !f.presentacion).length : 0;
+  const atajo = conPeriodo ? ATAJOS.find((a) => desde === hoy && hasta === sumarDias(hoy, a.dias)) : undefined;
+  const boton = (activo: boolean) => `whitespace-nowrap rounded-md px-3 py-1.5 ${activo ? 'bg-[var(--marino)] font-semibold text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`;
   const consultoria = cola.filter((f) => f.rol === 'CONSULTORIA');
   const obra = cola.filter((f) => f.rol !== 'CONSULTORIA');
 
@@ -80,12 +110,45 @@ export default function ProcesosSinActualizar() {
         <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
           Convocatorias del SEACE abiertas en la cartera, todavía sin presentar, cuya ficha no se leyó o toca volver a leer: las entidades
           prorrogan. La fecha de presentación sólo está en la ficha del SEACE: para cada una se pulsa «Ver proceso» y, en el proceso,
-          «Actualizar fechas en el SEACE»; se busca y se abre la ficha, y la extensión la lee y actualiza las fechas. {cola.length} sin actualizar
+          «Actualizar fechas en el SEACE»; se busca y se abre la ficha, y la extensión la lee y actualiza las fechas. {todas.length} sin actualizar
           {alDia > 0 && `, ${alDia} al día (leídas hace poco)`}.
         </p>
       </div>
 
-      {cola.length === 0 && <p className="panel px-6 py-14 text-center text-sm text-[var(--suave)]">No hay procesos sin actualizar hoy.</p>}
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <nav aria-label="Presentación" className="flex rounded-lg border border-[var(--borde)] bg-white p-0.5">
+          <Link href="/convocatorias/sin-actualizar" aria-current={!conPeriodo && !sinFecha ? 'true' : undefined} className={boton(!conPeriodo && !sinFecha)}>
+            Todas
+          </Link>
+          {ATAJOS.map((a) => (
+            <Link key={a.id} href={`/convocatorias/sin-actualizar?desde=${hoy}&hasta=${sumarDias(hoy, a.dias)}`} aria-current={atajo?.id === a.id ? 'true' : undefined} className={boton(atajo?.id === a.id)}>
+              {a.texto}
+            </Link>
+          ))}
+          <Link href="/convocatorias/sin-actualizar?sinfecha=1" aria-current={sinFecha ? 'true' : undefined} className={boton(sinFecha)}>
+            Sin fecha
+          </Link>
+        </nav>
+        <form action="/convocatorias/sin-actualizar" className="flex flex-wrap items-center gap-2">
+          <span className="text-xs text-[var(--suave)]">Presentación entre</span>
+          <input type="date" name="desde" defaultValue={desde ?? ''} min={hoy} aria-label="Desde" className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-[var(--texto)]" />
+          <span className="text-xs text-[var(--suave)]">y</span>
+          <input type="date" name="hasta" defaultValue={hasta ?? ''} min={hoy} aria-label="Hasta" className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-[var(--texto)]" />
+          <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 font-medium text-white hover:bg-[var(--marino-2)]">Aplicar</button>
+        </form>
+        {(conPeriodo || sinFecha) && (
+          <p className="text-xs text-[var(--suave)]">
+            {cola.length} de {todas.length}
+            {fueraSinFecha > 0 && `. ${fueraSinFecha} sin fecha de presentación quedan fuera de cualquier período`}
+          </p>
+        )}
+      </div>
+
+      {cola.length === 0 && (
+        <p className="panel px-6 py-14 text-center text-sm text-[var(--suave)]">
+          {conPeriodo || sinFecha ? 'Ningún proceso sin actualizar con ese filtro.' : 'No hay procesos sin actualizar hoy.'}
+        </p>
+      )}
 
       {[
         ['Consultoría', consultoria],

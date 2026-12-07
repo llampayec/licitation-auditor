@@ -4,7 +4,7 @@ import { Copiar } from '@/components/repositorio/Copiar';
 import { db } from '@/lib/db';
 import { hoyLima, sumarDias } from '@/core/cartera/engine/deadlines';
 import { NOMBRE_ESTADO, TONO_ESTADO } from '@/core/cartera/estado';
-import { detectadasSemana, type FilaDetectada } from '@/core/centro/inicio';
+import { detectadasEntre, type FilaDetectada } from '@/core/centro/inicio';
 import { cuando, relativo } from '@/core/formato/fecha';
 
 export const dynamic = 'force-dynamic';
@@ -14,9 +14,21 @@ export const dynamic = 'force-dynamic';
  * Centro (Willy, 2026-12-07). Antes ese enlace abría la cartera filtrada; una pantalla propia, como
  * la de procesos sin actualizar, deja ver el día de cada una y entrar al proceso con un botón.
  *
- * Son los mismos procesos que cuenta la cifra (`detectadas().semana`), en cualquier estado: lo que
- * entró el lunes pudo descartarse el martes, y callarlo haría que la lista no sumara la cifra.
+ * Abre en los últimos 7 días, que son los mismos procesos que cuenta la cifra (`detectadas().semana`),
+ * en cualquier estado: lo que entró el lunes pudo descartarse el martes, y callarlo haría que la
+ * lista no sumara la cifra. Se filtra por el día de detección (Willy, 7/12): botones para lo de
+ * siempre y dos fechas para cualquier otro período.
  */
+
+const FECHA = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Los atajos: cuántos días atrás empieza cada uno, hasta hoy; «Ayer» es sólo ayer. */
+const ATAJOS = [
+  { id: 'hoy', texto: 'Hoy', desde: 0, hasta: 0 },
+  { id: 'ayer', texto: 'Ayer', desde: -1, hasta: -1 },
+  { id: '7', texto: '7 días', desde: -6, hasta: 0 },
+  { id: '30', texto: '30 días', desde: -29, hasta: 0 },
+] as const;
 
 function Fila({ f, hoy }: { f: FilaDetectada; hoy: string }) {
   const presenta = f.presentacion ? `${fechaCorta(f.presentacion)}${f.hora ? ` ${f.hora.slice(0, 5)}` : ''} · ${relativo(f.presentacion, hoy)}` : 'Por confirmar';
@@ -48,10 +60,17 @@ function Fila({ f, hoy }: { f: FilaDetectada; hoy: string }) {
   );
 }
 
-export default function Detectadas() {
+export default async function Detectadas({ searchParams }: { searchParams: Promise<{ desde?: string; hasta?: string }> }) {
+  const sp = await searchParams;
   const hoy = hoyLima();
-  const filas = detectadasSemana(db(), hoy);
+  // Sin fechas, o con fechas que no se entienden, los últimos 7 días: lo mismo que la cifra del Centro.
+  let desde = sp.desde && FECHA.test(sp.desde) ? sp.desde : sp.hasta && FECHA.test(sp.hasta) ? sp.hasta : sumarDias(hoy, -6);
+  let hasta = sp.hasta && FECHA.test(sp.hasta) ? sp.hasta : hoy;
+  if (desde > hasta) [desde, hasta] = [hasta, desde];
+  const filas = detectadasEntre(db(), desde, hasta);
   const dias = [...new Set(filas.map((f) => f.detectadaEl))];
+  const atajo = ATAJOS.find((a) => sumarDias(hoy, a.desde) === desde && sumarDias(hoy, a.hasta) === hasta);
+  const periodo = desde === hasta ? `el ${fechaCorta(desde)}` : `del ${fechaCorta(desde)} al ${fechaCorta(hasta)}`;
 
   return (
     <div className="space-y-6">
@@ -59,14 +78,40 @@ export default function Detectadas() {
         <Link href="/" className="text-xs text-[var(--acento)] hover:underline">
           ← Centro de control
         </Link>
-        <h1 className="mt-1 text-2xl font-semibold text-[var(--marino)]">Detectadas en los últimos 7 días</h1>
+        <h1 className="mt-1 text-2xl font-semibold text-[var(--marino)]">Detectadas {atajo?.id === '7' ? 'en los últimos 7 días' : atajo?.id === '30' ? 'en los últimos 30 días' : atajo ? atajo.texto.toLowerCase() : periodo}</h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
-          Convocatorias que el radar trajo a la cartera desde el {fechaCorta(sumarDias(hoy, -6))}, por el día en que se detectaron por primera vez y, dentro de
-          cada día, de mayor a menor monto. {filas.length} {filas.length === 1 ? 'convocatoria' : 'convocatorias'}, en cualquier estado.
+          Convocatorias que el radar trajo a la cartera {periodo}, por el día en que se detectaron por primera vez y, dentro de cada día, de mayor a menor
+          monto. {filas.length} {filas.length === 1 ? 'convocatoria' : 'convocatorias'}, en cualquier estado.
         </p>
       </div>
 
-      {filas.length === 0 && <p className="panel px-6 py-14 text-center text-sm text-[var(--suave)]">El radar no trajo convocatorias nuevas en los últimos 7 días.</p>}
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <nav aria-label="Período" className="flex rounded-lg border border-[var(--borde)] bg-white p-0.5">
+          {ATAJOS.map((a) => {
+            const activo = atajo?.id === a.id;
+            const href = a.id === '7' ? '/convocatorias/detectadas' : `/convocatorias/detectadas?desde=${sumarDias(hoy, a.desde)}&hasta=${sumarDias(hoy, a.hasta)}`;
+            return (
+              <Link
+                key={a.id}
+                href={href}
+                aria-current={activo ? 'true' : undefined}
+                className={`whitespace-nowrap rounded-md px-3 py-1.5 ${activo ? 'bg-[var(--marino)] font-semibold text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
+              >
+                {a.texto}
+              </Link>
+            );
+          })}
+        </nav>
+        <form action="/convocatorias/detectadas" className="flex flex-wrap items-center gap-2">
+          <span className="text-xs text-[var(--suave)]">Detectadas entre</span>
+          <input type="date" name="desde" defaultValue={desde} max={hoy} aria-label="Desde" className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-[var(--texto)]" />
+          <span className="text-xs text-[var(--suave)]">y</span>
+          <input type="date" name="hasta" defaultValue={hasta} max={hoy} aria-label="Hasta" className="rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-[var(--texto)]" />
+          <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 font-medium text-white hover:bg-[var(--marino-2)]">Aplicar</button>
+        </form>
+      </div>
+
+      {filas.length === 0 && <p className="panel px-6 py-14 text-center text-sm text-[var(--suave)]">El radar no trajo convocatorias nuevas {periodo}.</p>}
 
       {dias.map((d) => {
         const delDia = filas.filter((f) => f.detectadaEl === d);

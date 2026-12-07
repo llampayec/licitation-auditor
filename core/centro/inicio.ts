@@ -238,11 +238,12 @@ export interface FilaDetectada {
 }
 
 /**
- * Los procesos que cuenta `detectadas().semana`, uno por uno (pantalla de «Ver lista», Willy,
- * 7/12). La misma consulta de día, para que la lista y la cifra no difieran nunca. Del día más
- * reciente al más viejo y, dentro de cada día, primero el monto mayor, como el radar.
+ * Los procesos detectados por primera vez entre dos días de Lima, ambos incluidos (pantalla de «Ver
+ * lista», Willy, 7/12). Del 7.º día atrás a hoy son los que cuenta `detectadas().semana`: la misma
+ * consulta de día, para que la lista y la cifra no difieran nunca. Del día más reciente al más viejo
+ * y, dentro de cada día, primero el monto mayor, como el radar.
  */
-export function detectadasSemana(db: DB, hoy: string): FilaDetectada[] {
+export function detectadasEntre(db: DB, desde: string, hasta: string): FilaDetectada[] {
   const filas = db
     .prepare(
       `SELECT p.id, p.nomenclatura, p.objeto, p.entidad, p.valor_referencial, p.moneda, p.decision, p.cerrado_en, d.dia,
@@ -250,9 +251,9 @@ export function detectadasSemana(db: DB, hoy: string): FilaDetectada[] {
               (SELECT h.hora FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION') hora
        FROM (SELECT o.proceso_id, date(MIN(o.detectada_en), '-5 hours') dia FROM oportunidades o WHERE o.proceso_id IS NOT NULL GROUP BY o.proceso_id) d
          JOIN procesos p ON p.id = d.proceso_id
-       WHERE d.dia >= ?`,
+       WHERE d.dia BETWEEN ? AND ?`,
     )
-    .all(sumarDias(hoy, -6)) as {
+    .all(desde, hasta) as {
     id: string; nomenclatura: string | null; objeto: string | null; entidad: string | null; valor_referencial: number | null; moneda: string | null;
     decision: string | null; cerrado_en: string | null; dia: string; presentacion: string | null; hora: string | null;
   }[];

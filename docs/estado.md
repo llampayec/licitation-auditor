@@ -538,6 +538,11 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 
 ## Registro de cambios de este documento
 
+- **2026-12-07 (filtros de fecha).** Las dos listas que abre el Centro se filtran por fecha.
+  Detectadas, por el día de detección: Hoy, Ayer, 7 días (por omisión, igual que la cifra), 30
+  días o dos fechas. Procesos sin actualizar, por la presentación: Todas, Esta semana, 2 semanas,
+  30 días, Sin fecha o dos fechas; con un período puesto se dice cuántas sin fecha quedaron fuera.
+
 - **2026-12-07 (detectadas y ver proceso).** La cifra de detectadas del Centro pasa a los últimos 7
   días (hoy y ayer debajo), y «Ver lista» abre una pantalla nueva, `/convocatorias/detectadas`,
   agrupada por día. En esa pantalla y en la de procesos sin actualizar el botón de cada fila es

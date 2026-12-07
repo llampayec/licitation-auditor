@@ -3,7 +3,7 @@ import { abrirBase, type DB } from '@/lib/db';
 import { crearProceso } from '@/core/cartera/db/repo';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
-import { detectadas, detectadasSemana, enPreparacion, motivoUtil, notificaciones, presentaciones, rangoDe } from '@/core/centro/inicio';
+import { detectadas, detectadasEntre, enPreparacion, motivoUtil, notificaciones, presentaciones, rangoDe } from '@/core/centro/inicio';
 import { incorporarRadar } from '@/core/postulaciones/engine/incorporacion';
 
 let db: DB;
@@ -188,7 +188,7 @@ describe('detectadas', () => {
     oportunidad({ detectada_en: '2026-11-20T13:00:00.000Z', valor_referencial: 9_000_000 });
     oportunidad({ detectada_en: '2026-11-10T12:00:00.000Z' }); // más de 7 días: fuera
     incorporarRadar(db, HOY);
-    const lista = detectadasSemana(db, HOY);
+    const lista = detectadasEntre(db, '2026-11-14', HOY);
     expect(lista).toHaveLength(detectadas(db, HOY).semana);
     expect(lista.map((f) => [f.detectadaEl, f.monto])).toEqual([
       ['2026-11-20', 9_000_000],
@@ -196,6 +196,8 @@ describe('detectadas', () => {
       ['2026-11-19', 2_000_000],
     ]);
     expect(lista[0]!.href).toMatch(/^\/convocatorias\/PRO-/);
+    expect(detectadasEntre(db, '2026-11-19', '2026-11-19').map((f) => f.monto)).toEqual([2_000_000]);
+    expect(detectadasEntre(db, '2026-11-01', '2026-11-30')).toHaveLength(4);
   });
 });
 
