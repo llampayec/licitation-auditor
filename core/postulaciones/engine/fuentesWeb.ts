@@ -127,9 +127,19 @@ export function vigentes(cs: Convocatoria[], hoy: string): Convocatoria[] {
  * solo proceso.
  */
 export function identificador(c: Convocatoria, urlFuente?: string): string {
-  const propio = c.enlace && c.enlace !== urlFuente ? c.enlace.split('#')[0]! : null;
+  // La portada del sitio («https://www.gob.pe») tampoco es un enlace propio: el modelo la pone cuando
+  // el aviso no trae el suyo, y como llave juntaría en un solo hallazgo avisos distintos.
+  const propio = c.enlace && c.enlace !== urlFuente && !esPortada(c.enlace) ? c.enlace.split('#')[0]! : null;
   const llave = propio ?? normalizar(`${c.entidad ?? ''}|${c.codigo ?? c.objeto}`);
   return `WEB-${createHash('sha1').update(llave).digest('hex').slice(0, 16)}`;
+}
+
+function esPortada(enlace: string): boolean {
+  try {
+    return new URL(enlace).pathname.replace(/\/+$/, '') === '';
+  } catch {
+    return false;
+  }
 }
 
 /** Guarda lo que no esté ya en la bandeja ni en la cartera. Devuelve cuántas entraron. */
@@ -202,14 +212,37 @@ export interface Lector {
   cerrar?: () => Promise<void>;
 }
 
-export function fuentesActivas(db: DB): FuenteWeb[] {
-  return db
+/** Las fuentes activas; con `clases`, sólo las de esas clases (la búsqueda diaria lee sólo OXI). */
+export function fuentesActivas(db: DB, clases?: readonly string[]): FuenteWeb[] {
+  const todas = db
     .prepare("SELECT id, nombre, url, clase, busca, adaptador FROM fuentes_web WHERE estado = 'ACTIVA' ORDER BY id")
     .all() as FuenteWeb[];
+  return clases ? todas.filter((f) => clases.includes(f.clase)) : todas;
 }
 
 /** Cuántos caracteres entran en una llamada al modelo. El resto de la página va en otra. */
 export const TROZO = Number(process.env.PORTAL_TROZO) || 7_000;
+
+/**
+ * Extrae un trozo y, si el proveedor lo rechaza por tamaño, lo parte en dos y lo vuelve a pedir.
+ *
+ * El plan gratuito de Groq admite 8 000 tokens por minuto y rechaza entero el pedido que pase de
+ * eso: medido el 2026-12-06, un trozo de 6 900 caracteres de gob.pe más las instrucciones pedía
+ * 8 633. Esperar no sirve, partir sí. Tres mitades seguidas bastan: debajo de 900 caracteres ya
+ * no es la página lo que sobra.
+ */
+async function extraerPartiendo(lector: Lector, datos: Parameters<Lector['extraer']>[0], profundidad = 0): Promise<Convocatoria[]> {
+  try {
+    return (await lector.extraer(datos)).convocatorias;
+  } catch (e) {
+    const porTamano = e instanceof Error && /por tamaño/i.test(e.message);
+    if (!porTamano || profundidad >= 3 || datos.texto.length < 1_800) throw e;
+    const salida: Convocatoria[] = [];
+    for (const mitad of enTrozos(datos.texto, Math.ceil(datos.texto.length / 2)))
+      salida.push(...(await extraerPartiendo(lector, { ...datos, texto: mitad }, profundidad + 1)));
+    return salida;
+  }
+}
 
 export async function leerFuente(db: DB, fuente: FuenteWeb, lector: Lector, ahora: string, ejecucionId?: string | null): Promise<LecturaFuente> {
   const hoy = new Date(Date.parse(ahora) - 5 * 3600_000).toISOString().slice(0, 10);
@@ -221,10 +254,7 @@ export async function leerFuente(db: DB, fuente: FuenteWeb, lector: Lector, ahor
     const convocatorias: Convocatoria[] = [];
     // Los datos estructurados se leen de una, enteros: trocear un JSON lo rompe.
     const partes = fuente.adaptador === 'PAGINA' ? enTrozos(texto, TROZO) : [texto];
-    for (const trozo of partes) {
-      const parte = await lector.extraer({ fuente, hoy, interesa, texto: trozo });
-      convocatorias.push(...parte.convocatorias);
-    }
+    for (const trozo of partes) convocatorias.push(...(await extraerPartiendo(lector, { fuente, hoy, interesa, texto: trozo })));
     const vistos = new Set<string>();
     const unicas = convocatorias.filter((c) => {
       const k = identificador(c, fuente.url);
@@ -252,12 +282,12 @@ export async function leerFuente(db: DB, fuente: FuenteWeb, lector: Lector, ahor
 export async function buscarEnFuentesWeb(
   db: DB,
   lector: Lector,
-  opciones: { ahora?: string; ejecucionId?: string | null } = {},
+  opciones: { ahora?: string; ejecucionId?: string | null; clases?: readonly string[] } = {},
 ): Promise<ResultadoFuentes> {
   const ahora = opciones.ahora ?? new Date().toISOString();
   const res: ResultadoFuentes = { revisadas: 0, nuevas: 0, por_fuente: [] };
   try {
-    for (const f of fuentesActivas(db)) {
+    for (const f of fuentesActivas(db, opciones.clases)) {
       const r = await leerFuente(db, f, lector, ahora, opciones.ejecucionId);
       res.por_fuente.push(r);
       res.revisadas += r.halladas;

@@ -816,6 +816,27 @@ Medido sobre una copia de la base real del 6/12 a las 21:15 (`sqlite3 .backup` y
   día); 6 no tienen fecha de buena pro (PRO-0003, PRO-0029, PRO-0065, PRO-0066, PRO-0067, PRO-0069).
 - `npm run verificar`: 644 pruebas, 56 archivos.
 
+## 21 · Obras por Impuestos con Groq en la búsqueda diaria (2026-12-06)
+
+Medido desde la Mac contra gob.pe y Groq (`openai/gpt-oss-120b`, plan gratuito), sobre copias de
+la base real del 6/12. Unidad: convocatorias extraídas (`halladas`, vigentes según `vigentes()`) y
+oportunidades OXI nuevas.
+
+- Primera corrida, la búsqueda diaria entera (`buscarHoy`, 513 s, SEACE incluido): la búsqueda
+  «empresa privada supervisora» dio 7 halladas y 1 nueva; las otras dos fallaron con «Groq rechazó
+  la llamada por tamaño».
+- Diagnóstico con llamadas directas a Groq: el límite es de 8 000 tokens por minuto y un trozo de
+  6 858 a 6 992 caracteres más las instrucciones pedía 8 633 tokens. Groq responde 413 y rechaza el
+  pedido entero: esperar no sirve. Con el límite gastado responde 429 con el tiempo de espera, que
+  el cliente ya respeta.
+- Arreglo: el trozo rechazado por tamaño se parte en dos, hasta tres veces. Además, la portada
+  «https://www.gob.pe» ya no sirve de llave de un hallazgo: el modelo la puso como enlace de un
+  aviso y habría juntado avisos distintos en uno.
+- Segunda corrida, sólo Obras por Impuestos (234 s): las tres páginas leídas sin error; 3 halladas
+  en la primera, 0 en las otras dos, 0 nuevas (ya estaban en la base). La primera búsqueda dio 7
+  halladas en la corrida anterior y 3 en ésta: lo que extrae el modelo varía entre corridas.
+- `npm run verificar`: 647 pruebas, 56 archivos.
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

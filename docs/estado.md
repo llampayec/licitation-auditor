@@ -69,6 +69,13 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   las 1 554 filas abiertas de los tramos que se siguen el 2026-12-06: 738 con señal.
 - **Fuentes fuera del SEACE** activas: Obras por Impuestos por el buscador de gob.pe (9
   convocatorias vigentes de 9 entidades al 4/12), BID y Banco Mundial por sus datos abiertos.
+- **Obras por Impuestos en la búsqueda diaria** (2026-12-06, pedido de Willy; `diaria.ts`,
+  `fuentesWeb.ts`). La búsqueda diaria lee las tres búsquedas de gob.pe con el modelo que ya
+  estaba configurado (Groq): el código abre la página y el modelo sólo extrae las convocatorias.
+  Antes le pedía a Claude que buscara en internet (`oxi.ts`, retirado) y, sin esa clave, se saltaba
+  todos los días; la última detección OxI era del 4/12. El plan gratuito de Groq rechaza un pedido
+  de más de 8 000 tokens, así que el trozo rechazado por tamaño se parte en dos. El Centro dice
+  cuántas de las tres páginas fallaron. Sin modelo configurado no se busca y se dice (evidencia §21).
 - **Respaldos** del código y de la base en dos repositorios privados de GitHub
   (`docs/respaldos.md`).
 - **Una sola cartera** (2026-12-06, decidido por Willy; `incorporacion.ts`, migración 049). Lo que
@@ -120,7 +127,7 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   quedan en la base). Registrar una licitación a mano la deja directo en la cartera con el estado
   que se elija. Al 6/12, sobre una copia: de las 4 en preparación con la fecha pasada, 3 pasaron a
   Presentadas y la elevada se quedó (evidencia §18).
-- 644 pruebas automáticas, todas pasando (2026-12-06, `npm run verificar`, 56 archivos). Son
+- 647 pruebas automáticas, todas pasando (2026-12-06, `npm run verificar`, 56 archivos). Son
   menos que las 768 de antes porque se borraron las de los módulos retirados.
 - **Lo que cierra GBO no lo deshace el registro** (2026-12-06; `recalculo.ts`). La corrida diaria
   reabre sólo lo que el propio registro cerró (consentida, desierta, cancelada) o lo que el registro
@@ -331,8 +338,6 @@ construye sin su visto bueno.
 - Decidir si el respaldo a GitHub se hace solo cada día (hoy es `npm run respaldo:github` a mano).
 - Borrar la copia del historial anterior a la limpieza del 5/12
   (`../LICITATION-AUDITOR-git-antes-de-limpiar-20261205.tgz`): contiene lo que se quitó.
-- Retirar `core/postulaciones/engine/oxi.ts`, superado por `fuentesWeb.ts` pero todavía colgado
-  de un botón.
 
 ---
 
@@ -342,7 +347,7 @@ construye sin su visto bueno.
 |---|---|---|
 | Datos abiertos del OECE (SEACE) | Activa | Cubre el SEACE entero. Una consulta por mes y categoría, sin tope de páginas. |
 | Ficha del SEACE | Sólo por la extensión | Única fuente de la fecha de presentación. Detrás de reCAPTCHA. |
-| Obras por Impuestos (buscador de gob.pe) | Activa | Cada entidad publica su selección en su página de gob.pe; tres búsquedas las alcanzan. Sin monto ni plazo: viven en las bases. |
+| Obras por Impuestos (buscador de gob.pe) | Activa, en la búsqueda diaria | Cada entidad publica su selección en su página de gob.pe; tres búsquedas las alcanzan. El código abre la página y Groq sólo extrae. Sin monto ni plazo: viven en las bases. |
 | BID | Activa por datos abiertos | Su portal de avisos estuvo caído; el almacén de datos sigue publicando. |
 | Banco Mundial | Activa por su interfaz de datos | La página web lista avisos del mundo entero y no filtra por país. |
 | UNGM | Bloqueada por diseño | Responde 403 a cualquier cliente automático. No se disfraza el cliente: la vía es que GBO se registre como proveedor (avisos por correo o interfaz estructurada). |
@@ -529,6 +534,11 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-06 (Obras por Impuestos diaria).** La búsqueda diaria lee Obras por Impuestos en las
+  tres búsquedas de gob.pe con Groq, ya configurado, y se retira `oxi.ts`, que dependía de una clave
+  de Claude que no había. Medido contra gob.pe y Groq de verdad sobre una copia (evidencia §21). 647
+  pruebas.
 
 - **2026-12-06 (sin «Falta el resultado»).** A pedido de Willy, la presentada cuya buena pro pasó
   sin resultado anotado se cierra sola al día siguiente, en la pasada de 15 minutos, y deja de

@@ -201,6 +201,14 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   const nombreRango = RANGOS.find((r) => r.dias === rango)!.nombre;
   const [, m, d] = hoy.split('-').map(Number) as [number, number, number];
   const busquedaFallo = !!ultima && (!!ultima.seace.error || !!ultima.oxi.error || !!ultima.oxi.omitida);
+  // Si fallaron todas las páginas de gob.pe, falló; si fallaron algunas, se dice cuántas sin tapar lo que sí se leyó.
+  const oxi = !ultima
+    ? ''
+    : ultima.oxi.omitida
+      ? 'no se buscó'
+      : ultima.oxi.error && (!ultima.oxi.fuentes || ultima.oxi.fallidas === ultima.oxi.fuentes)
+        ? 'falló'
+        : `${ultima.oxi.nuevas} nuevas${ultima.oxi.fallidas ? ` (${ultima.oxi.fallidas} de ${ultima.oxi.fuentes} páginas fallaron)` : ''}`;
   const vistos = new Set<string>();
 
   return (
@@ -216,7 +224,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
           <span className={`h-2 w-2 rounded-full ${!ultima ? 'bg-[var(--gris)]' : busquedaFallo ? 'bg-[var(--ambar)]' : 'bg-[var(--verde)]'}`} aria-hidden />
           {!ultima
             ? 'Todavía no se corrió ninguna búsqueda'
-            : `Búsqueda del ${fechaHora(ultima.en)} · SEACE ${ultima.seace.error ? 'falló' : `${ultima.seace.nuevas} nuevas`} · Obras por Impuestos ${ultima.oxi.omitida ? 'no se buscó' : ultima.oxi.error ? 'falló' : `${ultima.oxi.nuevas} nuevas`}`}
+            : `Búsqueda del ${fechaHora(ultima.en)} · SEACE ${ultima.seace.error ? 'falló' : `${ultima.seace.nuevas} nuevas`} · Obras por Impuestos ${oxi}`}
         </div>
       </header>
 

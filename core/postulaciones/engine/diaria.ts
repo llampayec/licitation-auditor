@@ -1,20 +1,28 @@
 import type { DB } from '@/lib/db';
 import { ClienteOcds } from '@/core/cartera/ocds/client';
 import { buscarOportunidades, ubicadorDe } from './busqueda';
-import { buscarOxi } from './oxi';
+import { configIA } from '@/core/qc/ia/cliente';
+import { buscarEnFuentesWeb, type Lector } from './fuentesWeb';
+import { lectorReal } from './lectorWeb';
 import { mantenerClasificacion } from './reclasificacion';
 import { incorporarRadar, type Incorporacion } from './incorporacion';
 
 /**
  * Búsqueda diaria de oportunidades: convocatorias del SEACE (datos abiertos del OECE, con los criterios de GBO)
- * y procesos de Obras por Impuestos (búsqueda en internet). Corre sola una vez al día a la hora configurada,
- * mientras la plataforma esté encendida, y también con el botón «Buscar ahora».
+ * y procesos de Obras por Impuestos. Corre sola una vez al día a la hora configurada, mientras la
+ * plataforma esté encendida.
+ *
+ * Obras por Impuestos se lee de las búsquedas de gob.pe registradas en `fuentes_web` (clase OXI):
+ * el código abre cada página y el modelo configurado (hoy Groq) sólo extrae las convocatorias del
+ * texto (`fuentesWeb.ts`). Hasta el 2026-12-06 se le pedía a Claude que buscara en internet
+ * (`oxi.ts`, retirado), que necesitaba una clave que la plataforma no tenía: cada día se saltaba.
  */
 
 export interface UltimaBusqueda {
   en: string;
   seace: { revisadas: number; nuevas: number; error?: string };
-  oxi: { revisadas: number; nuevas: number; error?: string; omitida?: string };
+  /** `fuentes` y `fallidas`: cuántas páginas de gob.pe se intentaron leer y cuántas fallaron. */
+  oxi: { revisadas: number; nuevas: number; error?: string; omitida?: string; fuentes?: number; fallidas?: number };
   /** Lo que entró a la cartera desde el radar principal, lo que se cerró sin GBO y lo que pasó solo de En preparación a Presentada. */
   cartera?: Incorporacion & { error?: string };
 }
@@ -33,7 +41,7 @@ export function ultimaBusqueda(db: DB): UltimaBusqueda | null {
 
 export const busquedaEnCurso = () => enCurso !== null;
 
-export function buscarHoy(db: DB, opciones: { cliente?: ClienteOcds } = {}): Promise<UltimaBusqueda> {
+export function buscarHoy(db: DB, opciones: { cliente?: ClienteOcds; lector?: Lector } = {}): Promise<UltimaBusqueda> {
   enCurso ??= (async () => {
     const r: UltimaBusqueda = { en: new Date().toISOString(), seace: { revisadas: 0, nuevas: 0 }, oxi: { revisadas: 0, nuevas: 0 } };
     try {
@@ -45,8 +53,18 @@ export function buscarHoy(db: DB, opciones: { cliente?: ClienteOcds } = {}): Pro
       r.seace.error = e instanceof Error ? e.message : String(e);
     }
     try {
-      const o = await buscarOxi(db);
-      r.oxi = { revisadas: o.revisadas, nuevas: o.nuevas, ...(o.omitida ? { omitida: o.omitida } : {}) };
+      // Sin modelo configurado el proveedor cae en «simulado», que inventa respuestas para probar
+      // pantallas: leer gob.pe con él guardaría convocatorias falsas. Se dice y no se busca.
+      if (!opciones.lector && configIA().proveedor === 'simulado') {
+        r.oxi.omitida = 'No hay modelo configurado (AI_PROVIDER y su clave en .env): sin él no se leen las páginas de gob.pe.';
+      } else {
+        const w = await buscarEnFuentesWeb(db, opciones.lector ?? lectorReal(), { clases: ['OXI'] });
+        const fallas = w.por_fuente.filter((f) => f.error);
+        r.oxi = { revisadas: w.revisadas, nuevas: w.nuevas, fuentes: w.por_fuente.length, fallidas: fallas.length };
+        // Una fuente que falla no tapa a las otras, pero se dice: si fallan todas, la búsqueda falló.
+        if (fallas.length) r.oxi.error = fallas.map((f) => `${f.fuente}: ${f.error}`).join(' · ');
+        if (w.por_fuente.length === 0) r.oxi.omitida = 'No hay fuentes de Obras por Impuestos activas.';
+      }
     } catch (e) {
       r.oxi.error = e instanceof Error ? e.message : String(e);
     }
