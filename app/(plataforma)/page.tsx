@@ -22,6 +22,7 @@ import { ultimaBusqueda } from '@/core/postulaciones/engine/diaria';
 import { enlaceSeace } from '@/components/cartera/ui';
 import { AlVolver } from '@/components/centro/AlVolver';
 import { GraficoPresentaciones } from '@/components/centro/GraficoPresentaciones';
+import { TablaProcesos } from '@/components/centro/TablaProcesos';
 import * as I from '@/components/centro/Iconos';
 
 export const dynamic = 'force-dynamic';
@@ -295,21 +296,13 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
           id="procesos"
           titulo="Procesos"
           icono={<I.Lista className="h-4 w-4" />}
-          detalle={`${plural(p.filas.length, 'presentación', 'presentaciones')} en ${nombreRango}, por fecha. «Revisión» abre la ficha del SEACE y la extensión la lee.`}
+          detalle={`${plural(p.filas.length, 'presentación', 'presentaciones')} en ${nombreRango}. «Revisión» abre la ficha del SEACE y la extensión la lee.`}
         >
           {p.filas.length === 0 ? (
             <p className="border-t border-[var(--borde)] px-5 py-6 text-sm text-[var(--suave)]">Ninguna presentación conocida en {nombreRango}.</p>
           ) : (
-            <div className="overflow-x-auto border-t border-[var(--borde)]">
-              {/* Anchos fijos: con el ancho automático, un nombre largo empuja fuera de la vista el estado y la revisión. */}
-              <table className="w-full min-w-[720px] table-fixed text-left">
-                <colgroup>
-                  <col />
-                  <col className="w-[84px]" />
-                  <col className="w-[132px]" />
-                  <col className="w-[96px]" />
-                  <col className="w-[148px]" />
-                </colgroup>
+            <TablaProcesos
+              cabecera={
                 <thead>
                   <tr className="border-b border-[var(--borde)] text-[11px] font-medium uppercase tracking-wide text-[var(--suave)]">
                     <th className="py-2 pr-3 pl-5 font-medium">Proceso</th>
@@ -319,15 +312,13 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                     <th className="py-2 pr-5 font-medium">Revisión</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--borde)]">
-                  {p.filas.map((f) => {
-                    const primera = !vistos.has(f.fecha);
-                    vistos.add(f.fecha);
-                    return <FilaTabla key={f.clave} f={f} hoy={hoy} primera={primera} />;
-                  })}
-                </tbody>
-              </table>
-            </div>
+              }
+              filas={p.filas.map((f) => {
+                const primera = !vistos.has(f.fecha);
+                vistos.add(f.fecha);
+                return { clave: f.clave, fecha: f.fecha, monto: f.monto, nodo: <FilaTabla f={f} hoy={hoy} primera={primera} /> };
+              })}
+            />
           )}
           {(p.sinFecha.seace > 0 || p.sinFecha.otras > 0) && (
             <footer className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--borde)] px-5 py-3 text-[11px] text-[var(--suave)]">
