@@ -17,7 +17,6 @@ const NUESTRA = '#1D5FA8';
 const CONTEXTO = '#8E9BAD';
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
-const ALTO = 132;
 
 const sumar = (f: string, n: number) => {
   const d = new Date(`${f}T00:00:00Z`);
@@ -25,7 +24,9 @@ const sumar = (f: string, n: number) => {
   return d.toISOString().slice(0, 10);
 };
 
-export function GraficoPresentaciones({ filas, desde, dias, feriados }: { filas: FilaProceso[]; desde: string; dias: number; feriados: ReadonlySet<string> }) {
+/** `altoBarras`: el área de las barras, en píxeles. En el Centro el gráfico comparte fila con el resumen y se estira hasta su alto. */
+export function GraficoPresentaciones({ filas, desde, dias, feriados, altoBarras = 132 }: { filas: FilaProceso[]; desde: string; dias: number; feriados: ReadonlySet<string>; altoBarras?: number }) {
+  const ALTO = altoBarras;
   const columnas = Array.from({ length: dias + 1 }, (_, i) => {
     const fecha = sumar(desde, i);
     const del = filas.filter((f) => f.fecha === fecha);

@@ -92,13 +92,13 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   desempatar. Al 6/12, sobre una copia: 289 procesos nuevos, 12 detecciones enlazadas a procesos
   que ya existían, 50 filas del Excel vencidas pasan al histórico; quedan 347 abiertos, 326 por
   evaluar (evidencia §17).
-- **Centro de control según el boceto de Willy** (2026-12-06; `core/centro/inicio.ts`). Arriba
-  tres cifras: presentaciones próximas a vencer (sigue al filtro), con los procesos sin actualizar
+- **Centro de control según el boceto de Willy** (2026-12-06; `core/centro/inicio.ts`). Arriba a
+  la izquierda, las presentaciones por fecha; a la derecha, una tarjeta de resumen con tres
+  cifras: presentaciones próximas a vencer (sigue al filtro), con los procesos sin actualizar
   debajo y su «Ver lista», propuestas en preparación con
   la suma de sus montos, y convocatorias que el radar trajo a la cartera en los últimos 7 días (con
   hoy y ayer debajo), con «Ver lista» que abre `/convocatorias/detectadas`: una fila por proceso,
-  agrupadas por día de detección, con «Ver proceso». En el medio, las
-  presentaciones por fecha con el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
+  agrupadas por día de detección, con «Ver proceso». El gráfico tiene el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
   también sobre la tabla. Abajo, la tabla de procesos (nombre, nomenclatura, entidad, monto,
   estado, fecha de presentación, botón «Revisión» que abre la ficha del SEACE y la última
   revisión), que se ordena por fecha (por omisión) o por monto, y las notificaciones de los últimos 14 días: elevaciones, pronunciamientos, bases
@@ -538,6 +538,11 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-07 (centro arriba).** Las tres tarjetas de cifras pasan a una sola tarjeta de resumen
+  arriba a la derecha, con el ancho de las notificaciones, y el gráfico de presentaciones sube
+  arriba a la izquierda. A 1440 × 900 la tabla de procesos y las notificaciones empiezan a la vista
+  al entrar, a 592 px; antes quedaban debajo del pliegue.
 
 - **2026-12-07 (reversión de una prueba).** Willy pidió revertir lo que probó entre 08:40 y 08:45
   sobre PRO-0044: una lectura real de la ficha, 8 tareas marcadas y el aviso cerrado. Se restauró

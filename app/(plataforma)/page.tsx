@@ -74,24 +74,29 @@ function Panel({ id, titulo, icono, detalle, accion, children, className = '' }:
 }
 
 /**
- * `urgente` pinta la cifra en rojo: la usa sólo lo que vence pronto, para que el rojo siga
- * significando «el plazo corre» y no se vuelva decoración.
+ * Una cifra de la tarjeta de resumen. `urgente` pinta la cifra en rojo: la usa sólo lo que vence
+ * pronto, para que el rojo siga significando «el plazo corre» y no se vuelva decoración.
  */
-function Cifra({ etiqueta, valor, unidad, detalle, icono, pie, urgente = false }: { etiqueta: string; valor: string; unidad?: string; detalle: React.ReactNode; icono: React.ReactNode; pie?: React.ReactNode; urgente?: boolean }) {
+function Dato({ etiqueta, valor, unidad, detalle, icono, pie, href, urgente = false }: { etiqueta: string; valor: string; unidad?: string; detalle?: React.ReactNode; icono: React.ReactNode; pie?: React.ReactNode; href?: string; urgente?: boolean }) {
   const rojo = urgente && valor !== '0';
   return (
-    <article className={`flex min-w-0 flex-col rounded-2xl border bg-white p-5 shadow-[0_1px_2px_rgba(0,31,61,0.04)] ${rojo ? 'border-[var(--rojo)]/30 border-t-4 border-t-[var(--rojo)]' : 'border-[var(--borde)]'}`}>
+    <div className="px-5 py-3.5">
       <div className="flex items-center gap-2 text-xs font-medium text-[var(--suave)]">
-        <span className={`grid h-7 w-7 place-items-center rounded-lg ${rojo ? 'bg-[var(--rojo-suave)] text-[var(--rojo)]' : 'bg-[var(--acento-suave)] text-[var(--acento)]'}`}>{icono}</span>
-        {etiqueta}
+        <span className={`grid h-6 w-6 place-items-center rounded-md ${rojo ? 'bg-[var(--rojo-suave)] text-[var(--rojo)]' : 'bg-[var(--acento-suave)] text-[var(--acento)]'}`}>{icono}</span>
+        <span className="min-w-0 flex-1">{etiqueta}</span>
+        {href && (
+          <Link href={href} className="inline-flex shrink-0 items-center gap-1 font-medium text-[var(--acento)] hover:underline">
+            Ver lista <I.Flecha className="h-3 w-3" />
+          </Link>
+        )}
       </div>
-      <div className="mt-3 flex items-baseline gap-2">
-        <span className={`text-[34px] font-semibold leading-none tracking-tight tabular-nums ${rojo ? 'text-[var(--rojo)]' : 'text-[var(--marino)]'}`}>{valor}</span>
+      <div className="mt-2 flex items-baseline gap-2">
+        <span className={`text-[28px] font-semibold leading-none tracking-tight tabular-nums ${rojo ? 'text-[var(--rojo)]' : 'text-[var(--marino)]'}`}>{valor}</span>
         {unidad && <span className="text-sm text-[var(--suave)]">{unidad}</span>}
       </div>
-      <div className="mt-2 flex-1 text-xs leading-relaxed text-[var(--suave)]">{detalle}</div>
-      {pie && <div className="mt-3 border-t border-[var(--borde)] pt-3">{pie}</div>}
-    </article>
+      {detalle && <div className="mt-1.5 text-xs leading-relaxed text-[var(--suave)]">{detalle}</div>}
+      {pie && <div className="mt-2">{pie}</div>}
+    </div>
   );
 }
 
@@ -231,90 +236,85 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
         </div>
       </header>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Cifra
-          etiqueta={`Presentación en ${nombreRango === '1 mes' ? 'el próximo mes' : `los próximos ${nombreRango}`}`}
-          icono={<I.Calendario className="h-4 w-4" />}
-          valor={String(p.filas.length)}
-          unidad={p.filas.length === 1 ? 'proceso próximo a vencer' : 'procesos próximos a vencer'}
-          urgente
-          // Sin desglose por estado: repetía la cifra de «En preparación» con otro número, porque aquí
-          // sólo cuenta lo que vence dentro del rango (Willy, 6/12).
-          detalle={hoyMismo > 0 ? <b className="font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b> : undefined}
-          // Debajo, los procesos sin actualizar: una fecha de presentación vale lo que la última
-          // lectura de su ficha, así que su cuenta va junto a la de lo que vence (Willy, 7/12).
-          pie={
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="text-xs text-[var(--suave)]">
-                <b className="text-sm font-semibold tabular-nums text-[var(--marino)]">{sinActualizar}</b> {sinActualizar === 1 ? 'proceso sin actualizar' : 'procesos sin actualizar'}
-              </span>
-              <Link href="/convocatorias/sin-actualizar" className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
-                Ver lista <I.Flecha className="h-3 w-3" />
-              </Link>
-            </div>
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <Panel
+          id="presentaciones"
+          titulo="Presentaciones por fecha"
+          icono={<I.Actividad className="h-4 w-4" />}
+          detalle={`Del ${ddmm(p.desde)} al ${ddmm(p.hasta)}. El filtro manda también sobre la tabla de procesos.`}
+          accion={
+            <nav aria-label="Período" className="flex gap-1 rounded-xl bg-[var(--fondo)] p-1 text-xs">
+              {RANGOS.map((r) => (
+                <Link
+                  key={r.dias}
+                  href={r.dias === 14 ? '/' : `/?rango=${r.dias}`}
+                  scroll={false}
+                  aria-current={r.dias === rango ? 'true' : undefined}
+                  className={`rounded-lg px-3 py-1.5 font-medium transition ${r.dias === rango ? 'bg-white text-[var(--marino)] shadow-sm' : 'text-[var(--suave)] hover:text-[var(--marino)]'}`}
+                >
+                  {r.nombre}
+                </Link>
+              ))}
+            </nav>
           }
-        />
-        <Cifra
-          etiqueta="En preparación"
-          icono={<I.Lista className="h-4 w-4" />}
-          valor={String(prep.n)}
-          unidad={prep.n === 1 ? 'propuesta' : 'propuestas'}
-          detalle={
-            <>
-              Suman <b className="font-semibold text-[var(--marino)]">{compacto(prep.monto)}</b>
-              {prep.sinMonto > 0 && <b className="font-medium text-[var(--ambar)]">. {plural(prep.sinMonto, 'no tiene monto', 'no tienen monto')}: el total es un piso</b>}
-              {prep.otraMoneda > 0 && <>. {prep.otraMoneda} en otra moneda, fuera de la suma</>}.
-              {prep.fechaPasada.porPasar > 0 && <span className="mt-1 block">{plural(prep.fechaPasada.porPasar, 'ya se presentó: pasa', 'ya se presentaron: pasan')} a Presentadas en el próximo cuarto de hora.</span>}
-              {prep.fechaPasada.elevadas > 0 && <span className="mt-1 block">{plural(prep.fechaPasada.elevadas, 'tiene', 'tienen')} la presentación ya pasada y {prep.fechaPasada.elevadas === 1 ? 'está elevada' : 'están elevadas'} al OECE: {prep.fechaPasada.elevadas === 1 ? 'espera' : 'esperan'} el pronunciamiento.</span>}
-            </>
-          }
-          pie={
-            <Link href="/convocatorias?v=todas&e=preparacion" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
-              Ver lista <I.Flecha className="h-3 w-3" />
-            </Link>
-          }
-        />
-        {/* Al frente, los últimos 7 días: un día suelto sale en cero a menudo (el barrido es diario y el
-            fin de semana publica poco) y no dice cuánto está entrando (Willy, 7/12). */}
-        <Cifra
-          etiqueta="Detectadas en los últimos 7 días"
-          icono={<I.Radar className="h-4 w-4" />}
-          valor={String(det.semana)}
-          unidad={det.semana === 1 ? 'nueva en la cartera' : 'nuevas en la cartera'}
-          detalle={`Hoy, ${det.hoy}. Ayer, ${det.ayer}.`}
-          pie={
-            <Link href="/convocatorias/detectadas" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
-              Ver lista <I.Flecha className="h-3 w-3" />
-            </Link>
-          }
-        />
+        >
+          <div className="flex flex-1 flex-col justify-center border-t border-[var(--borde)] px-5 pt-4 pb-4">
+            <GraficoPresentaciones filas={p.filas} desde={p.desde} dias={p.rango} feriados={cfg.feriadosSet} altoBarras={190} />
+          </div>
+        </Panel>
+        {/* Las cifras en una sola tarjeta, a la derecha y con el ancho de las notificaciones: el gráfico
+            sube arriba a la izquierda y los procesos quedan a la vista al entrar (Willy, 7/12). */}
+        <section aria-label="Resumen" className="flex min-w-0 flex-col divide-y divide-[var(--borde)] rounded-2xl border border-[var(--borde)] bg-white shadow-[0_1px_2px_rgba(0,31,61,0.04)]">
+          <Dato
+            etiqueta={`Presentación en ${nombreRango === '1 mes' ? 'el próximo mes' : `los próximos ${nombreRango}`}`}
+            icono={<I.Calendario className="h-3.5 w-3.5" />}
+            valor={String(p.filas.length)}
+            unidad={p.filas.length === 1 ? 'proceso próximo a vencer' : 'procesos próximos a vencer'}
+            urgente
+            // Sin desglose por estado: repetía la cifra de «En preparación» con otro número, porque aquí
+            // sólo cuenta lo que vence dentro del rango (Willy, 6/12).
+            detalle={hoyMismo > 0 ? <b className="font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b> : undefined}
+            // Debajo, los procesos sin actualizar: una fecha de presentación vale lo que la última
+            // lectura de su ficha, así que su cuenta va junto a la de lo que vence (Willy, 7/12).
+            pie={
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-[var(--fondo)] px-3 py-1.5">
+                <span className="text-xs text-[var(--suave)]">
+                  <b className="text-sm font-semibold tabular-nums text-[var(--marino)]">{sinActualizar}</b> {sinActualizar === 1 ? 'proceso sin actualizar' : 'procesos sin actualizar'}
+                </span>
+                <Link href="/convocatorias/sin-actualizar" className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
+                  Ver lista <I.Flecha className="h-3 w-3" />
+                </Link>
+              </div>
+            }
+          />
+          <Dato
+            etiqueta="En preparación"
+            icono={<I.Lista className="h-3.5 w-3.5" />}
+            valor={String(prep.n)}
+            unidad={prep.n === 1 ? 'propuesta' : 'propuestas'}
+            href="/convocatorias?v=todas&e=preparacion"
+            detalle={
+              <>
+                Suman <b className="font-semibold text-[var(--marino)]">{compacto(prep.monto)}</b>
+                {prep.sinMonto > 0 && <b className="font-medium text-[var(--ambar)]">. {plural(prep.sinMonto, 'no tiene monto', 'no tienen monto')}: el total es un piso</b>}
+                {prep.otraMoneda > 0 && <>. {prep.otraMoneda} en otra moneda, fuera de la suma</>}.
+                {prep.fechaPasada.porPasar > 0 && <span className="mt-1 block">{plural(prep.fechaPasada.porPasar, 'ya se presentó: pasa', 'ya se presentaron: pasan')} a Presentadas en el próximo cuarto de hora.</span>}
+                {prep.fechaPasada.elevadas > 0 && <span className="mt-1 block">{plural(prep.fechaPasada.elevadas, 'tiene', 'tienen')} la presentación ya pasada y {prep.fechaPasada.elevadas === 1 ? 'está elevada' : 'están elevadas'} al OECE: {prep.fechaPasada.elevadas === 1 ? 'espera' : 'esperan'} el pronunciamiento.</span>}
+              </>
+            }
+          />
+          {/* Al frente, los últimos 7 días: un día suelto sale en cero a menudo (el barrido es diario y el
+              fin de semana publica poco) y no dice cuánto está entrando (Willy, 7/12). */}
+          <Dato
+            etiqueta="Detectadas en los últimos 7 días"
+            icono={<I.Radar className="h-3.5 w-3.5" />}
+            valor={String(det.semana)}
+            unidad={det.semana === 1 ? 'nueva en la cartera' : 'nuevas en la cartera'}
+            href="/convocatorias/detectadas"
+            detalle={`Hoy, ${det.hoy}. Ayer, ${det.ayer}.`}
+          />
+        </section>
       </div>
-
-      <Panel
-        id="presentaciones"
-        titulo="Presentaciones por fecha"
-        icono={<I.Actividad className="h-4 w-4" />}
-        detalle={`Del ${ddmm(p.desde)} al ${ddmm(p.hasta)}. El filtro manda también sobre la tabla de procesos.`}
-        accion={
-          <nav aria-label="Período" className="flex gap-1 rounded-xl bg-[var(--fondo)] p-1 text-xs">
-            {RANGOS.map((r) => (
-              <Link
-                key={r.dias}
-                href={r.dias === 14 ? '/' : `/?rango=${r.dias}`}
-                scroll={false}
-                aria-current={r.dias === rango ? 'true' : undefined}
-                className={`rounded-lg px-3 py-1.5 font-medium transition ${r.dias === rango ? 'bg-white text-[var(--marino)] shadow-sm' : 'text-[var(--suave)] hover:text-[var(--marino)]'}`}
-              >
-                {r.nombre}
-              </Link>
-            ))}
-          </nav>
-        }
-      >
-        <div className="border-t border-[var(--borde)] px-5 pt-4 pb-4">
-          <GraficoPresentaciones filas={p.filas} desde={p.desde} dias={p.rango} feriados={cfg.feriadosSet} />
-        </div>
-      </Panel>
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Panel
