@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { dia, fechaHora } from '@/core/formato/fecha';
 import { claseBoton } from '@/components/ui/estilos';
 
@@ -36,11 +37,23 @@ export function enlaceSeace(nomenclatura: string | null): string {
  * ficha» porque el enlace abre el buscador con la nomenclatura: la ficha la abre la persona, y al
  * abrirla la extensión la lee.
  */
-export function BotonSeace({ nomenclatura, compacto, tono = 'primario' }: { nomenclatura: string | null; compacto?: boolean; tono?: 'primario' | 'secundario' }) {
+export function BotonSeace({ nomenclatura, compacto, tono = 'primario', texto = 'Revisar en el SEACE' }: { nomenclatura: string | null; compacto?: boolean; tono?: 'primario' | 'secundario'; texto?: string }) {
   return (
     <a href={enlaceSeace(nomenclatura)} target="_blank" rel="noopener noreferrer" className={claseBoton(tono, compacto ? 'compacto' : 'normal', 'shrink-0')}>
-      Revisar en el SEACE ↗
+      {texto} ↗
     </a>
+  );
+}
+
+/**
+ * Las listas llevan a la ficha del proceso en la plataforma y no al SEACE (Willy, 7/12): ahí se ve
+ * todo lo que se sabe del proceso, y ahí está el botón que actualiza las fechas.
+ */
+export function BotonVerProceso({ id }: { id: string }) {
+  return (
+    <Link href={`/convocatorias/${id}`} className={claseBoton('primario', 'compacto', 'shrink-0')}>
+      Ver proceso
+    </Link>
   );
 }
 

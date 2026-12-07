@@ -274,14 +274,16 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             </Link>
           }
         />
+        {/* Al frente, los últimos 7 días: un día suelto sale en cero a menudo (el barrido es diario y el
+            fin de semana publica poco) y no dice cuánto está entrando (Willy, 7/12). */}
         <Cifra
-          etiqueta="Detectadas hoy"
+          etiqueta="Detectadas en los últimos 7 días"
           icono={<I.Radar className="h-4 w-4" />}
-          valor={String(det.hoy)}
-          unidad={det.hoy === 1 ? 'nueva en la cartera' : 'nuevas en la cartera'}
-          detalle={`Ayer, ${det.ayer}. En los últimos 7 días, ${det.semana}.`}
+          valor={String(det.semana)}
+          unidad={det.semana === 1 ? 'nueva en la cartera' : 'nuevas en la cartera'}
+          detalle={`Hoy, ${det.hoy}. Ayer, ${det.ayer}.`}
           pie={
-            <Link href="/convocatorias?v=todas&e=todas&d=hoy" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
+            <Link href="/convocatorias/detectadas" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
               Ver lista <I.Flecha className="h-3 w-3" />
             </Link>
           }

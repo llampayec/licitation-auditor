@@ -95,8 +95,9 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
 - **Centro de control según el boceto de Willy** (2026-12-06; `core/centro/inicio.ts`). Arriba
   tres cifras: presentaciones próximas a vencer (sigue al filtro), con los procesos sin actualizar
   debajo y su «Ver lista», propuestas en preparación con
-  la suma de sus montos, y convocatorias que el radar trajo hoy a la cartera, con «Ver lista» que
-  abre la cartera filtrada por día de detección (hoy, ayer, 7 días). En el medio, las
+  la suma de sus montos, y convocatorias que el radar trajo a la cartera en los últimos 7 días (con
+  hoy y ayer debajo), con «Ver lista» que abre `/convocatorias/detectadas`: una fila por proceso,
+  agrupadas por día de detección, con «Ver proceso». En el medio, las
   presentaciones por fecha con el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
   también sobre la tabla. Abajo, la tabla de procesos (nombre, nomenclatura, entidad, monto,
   estado, fecha de presentación, botón «Revisión» que abre la ficha del SEACE y la última
@@ -536,6 +537,12 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-07 (detectadas y ver proceso).** La cifra de detectadas del Centro pasa a los últimos 7
+  días (hoy y ayer debajo), y «Ver lista» abre una pantalla nueva, `/convocatorias/detectadas`,
+  agrupada por día. En esa pantalla y en la de procesos sin actualizar el botón de cada fila es
+  «Ver proceso», que abre la ficha del proceso en la plataforma; ahí el botón del SEACE se llama
+  «Actualizar fechas en el SEACE». 648 pruebas.
 
 - **2026-12-07 (sin actualizar, revertido).** Se probó contar como «sin actualizar» sólo las
   fichas leídas a las que les toca volver (306 pasaba a 1) y Willy lo revirtió: hay que saber

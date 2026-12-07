@@ -221,6 +221,58 @@ export function detectadas(db: DB, hoy: string): Detectadas {
   return r;
 }
 
+export interface FilaDetectada {
+  clave: string;
+  titulo: string;
+  nomenclatura: string | null;
+  entidad: string | null;
+  monto: number | null;
+  moneda: string | null;
+  /** Cualquiera de los cuatro: lo detectado esta semana pudo ya descartarse o cerrarse sin GBO. */
+  estado: EstadoCartera;
+  /** El día de Lima de su primera detección. */
+  detectadaEl: string;
+  presentacion: string | null;
+  hora: string | null;
+  href: string;
+}
+
+/**
+ * Los procesos que cuenta `detectadas().semana`, uno por uno (pantalla de «Ver lista», Willy,
+ * 7/12). La misma consulta de día, para que la lista y la cifra no difieran nunca. Del día más
+ * reciente al más viejo y, dentro de cada día, primero el monto mayor, como el radar.
+ */
+export function detectadasSemana(db: DB, hoy: string): FilaDetectada[] {
+  const filas = db
+    .prepare(
+      `SELECT p.id, p.nomenclatura, p.objeto, p.entidad, p.valor_referencial, p.moneda, p.decision, p.cerrado_en, d.dia,
+              (SELECT h.fecha FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION') presentacion,
+              (SELECT h.hora FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION') hora
+       FROM (SELECT o.proceso_id, date(MIN(o.detectada_en), '-5 hours') dia FROM oportunidades o WHERE o.proceso_id IS NOT NULL GROUP BY o.proceso_id) d
+         JOIN procesos p ON p.id = d.proceso_id
+       WHERE d.dia >= ?`,
+    )
+    .all(sumarDias(hoy, -6)) as {
+    id: string; nomenclatura: string | null; objeto: string | null; entidad: string | null; valor_referencial: number | null; moneda: string | null;
+    decision: string | null; cerrado_en: string | null; dia: string; presentacion: string | null; hora: string | null;
+  }[];
+  return filas
+    .map((p) => ({
+      clave: p.id,
+      titulo: tituloConvocatoria(p.objeto, 120) ?? p.nomenclatura ?? p.id,
+      nomenclatura: p.nomenclatura,
+      entidad: p.entidad,
+      monto: montoDe(p.valor_referencial),
+      moneda: p.moneda,
+      estado: estadoDe(p.decision ?? 'POR_REVISAR', p.cerrado_en),
+      detectadaEl: p.dia,
+      presentacion: SOLO_FECHA(p.presentacion),
+      hora: p.hora,
+      href: `/convocatorias/${p.id}`,
+    }))
+    .sort((a, b) => b.detectadaEl.localeCompare(a.detectadaEl) || (b.monto ?? -1) - (a.monto ?? -1));
+}
+
 // ---------------------------------------------------------------------------------------------
 // 4 · Notificaciones
 // ---------------------------------------------------------------------------------------------

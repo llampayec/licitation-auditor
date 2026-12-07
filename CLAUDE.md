@@ -105,7 +105,7 @@ core/postulaciones/engine/montoBases.ts    monto leído de las bases (abreviados
 core/postulaciones/db/repo.ts              alta y actualización de oportunidades; la propuesta en preparación y sus tareas
 core/postulaciones/engine/transiciones.ts  sincronizarPostulacion: abre la propuesta al preparar la propuesta y le carga la lista de tareas
 core/postulaciones/checklist.ts            la lista de tareas (pantalla: components/postulaciones/ListaTareas.tsx)
-core/centro/inicio.ts                      Centro de control: presentaciones por fecha, en preparación, detectadas hoy, notificaciones
+core/centro/inicio.ts                      Centro de control: presentaciones por fecha, en preparación, detectadas en 7 días y su lista, notificaciones
 core/cartera/estado.ts                     el único estado (Por evaluar, En preparación, Presentada, Cerrada), desde decision y cerrado_en
 core/cartera/decision.ts                   Preparar propuesta / Descartar / Volver a evaluar, el resultado que cierra, y la vencida en preparación que pasa sola a Presentada
 core/cartera/cronograma.ts                 corregir y confirmar las fechas desde la ficha; color de la última revisión

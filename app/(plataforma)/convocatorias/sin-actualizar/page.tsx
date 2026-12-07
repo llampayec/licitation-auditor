@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BotonSeace, fechaCorta, soles } from '@/components/cartera/ui';
+import { BotonVerProceso, fechaCorta, soles } from '@/components/cartera/ui';
 import { Copiar } from '@/components/repositorio/Copiar';
 import { db } from '@/lib/db';
 import { hoyLima } from '@/core/cartera/engine/deadlines';
@@ -14,8 +14,9 @@ export const dynamic = 'force-dynamic';
  * el Centro, donde su cuenta va debajo de lo próximo a vencer (2026-12-07).
  *
  * La fecha de presentación sólo está en la ficha y la ficha la abre una persona: esta pantalla
- * dice cuáles y en qué orden. «Revisar en el SEACE» abre el buscador con la nomenclatura; la persona
- * busca y abre la ficha, y la extensión la lee y la manda. Al volver, la fila ya no está.
+ * dice cuáles y en qué orden. «Ver proceso» abre el proceso en la plataforma, y ahí «Actualizar
+ * fechas en el SEACE» abre el buscador con la nomenclatura; la persona busca y abre la ficha, y la
+ * extensión la lee y la manda. Al volver, la fila ya no está.
  */
 
 const COLOR: Record<Urgencia, string> = {
@@ -58,7 +59,7 @@ function Fila({ f }: { f: FichaPorLeer }) {
       <div className="w-36 shrink-0 text-xs text-[var(--suave)]">
         {f.ficha_leida_en ? `Ficha leída el ${fechaCorta(f.ficha_leida_en.slice(0, 10))}` : f.integracion ? `Bases integradas el ${fechaCorta(f.integracion)}` : 'Ficha nunca leída'}
       </div>
-      <BotonSeace nomenclatura={f.nomenclatura} compacto />
+      <BotonVerProceso id={f.id} />
     </li>
   );
 }
@@ -78,8 +79,8 @@ export default function ProcesosSinActualizar() {
         <h1 className="mt-1 text-2xl font-semibold text-[var(--marino)]">Procesos sin actualizar</h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
           Convocatorias del SEACE abiertas en la cartera, todavía sin presentar, cuya ficha no se leyó o toca volver a leer: las entidades
-          prorrogan. La fecha de presentación sólo está en la ficha del SEACE: para cada una se pulsa «Revisar en el SEACE», se busca y se
-          abre la ficha, y la extensión la lee y actualiza las fechas. {cola.length} sin actualizar
+          prorrogan. La fecha de presentación sólo está en la ficha del SEACE: para cada una se pulsa «Ver proceso» y, en el proceso,
+          «Actualizar fechas en el SEACE»; se busca y se abre la ficha, y la extensión la lee y actualiza las fechas. {cola.length} sin actualizar
           {alDia > 0 && `, ${alDia} al día (leídas hace poco)`}.
         </p>
       </div>

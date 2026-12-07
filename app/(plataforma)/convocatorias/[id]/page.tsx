@@ -243,7 +243,7 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
                 </p>
               )}
               <div className="flex flex-wrap items-center gap-2">
-                {p.nomenclatura && <BotonSeace nomenclatura={p.nomenclatura} tono={revisadaHoy ? 'secundario' : 'primario'} compacto />}
+                {p.nomenclatura && <BotonSeace nomenclatura={p.nomenclatura} tono={revisadaHoy ? 'secundario' : 'primario'} texto="Actualizar fechas en el SEACE" compacto />}
                 {p.cambio_cronograma_en && (
                   <FormAccion accion={fichaConfirmada} confirmacion="Confirmado." className="contents">
                     <input type="hidden" name="id" value={id} />
