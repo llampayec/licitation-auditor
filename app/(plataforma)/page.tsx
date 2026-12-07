@@ -77,17 +77,15 @@ function Panel({ id, titulo, icono, detalle, accion, children, className = '' }:
 }
 
 /**
- * Una cifra de la tarjeta de resumen, en su propio recuadro: el número y su unidad a la izquierda y,
- * a la derecha, un gráfico mínimo que dice cómo se reparte (Willy, 7/12). `urgente` pinta la cifra
- * en rojo: la usa sólo lo que vence pronto, para que el rojo siga significando «el plazo corre» y
- * no se vuelva decoración.
+ * Una cifra de la tarjeta de la derecha, en su propio recuadro: el número y su unidad a la izquierda
+ * y, si sirve, un gráfico a la derecha (Willy, 7/12). Sólo lo lleva lo detectado por día: los
+ * puntos de urgencia y la barra de las propuestas no decían nada que la cifra no dijera, y salieron.
  */
-function Dato({ etiqueta, valor, unidad, detalle, icono, grafico, pie, href, urgente = false }: { etiqueta: string; valor: string; unidad?: string; detalle?: React.ReactNode; icono: React.ReactNode; grafico?: React.ReactNode; pie?: React.ReactNode; href?: string; urgente?: boolean }) {
-  const rojo = urgente && valor !== '0';
+function Dato({ etiqueta, valor, unidad, detalle, icono, grafico, href }: { etiqueta: string; valor: string; unidad?: string; detalle?: React.ReactNode; icono: React.ReactNode; grafico?: React.ReactNode; href?: string }) {
   return (
     <div className="flex flex-1 flex-col justify-center rounded-xl bg-[#F6F8FB] px-4 py-3">
       <div className="flex items-center gap-2 text-xs font-medium text-[var(--suave)]">
-        <span className={`grid h-5 w-5 place-items-center rounded-md ${rojo ? 'bg-[var(--rojo-suave)] text-[var(--rojo)]' : 'bg-[var(--acento-suave)] text-[var(--acento)]'}`}>{icono}</span>
+        <span className="grid h-5 w-5 place-items-center rounded-md bg-[var(--acento-suave)] text-[var(--acento)]">{icono}</span>
         <span className="min-w-0 flex-1 truncate">{etiqueta}</span>
         {href && (
           <Link href={href} className="inline-flex shrink-0 items-center gap-1 font-medium text-[var(--acento)] hover:underline">
@@ -97,75 +95,18 @@ function Dato({ etiqueta, valor, unidad, detalle, icono, grafico, pie, href, urg
       </div>
       <div className="mt-2 flex items-end gap-4">
         <div className="min-w-0 shrink-0">
-          <div className={`text-[28px] font-semibold leading-none tracking-tight tabular-nums ${rojo ? 'text-[var(--rojo)]' : 'text-[var(--marino)]'}`}>{valor}</div>
+          <div className="text-[28px] font-semibold leading-none tracking-tight tabular-nums text-[var(--marino)]">{valor}</div>
           {unidad && <div className="mt-1 text-xs text-[var(--suave)]">{unidad}</div>}
         </div>
         {grafico && <div className="min-w-0 flex-1">{grafico}</div>}
       </div>
       {detalle && <div className="mt-1.5 text-xs leading-snug text-[var(--suave)]">{detalle}</div>}
-      {pie && <div className="mt-2">{pie}</div>}
     </div>
   );
 }
 
-/* Los gráficos de la tarjeta de resumen. Cada uno es una sola serie, sin ejes: la cifra grande ya
-   dice el total y el gráfico sólo cómo se reparte. El detalle de cada marca va al pasar el cursor y
-   en su nombre accesible, para que nada dependa sólo del color. */
-
-/**
- * Un punto por proceso que vence en el período; rojo lleno los que vencen en 3 días o menos, el
- * mismo corte de urgencia de los procesos sin actualizar. Con muchos, una barra: los puntos dejan
- * de contarse a simple vista.
- */
-function PuntosUrgencia({ dias }: { dias: number[] }) {
-  const urgentes = dias.filter((d) => d <= 3).length;
-  const leyenda = `${urgentes} en 3 días o menos`;
-  if (dias.length === 0) return null;
-  const marcas = [...dias].sort((a, b) => a - b);
-  return (
-    <figure aria-label={`${leyenda}, de ${dias.length}`} className="flex flex-col items-end gap-1.5">
-      {marcas.length <= 26 ? (
-        <div className="flex max-w-[150px] flex-wrap justify-end gap-[3px]" aria-hidden>
-          {marcas.map((d, i) => (
-            <span
-              key={i}
-              title={d <= 0 ? 'Vence hoy' : `Vence en ${d} ${d === 1 ? 'día' : 'días'}`}
-              className={`h-2 w-2 rounded-full ${d <= 3 ? 'bg-[var(--rojo)]' : 'border-[1.5px] border-[var(--rojo)]/40 bg-white'}`}
-            />
-          ))}
-        </div>
-      ) : (
-        <div className="flex h-2 w-[150px] overflow-hidden rounded-full bg-[var(--rojo-suave)]" aria-hidden>
-          <span className="h-full rounded-full bg-[var(--rojo)]" style={{ width: `${(urgentes / dias.length) * 100}%` }} />
-        </div>
-      )}
-      <figcaption className="text-[11px] leading-none text-[var(--suave)]">{leyenda}</figcaption>
-    </figure>
-  );
-}
-
-/** El monto de cada propuesta como parte del total: muestra si la suma es una grande o varias parejas. */
-function BarraPartes({ partes, total }: { partes: { id: string; nombre: string; monto: number }[]; total: number }) {
-  if (partes.length === 0 || total <= 0) return null;
-  const mayor = partes[0]!;
-  return (
-    <figure aria-label={partes.map((x) => `${x.nombre}: ${compacto(x.monto)}`).join('; ')} className="flex flex-col items-end gap-1.5">
-      <div className="flex h-2 w-full max-w-[150px] gap-0.5" aria-hidden>
-        {partes.map((x, i) => (
-          <span
-            key={x.id}
-            title={`${x.nombre} · ${compacto(x.monto)}`}
-            className={`h-full rounded-full ${i === 0 ? 'bg-[var(--acento)]' : 'bg-[var(--acento)]/45'}`}
-            style={{ width: `${(x.monto / total) * 100}%`, minWidth: 4 }}
-          />
-        ))}
-      </div>
-      <figcaption className="text-[11px] leading-none text-[var(--suave)]">
-        La mayor, <b className="font-semibold text-[var(--marino)]">{compacto(mayor.monto)}</b>
-      </figcaption>
-    </figure>
-  );
-}
+/* Lo detectado cada día: una sola serie, sin ejes, porque la cifra grande ya dice el total. El
+   detalle de cada barra va al pasar el cursor y en su nombre accesible. */
 
 const INICIAL = ['do', 'lu', 'ma', 'mi', 'ju', 'vi', 'sá'];
 
@@ -302,6 +243,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   const sinActualizar = cola.hoy.length;
 
   const hoyMismo = p.filas.filter((f) => f.dias <= 0).length;
+  const urgentes = p.filas.filter((f) => f.dias <= 3).length;
   const nombreRango = RANGOS.find((r) => r.dias === rango)!.nombre;
   const [, m, d] = hoy.split('-').map(Number) as [number, number, number];
   const busquedaFallo = !!ultima && (!!ultima.seace.error || !!ultima.oxi.error || !!ultima.oxi.omitida);
@@ -368,10 +310,14 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
                 {p.filas.length === 1 ? 'proceso próximo a vencer' : 'procesos próximos a vencer'}
                 <br />
                 en {nombreRango === '1 mes' ? 'el próximo mes' : `los próximos ${nombreRango}`}
-                {hoyMismo > 0 && <b className="font-medium text-[var(--rojo)]"> · {plural(hoyMismo, 'vence hoy', 'vencen hoy')}</b>}
+                {/* Lo urgente, en palabras: el corte de 3 días es el mismo de los procesos sin actualizar. */}
+                {hoyMismo > 0 ? (
+                  <b className="font-medium text-[var(--rojo)]"> · {plural(hoyMismo, 'vence hoy', 'vencen hoy')}</b>
+                ) : urgentes > 0 ? (
+                  <b className="font-medium text-[var(--rojo)]"> · {urgentes} en 3 días o menos</b>
+                ) : null}
               </span>
             </div>
-            <PuntosUrgencia dias={p.filas.map((f) => f.dias)} />
             <div className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-[var(--fondo)] px-3 py-2">
               <span className="text-xs text-[var(--suave)]">
                 <b className="text-sm font-semibold tabular-nums text-[var(--marino)]">{sinActualizar}</b> {sinActualizar === 1 ? 'proceso sin actualizar' : 'procesos sin actualizar'}
@@ -403,7 +349,6 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             valor={String(prep.n)}
             unidad={`${prep.n === 1 ? 'propuesta' : 'propuestas'} · ${compacto(prep.monto)}`}
             href="/convocatorias?v=todas&e=preparacion"
-            grafico={<BarraPartes partes={prep.partes} total={prep.monto} />}
             detalle={
               <>
                 {prep.sinMonto > 0 && <b className="block font-medium text-[var(--ambar)]">{plural(prep.sinMonto, 'no tiene monto', 'no tienen monto')}: el total es un piso.</b>}

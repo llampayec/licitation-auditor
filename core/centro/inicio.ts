@@ -172,34 +172,25 @@ export interface EnPreparacion {
    * distintas: unas se mueven en el próximo cuarto de hora y las otras no se mueven.
    */
   fechaPasada: { elevadas: number; porPasar: number };
-  /**
-   * Cada propuesta en soles con monto, de mayor a menor: la barra del Centro muestra si la suma es
-   * una propuesta grande o varias parejas.
-   */
-  partes: { id: string; nombre: string; monto: number }[];
 }
 
 export function enPreparacion(db: DB, hoy: string): EnPreparacion {
   const filas = db
     .prepare(
-      `SELECT p.id, p.valor_referencial, p.moneda, COALESCE(p.nomenclatura, p.objeto, p.id) nombre,
+      `SELECT p.id, p.valor_referencial, p.moneda,
               (SELECT substr(h.fecha, 1, 10) FROM hitos h WHERE h.proceso_id = p.id AND h.tipo = 'PRESENTACION') presentacion
        FROM procesos p
        WHERE p.decision = 'PARTICIPAR' AND p.cerrado_en IS NULL`,
     )
-    .all() as { id: string; valor_referencial: number | null; moneda: string | null; nombre: string; presentacion: string | null }[];
+    .all() as { id: string; valor_referencial: number | null; moneda: string | null; presentacion: string | null }[];
   const elevados = procesosElevados(db);
-  const r: EnPreparacion = { n: filas.length, monto: 0, sinMonto: 0, otraMoneda: 0, fechaPasada: { elevadas: 0, porPasar: 0 }, partes: [] };
+  const r: EnPreparacion = { n: filas.length, monto: 0, sinMonto: 0, otraMoneda: 0, fechaPasada: { elevadas: 0, porPasar: 0 } };
   for (const f of filas) {
     if (f.presentacion && ES_FECHA.test(f.presentacion) && f.presentacion < hoy) r.fechaPasada[elevados.has(f.id) ? 'elevadas' : 'porPasar']++;
     if ((f.moneda ?? 'PEN') !== 'PEN') r.otraMoneda++;
     else if (montoDe(f.valor_referencial) == null) r.sinMonto++;
-    else {
-      r.monto += f.valor_referencial!;
-      r.partes.push({ id: f.id, nombre: f.nombre, monto: f.valor_referencial! });
-    }
+    else r.monto += f.valor_referencial!;
   }
-  r.partes.sort((a, b) => b.monto - a.monto);
   return r;
 }
 

@@ -94,11 +94,10 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   evaluar (evidencia §17).
 - **Centro de control según el boceto de Willy** (2026-12-06; `core/centro/inicio.ts`). Arriba a
   la izquierda, las presentaciones por fecha, con un gráfico bajo y, encima, lo que vence en el
-  período (un punto por proceso, lleno si vence en 3 días o menos) junto a los procesos sin
-  actualizar, cuántos están al día y su «Ver lista»: siguen al mismo filtro. A la derecha, dos
-  cifras en su recuadro: propuestas en preparación con la suma de sus montos y una barra con la
-  parte de cada una, y convocatorias que el radar trajo a la cartera en los últimos 7 días, con
-  una barra por día. Su «Ver lista» abre
+  período (y cuántos en 3 días o menos) junto a los procesos sin actualizar, cuántos están al día
+  y su «Ver lista»: siguen al mismo filtro. A la derecha, dos cifras en su recuadro: propuestas en
+  preparación con la suma de sus montos, y convocatorias que el radar trajo a la cartera en los
+  últimos 7 días, con una barra por día. Su «Ver lista» abre
   `/convocatorias/detectadas`: una fila por proceso, de mayor a menor monto por omisión o agrupadas
   por día de detección, con «Ver proceso». El gráfico tiene el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
   también sobre la tabla. Abajo, la tabla de procesos (nombre, nomenclatura, entidad, monto,
@@ -545,6 +544,10 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-07 (menos gráficos).** Salen los puntos de urgencia y la barra con la parte de cada
+  propuesta: no decían nada que la cifra no dijera (Willy). Lo urgente queda en palabras junto a
+  la cifra, «4 en 3 días o menos». Se queda la barra por día de lo detectado.
 
 - **2026-12-07 (vence arriba del gráfico).** La cifra de lo que vence y la línea de procesos sin
   actualizar pasan de la tarjeta de la derecha a una franja encima del gráfico, que sigue al mismo
