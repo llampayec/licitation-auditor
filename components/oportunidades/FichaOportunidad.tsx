@@ -72,7 +72,7 @@ export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarH
                       Ver la convocatoria
                     </a>
                   )}
-                  <span className="text-xs text-[var(--suave)]">Obras por Impuestos: no pasa por el SEACE. Encontrada en internet; confirme los datos en la fuente.</span>
+                  <span className="text-xs text-[var(--suave)]">Obras por Impuestos: no pasa por el SEACE. Encontrada en internet: los datos se confirman en la fuente.</span>
                 </>
               ) : (
                 <>
@@ -86,11 +86,11 @@ export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarH
           <section className="panel space-y-3 p-5">
             <h3 className="text-sm font-semibold text-[var(--marino)]">Antecedentes con esta entidad</h3>
             {ctx.antecedentes.length === 0 ? (
-              <p className="text-sm text-[var(--suave)]">GBO no dijo GO a ninguna convocatoria de esta entidad.</p>
+              <p className="text-sm text-[var(--suave)]">GBO no preparó propuesta para ninguna convocatoria de esta entidad.</p>
             ) : (
               <>
                 <p className="text-sm">
-                  <b>{ctx.antecedentes.length}</b> con GO · <b className="text-[var(--verde)]">{ctx.ganadas}</b> {ctx.ganadas === 1 ? 'ganada' : 'ganadas'} · <b>{ctx.noGanadas}</b> sin ganar
+                  <b>{ctx.antecedentes.length}</b> con propuesta · <b className="text-[var(--verde)]">{ctx.ganadas}</b> {ctx.ganadas === 1 ? 'ganada' : 'ganadas'} · <b>{ctx.noGanadas}</b> sin ganar
                 </p>
                 <ul className="divide-y divide-[var(--borde)] text-sm">
                   {ctx.antecedentes.slice(0, 6).map((a) => (
@@ -113,7 +113,7 @@ export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarH
             <section className="panel space-y-3 p-5">
               <h3 className="text-sm font-semibold text-[var(--marino)]">Fuera del radar principal</h3>
               <p className="text-sm text-[var(--suave)]">
-                No entró sola a la cartera por su monto, su lugar o porque falta el dato. Si a GBO le interesa, llévela: entra «Por evaluar» y ahí se decide GO, REVISAR o NO GO.
+                La convocatoria no entró sola a la cartera por su monto, su lugar o porque falta el dato. Si a GBO le interesa, se lleva a la cartera: entra «Por evaluar» y ahí se decide si se prepara la propuesta o se descarta.
               </p>
               <FormAccion accion={llevarACartera}>
                 <input type="hidden" name="id" value={o.id} />
@@ -127,12 +127,12 @@ export async function FichaOportunidad({ id, cerrarHref }: { id: string; cerrarH
             <p className="text-sm text-[var(--suave)]">
               {o.estado === 'EN_CARTERA' && o.proceso_id ? (
                 <Link href={`/convocatorias/${o.proceso_id}`} className="text-[var(--acento)] hover:underline">
-                  Está en la cartera: {o.proceso_id} →
+                  La convocatoria está en la cartera: {o.proceso_id} →
                 </Link>
               ) : o.estado === 'EN_CARTERA' ? (
-                'Está en la cartera.'
+                'La convocatoria está en la cartera.'
               ) : (
-                `NO GO · ${o.motivo_descarte ?? ''}`
+                `Descartada${o.motivo_descarte ? ` · ${o.motivo_descarte}` : ''}`
               )}
               {o.nota ? ` · ${o.nota}` : ''}
             </p>

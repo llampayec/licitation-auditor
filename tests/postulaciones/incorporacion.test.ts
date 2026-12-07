@@ -53,7 +53,7 @@ describe('el radar principal entra solo a la cartera', () => {
     expect(filasCartera(db, HOY, SIN_FERIADOS).map((f) => [f.id, f.estado])).toEqual([[p.id, 'POR_REVISAR']]);
   });
 
-  it('no abre una postulación: «Por evaluar» no es GO', () => {
+  it('no abre una postulación: «Por evaluar» no es preparar la propuesta', () => {
     detectada();
     incorporarRadar(db, HOY);
     expect((db.prepare('SELECT COUNT(*) n FROM postulaciones').get() as { n: number }).n).toBe(0);
@@ -144,19 +144,20 @@ describe('y sale sola cuando se cierra sin GBO', () => {
   });
 
   it('lo que GBO tomó no se cierra solo: de eso importa el resultado', () => {
-    const go = detectada();
-    const revisar = detectada();
+    const enPreparacion = detectada();
+    const vieja = detectada();
     incorporarRadar(db, HOY);
-    db.prepare("UPDATE procesos SET decision = 'PARTICIPAR' WHERE id = ?").run(procesoDe(go));
+    db.prepare("UPDATE procesos SET decision = 'PARTICIPAR' WHERE id = ?").run(procesoDe(enPreparacion));
     db.prepare(
       `INSERT INTO postulaciones (id, proceso_id, situacion, creado_en, actualizado_en) VALUES ('POS-1', ?, 'EN_PREPARACION', '2026-12-01T10:00:00Z', '2026-12-01T10:00:00Z')`,
-    ).run(procesoDe(go));
-    db.prepare("UPDATE procesos SET decision = 'EVALUANDO' WHERE id = ?").run(procesoDe(revisar));
+    ).run(procesoDe(enPreparacion));
+    // Una fila que quedó con el REVISAR retirado (EVALUANDO) figura como Por evaluar.
+    db.prepare("UPDATE procesos SET decision = 'EVALUANDO' WHERE id = ?").run(procesoDe(vieja));
     db.prepare("UPDATE oportunidades SET senal_cierre = 'BUENA_PRO'").run();
     incorporarRadar(db, HOY);
-    expect(proceso(procesoDe(go)).cerrado_en).toBeNull();
-    // REVISAR no es tomarla: si se cierra sin propuesta, también pasa al histórico.
-    expect(proceso(procesoDe(revisar)).cerrado_en).toBe(HOY);
+    expect(proceso(procesoDe(enPreparacion)).cerrado_en).toBeNull();
+    // Por evaluar no es tomarla: si se cierra sin propuesta, también pasa al histórico.
+    expect(proceso(procesoDe(vieja)).cerrado_en).toBe(HOY);
   });
 
   it('una fila del Excel que nadie tomó también sale sola', () => {

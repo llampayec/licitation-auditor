@@ -112,11 +112,11 @@ export function BloquePostor({
           p.cliente &&
           p.candidatos.length === 0 && (
             <span className="text-xs text-[var(--suave)]">
-              En la ficha figura <span className="font-medium text-[var(--marino)]">{p.cliente}</span> como cliente o socio.{' '}
+              En la ficha figura <span className="font-medium text-[var(--marino)]">{p.cliente}</span> como cliente o socio. Para medir la experiencia de esa empresa, se registra{' '}
               <a href="/repositorio#empresas" className="text-[var(--acento)] hover:underline">
-                Regístrelo en el repositorio
-              </a>{' '}
-              para medir su experiencia.
+                en el repositorio
+              </a>
+              .
             </span>
           )
         )}
@@ -141,7 +141,7 @@ export function BloquePostor({
         ) : (
           empresas.length === 0 && (
             <a href="/repositorio#empresas" className="text-xs text-[var(--acento)] hover:underline">
-              Registre empresas en el repositorio para proponer postores
+              Registrar empresas en el repositorio para proponer postores
             </a>
           )
         )}

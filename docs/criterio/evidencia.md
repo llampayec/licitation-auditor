@@ -784,6 +784,24 @@ el Excel dejaba una GO escondida en Cerradas.
 
 ---
 
+## 19 · Sin GO / REVISAR / NO GO (2026-12-06)
+
+Medido sobre una copia de la base real del 6/12 a las 19:40, con la migración 050 aplicada al
+abrirla (`sqlite3 data/licitation-auditor.db ".backup copia.db"` y la plataforma contra la copia).
+Unidad: procesos de la cartera, cerrados incluidos.
+
+- Antes: EVALUANDO (REVISAR) 2 (PRO-0130 abierta, PRO-0047 cerrada), PARTICIPAR 5, POR_REVISAR 394,
+  PRESENTADO 18, DESCARTADO 0.
+- Después: POR_REVISAR 396, PARTICIPAR 5, PRESENTADO 18; ningún EVALUANDO. Dos filas nuevas en el
+  historial (`campo = 'decision'`, EVALUANDO → POR_REVISAR, tipo MIGRACION); PRO-0047 sigue
+  cerrada.
+- Pantallas revisadas a 1440 px: ficha de una Por evaluar («Preparar propuesta», «Descartar»),
+  ficha de una en preparación («Volver a evaluar», «Descartar», recuadro «Pendiente»), cartera
+  (filtros Abiertas 347, Por evaluar 326, En preparación 5, Presentadas 16, Falta el resultado 11,
+  Histórico 72) y Centro (19 próximos a vencer: 4 en preparación, 15 por evaluar).
+- `npm run verificar`: 636 pruebas, 56 archivos. Una menos que en §18: las dos pruebas de REVISAR
+  en `faltantes.test.ts` quedaron en una: una Por evaluar no pide nada aparte.
+
 ## Pendiente de medir
 
 Son los huecos conocidos, anotados para que nadie los descubra en la reunión.

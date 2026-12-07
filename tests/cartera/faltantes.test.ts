@@ -38,21 +38,14 @@ describe('qué le falta a una convocatoria', () => {
     expect(veredictoDe(db, convocatoria(), HOY).texto).toBeNull();
   });
 
-  it('una marcada REVISAR pide decir GO o NO GO mientras la fecha está por delante', () => {
+  it('una que vuelve a evaluarse no pide nada: queda como cualquier por evaluar', () => {
     const p = convocatoria();
-    decidirProceso(db, p, 'EVALUANDO', U, HOY);
-    const v = veredictoDe(db, p, HOY);
-    expect(v.faltantes.map((f) => f.clave)).toEqual(['DECIDIR']);
-    expect(v.texto).toBe('Decir GO o NO GO.');
+    decidirProceso(db, p, 'PARTICIPAR', U, HOY);
+    decidirProceso(db, p, 'POR_REVISAR', U, HOY);
+    expect(veredictoDe(db, p, HOY).texto).toBeNull();
   });
 
-  it('una marcada REVISAR con la fecha pasada ya no pide nada', () => {
-    const p = convocatoria('2026-11-18');
-    decidirProceso(db, p, 'EVALUANDO', U, HOY);
-    expect(veredictoDe(db, p, HOY).faltantes).toEqual([]);
-  });
-
-  it('una GO pide terminar las tareas de la lista y dice cuántas quedan', () => {
+  it('una en preparación pide terminar las tareas de la lista y dice cuántas quedan', () => {
     const p = convocatoria();
     decidirProceso(db, p, 'PARTICIPAR', U, HOY);
     const v = veredictoDe(db, p, HOY);
@@ -60,7 +53,7 @@ describe('qué le falta a una convocatoria', () => {
     expect(v.texto).toMatch(/^Terminar \d+ tareas de la lista\.$/);
   });
 
-  it('una GO con la lista terminada no pide nada', () => {
+  it('una en preparación con la lista terminada no pide nada', () => {
     const p = convocatoria();
     decidirProceso(db, p, 'PARTICIPAR', U, HOY);
     hechasTodas(p);
@@ -81,9 +74,10 @@ describe('cuando no hay nada que hacer', () => {
     expect(v.advertencias[0]).toContain('16/11');
   });
 
-  it('con NO GO queda cerrada y en silencio', () => {
+  it('descartada queda en el histórico y en silencio', () => {
     const p = convocatoria();
     decidirProceso(db, p, 'DESCARTADO', U, HOY);
+    expect((db.prepare('SELECT cerrado_en FROM procesos WHERE id = ?').get(p) as { cerrado_en: string | null }).cerrado_en).toBe(HOY);
     expect(veredictoDe(db, p, HOY).texto).toBeNull();
   });
 

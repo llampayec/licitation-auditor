@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   const sesion = await auth();
   const clave = req.headers.get('x-api-key') ?? req.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ?? null;
   const usuario = sesion?.user?.id ?? usuarioDeClave(base, clave);
-  if (!usuario) return NextResponse.json({ error: 'Clave no válida. Genere su clave personal en la plataforma y cópiela en la extensión.' }, { status: 401 });
+  if (!usuario) return NextResponse.json({ error: 'Clave no válida. La clave personal se genera en la plataforma y se copia en la extensión.' }, { status: 401 });
 
   const p = esquema.safeParse(await req.json().catch(() => null));
   if (!p.success) return NextResponse.json({ error: 'Los datos enviados no tienen el formato esperado.' }, { status: 400 });
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
   if (busqueda.tipo === 'NINGUNO') return NextResponse.json({ error: `No hay en la cartera ningún proceso con la nomenclatura «${p.data.nomenclatura}».` }, { status: 404 });
   if (busqueda.tipo === 'VARIOS')
     return NextResponse.json(
-      { error: `La nomenclatura «${p.data.nomenclatura}» la usan varias entidades (${busqueda.entidades.join('; ')}). Abra la ficha desde la fila del buscador para que la extensión sepa cuál es.` },
+      { error: `La nomenclatura «${p.data.nomenclatura}» la usan varias entidades (${busqueda.entidades.join('; ')}). La ficha tiene que abrirse desde la fila del buscador para que la extensión sepa cuál es.` },
       { status: 409 },
     );
   const proceso = busqueda.proceso;

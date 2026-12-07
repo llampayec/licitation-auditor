@@ -47,7 +47,7 @@ describe('importación del Excel de cartera', () => {
     expect(r.estadosCambiados).toBe(1);
     expect((db.prepare('SELECT decision FROM procesos WHERE id = ?').get(id) as { decision: string }).decision).toBe('PARTICIPAR');
 
-    // Si la pasada sin GBO la había cerrado, la nota del Excel la vuelve a abrir, como GO en la ficha.
+    // Si la pasada sin GBO la había cerrado, la nota del Excel la vuelve a abrir, como «Preparar propuesta» en la ficha.
     db.prepare(`UPDATE procesos SET decision = 'POR_REVISAR', cerrado_en = '2026-11-10' WHERE id = ?`).run(id);
     r = importarFilas(db, [conFechas('2026-11-24', 'PRÓXIMO A PRESENTAR')], 'prueba', '2026-11-16');
     expect(db.prepare('SELECT decision, cerrado_en FROM procesos WHERE id = ?').get(id)).toEqual({ decision: 'PARTICIPAR', cerrado_en: null });

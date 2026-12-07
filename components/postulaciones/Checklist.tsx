@@ -93,7 +93,7 @@ export function Checklist({ items, postulacion, numero, agregar = true }: { item
       const r = await accion(form);
       if (!r.ok) {
         setLista(items);
-        setAviso(r.mensaje ?? 'No se pudo guardar. Recargue la página.');
+        setAviso(r.mensaje ?? 'No se pudo guardar. Conviene recargar la página.');
       } else setAviso(null);
     });
   };

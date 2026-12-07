@@ -27,7 +27,7 @@ export function errorDeUso(mensaje: string, campo?: string): never {
 }
 
 /** La sesión vencida es el error de uso más común: siempre se dice igual. */
-export const SESION_VENCIDA = 'Su sesión venció. Vuelva a ingresar y repita la operación.';
+export const SESION_VENCIDA = 'La sesión venció. Hay que volver a ingresar y repetir la operación.';
 
 /**
  * `redirect()` y `notFound()` de Next.js funcionan lanzando una excepción con un `digest` propio:

@@ -198,8 +198,8 @@ export interface AntecedenteEntidad {
 }
 
 /**
- * Cómo le fue a GBO con esa entidad: las convocatorias suyas a las que GBO dijo GO. Junta los datos;
- * no opina sobre si conviene presentarse.
+ * Cómo le fue a GBO con esa entidad: las convocatorias suyas para las que GBO preparó propuesta, en
+ * preparación o ya presentadas. Junta los datos; no opina sobre si conviene presentarse.
  */
 export function antecedentesEntidad(db: DB, o: Oportunidad) {
   const clave = normalizarEntidad(o.entidad);

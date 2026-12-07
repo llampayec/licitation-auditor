@@ -26,7 +26,7 @@ function alta(nom: string | null, origen: 'SEACE' | 'MANUAL', fechas: [string, s
   return db.transaction(() => {
     const id = crearProceso(
       db,
-      { nomenclatura: nom, origen, linea: 'HOSPITALES', entidad: 'GR PASCO', decision: 'EVALUANDO' },
+      { nomenclatura: nom, origen, linea: 'HOSPITALES', entidad: 'GR PASCO', decision: 'POR_REVISAR' },
       usuario,
     );
     const inserta = db.prepare(
@@ -68,9 +68,12 @@ describe('registrar una licitación a mano', () => {
     expect(p.revision_pendiente).toBe(0);
   });
 
-  it('marcada REVISAR no abre propuesta: eso pasa recién al decir GO', () => {
+  it('una por evaluar no abre propuesta: eso pasa recién al preparar la propuesta', () => {
     const id = alta('CP CON-SM-9-2026-GRP-1', 'SEACE', [['PRESENTACION', '2026-11-20']]);
     expect(postulacionDe(db, id)).toBeUndefined();
+    db.prepare("UPDATE procesos SET decision = 'PARTICIPAR' WHERE id = ?").run(id);
+    sincronizarPostulacion(db, id, { autor: usuario });
+    expect(postulacionDe(db, id)).toBeDefined();
   });
 
   it('la ficha del SEACE reemplaza después lo cargado a mano', () => {

@@ -130,9 +130,8 @@ export default async function Nueva({ searchParams }: { searchParams: Promise<{ 
               <span className={titulo}>Estado</span>
               <select name="decision" defaultValue="POR_REVISAR" className={campo}>
                 <option value="POR_REVISAR">{NOMBRE_ESTADO.POR_REVISAR}</option>
-                <option value="EVALUANDO">{NOMBRE_ESTADO.EVALUANDO}</option>
-                <option value="PARTICIPAR">GO</option>
-                <option value="PRESENTADO">{NOMBRE_ESTADO.PRESENTADA}, para el histórico</option>
+                <option value="PARTICIPAR">{NOMBRE_ESTADO.PREPARANDO}</option>
+                <option value="PRESENTADO">{NOMBRE_ESTADO.PRESENTADA}, para cargar una propuesta ya entregada</option>
               </select>
             </label>
             <label className={etiqueta}>

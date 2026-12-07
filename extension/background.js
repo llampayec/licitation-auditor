@@ -14,7 +14,7 @@ chrome.runtime.onMessage.addListener((mensaje, _remitente, responder) => {
   (async () => {
     const { apiUrl, apiKey } = await chrome.storage.sync.get(['apiUrl', 'apiKey']);
     if (!apiUrl || !apiKey) {
-      responder({ ok: false, error: 'Falta configurar la dirección de la plataforma y su clave personal (icono de la extensión).' });
+      responder({ ok: false, error: 'Falta configurar la dirección de la plataforma y la clave personal (icono de la extensión).' });
       return;
     }
     try {

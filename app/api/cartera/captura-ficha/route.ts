@@ -48,7 +48,7 @@ export async function POST(req: Request) {
   const usuarioId = sesion?.user?.id ?? usuarioDeClave(base, clave);
   if (!usuarioId) {
     return NextResponse.json(
-      { error: 'Clave no válida. Genere su clave personal en la plataforma y cópiela en la extensión.' },
+      { error: 'Clave no válida. La clave personal se genera en la plataforma y se copia en la extensión.' },
       { status: 401 },
     );
   }
@@ -75,7 +75,7 @@ export async function POST(req: Request) {
   if (enCartera.tipo === 'VARIOS') {
     return NextResponse.json(
       {
-        error: `La nomenclatura «${nomenclatura}» la usan varias entidades (${enCartera.entidades.join('; ')}). Abra la ficha desde la fila del buscador para que la extensión sepa cuál es.`,
+        error: `La nomenclatura «${nomenclatura}» la usan varias entidades (${enCartera.entidades.join('; ')}). La ficha tiene que abrirse desde la fila del buscador para que la extensión sepa cuál es.`,
       },
       { status: 409 },
     );
@@ -93,7 +93,7 @@ export async function POST(req: Request) {
     if (busqueda.tipo === 'VARIAS') {
       return NextResponse.json(
         {
-          error: `La nomenclatura «${nomenclatura}» la usan varias entidades (${busqueda.entidades.join('; ')}). Abra la ficha desde la fila del buscador para que la extensión sepa cuál es.`,
+          error: `La nomenclatura «${nomenclatura}» la usan varias entidades (${busqueda.entidades.join('; ')}). La ficha tiene que abrirse desde la fila del buscador para que la extensión sepa cuál es.`,
         },
         { status: 409 },
       );
@@ -171,6 +171,6 @@ export async function POST(req: Request) {
     etapas_no_reconocidas: analisis.desconocidas,
     reinicio: reinicio?.texto ?? null,
     bases_integradas: reinicio?.basesIntegradas ?? false,
-    advertencia: proceso.decision === 'DESCARTADO' ? 'Esta convocatoria está marcada NO GO en la cartera; se guardó igual.' : undefined,
+    advertencia: proceso.decision === 'DESCARTADO' ? 'Esta convocatoria está descartada en la cartera; la lectura se guardó igual.' : undefined,
   });
 }

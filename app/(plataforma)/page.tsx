@@ -130,7 +130,7 @@ function FilaTabla({ f, hoy, primera }: { f: FilaProceso; hoy: string; primera: 
             href={enlaceSeace(f.nomenclatura)}
             target="_blank"
             rel="noopener noreferrer"
-            title="Abre la ficha en el SEACE: la extensión lee el cronograma y la deja revisada"
+            title="Abrir la ficha en el SEACE: la extensión lee el cronograma y la deja revisada"
             className="inline-flex items-center gap-1 rounded-lg border border-[var(--borde)] px-2.5 py-1 text-xs font-medium text-[var(--marino)] transition hover:border-[var(--acento)] hover:text-[var(--acento)]"
           >
             Revisión
@@ -231,7 +231,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             // tres estados no se entendía (Willy, 6/12).
             <>
               <ul className="space-y-1.5">
-                {(['PREPARANDO', 'EVALUANDO', 'POR_REVISAR'] as const).map((e) => {
+                {(['PREPARANDO', 'POR_REVISAR'] as const).map((e) => {
                   const n = p.filas.filter((f) => f.estado === e).length;
                   return n === 0 ? null : (
                     <li key={e} className="flex items-center gap-2">
@@ -260,7 +260,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             </>
           }
           pie={
-            <Link href="/convocatorias?v=todas&e=go" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
+            <Link href="/convocatorias?v=todas&e=preparacion" className="inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
               Ver lista <I.Flecha className="h-3 w-3" />
             </Link>
           }
@@ -346,10 +346,10 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
           )}
           {(p.sinFecha.seace > 0 || p.sinFecha.otras > 0) && (
             <footer className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--borde)] px-5 py-3 text-[11px] text-[var(--suave)]">
-              <span className="font-medium">Sin fecha de presentación, no pueden estar arriba:</span>
+              <span className="font-medium">Procesos sin fecha de presentación, fuera del gráfico y de la tabla:</span>
               {p.sinFecha.seace > 0 && (
                 <Link href="/oportunidades/fichas" className="text-[var(--acento)] hover:underline">
-                  {p.sinFecha.seace} del SEACE: se sabe al leer la ficha
+                  {p.sinFecha.seace} del SEACE: la fecha se sabe al leer la ficha
                 </Link>
               )}
               {p.sinFecha.otras > 0 && <span>{plural(p.sinFecha.otras, 'manual o de Obras por Impuestos', 'manuales o de Obras por Impuestos')}</span>}

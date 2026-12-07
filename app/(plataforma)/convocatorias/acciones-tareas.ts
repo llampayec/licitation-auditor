@@ -30,7 +30,7 @@ const base = z.object({
   numero: z.coerce
     .number()
     .int()
-    .refine((n) => (PASOS_CHECKLIST as readonly number[]).includes(n), 'Esa parte de la lista ya no existe. Recargue la página.'),
+    .refine((n) => (PASOS_CHECKLIST as readonly number[]).includes(n), 'Esa parte de la lista ya no existe. Conviene recargar la página.'),
 });
 
 async function contexto(postulacionId: string) {
@@ -38,10 +38,10 @@ async function contexto(postulacionId: string) {
   if (!sesion) errorDeUso(SESION_VENCIDA);
   const conexion = db();
   const post = obtenerPostulacion(conexion, postulacionId);
-  if (!post) errorDeUso('La propuesta ya no existe: puede que alguien la haya eliminado. Recargue la página.');
-  // La lista se trabaja sólo con GO o presentada, que es cuando la ficha la muestra.
+  if (!post) errorDeUso('La propuesta ya no existe: puede que alguien la haya eliminado. Conviene recargar la página.');
+  // La lista se trabaja sólo en preparación o presentada, que es cuando la ficha la muestra.
   const decision = (conexion.prepare('SELECT decision FROM procesos WHERE id = ?').get(post.proceso_id) as { decision: string } | undefined)?.decision;
-  if (decision !== 'PARTICIPAR' && decision !== 'PRESENTADO') errorDeUso('La lista de tareas es de las convocatorias con GO. Recargue la página.');
+  if (decision !== 'PARTICIPAR' && decision !== 'PRESENTADO') errorDeUso('La lista de tareas es de las convocatorias en preparación o presentadas. Conviene recargar la página.');
   return { conexion, post, ctx: { autor: sesion.user.id, procesoId: post.proceso_id } };
 }
 
@@ -57,7 +57,7 @@ export async function cambiarActividad(form: FormData): Promise<Resultado> {
     const ok = conexion
       .prepare('SELECT 1 FROM actividades a JOIN pasos_postulacion pp ON pp.id = a.paso_id WHERE a.id = ? AND pp.postulacion_id = ?')
       .get(d.id, post.id);
-    if (!ok) errorDeUso('Esa tarea es de otra propuesta. Recargue la página.');
+    if (!ok) errorDeUso('Esa tarea es de otra propuesta. Conviene recargar la página.');
     if (d.accion === 'QUITAR') quitarActividad(conexion, d.id);
     else if (d.accion === 'NO_APLICA' || d.accion === 'APLICA') marcarNoAplica(conexion, d.id, d.accion === 'NO_APLICA' ? ahoraISO() : null);
     else alternarActividad(conexion, d.id, d.accion === 'HECHA', ahoraISO(), ctx);
@@ -80,9 +80,9 @@ export async function acomodarActividad(form: FormData): Promise<Resultado> {
     const propia = bd
       .prepare('SELECT 1 FROM actividades a JOIN pasos_postulacion pp ON pp.id = a.paso_id WHERE a.id = ? AND pp.postulacion_id = ?')
       .get(d.id, post.id);
-    if (!propia) errorDeUso('Esa tarea es de otra propuesta. Recargue la página.');
+    if (!propia) errorDeUso('Esa tarea es de otra propuesta. Conviene recargar la página.');
     if (d.que === 'RENOMBRAR') {
-      if (!d.nombre) errorDeUso('Escriba el nombre de la tarea.');
+      if (!d.nombre) errorDeUso('Falta el nombre de la tarea.');
       renombrarActividad(bd, d.id, d.nombre);
     } else if (d.que === 'ARRIBA' || d.que === 'ABAJO') {
       moverActividad(bd, d.id, d.que);
@@ -107,11 +107,11 @@ export async function reordenarPasoChecklist(form: FormData): Promise<Resultado>
     const paso = bd.prepare('SELECT id FROM pasos_postulacion WHERE postulacion_id = ? AND numero = ?').get(d.postulacion, d.numero) as
       | { id: number }
       | undefined;
-    if (!paso) errorDeUso('Esa parte de la lista ya no existe. Recargue la página.');
+    if (!paso) errorDeUso('Esa parte de la lista ya no existe. Conviene recargar la página.');
     try {
       reordenarChecklist(bd, paso.id, lista);
     } catch (e) {
-      errorDeUso(e instanceof Error ? e.message : 'No se pudo guardar el orden. Recargue la página.');
+      errorDeUso(e instanceof Error ? e.message : 'No se pudo guardar el orden. Conviene recargar la página.');
     }
     refrescar();
   });
@@ -121,11 +121,11 @@ export async function reordenarPasoChecklist(form: FormData): Promise<Resultado>
 export async function nuevaTareaChecklist(form: FormData): Promise<Resultado> {
   return accion(async () => {
     const d = base
-      .extend({ nombre: z.string().trim().min(1, 'Escriba la tarea').max(200), padre: z.coerce.number().int().positive().optional() })
+      .extend({ nombre: z.string().trim().min(1, 'Falta el nombre de la tarea').max(200), padre: z.coerce.number().int().positive().optional() })
       .parse(Object.fromEntries(form));
     const { conexion: bd, post, ctx } = await contexto(d.postulacion);
     const paso = bd.prepare('SELECT id FROM pasos_postulacion WHERE postulacion_id = ? AND numero = ?').get(d.postulacion, d.numero) as { id: number } | undefined;
-    if (!paso) errorDeUso('Esa parte de la lista ya no existe. Recargue la página.');
+    if (!paso) errorDeUso('Esa parte de la lista ya no existe. Conviene recargar la página.');
     agregarItemChecklist(bd, paso.id, d.nombre, ahoraISO(), d.padre ?? null, ctx.autor);
     refrescar();
   });

@@ -3,8 +3,8 @@ import type { FilaProceso } from '@/core/centro/inicio';
 /**
  * Cuántas propuestas se presentan cada día del período: una columna por día, la cuenta debajo.
  *
- * Forma de énfasis: lo que GBO prepara en el azul de la marca, lo demás (en evaluación o recién
- * detectado) en gris de contexto. Son dos series, así que lleva leyenda; los colores pasaron el
+ * Forma de énfasis: lo que GBO prepara en el azul de la marca, lo que está por evaluar en gris de
+ * contexto. Son dos series, así que lleva leyenda; los colores pasaron el
  * validador de la guía de gráficos (ΔE ≥ 19 con daltonismo). El gris queda bajo 3:1 contra el
  * fondo, y por eso cada día dice su número escrito debajo y cada columna lleva a sus filas de la
  * tabla, que tiene cada valor: el gráfico orienta, la tabla informa.
@@ -52,7 +52,7 @@ export function GraficoPresentaciones({ filas, desde, dias, feriados }: { filas:
       <figcaption className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--suave)]">
         <span className="font-medium">N.º de propuestas</span>
         <span className="ml-auto flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: NUESTRA }} />En preparación</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: CONTEXTO }} />Por evaluar o REVISAR</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: CONTEXTO }} />Por evaluar</span>
       </figcaption>
       <div className="flex">
         <div className="relative mr-2 w-4 shrink-0 text-right text-[10px] text-[var(--suave)] tabular-nums" style={{ height: ALTO }}>
@@ -92,7 +92,7 @@ export function GraficoPresentaciones({ filas, desde, dias, feriados }: { filas:
                     >
                       <b className="font-semibold">{dia}</b> · {total} {total === 1 ? 'presentación' : 'presentaciones'}
                       <br />
-                      {c.nuestras} en preparación · {c.otras} por evaluar o REVISAR
+                      {c.nuestras} en preparación · {c.otras} por evaluar
                     </span>
                   )}
                   {/* La cuenta escrita debajo de cada columna, como en el boceto. */}

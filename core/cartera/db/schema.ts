@@ -20,6 +20,11 @@ export const CAMPOS_EQUIPO = [
 export type CampoSeace = (typeof CAMPOS_SEACE)[number];
 export type CampoEquipo = (typeof CAMPOS_EQUIPO)[number];
 
+/**
+ * Los códigos que admite el CHECK de `procesos.decision`. EVALUANDO era REVISAR, retirado el
+ * 2026-12-06: la migración 050 pasó esas filas a POR_REVISAR y nada lo escribe ya, pero sigue aquí
+ * porque el CHECK lo admite y el historial lo nombra.
+ */
 export const DECISIONES = ['POR_REVISAR', 'EVALUANDO', 'PARTICIPAR', 'PRESENTADO', 'DESCARTADO'] as const;
 export type Decision = (typeof DECISIONES)[number];
 

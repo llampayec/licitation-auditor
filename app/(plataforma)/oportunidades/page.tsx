@@ -62,7 +62,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
             <Link href="/convocatorias?v=todas&e=porevaluar" className="text-[var(--acento)] hover:underline">
               cartera
             </Link>
-            ; acá queda lo demás, por si algo interesa.
+            ; acá queda lo demás, por si algo le interesa a GBO.
           </p>
           <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
             {explicacion} {!decididas && 'Primero las de mayor monto.'}
@@ -84,7 +84,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
           );
         })}
         <Link href={qs({ estado: 'decididas', vista: undefined, rol: undefined, pagina: undefined })} className={pastilla(decididas)}>
-          En la cartera o con NO GO <span className={numero(decididas)}>{yaDecididas}</span>
+          En la cartera o descartadas <span className={numero(decididas)}>{yaDecididas}</span>
         </Link>
       </nav>
 
@@ -129,7 +129,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
 
       {filas.length === 0 && (
         <p className="panel px-6 py-14 text-center text-sm text-[var(--suave)]">
-          {decididas ? 'Todavía no hay convocatorias decididas.' : 'No hay convocatorias en esta vista con estos filtros.'}
+          {decididas ? 'Todavía no hay convocatorias en la cartera ni descartadas.' : 'No hay convocatorias en esta vista con estos filtros.'}
         </p>
       )}
 
@@ -148,7 +148,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
                     </Link>
                   </h2>
                   <p className="mt-1 truncate text-xs text-[var(--suave)]">
-                    {[o.nomenclatura ?? o.ocid, o.entidad, o.tipo, o.decidida_por_nombre ? `Decidió ${o.decidida_por_nombre}` : null].filter(Boolean).join(' · ')}
+                    {[o.nomenclatura ?? o.ocid, o.entidad, o.tipo, !o.decidida_por_nombre ? null : o.estado === 'DESCARTADA' ? `La descartó ${o.decidida_por_nombre}` : o.estado === 'EN_CARTERA' ? `La llevó a la cartera ${o.decidida_por_nombre}` : null].filter(Boolean).join(' · ')}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
                     {o.rol && <span className={`rounded-md px-2.5 py-0.5 ${o.rol === 'CONSULTORIA' ? 'bg-[var(--acento-suave)] text-[var(--acento)]' : 'bg-[var(--fondo)] text-[var(--texto)]'}`}>{NOMBRE_ROL[o.rol] ?? o.rol}</span>}
@@ -157,7 +157,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
                     {o.vigencia === 'POR_CONFIRMAR' && !o.senal_cierre && <span className="rounded-md bg-[var(--ambar-suave)] px-2.5 py-0.5 text-[var(--ambar)]" title="Publicada hace más de 90 días y sin señal de cierre">Vigencia por confirmar</span>}
                     {o.senal_cierre && <span className="rounded-md bg-[var(--fondo)] px-2.5 py-0.5 text-[var(--suave)]">{CIERRE[o.senal_cierre] ?? 'Cerrada'}</span>}
                     {o.estado === 'EN_CARTERA' && <span className="rounded-md bg-[var(--acento-suave)] px-2.5 py-0.5 text-[var(--acento)]">En la cartera</span>}
-                    {o.estado === 'DESCARTADA' && <span className="rounded-md bg-[var(--fondo)] px-2.5 py-0.5 text-[var(--suave)]">NO GO · {o.motivo_descarte}</span>}
+                    {o.estado === 'DESCARTADA' && <span className="rounded-md bg-[var(--fondo)] px-2.5 py-0.5 text-[var(--suave)]">Descartada{o.motivo_descarte ? ` · ${o.motivo_descarte}` : ''}</span>}
                   </div>
                 </div>
 

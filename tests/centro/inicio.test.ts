@@ -108,11 +108,11 @@ describe('las presentaciones del período', () => {
     expect(p.sinFecha).toEqual({ seace: 1, otras: 1 });
   });
 
-  it('REVISAR se dice como tal, aparte de lo que nadie miró', () => {
+  it('una fila vieja marcada REVISAR se cuenta como Por evaluar, igual que en la cartera', () => {
     const revisar = convocatoria({ PRESENTACION: '2026-11-25' });
     db.prepare("UPDATE procesos SET decision = 'EVALUANDO' WHERE id = ?").run(revisar);
     convocatoria({ PRESENTACION: '2026-11-25' });
-    expect(presentaciones(db, HOY).filas.map((f) => f.estado)).toEqual(['EVALUANDO', 'POR_REVISAR']);
+    expect(presentaciones(db, HOY).filas.map((f) => f.estado)).toEqual(['POR_REVISAR', 'POR_REVISAR']);
   });
 
   it('el mismo día, primero lo que se prepara y después el monto mayor', () => {

@@ -38,7 +38,7 @@ export function recalcular(
       const cerrado = !ciclo.activo || ETAPAS_CERRADAS.has(ciclo.etapa);
       if (cerrado && !p.cerrado_en) valores.cerrado_en = hoy;
       // Sólo se reabre lo que cerró el registro, o lo que el registro retrotrae. Desde el 6/12 también
-      // cierran una persona (NO GO), el resultado y la pasada sin GBO (`incorporacion.ts`), y que el
+      // cierran una persona (Descartar), el resultado y la pasada sin GBO (`incorporacion.ts`), y que el
       // registro siga activo no los deshace: si no, la corrida diaria reabría cada mañana lo que la
       // pasada de 15 minutos volvía a cerrar. Con resultado anotado no se reabre nunca.
       const cerroElRegistro = !!p.etapa && ETAPAS_CERRADAS.has(p.etapa as Etapa);
@@ -48,6 +48,8 @@ export function recalcular(
           : false;
       // Una retrotracción no reabre lo que GBO no tomó y que igual ya terminó (señal publicada o fecha
       // vencida): la pasada sin GBO lo volvería a cerrar a los 15 minutos, cada día que dure el estado.
+      // EVALUANDO (retirado el 2026-12-06, migración 050) sigue aquí como en `incorporacion.ts`: si una
+      // fila vieja quedó así, las dos reglas tienen que coincidir o vuelve el vaivén.
       const sinGbo = p.decision === 'POR_REVISAR' || p.decision === 'EVALUANDO' || p.decision === 'DESCARTADO';
       const porRetrotraer = ciclo.reactivacion && !(sinGbo && vencidaSinGbo(db, procesoId, hoy));
       if (!cerrado && p.cerrado_en && !conResultado && (porRetrotraer || cerroElRegistro)) {

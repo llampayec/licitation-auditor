@@ -73,9 +73,8 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   (`docs/respaldos.md`).
 - **Una sola cartera** (2026-12-06, decidido por Willy; `incorporacion.ts`, migración 049). Lo que
   el radar principal detecta entra solo a la cartera como proceso «Por evaluar»: nadie pulsa
-  «Postular». La decisión es GO (se prepara la propuesta), REVISAR (alguien la está mirando) o
-  NO GO, y nadie está obligado a tomarla: una «Por evaluar» no pide nada ni genera acciones
-  inmediatas. Si se cierra sin GBO —el registro publica buena pro, evaluación o desierto, o la
+  «Postular». En la ficha se elige «Preparar propuesta» o «Descartar», y nadie está obligado a
+  elegir: una «Por evaluar» no pide nada ni genera acciones inmediatas. Si se cierra sin GBO —el registro publica buena pro, evaluación o desierto, o la
   presentación del proceso pasó hace más de 7 días— pasa sola al histórico con la línea «Cerrada
   sin GBO» en el historial; lo que está en preparación o presentado no se toca. Corre al encender
   la plataforma, cada 15 minutos y después de la búsqueda diaria. La tabla `oportunidades` queda
@@ -101,27 +100,30 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   preparación por S/ 53,6 M (4 con la fecha ya pasada, y la cifra lo dice), 6 notificaciones
   (evidencia §16).
 - **Un solo estado y menos acciones** (2026-12-06, aprobado por Willy; `core/cartera/estado.ts` y
-  `decision.ts`). Cada convocatoria está en uno de cinco estados, que salen de la decisión y la
-  fecha de cierre: Por evaluar, REVISAR, GO · en preparación, Presentada y Cerrada. El resultado
-  (ganada, no ganada, descalificada, desierto, nulo) es el motivo del cierre. NO GO la cierra en el
-  acto; GO o REVISAR la reabren. Una GO pasa sola a Presentada el día siguiente a su presentación,
-  salvo que esté elevada al OECE sin pronunciamiento; si GBO no llegó a presentarla, se marca NO GO
-  en la ficha. Anotar el resultado la cierra. La única acción inmediata que queda es «Falta el
-  resultado», que tiene su propio filtro en la cartera con el formulario en cada fila. A la ficha
-  sólo le falta, cuando corresponde, decir GO o NO GO (si está en REVISAR) o terminar la lista de
-  tareas (si es GO). Los 12 pasos, los puntos de control, el tiempo en cancha y el responsable se
+  `decision.ts`). Cada convocatoria está en uno de cuatro estados, que salen de la decisión y la
+  fecha de cierre: Por evaluar, En preparación, Presentada y Cerrada. GO / REVISAR / NO GO se
+  retiraron el mismo día (Willy: eran otra forma de decir «postular» y sumaban ruido; migración
+  050): la ficha ofrece «Preparar propuesta», «Descartar» y «Volver a evaluar», con el nombre del
+  estado al que llevan. El resultado (ganada, no ganada, descalificada, desierto, nulo) es el
+  motivo del cierre. Descartar la manda al histórico en el acto; las otras dos la reabren. Una en
+  preparación pasa sola a Presentada el día siguiente a su presentación, salvo que esté elevada al
+  OECE sin pronunciamiento; si GBO no llegó a presentarla, se descarta en la ficha. Anotar el
+  resultado la cierra. La única acción inmediata que queda es «Falta el resultado», que tiene su
+  propio filtro en la cartera con el formulario en cada fila. Lo único pendiente que la ficha
+  señala es terminar la lista de tareas de una en preparación. Los textos de la plataforma son
+  impersonales y nombran de qué hablan: nada de «usted» ni de «le falta». Los 12 pasos, los puntos de control, el tiempo en cancha y el responsable se
   retiraron: queda una lista de tareas de tres grupos. Se retiraron cinco pantallas, con
   redirección, y la configuración de responsables y de la medición de la consultoría (los datos
   quedan en la base). Registrar una licitación a mano la deja directo en la cartera con el estado
-  que se elija. Al 6/12, sobre una copia: de las 4 GO con la fecha pasada, 3 pasaron a
+  que se elija. Al 6/12, sobre una copia: de las 4 en preparación con la fecha pasada, 3 pasaron a
   Presentadas y la elevada se quedó (evidencia §18).
-- 637 pruebas automáticas, todas pasando (2026-12-06, `npm run verificar`, 56 archivos). Son
+- 636 pruebas automáticas, todas pasando (2026-12-06, `npm run verificar`, 56 archivos). Son
   menos que las 768 de antes porque se borraron las de los módulos retirados.
 - **Lo que cierra GBO no lo deshace el registro** (2026-12-06; `recalculo.ts`). La corrida diaria
   reabre sólo lo que el propio registro cerró (consentida, desierta, cancelada) o lo que el registro
   retrotrae, nunca algo con resultado, y no reabre por retrotracción lo que GBO no tomó y ya
-  terminó. REVISAR tampoco reabre lo que ya terminó en el registro o por fecha: la ficha sólo ofrece
-  GO, que dice que GBO la presentó. La extensión no anota resultado en lo que no figura presentado
+  terminó. «Volver a evaluar» tampoco reabre lo que ya terminó en el registro o por fecha: la ficha
+  sólo ofrece «Preparar propuesta», que dice que GBO la presentó. La extensión no anota resultado en lo que no figura presentado
   (responde con un error que dice qué hacer).
 
 ## Lo que todavía no funciona
@@ -141,9 +143,9 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   nomenclatura, la plataforma avisa en vez de elegir.
 - **El Centro de control nuevo no lo han visto Willy ni Mónica.** Se probó en pantalla a 1440 y
   a 400 px contra una copia de la base; falta que lo usen.
-- **Una GO elevada al OECE sin pronunciamiento se queda en GO con la fecha pasada**: no pasa sola
-  a Presentada hasta el pronunciamiento, y el Centro la cuenta aparte. Al 6/12 es una, PRO-0042.
-  Si GBO no llegó a presentarla, se marca NO GO en la ficha.
+- **Una en preparación elevada al OECE sin pronunciamiento se queda en preparación con la fecha
+  pasada**: no pasa sola a Presentada hasta el pronunciamiento, y el Centro la cuenta aparte. Al
+  6/12 es una, PRO-0042. Si GBO no llegó a presentarla, se descarta en la ficha.
 - **«Vigente probable» no es «abierta»**: que no haya señal publicada no prueba que siga abierta;
   la buena pro se publica días o semanas después de la presentación. Lo cierra la ficha (paso 4).
 - **Por fila falta** el derecho de participación. La presentación de lo detectado depende de que
@@ -179,8 +181,8 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
 - PRO-0042 (GRL/UELS) y PRO-0015 (GRU-GR-C) siguen marcados para revisión con avisos que venían
   de la convocatoria anulada (corregida el 5/12). Ya no aplican; los cierra Mónica.
 - Monto de `CP-ABR-1-2026-MDP/C-1` distinto del radar. Sin explicar.
-- **Una GO sin fecha de presentación no pasa nunca sola a Presentada**: la pasada necesita la
-  fecha. Al 6/12, ninguna de las 5 GO abiertas está sin fecha.
+- **Una en preparación sin fecha de presentación no pasa nunca sola a Presentada**: la pasada
+  necesita la fecha. Al 6/12, ninguna de las 5 en preparación está sin fecha.
 - `core/repositorio/semilla.ts` (módulo del repositorio, que no se toca en esta etapa) todavía
   escribe `postulaciones.situacion`, que ya nadie lee. No hace daño; queda anotado.
 - El historial anota varias veces por día la misma línea RECONVOCATORIA para una oportunidad. Es
@@ -284,7 +286,8 @@ construye sin su visto bueno.
     el radar principal; las detecciones se vuelven procesos y `oportunidades` queda como registro
     del barrido; la decisión es GO / REVISAR / NO GO y toda fila nace «Por evaluar»; lo que se
     cierra sin GBO pasa solo al histórico. La clave sigue siendo la del proceso (PRO-nnnn), no una
-    nueva. Ver «Lo que ya funciona» y evidencia §17. **Pendiente:** que Mónica recargue la
+    nueva. GO / REVISAR / NO GO se retiraron ese mismo día (ver «Un solo estado y menos
+    acciones»). Ver «Lo que ya funciona» y evidencia §17. **Pendiente:** que Mónica recargue la
     extensión 1.9.0, y verla con sesión contra la base real.
 11. Cartera histórica como archivo que no se actualiza (sección 12 del prompt), para que la lista
     diaria no crezca sin techo. Dimensión esperada: entre 650 y 900 procesos abiertos a la vez,
@@ -519,6 +522,14 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-06 (sin GO / REVISAR / NO GO).** Willy retiró la clasificación: era otra forma de
+  decir «postular». Quedan cuatro estados (Por evaluar, En preparación, Presentada, Cerrada) y
+  tres acciones en la ficha (Preparar propuesta, Descartar, Volver a evaluar); el filtro
+  «Cerradas» pasa a «Histórico». Migración 050: las 2 convocatorias en REVISAR pasan a Por
+  evaluar, con rastro en el historial. La ficha deja de pedir «decir GO o NO GO». Todos los textos
+  de la plataforma pasan a voz impersonal con el sujeto dicho, a pedido de Willy. Revisado por
+  cinco agentes en paralelo y una revisión adversarial por grupo. 636 pruebas (evidencia §19).
 
 - **2026-12-06 (un solo estado).** Hecha la reducción que Willy aprobó: cinco estados desde dos
   columnas, NO GO cierra y GO o REVISAR reabren, la GO vencida pasa sola a Presentada salvo

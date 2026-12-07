@@ -74,8 +74,8 @@ export default function FichasPorLeer() {
       <div>
         <h1 className="text-2xl font-semibold text-[var(--marino)]">Fichas por leer hoy</h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
-          Convocatorias del SEACE abiertas en la cartera, sin NO GO y sin presentar. La fecha de presentación sólo está en la ficha del SEACE: abra cada una con
-          «Revisar en el SEACE», busque y abra la ficha, y la extensión la lee. {cola.length} por leer
+          Convocatorias del SEACE abiertas en la cartera y todavía sin presentar. La fecha de presentación sólo está en la ficha del SEACE: para cada una se pulsa
+          «Revisar en el SEACE», se busca y se abre la ficha, y la extensión la lee. {cola.length} por leer
           {alDia > 0 && `, ${alDia} al día (leídas hace poco)`}.
         </p>
       </div>

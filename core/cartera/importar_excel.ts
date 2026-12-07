@@ -346,16 +346,17 @@ export function importarFilas(db: DB, filas: FilaExcel[], usuario: string, hoy =
       }
 
       // Estado: la nota del Excel («espera resultados», «próximo a presentar») vale mientras nadie haya decidido en la plataforma.
-      if (existente && decision !== 'POR_REVISAR' && (existente.decision === 'POR_REVISAR' || existente.decision === 'EVALUANDO')) {
+      if (existente && decision !== 'POR_REVISAR' && existente.decision === 'POR_REVISAR') {
         const decidido = db.prepare(`SELECT 1 FROM historial WHERE proceso_id = ? AND campo = 'decision' AND tipo <> 'MIGRACION' LIMIT 1`).get(id);
         const presentacion = (db.prepare(`SELECT fecha FROM hitos WHERE proceso_id = ? AND tipo = 'PRESENTACION'`).get(id) as { fecha: string | null } | undefined)?.fecha ?? null;
         const vigente = decisionDe(crono.notas, presentacion, hoy);
         if (!decidido && vigente !== 'POR_REVISAR') {
           db.prepare('UPDATE procesos SET decision = ?, actualizado_en = ? WHERE id = ?').run(vigente, ahoraISO(), id);
           registrarHistorial(db, { autor: usuario, proceso_id: id, campo: 'decision', valor_anterior: existente.decision, valor_nuevo: vigente, tipo: 'MIGRACION' });
-          // Lo mismo que GO en la ficha: si la pasada sin GBO la había cerrado, el Excel dice que GBO la
-          // tomó y vuelve a abrirse. Lo que cerró el registro (consentida, desierta, cancelada) sigue
-          // cerrado: una presentada así pide su resultado y una GO así se cerró sin presentarse.
+          // Lo mismo que «Preparar propuesta» en la ficha: si la pasada sin GBO la había cerrado, el Excel
+          // dice que GBO la tomó y vuelve a abrirse. Lo que cerró el registro (consentida, desierta,
+          // cancelada) sigue cerrado: una presentada así pide su resultado y una en preparación así se
+          // cerró sin presentarse.
           if (existente.cerrado_en && !(existente.etapa && ETAPAS_CERRADAS.has(existente.etapa as Etapa))) {
             db.prepare('UPDATE procesos SET cerrado_en = NULL, actualizado_en = ? WHERE id = ?').run(ahoraISO(), id);
             registrarHistorial(db, {
@@ -363,7 +364,7 @@ export function importarFilas(db: DB, filas: FilaExcel[], usuario: string, hoy =
               proceso_id: id,
               campo: 'cierre',
               valor_anterior: existente.cerrado_en,
-              valor_nuevo: `Reabierta: ${vigente === 'PARTICIPAR' ? 'GO' : 'Presentada'} según el Excel`,
+              valor_nuevo: `Reabierta: ${vigente === 'PARTICIPAR' ? 'en preparación' : 'presentada'} según el Excel`,
               tipo: 'MIGRACION',
             });
           }

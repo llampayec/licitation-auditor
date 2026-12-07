@@ -4,7 +4,7 @@
  * Los datos abiertos del OECE no publican el monto en los Concursos Públicos Abreviados: de
  * 440 convocatorias detectadas el 2026-12-03, 280 llegan sin monto y 214 de esas son
  * abreviados. Sin monto no se puede aplicar el umbral, y sin umbral el criterio de GBO no
- * puede dar un GO: el proceso queda en REVISAR para siempre.
+ * puede decidir si la convocatoria le interesa: el proceso queda sin resolver para siempre.
  *
  * El monto sí está en las bases, que se publican el mismo día de la convocatoria y se
  * descargan sin código de verificación. Y las bases mandan: la nota al pie del punto de la

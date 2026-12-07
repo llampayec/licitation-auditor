@@ -5,7 +5,7 @@ import { crearPostulacion, paso, postulacionDe } from '../db/repo';
 import { PASOS_CHECKLIST, type Postulacion } from '../db/schema';
 
 /**
- * La propuesta de una convocatoria: existe sólo si GBO dijo GO.
+ * La propuesta de una convocatoria: existe sólo si GBO la prepara o ya la presentó.
  *
  * Hasta el 2026-12-06 esto movía doce pasos (búsqueda, decisión, técnica, económica, calidad,
  * seguimiento, contrato…) y una «situación» paralela a la decisión. Ninguna marca de paso de la base
@@ -13,7 +13,7 @@ import { PASOS_CHECKLIST, type Postulacion } from '../db/schema';
  * cada convocatoria «Por evaluar». Willy dejó sólo la lista de tareas de la propuesta.
  *
  * Los pasos siguen en la base como el lugar donde cuelga cada tarea (`actividades.paso_id`), pero
- * ya no tienen estado que mostrar: al decir GO entra la lista completa de una vez.
+ * ya no tienen estado que mostrar: con «Preparar propuesta» entra la lista completa de una vez.
  */
 
 export interface OpcionesSync {
@@ -28,8 +28,8 @@ export function sincronizarPostulacion(db: DB, procesoId: string, opciones: Opci
   const proceso = obtenerProceso(db, procesoId);
   if (!proceso) return undefined;
   const existente = postulacionDe(db, procesoId);
-  // Sin GO no hay propuesta que preparar. Una que ya existe no se borra: si la decisión vuelve a
-  // GO, su lista sigue donde quedó.
+  // Por evaluar o descartada, no hay propuesta que preparar. Una que ya existe no se borra: si la
+  // convocatoria vuelve a prepararse, su lista sigue donde quedó.
   if (!CON_PROPUESTA.has(proceso.decision)) return existente;
   const post = existente ?? crearPostulacion(db, procesoId);
   cargarLista(db, post.id, opciones.ahora ?? new Date().toISOString());

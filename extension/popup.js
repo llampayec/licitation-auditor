@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const clave = apiKey.value.trim();
     if (!/^https?:\/\//.test(url) || !clave.startsWith('gbo_')) {
       msg.style.color = '#b42318';
-      msg.textContent = 'Revise la dirección (https://…) y la clave (empieza con gbo_).';
+      msg.textContent = 'La dirección debe empezar con http:// o https://, y la clave, con gbo_.';
       return;
     }
     await chrome.storage.sync.set({ apiUrl: url, apiKey: clave });

@@ -122,7 +122,7 @@ export async function ejecutarCarteraDiario(
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
     if (msg.includes('UNIQUE') || msg.includes('ejecuciones_una_en_curso')) {
-      throw new Error('Ya existe una ejecución en curso. Espere a que termine o revise su estado.');
+      throw new Error('Ya existe una ejecución en curso. Conviene esperar a que termine o revisar el estado de esa ejecución.');
     }
     throw err;
   }

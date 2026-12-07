@@ -44,16 +44,17 @@ describe('un solo estado por convocatoria', () => {
     expect(estadoDe('PARTICIPAR', null)).toBe('PREPARANDO');
     expect(estadoDe('PARTICIPAR', '2026-12-01')).toBe('CERRADA');
     expect(estadoDe('PRESENTADO', null)).toBe('PRESENTADA');
-    expect(estadoDe('EVALUANDO', null)).toBe('EVALUANDO');
+    // El REVISAR retirado: la migración 050 lo pasó a Por evaluar y una fila que quedara se muestra así.
+    expect(estadoDe('EVALUANDO', null)).toBe('POR_REVISAR');
     expect(estadoDe('POR_REVISAR', null)).toBe('POR_REVISAR');
   });
 
   it('el motivo de una cerrada es el resultado si lo hay, y si no, lo que la cerró', () => {
     expect(motivoCierre('PRESENTADO', 'GANO', null)).toBe('Ganada');
-    expect(motivoCierre('DESCARTADO', null, null)).toBe('NO GO');
+    expect(motivoCierre('DESCARTADO', null, null)).toBe('Descartada');
     expect(motivoCierre('PRESENTADO', null, null)).toBe('Presentada, sin resultado');
     expect(motivoCierre('POR_REVISAR', null, null)).toBe('Sin GBO');
-    expect(motivoCierre('PARTICIPAR', null, 'CANCELADO')).toBe('GO, sin presentar: el proceso se canceló');
+    expect(motivoCierre('PARTICIPAR', null, 'CANCELADO')).toBe('En preparación, sin presentar: el proceso se canceló');
   });
 
   it('falta el resultado de una presentada cuando pasó la buena pro o se cerró, y nunca de otra', () => {
@@ -83,7 +84,7 @@ describe('decidir', () => {
     expect(cuenta()).toBe(antes);
   });
 
-  it('decir GO trae la lista de tareas completa', () => {
+  it('preparar la propuesta trae la lista de tareas completa', () => {
     const p = convocatoria('2026-12-20');
     decidirProceso(db, p, 'PARTICIPAR', U, HOY);
     expect(estado(p)).toBe('PREPARANDO');
@@ -94,14 +95,14 @@ describe('decidir', () => {
     expect(tareas.n).toBeGreaterThan(0);
   });
 
-  it('NO GO la cierra en el acto, y GO o REVISAR la reabren', () => {
+  it('descartar la manda al histórico en el acto, y volver a evaluar la reabre', () => {
     const p = convocatoria('2026-12-20');
     decidirProceso(db, p, 'DESCARTADO', U, HOY);
     expect(estado(p)).toBe('CERRADA');
     expect(obtenerProceso(db, p)!.cerrado_en).toBe(HOY);
-    decidirProceso(db, p, 'EVALUANDO', U, HOY);
-    expect(estado(p)).toBe('EVALUANDO');
-    expect(historial(p, 'cierre')).toEqual(['Cerrada: NO GO', 'Reabierta: REVISAR']);
+    decidirProceso(db, p, 'POR_REVISAR', U, HOY);
+    expect(estado(p)).toBe('POR_REVISAR');
+    expect(historial(p, 'cierre')).toEqual(['Cerrada: descartada', 'Reabierta: por evaluar']);
   });
 
   it('anotar el resultado cierra la convocatoria con ese motivo', () => {
@@ -115,7 +116,7 @@ describe('decidir', () => {
   });
 });
 
-describe('una GO pasa sola a Presentada', () => {
+describe('una en preparación pasa sola a Presentada', () => {
   it('al día siguiente de su presentación, y lo deja en el historial a nombre del sistema', () => {
     const p = convocatoria('2026-12-06');
     decidirProceso(db, p, 'PARTICIPAR', U, '2026-12-01');
@@ -156,11 +157,11 @@ describe('lo que la pantalla ya no ofrece tampoco se acepta', () => {
     db.prepare("UPDATE procesos SET decision = 'PRESENTADO' WHERE id = ?").run(p);
   };
 
-  it('una presentada sólo puede pasar a NO GO', () => {
+  it('una presentada sólo puede descartarse', () => {
     const p = convocatoria('2026-12-01');
     presentar(p);
-    expect(() => decidirProceso(db, p, 'EVALUANDO', U, HOY)).toThrow(/sólo se puede marcar NO GO/);
-    expect(() => decidirProceso(db, p, 'PARTICIPAR', U, HOY)).toThrow(/sólo se puede marcar NO GO/);
+    expect(() => decidirProceso(db, p, 'POR_REVISAR', U, HOY)).toThrow(/sólo se puede descartar/);
+    expect(() => decidirProceso(db, p, 'PARTICIPAR', U, HOY)).toThrow(/sólo se puede descartar/);
     decidirProceso(db, p, 'DESCARTADO', U, HOY);
     expect(estado(p)).toBe('CERRADA');
   });
@@ -169,7 +170,7 @@ describe('lo que la pantalla ya no ofrece tampoco se acepta', () => {
     const p = convocatoria('2026-12-01');
     presentar(p);
     anotarResultadoProceso(db, p, { resultado: 'GANO', monto_adjudicado: 1_000_000, fuente: 'MANUAL' }, U, HOY);
-    expect(() => decidirProceso(db, p, 'DESCARTADO', U, HOY)).toThrow(/Ya tiene resultado/);
+    expect(() => decidirProceso(db, p, 'DESCARTADO', U, HOY)).toThrow(/ya tiene resultado/);
   });
 
   it('no se anota resultado en lo que GBO no presentó, aunque tenga una propuesta vieja', () => {
@@ -188,27 +189,27 @@ describe('lo que la pantalla ya no ofrece tampoco se acepta', () => {
     expect(postulacionDe(db, p)!.monto_adjudicado).toBeNull();
   });
 
-  it('REVISAR no reabre una que ya terminó por fecha; GO sí', () => {
+  it('volver a evaluar no reabre una que ya terminó por fecha; preparar la propuesta sí', () => {
     const p = convocatoria('2026-11-20');
     decidirProceso(db, p, 'DESCARTADO', U, HOY);
-    expect(() => decidirProceso(db, p, 'EVALUANDO', U, HOY)).toThrow(/REVISAR no la reabre/);
+    expect(() => decidirProceso(db, p, 'POR_REVISAR', U, HOY)).toThrow(/«Volver a evaluar» no la reabre/);
     expect(estado(p)).toBe('CERRADA');
     decidirProceso(db, p, 'PARTICIPAR', U, HOY);
     expect(estado(p)).toBe('PREPARANDO');
   });
 
-  it('REVISAR no reabre lo que el registro cerró, aunque no tenga fecha de presentación', () => {
+  it('volver a evaluar no reabre lo que el registro cerró, aunque no tenga fecha de presentación', () => {
     const p = convocatoria(null);
     recalcular(db, p, HOY, leerConfiguracion(db), cicloDeVida({ estados: ['CONSENTIDO'], documentos: [], consultas_fin: null }, HOY));
     expect(estado(p)).toBe('CERRADA');
-    expect(() => decidirProceso(db, p, 'EVALUANDO', U, HOY)).toThrow(/REVISAR no la reabre/);
+    expect(() => decidirProceso(db, p, 'POR_REVISAR', U, HOY)).toThrow(/«Volver a evaluar» no la reabre/);
   });
 
-  it('REVISAR sí reabre un NO GO cuya presentación está por delante', () => {
+  it('volver a evaluar sí reabre una descartada cuya presentación está por delante', () => {
     const p = convocatoria('2026-12-20');
     decidirProceso(db, p, 'DESCARTADO', U, HOY);
-    decidirProceso(db, p, 'EVALUANDO', U, HOY);
-    expect(estado(p)).toBe('EVALUANDO');
+    decidirProceso(db, p, 'POR_REVISAR', U, HOY);
+    expect(estado(p)).toBe('POR_REVISAR');
   });
 });
 

@@ -12,7 +12,7 @@ import { hoyLima } from '@/core/cartera/engine/deadlines';
 import { sincronizarPostulacion } from '@/core/postulaciones/engine/transiciones';
 import { accion, errorDeUso, SESION_VENCIDA, type Resultado } from '@/core/resultado';
 
-const DECISIONES_REGISTRO = ['POR_REVISAR', 'EVALUANDO', 'PARTICIPAR', 'PRESENTADO'] as const;
+const DECISIONES_REGISTRO = ['POR_REVISAR', 'PARTICIPAR', 'PRESENTADO'] as const;
 
 const fecha = z
   .string()
@@ -23,14 +23,14 @@ const fecha = z
 const esquema = z.object({
   origen: z.enum(['SEACE', 'MANUAL']),
   nomenclatura: z.string().max(120).transform((v) => v.trim()),
-  linea: z.string().min(1, 'Elija una línea').max(60),
+  linea: z.string().min(1, 'Falta elegir la línea').max(60),
   entidad: z.string().max(300).transform((v) => v.trim() || null),
   objeto: z.string().max(2000).transform((v) => v.trim() || null),
   tipo: z.string().max(120).transform((v) => v.trim() || null),
   valor_referencial: z.string().max(18).transform((v) => (v.trim() ? Number(v.replace(/[^\d.]/g, '')) : null)),
   moneda: z.enum(['PEN', 'USD']),
   cliente: z.string().max(200).transform((v) => v.trim() || null),
-  // Sin NO GO: lo que GBO no va a tomar no se registra. Presentada sirve para cargar el histórico.
+  // Sin «Descartar»: lo que GBO no va a tomar no se registra. Presentada sirve para cargar propuestas ya entregadas.
   decision: z.enum(DECISIONES_REGISTRO).default('POR_REVISAR'),
   enlace_bases: z.string().max(500).transform((v) => v.trim() || null),
   observaciones: z.string().max(4000).transform((v) => v.trim() || null),

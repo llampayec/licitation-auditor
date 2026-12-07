@@ -30,7 +30,7 @@ export interface FilaCartera {
   buenaPro: string | null;
   faltan: number | null;
   estado: EstadoCartera;
-  /** Por qué se cerró: NO GO, el resultado, el registro o sin GBO. Null si sigue abierta. */
+  /** Por qué se cerró: descartada, el resultado, el registro o sin GBO. Null si sigue abierta. */
   motivo: string | null;
   /** La propuesta se presentó y nadie anotó en qué terminó: la única acción inmediata. */
   faltaResultado: boolean;
@@ -43,7 +43,7 @@ export interface FilaCartera {
    * Días desde que venció, mientras siga dentro de la semana de gracia.
    *
    * Una convocatoria que nadie tomó se queda a la vista unos días por si la fecha está mal —el
-   * cronograma se movió y nadie leyó la ficha— y después pasa sola a Cerrada.
+   * cronograma se movió y nadie leyó la ficha— y después pasa sola al histórico.
    */
   venciendo: number | null;
 }
@@ -84,7 +84,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
   const filas: FilaCartera[] = procesos.map((p) => {
     const estado = estadoDe(p.decision, p.cerrado_en);
     const abierta = estado !== 'CERRADA';
-    const sinGbo = estado === 'POR_REVISAR' || estado === 'EVALUANDO';
+    const sinGbo = estado === 'POR_REVISAR';
     const pasada = !!p.presentacion && p.presentacion.slice(0, 10) < hoy;
     const elevado = abierta && elevados.has(p.id) ? (elevados.get(p.id) ?? '') : null;
     const falta = faltaResultado({ decision: p.decision, resultado: p.resultado, buenaPro: p.buena_pro, cerradoEn: p.cerrado_en }, hoy);
@@ -99,7 +99,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
         : elevado !== null
           ? `Elevado al OECE${elevado ? ` el ${diaMes(elevado)}` : ''}: espera pronunciamiento`
           : venciendo !== null
-            ? `Venció ${hace} sin que GBO la tomara. Pasa sola a Cerradas ${p.presentacion ? `el ${diaMes(sumarDias(p.presentacion.slice(0, 10), GRACIA_DIAS + 1))}` : 'en unos días'}.`
+            ? `Venció ${hace} sin que GBO la tomara. Pasa sola al histórico ${p.presentacion ? `el ${diaMes(sumarDias(p.presentacion.slice(0, 10), GRACIA_DIAS + 1))}` : 'en unos días'}.`
             : sinGbo && pasada
               ? 'Pasó la presentación'
               : p.revision_pendiente
@@ -131,7 +131,7 @@ export function filasCartera(db: DB, hoy: string, feriados: ReadonlySet<string>)
     };
   });
 
-  const ORDEN: Record<EstadoCartera, number> = { PREPARANDO: 0, EVALUANDO: 1, POR_REVISAR: 2, PRESENTADA: 3, CERRADA: 4 };
+  const ORDEN: Record<EstadoCartera, number> = { PREPARANDO: 0, POR_REVISAR: 1, PRESENTADA: 2, CERRADA: 3 };
   return filas.sort((a, b) => {
     const cerradaA = a.estado === 'CERRADA' ? 1 : 0;
     const cerradaB = b.estado === 'CERRADA' ? 1 : 0;

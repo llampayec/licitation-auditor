@@ -35,8 +35,11 @@ const inicioDelDia = (dia: string) => `${dia}T05:00:00.000Z`;
 const montoDe = (v: number | null) => (v && v > 0 ? v : null);
 
 /**
- * Abierta y todavía por presentar: Por evaluar, REVISAR o GO. Una presentada ya no vence y una
- * con NO GO se cierra al decirlo, así que basta con la decisión y la fecha de cierre.
+ * Abierta y todavía por presentar: Por evaluar o En preparación. Una presentada ya no vence y una
+ * descartada se cierra al descartarla, así que basta con la decisión y la fecha de cierre.
+ *
+ * EVALUANDO, el REVISAR retirado (migración 050), sigue en la lista: si una fila vieja quedó así,
+ * `estadoDe` la muestra como Por evaluar y el Centro tiene que contarla igual que la cartera.
  */
 const ABIERTA = `p.cerrado_en IS NULL AND COALESCE(p.decision, 'POR_REVISAR') IN ('POR_REVISAR', 'EVALUANDO', 'PARTICIPAR')`;
 
@@ -54,7 +57,7 @@ export const RANGOS: readonly { dias: Rango; nombre: string }[] = [
 export const rangoDe = (v: string | undefined): Rango => (v === '7' ? 7 : v === '30' ? 30 : 14);
 
 /** Los estados que puede tener algo que todavía vence: los nombres y colores son los de la cartera. */
-export type EstadoProceso = Extract<EstadoCartera, 'PREPARANDO' | 'EVALUANDO' | 'POR_REVISAR'>;
+export type EstadoProceso = Extract<EstadoCartera, 'PREPARANDO' | 'POR_REVISAR'>;
 
 export interface FilaProceso {
   clave: string;
@@ -132,7 +135,7 @@ export function presentaciones(db: DB, hoy: string, rango: Rango = 14): Presenta
     }));
 
   // Por fecha; el mismo día, primero lo que se prepara y después el monto mayor.
-  const PESO: Record<EstadoProceso, number> = { PREPARANDO: 0, EVALUANDO: 1, POR_REVISAR: 2 };
+  const PESO: Record<EstadoProceso, number> = { PREPARANDO: 0, POR_REVISAR: 1 };
   filas.sort((a, b) => a.fecha.localeCompare(b.fecha) || PESO[a.estado] - PESO[b.estado] || (b.monto ?? 0) - (a.monto ?? 0));
 
   const n = (sql: string) => (db.prepare(sql).get() as { n: number }).n;

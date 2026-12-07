@@ -27,7 +27,7 @@ export function FaltaResultado({ filas }: { filas: FilaCartera[] }) {
     <div className="space-y-3">
       <p className="max-w-[70ch] text-[17px] leading-relaxed text-[var(--marino)]">
         {filas.length === 1 ? 'Una propuesta se presentó' : `${filas.length} propuestas se presentaron`}, su buena pro ya pasó y nadie anotó en qué
-        {filas.length === 1 ? ' terminó' : ' terminaron'}. Anotarlo las cierra.
+        {filas.length === 1 ? ' terminó. Anotar el resultado cierra la convocatoria.' : ' terminaron. Anotar el resultado cierra cada convocatoria.'}
       </p>
       {filas.map((f) => (
         <section key={f.clave} className="panel border-l-[3px] border-l-[var(--ambar)] p-5">

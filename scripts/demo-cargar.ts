@@ -276,7 +276,7 @@ for (const f of semilla) {
         linea: LINEAS[f.hoja] ?? f.hoja,
         cliente: f.socio ? f.socio.split('\n').map((x) => x.trim()).filter(Boolean).join(' · ') : null,
         observaciones: [f.observaciones, ...crono.notas.map((n) => `Nota del Excel: ${n.replace(/\*/g, '').trim()}`)].filter(Boolean).join('\n') || null,
-        decision: 'EVALUANDO',
+        decision: 'POR_REVISAR',
         origen_migracion: `${f.hoja}!B${f.fila}`,
         entidad: f.convocante,
         objeto: f.objeto,
@@ -313,7 +313,7 @@ for (const f of semilla) {
   evaluarRevision(db, id, hoy, cfg);
 }
 
-// Propuestas: las GO de la demostración reciben su lista de tareas, como al decir GO en la ficha.
+// Propuestas: las en preparación de la demostración reciben su lista de tareas, como al pulsar «Preparar propuesta» en la ficha.
 interface AvanceDemo { decidida: number; cliente?: string }
 const DEMO_AVANCE: Record<string, AvanceDemo> = {
   'CP CON-SM-25-2026-CS/GR PUNO-1': { decidida: 6, cliente: 'TONGJI' },
@@ -325,7 +325,7 @@ const DEMO_AVANCE: Record<string, AvanceDemo> = {
 };
 let postulaciones = 0;
 for (const proc of db.prepare('SELECT id, nomenclatura, decision FROM procesos').all() as { id: string; nomenclatura: string; decision: string }[]) {
-  if (proc.decision === 'POR_REVISAR') continue;
+  // Todas arrancan Por evaluar: sincronizar no abre propuesta para ellas, y las de abajo pasan a preparación.
   if (sincronizarPostulacion(db, proc.id, { ahora: diaHabilAtras(4) })) postulaciones++;
   const participada = DEMO_PARTICIPADAS[proc.nomenclatura];
   if (participada) {

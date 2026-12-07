@@ -24,7 +24,7 @@ const RESULTADO = { GANAMOS: 'GANO', NO_GANAMOS: 'NO_GANO', DESIERTO: 'DESIERTO'
 
 /**
  * La persona revisó la buena pro en la ficha del SEACE con la extensión y dijo qué encontró.
- * Con resultado, se anota como lo haría desde la ficha y la convocatoria pasa a Cerradas; si aún no
+ * Con resultado, se anota como lo haría desde la ficha y la convocatoria pasa al histórico; si aún no
  * sale, sólo se anota la revisión.
  *
  * El campo se llama `decision` porque es el contrato con la extensión ya instalada: renombrarlo
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   const sesion = await auth();
   const clave = req.headers.get('x-api-key') ?? req.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ?? null;
   const usuario = sesion?.user?.id ?? usuarioDeClave(base, clave);
-  if (!usuario) return NextResponse.json({ error: 'Clave no válida. Genere su clave personal en la plataforma y cópiela en la extensión.' }, { status: 401 });
+  if (!usuario) return NextResponse.json({ error: 'Clave no válida. La clave personal se genera en la plataforma y se copia en la extensión.' }, { status: 401 });
 
   const p = esquema.safeParse(await req.json().catch(() => null));
   if (!p.success) return NextResponse.json({ error: 'Los datos enviados no tienen el formato esperado.' }, { status: 400 });
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
   if (busqueda.tipo === 'NINGUNO') return NextResponse.json({ error: `No hay en la cartera ningún proceso con la nomenclatura «${d.nomenclatura}».` }, { status: 404 });
   if (busqueda.tipo === 'VARIOS')
     return NextResponse.json(
-      { error: `La nomenclatura «${d.nomenclatura}» la usan varias entidades (${busqueda.entidades.join('; ')}). Abra la ficha desde la fila del buscador para que la extensión sepa cuál es.` },
+      { error: `La nomenclatura «${d.nomenclatura}» la usan varias entidades (${busqueda.entidades.join('; ')}). La ficha tiene que abrirse desde la fila del buscador para que la extensión sepa cuál es.` },
       { status: 409 },
     );
   const proceso = busqueda.proceso;
@@ -55,8 +55,8 @@ export async function POST(req: Request) {
       {
         error:
           proceso.decision === 'PARTICIPAR'
-            ? 'Esta convocatoria figura con GO y todavía no como presentada: pasa sola a Presentada el día después de su presentación (salvo que esté elevada al OECE). Vuelva a intentarlo entonces.'
-            : 'Esta convocatoria no figura como presentada en la plataforma. Si GBO la presentó, márquela GO en la ficha: pasa sola a Presentada cuando su fecha de presentación ya pasó. Luego vuelva a intentarlo.',
+            ? 'Esta convocatoria está en preparación y todavía no figura como presentada: pasa sola a Presentada el día después de la fecha de presentación (salvo que esté elevada al OECE). Conviene volver a intentarlo entonces.'
+            : 'Esta convocatoria no figura como presentada en la plataforma. Si GBO la presentó, se pulsa «Preparar propuesta» en la ficha: la convocatoria pasa sola a Presentada cuando la fecha de presentación ya pasó. Después se vuelve a intentar.',
       },
       { status: 409 },
     );
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
       d.decision === 'AUN_NO'
         ? 'Registrado: la buena pro aún no se publica.'
         : d.decision === 'GANAMOS'
-          ? 'Resultado registrado: ganamos la buena pro.'
+          ? 'Resultado registrado: GBO ganó la buena pro.'
           : 'Resultado registrado en la propuesta.',
   });
 }

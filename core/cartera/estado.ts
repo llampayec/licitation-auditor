@@ -7,21 +7,24 @@
  * registro seguía «abierta» en la cartera y pidiendo cosas, y el azul quería decir GO en el Centro
  * y «Por evaluar» en la cartera.
  *
- * Ahora hay cinco estados y salen de dos datos: la decisión (`procesos.decision`) y el cierre
+ * Ahora hay cuatro estados y salen de dos datos: la decisión (`procesos.decision`) y el cierre
  * (`procesos.cerrado_en`). El resultado de la buena pro no es un estado: es un dato de la cerrada.
  * Los códigos de la decisión se quedan como están porque el historial es de solo agregado y
  * renombrarlos dejaría dos vocabularios; lo que cambia son los nombres en pantalla.
  *
+ * El mismo día Willy retiró GO / REVISAR / NO GO: eran otra forma de decir «postular» y sumaban
+ * ruido. REVISAR se fundió con Por evaluar (migración 050); en la ficha quedan «Preparar
+ * propuesta», «Descartar» y «Volver a evaluar», con el mismo nombre que el estado al que llevan.
+ *
  * Este módulo no toca la base: lo importan también los componentes del navegador.
  */
 
-export const ESTADOS = ['POR_REVISAR', 'EVALUANDO', 'PREPARANDO', 'PRESENTADA', 'CERRADA'] as const;
+export const ESTADOS = ['POR_REVISAR', 'PREPARANDO', 'PRESENTADA', 'CERRADA'] as const;
 export type EstadoCartera = (typeof ESTADOS)[number];
 
 export const NOMBRE_ESTADO: Record<EstadoCartera, string> = {
   POR_REVISAR: 'Por evaluar',
-  EVALUANDO: 'REVISAR',
-  PREPARANDO: 'GO · en preparación',
+  PREPARANDO: 'En preparación',
   PRESENTADA: 'Presentada',
   CERRADA: 'Cerrada',
 };
@@ -29,13 +32,11 @@ export const NOMBRE_ESTADO: Record<EstadoCartera, string> = {
 /**
  * Un color por estado, igual en el Centro, la cartera y la ficha.
  *
- * Lo que nadie tomó va en gris para que no compita con lo que GBO sí trabaja; REVISAR en ámbar
- * porque es una pregunta abierta; GO en marino lleno porque es el trabajo; Presentada en azul
- * porque sólo espera; Cerrada apagada.
+ * Lo que nadie tomó va en gris para que no compita con lo que GBO sí trabaja; En preparación en
+ * marino lleno porque es el trabajo; Presentada en azul porque sólo espera; Cerrada apagada.
  */
 export const TONO_ESTADO: Record<EstadoCartera, string> = {
   POR_REVISAR: 'bg-[var(--fondo)] text-[var(--suave)] ring-1 ring-inset ring-[var(--borde)]',
-  EVALUANDO: 'bg-[var(--ambar-suave)] text-[var(--ambar)]',
   PREPARANDO: 'bg-[var(--marino)] text-white',
   PRESENTADA: 'bg-[var(--acento-suave)] text-[var(--acento)]',
   CERRADA: 'bg-[var(--fondo)] text-[var(--gris)]',
@@ -45,9 +46,9 @@ export function estadoDe(decision: string, cerradoEn: string | null): EstadoCart
   if (cerradoEn) return 'CERRADA';
   if (decision === 'PRESENTADO') return 'PRESENTADA';
   if (decision === 'PARTICIPAR') return 'PREPARANDO';
-  if (decision === 'EVALUANDO') return 'EVALUANDO';
-  // DESCARTADO abierto no debería existir (NO GO cierra al instante), pero si una fila vieja
-  // quedó así, se muestra como lo que nadie trabaja en lugar de inventarle un estado.
+  // EVALUANDO (el REVISAR retirado) y DESCARTADO abierto no deberían existir: la migración 050 pasó
+  // el primero a Por evaluar y Descartar cierra al instante. Si una fila vieja quedó así, se muestra
+  // como lo que nadie trabaja en lugar de inventarle un estado.
   return 'POR_REVISAR';
 }
 
@@ -69,16 +70,16 @@ const ETAPA_CIERRE: Record<string, string> = {
 };
 
 /**
- * Por qué se cerró, dicho con lo que la base sabe y sin columna propia: NO GO lo dice la decisión,
+ * Por qué se cerró, dicho con lo que la base sabe y sin columna propia: el descarte lo dice la decisión,
  * el resultado lo dice la postulación y el resto es el registro del OECE o la semana de gracia.
  */
 export function motivoCierre(decision: string, resultado: string | null, etapa: string | null): string {
   if (resultado) return NOMBRE_RESULTADO[resultado as Resultado] ?? resultado;
-  if (decision === 'DESCARTADO') return 'NO GO';
+  if (decision === 'DESCARTADO') return 'Descartada';
   if (decision === 'PRESENTADO') return 'Presentada, sin resultado';
   const e = etapa ? ETAPA_CIERRE[etapa] : undefined;
-  // Una GO que se cerró sin llegar a presentarse no es «sin GBO»: GBO la había tomado.
-  if (decision === 'PARTICIPAR') return e ? `GO, sin presentar: ${e}` : 'GO, sin presentar';
+  // Una en preparación que se cerró sin llegar a presentarse no es «sin GBO»: GBO la había tomado.
+  if (decision === 'PARTICIPAR') return e ? `En preparación, sin presentar: ${e}` : 'En preparación, sin presentar';
   return e ? `Sin GBO: ${e}` : 'Sin GBO';
 }
 

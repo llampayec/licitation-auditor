@@ -40,18 +40,24 @@ const VISTAS = [
  *
  * Desde que la cartera recibe todo el radar principal (2026-12-06) hay una sola lista y se abre
  * entera: lo que GBO prepara y lo que llegó del radar, ordenados por la fecha de presentación. Lo
- * que se trabaja se distingue por la columna Estado (GO, REVISAR) y se aísla a un clic.
+ * que se trabaja se distingue por la columna Estado (En preparación) y se aísla a un clic. Lo
+ * descartado y lo terminado va al histórico: la pastilla dice «Cerrada» y el motivo, por qué.
  */
 const ESTADOS_FILTRO = [
   { id: '', texto: 'Abiertas', incluye: (f: FilaCartera) => f.estado !== 'CERRADA' },
   { id: 'porevaluar', texto: NOMBRE_ESTADO.POR_REVISAR, incluye: (f: FilaCartera) => f.estado === 'POR_REVISAR' },
-  { id: 'revisar', texto: NOMBRE_ESTADO.EVALUANDO, incluye: (f: FilaCartera) => f.estado === 'EVALUANDO' },
-  { id: 'go', texto: 'GO', incluye: (f: FilaCartera) => f.estado === 'PREPARANDO' },
+  { id: 'preparacion', texto: NOMBRE_ESTADO.PREPARANDO, incluye: (f: FilaCartera) => f.estado === 'PREPARANDO' },
   { id: 'presentadas', texto: 'Presentadas', incluye: (f: FilaCartera) => f.estado === 'PRESENTADA' },
   { id: 'resultado', texto: 'Falta el resultado', incluye: (f: FilaCartera) => f.faltaResultado },
-  { id: 'cerradas', texto: 'Cerradas', incluye: (f: FilaCartera) => f.estado === 'CERRADA' },
+  { id: 'historico', texto: 'Histórico', incluye: (f: FilaCartera) => f.estado === 'CERRADA' },
   { id: 'todas', texto: 'Todas', incluye: () => true },
 ] as const;
+
+/**
+ * Los nombres de filtro de antes del 2026-12-06, que siguen en enlaces guardados y en marcadores:
+ * llevan al filtro que los reemplazó en lugar de abrir la lista sin filtro.
+ */
+const FILTRO_ANTERIOR: Record<string, string> = { go: 'preparacion', revisar: 'porevaluar', cerradas: 'historico' };
 
 
 export default async function Convocatorias({ searchParams }: { searchParams: Promise<{ v?: string; q?: string; ficha?: string; id?: string; d?: string; importado?: string; l?: string; fd?: string; fh?: string; mmin?: string; mmax?: string; o?: string; e?: string; s?: string }> }) {
@@ -85,6 +91,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     orden: sp.o === 'monto' ? ('monto' as const) : ('fecha' as const),
     hoy,
   };
+  if (sp.e && Object.hasOwn(FILTRO_ANTERIOR, sp.e)) sp.e = FILTRO_ANTERIOR[sp.e];
   const estado = ESTADOS_FILTRO.find((e) => e.id === sp.e) ?? ESTADOS_FILTRO[0];
   const sector = sp.s ?? '';
   const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q || sp.e || sector || detectada);
@@ -128,7 +135,7 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
             Actualizar desde el Excel
           </summary>
           <FormAccion accion={subirExcelCartera} className="absolute right-0 z-20 mt-2 w-80 space-y-2 rounded-xl border border-[var(--borde)] bg-white p-4 text-xs shadow-lg">
-            <p className="text-[var(--suave)]">Suba la versión más reciente de CARTERA_PROCESOS.xlsx. Se agregan las convocatorias nuevas, se actualizan las fechas que venían del Excel y el estado según sus notas. Lo leído del SEACE o corregido aquí se mantiene.</p>
+            <p className="text-[var(--suave)]">Se sube la versión más reciente de CARTERA_PROCESOS.xlsx. Se agregan las convocatorias nuevas, se actualizan las fechas que venían del Excel y el estado según las notas del Excel. Lo leído del SEACE o corregido aquí se mantiene.</p>
             <input name="excel" type="file" accept=".xlsx" required className="block w-full text-xs" />
             <BotonEnvio enCurso="Importando…" className={claseBoton('primario', 'compacto')}>
               Importar

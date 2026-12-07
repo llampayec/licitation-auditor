@@ -63,7 +63,7 @@ function avisarSiHayVariasBases(ruta: string): void {
     if (bases.length > 1) {
       console.warn(
         `Hay ${bases.length} bases en ${carpeta} (${bases.join(', ')}). Se abrió ${path.basename(ruta)}. ` +
-          `Mueve las que no uses a data/_archivo/ antes de que alguien escriba en la equivocada.`,
+          `Las que no están en uso hay que moverlas a data/_archivo/ antes de que alguien escriba en la equivocada.`,
       );
     }
   } catch {

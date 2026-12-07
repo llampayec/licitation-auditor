@@ -15,7 +15,7 @@ export interface UltimaBusqueda {
   en: string;
   seace: { revisadas: number; nuevas: number; error?: string };
   oxi: { revisadas: number; nuevas: number; error?: string; omitida?: string };
-  /** Lo que entró a la cartera desde el radar principal, lo que se cerró sin GBO y los GO que pasaron a Presentadas. */
+  /** Lo que entró a la cartera desde el radar principal, lo que se cerró sin GBO y lo que pasó solo de En preparación a Presentada. */
   cartera?: Incorporacion & { error?: string };
 }
 

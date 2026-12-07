@@ -23,7 +23,7 @@ export function crearProcesoDesde(
   db: DB,
   o: Oportunidad,
   linea: string | null,
-  decision: 'PARTICIPAR' | 'EVALUANDO' | 'POR_REVISAR',
+  decision: 'PARTICIPAR' | 'POR_REVISAR',
   usuarioId: string,
   datos: { cliente_postor?: string | null } = {},
 ): string {

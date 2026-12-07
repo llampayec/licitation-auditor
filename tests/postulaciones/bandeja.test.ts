@@ -34,7 +34,7 @@ describe('bandeja', () => {
   it('separa lo pendiente de lo decidido y cuenta cada estado', () => {
     oportunidad('1', { presentacion: '2026-11-30' });
     const b = oportunidad('2');
-    // Un NO GO de antes de la cartera única: ya no se puede dar, pero el registro queda.
+    // Un descarte en la bandeja de antes de la cartera única: ya no se puede hacer, pero el registro queda.
     db.prepare(`UPDATE oportunidades SET estado = 'DESCARTADA', motivo_descarte = 'Plazo insuficiente', decidida_en = ?, decidida_por = ? WHERE id = ?`).run(
       '2026-11-09T15:00:00.000Z',
       usuario,

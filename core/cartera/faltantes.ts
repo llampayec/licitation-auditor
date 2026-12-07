@@ -10,13 +10,16 @@ import { estadoDe } from '@/core/cartera/estado';
  * confirmar fechas y confirmar si venció; se lo pedía incluso a las cientos «Por evaluar» que nadie
  * está obligado a mirar, y el botón de varios llevaba a ninguna parte. El postor y el plantel
  * siguen a la vista en la ficha como datos; la revisión de la ficha tiene su cola propia.
+ *
+ * El mismo día sacó también «decir GO o NO GO»: repetía con otras palabras los botones de la
+ * decisión, que están justo debajo, y sumaba ruido. Queda sólo la lista de tareas de una GO.
  */
 
-export type ClaveFaltante = 'DECIDIR' | 'EXPEDIENTE';
+export type ClaveFaltante = 'EXPEDIENTE';
 
 export interface Faltante {
   clave: ClaveFaltante;
-  /** En infinitivo y en minúscula: «decir GO o NO GO». */
+  /** En infinitivo y en minúscula: «terminar 3 tareas de la lista». */
   frase: string;
   /** El texto del botón. */
   accion: string;
@@ -75,10 +78,7 @@ export function veredictoDe(db: DB, procesoId: string, hoy: string): Veredicto {
     return { ...vacio, advertencias: [`Está elevada al OECE${f ? ` desde el ${f}` : ''}: el cronograma queda en suspenso hasta el pronunciamiento.`] };
   }
 
-  // Lo que nadie tomó no pide nada, y lo que ya venció tampoco: se cierra solo.
-  const pasada = !!p.presentacion && p.presentacion.slice(0, 10) < hoy;
   const fs: Faltante[] = [];
-  if (estado === 'EVALUANDO' && !pasada) fs.push({ clave: 'DECIDIR', frase: 'decir GO o NO GO', accion: 'Decidir' });
   if (estado === 'PREPARANDO') {
     const n = tareasPendientes(db, p.id);
     if (n > 0) fs.push({ clave: 'EXPEDIENTE', frase: `terminar ${n} ${n === 1 ? 'tarea de la lista' : 'tareas de la lista'}`, accion: 'Ver la lista' });

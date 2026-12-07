@@ -197,7 +197,7 @@ export function registrarAcciones(db: DB, procesoId: string, leidas: AccionLeida
     const alarma = nuevas.filter((a) => PIDEN_REVISION.has(a.categoria) && (yaHabia || (a.fecha ?? '') >= limite)).at(-1);
     if (alarma)
       db.prepare('UPDATE procesos SET revision_pendiente = 1, motivo_revision = ? WHERE id = ?').run(
-        `${NOMBRE_CATEGORIA[alarma.categoria]} en el SEACE${alarma.fecha ? ` el ${alarma.fecha.slice(8, 10)}/${alarma.fecha.slice(5, 7)}` : ''}${alarma.motivo && alarma.motivo !== alarma.accion ? `: ${alarma.motivo}` : ''}. Revise si cambió el cronograma.`.slice(0, 300),
+        `${NOMBRE_CATEGORIA[alarma.categoria]} en el SEACE${alarma.fecha ? ` el ${alarma.fecha.slice(8, 10)}/${alarma.fecha.slice(5, 7)}` : ''}${alarma.motivo && alarma.motivo !== alarma.accion ? `: ${alarma.motivo}` : ''}. Conviene revisar si el cronograma cambió.`.slice(0, 300),
         procesoId,
       );
   })();

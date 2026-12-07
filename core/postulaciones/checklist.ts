@@ -219,10 +219,10 @@ export function sangrarActividad(db: DB, id: number): boolean {
 export function reordenarChecklist(db: DB, pasoId: number, lista: { id: number; padre: number | null }[]): void {
   const actuales = db.prepare('SELECT id FROM actividades WHERE paso_id = ?').all(pasoId) as { id: number }[];
   const esperados = new Set(actuales.map((x) => x.id));
-  if (lista.length !== esperados.size) throw new Error('La lista mandada no coincide con la guardada. Recargue la página.');
+  if (lista.length !== esperados.size) throw new Error('La lista mandada no coincide con la guardada. Conviene recargar la página.');
   const vistos = new Set<number>();
   for (const x of lista) {
-    if (!esperados.has(x.id)) throw new Error('Esa tarea es de otro grupo de la lista. Recargue la página.');
+    if (!esperados.has(x.id)) throw new Error('Esa tarea es de otro grupo de la lista. Conviene recargar la página.');
     if (vistos.has(x.id)) throw new Error('La lista repite una tarea.');
     vistos.add(x.id);
   }

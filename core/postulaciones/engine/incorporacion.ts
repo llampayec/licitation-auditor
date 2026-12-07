@@ -15,8 +15,8 @@ import { condicionVista } from './radar';
  * convocatorias abiertas del radar principal, 17 habían pasado por él.
  *
  * Entra como «Por evaluar». Desde ahí es una convocatoria más: la ficha del SEACE, las
- * notificaciones y el Centro de control la tratan igual que a las del Excel, y quien quiera dice
- * GO, REVISAR o NO GO. Nadie está obligado a hacerlo.
+ * notificaciones y el Centro de control la tratan igual que a las del Excel, y quien quiera la pasa
+ * a preparar la propuesta o la descarta. Nadie está obligado a hacerlo.
  *
  * Y sale sola: cuando el registro publica la buena pro, el desierto o la cancelación, o cuando su
  * presentación pasó hace más de una semana, la convocatoria que GBO no tomó se cierra y pasa al
@@ -35,11 +35,17 @@ export interface Incorporacion {
   enlazadas: number;
   /** Procesos que se cerraron porque la convocatoria se cerró sin GBO. */
   cerradas: number;
-  /** GO cuya presentación pasó: pasaron solas a Presentadas (`pasarAPresentadas`). */
+  /** En preparación cuya presentación pasó: pasaron solas a Presentadas (`pasarAPresentadas`). */
   presentadas: number;
 }
 
-/** Decisiones con las que GBO no tomó la convocatoria: por evaluar, revisar o NO GO. */
+/**
+ * Decisiones con las que GBO no tomó la convocatoria: Por evaluar y Descartada.
+ *
+ * EVALUANDO (el REVISAR retirado el 2026-12-06) sigue en la lista aunque la migración 050 lo pasó a
+ * Por evaluar y nada lo escribe: el CHECK de la base lo admite y `estadoDe` muestra una fila así
+ * como Por evaluar. Si se quitara, esa fila figuraría «Por evaluar» y nunca se cerraría sola.
+ */
 const SIN_GBO = `('POR_REVISAR', 'EVALUANDO', 'DESCARTADO')`;
 
 /**
@@ -122,8 +128,8 @@ export function incorporarRadar(db: DB, hoy: string): Incorporacion {
     })();
   }
 
-  // Corre en el mismo cuarto de hora para que el Centro y la cartera nunca muestren un GO vencido
-  // como si todavía se preparara. Va antes de traer lo nuevo: si una detección falla al entrar, el
+  // Corre en el mismo cuarto de hora para que el Centro y la cartera nunca muestren una en
+  // preparación vencida como si todavía se preparara. Va antes de traer lo nuevo: si una detección falla al entrar, el
   // error sube igual, pero lo de siempre ya quedó hecho.
   r.presentadas = pasarAPresentadas(db, hoy).length;
 

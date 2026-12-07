@@ -17,12 +17,12 @@ Apoya la **revisión asistida** (decisión 11). La persona hace la búsqueda en 
 
 ## Instalación
 
-1. En Chrome, abre `chrome://extensions/` y activa el **Modo de desarrollador**.
-2. Pulsa **Cargar descomprimida** y elige esta carpeta `extension`.
-3. Genera tu clave personal. Puede ser con `npm run extension:clave -- tu@correo` en el servidor, o desde la plataforma cuando exista la pantalla «Mi extensión».
-4. Pulsa el icono de la extensión y escribe la dirección de la plataforma y tu clave.
+1. En Chrome, abrir `chrome://extensions/` y activar el **Modo de desarrollador**.
+2. Pulsar **Cargar descomprimida** y elegir esta carpeta `extension`.
+3. Generar la clave personal de quien va a usar la extensión. Puede ser con `npm run extension:clave -- correo@dominio` en el servidor, o desde la plataforma cuando exista la pantalla «Mi extensión».
+4. Pulsar el icono de la extensión y escribir la dirección de la plataforma y la clave.
 
-Si la plataforma usa una dirección distinta de `https://licitaciones.gbo.pe` o `http://localhost:3000`, agrégala en `host_permissions` de `manifest.json`.
+Si la plataforma usa una dirección distinta de `https://licitaciones.gbo.pe` o `http://localhost:3000`, se agrega en `host_permissions` de `manifest.json`.
 
 ## Estructura del SEACE que usa (comprobada el 05/11/2026)
 
@@ -39,7 +39,7 @@ Si el SEACE cambia estos identificadores, la extensión dejará de llenar o de l
 
 ## Resultado de la buena pro (versión 1.5)
 
-En el Centro de control, «Ver si salió en el SEACE» abre el buscador con `#gbo=<nomenclatura>&modo=buenapro`. La búsqueda se prepara igual. Al abrir la ficha, en lugar del envío del cronograma aparece el recuadro «Resultado de la buena pro»: la extensión busca en la ficha el estado del proceso, documentos de otorgamiento y la tabla de resultados, muestra lo que encontró y sugiere una respuesta. La persona confirma con un botón (Ganamos · Otro ganó · Desierto o Nulo · Aún no sale) y el resultado queda registrado en la propuesta a su nombre. «Aún no sale» pospone el aviso al siguiente día hábil.
+En el Centro de control, «Ver si salió en el SEACE» abre el buscador con `#gbo=<nomenclatura>&modo=buenapro`. La búsqueda se prepara igual. Al abrir la ficha, en lugar del envío del cronograma aparece el recuadro «Resultado de la buena pro»: la extensión busca en la ficha el estado del proceso, documentos de otorgamiento y la tabla de resultados, muestra lo que encontró y sugiere una respuesta. La persona confirma con un botón (Ganó GBO · Ganó otro · Desierto, o Nulo o cancelado según la ficha · Aún no sale) y el resultado queda registrado en la propuesta a su nombre. «Aún no sale» pospone el aviso al siguiente día hábil.
 
 Las señales de buena pro se buscan por texto (estado «Adjudicado», «Consentido», «Desierto», «Nulo»; documentos de otorgamiento; tablas con postor y monto). Si el SEACE cambia su ficha, el recuadro lo dirá como «No se encontró» y la persona decide igual.
 

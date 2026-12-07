@@ -172,7 +172,7 @@
       const filas = [...panel.querySelectorAll('tbody tr')].filter((tr) => tr.offsetParent !== null && tr.cells.length >= 8 && /^\d+$/.test(tr.cells[0].textContent.trim()));
       const conNomenclatura = filas.filter((tr) => [...tr.cells].some((c) => /^[A-ZÑ]{2,10}[\s-]/.test(c.textContent.trim())));
       if (!conNomenclatura.length) {
-        aviso(['Maximize: el SEACE no devolvió resultados con estos datos.', 'Revise lo escrito en el formulario y pulse «Buscar» de nuevo.'], '#b54708');
+        aviso(['Maximize: el SEACE no devolvió resultados con estos datos.', 'Conviene revisar lo escrito en el formulario y pulsar «Buscar» de nuevo.'], '#b54708');
         return;
       }
       // Un proceso puede aparecer varias veces (cada reinicio o reconvocatoria crea otra fila): se elige la versión más reciente.
@@ -197,7 +197,7 @@
           lineas.push(`Aparece ${coincidentes.length} veces. Se señala la versión más reciente${datos.publicado ? `, publicada el ${datos.publicado}` : ''}; las anteriores quedan atenuadas.`);
         }
         if (datos.reiniciado_desde) lineas.push(`Reiniciado desde: ${datos.reiniciado_desde}.`);
-        lineas.push('La flecha azul señala el icono de su ficha; el reloj abre solo el cronograma.');
+        lineas.push('La flecha azul señala el icono de la ficha del proceso; el reloj abre solo el cronograma.');
         aviso(lineas);
         // Flecha sobre el icono de la ficha (imagen «fichaSeleccion»); solo señala, la persona hace el clic.
         if (!document.getElementById('gbo-flecha') || filaConFlecha !== hallada) {
@@ -205,7 +205,7 @@
           flechaSobre(() => hallada.querySelector('img[id$="grafichaSel"]') || hallada.cells[hallada.cells.length - 1]);
         }
       } else {
-        aviso([`Maximize: ${nomenclatura} no aparece entre estos ${total} resultados`, 'Revise la nomenclatura, el año o la entidad, o busque en otra página de resultados.'], '#b54708');
+        aviso([`Maximize: ${nomenclatura} no aparece entre estos ${total} resultados`, 'Conviene revisar la nomenclatura, el año o la entidad, o buscar en otra página de resultados.'], '#b54708');
       }
     }
     new MutationObserver((cambios) => {
@@ -244,7 +244,7 @@
     } catch (_) { /* sin registro: la ficha muestra el envío del cronograma */ }
     const partes = partesNomenclatura(nom);
     if (!partes) {
-      aviso([`Maximize: no se pudo interpretar la nomenclatura «${nom}». Complete la búsqueda a mano.`], '#b54708');
+      aviso([`Maximize: no se pudo interpretar la nomenclatura «${nom}». La búsqueda se completa a mano.`], '#b54708');
       return;
     }
     const TEXTO_PESTANA = 'Procedimientos de Selección';
@@ -268,7 +268,7 @@
       if (!abierta) {
         aviso([
           `Maximize: no se pudo abrir la pestaña «Buscador de ${TEXTO_PESTANA}».`,
-          'Haga clic en ella y vuelva a pulsar «Revisar en el SEACE». Nada se escribió en otra pestaña.',
+          'Hay que hacer clic en esa pestaña y volver a pulsar «Revisar en el SEACE». La extensión no escribió nada en otra pestaña.',
         ], '#b54708');
         return;
       }
@@ -295,7 +295,7 @@
         aviso([
           modo === 'buenapro' ? `Maximize: resultado de la buena pro de ${nom}` : `Maximize: búsqueda preparada para ${nom}`,
           `Año ${partes.anio} · N.° ${partes.numero} · Sigla de nomenclatura ${partes.sigla}`,
-          'Pulse «Buscar». En la lista se resaltará el proceso exacto.',
+          'Siguiente paso: pulsar «Buscar». En la lista se resaltará el proceso exacto.',
         ]);
         flechaSobreBuscar();
         vigilarResultados(nom);
@@ -459,7 +459,7 @@
       if (r.ganador) lineas.push(`Ganador: ${r.ganador}`);
       if (r.monto) lineas.push(`Monto: S/ ${r.monto.toLocaleString('es-PE')}`);
       for (const e of r.evidencias.slice(0, 3)) lineas.push(`· ${e}`);
-      lineas.push('Confirme lo que ve en la ficha:');
+      lineas.push('Confirmar lo que muestra la ficha:');
       const caja = aviso(lineas);
       caja.style.top = 'auto';
       caja.style.bottom = '20px';
@@ -469,8 +469,8 @@
       fila.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px';
       const nulo = r.estado && /nul|cancel/i.test(r.estado);
       const opciones = [
-        ['GANAMOS', 'Ganamos'],
-        ['NO_GANAMOS', 'Otro ganó'],
+        ['GANAMOS', 'Ganó GBO'],
+        ['NO_GANAMOS', 'Ganó otro'],
         [nulo ? 'NULO' : 'DESIERTO', nulo ? 'Nulo o cancelado' : 'Desierto'],
         ['AUN_NO', 'Aún no sale'],
       ];
@@ -723,7 +723,7 @@
                 setTimeout(() => enlace.click(), 900);
               });
             } else {
-              linea('No se encontró «Ver acciones generales al procedimiento» en esta ficha: ábralo a mano para leer elevaciones.');
+              linea('Esta ficha no muestra «Ver acciones generales al procedimiento»: para leer las elevaciones hay que abrirlo a mano.');
             }
           } else {
             boton.disabled = false;

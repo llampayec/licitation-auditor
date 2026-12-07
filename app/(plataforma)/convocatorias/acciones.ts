@@ -45,7 +45,7 @@ export async function subirExcelCartera(form: FormData): Promise<Resultado> {
   return accion(async () => {
     const u = await usuario();
     const archivo = form.get('excel');
-    if (!(archivo instanceof File) || archivo.size === 0) errorDeUso('Elija el archivo Excel de la cartera.', 'excel');
+    if (!(archivo instanceof File) || archivo.size === 0) errorDeUso('Falta elegir el archivo Excel de la cartera.', 'excel');
     if (!/\.xlsx$/i.test(archivo.name)) errorDeUso('El archivo debe tener extensión .xlsx.', 'excel');
     const base = db();
     const r = await importarExcelCartera(base, await archivo.arrayBuffer(), u);
@@ -58,13 +58,13 @@ export async function subirExcelCartera(form: FormData): Promise<Resultado> {
   });
 }
 
-/** GO, REVISAR o NO GO. Presentada no se elige: la pone el sistema el día después de la presentación. */
+/** Preparar propuesta, Volver a evaluar o Descartar. Presentada no se elige: la pone el sistema el día después de la presentación. */
 export async function decidir(form: FormData): Promise<Resultado> {
   return accion(async () => {
     const u = await usuario();
     const d = z.object({ id: PRO, decision: z.enum(DECISIONES_PERSONA) }).parse(Object.fromEntries(form));
     const base = db();
-    if (!obtenerProceso(base, d.id)) errorDeUso('Esa convocatoria ya no existe. Recargue la página.');
+    if (!obtenerProceso(base, d.id)) errorDeUso('Esa convocatoria ya no existe. Conviene recargar la página.');
     decidirProceso(base, d.id, d.decision, u, hoyLima());
     refrescar();
   });
@@ -77,7 +77,7 @@ export async function anotarResultado(form: FormData): Promise<Resultado> {
     const d = z
       .object({
         id: PRO,
-        resultado: z.enum(RESULTADOS, { message: 'Elija el resultado' }),
+        resultado: z.enum(RESULTADOS, { message: 'Falta elegir el resultado' }),
         monto_adjudicado: monto,
         nota: z
           .string()
@@ -88,7 +88,7 @@ export async function anotarResultado(form: FormData): Promise<Resultado> {
       .parse(Object.fromEntries(form));
     const base = db();
     const p = obtenerProceso(base, d.id);
-    if (!p) errorDeUso('Esa convocatoria ya no existe. Recargue la página.');
+    if (!p) errorDeUso('Esa convocatoria ya no existe. Conviene recargar la página.');
     if (p.decision !== 'PRESENTADO') errorDeUso('Sólo una propuesta presentada tiene resultado.');
     anotarResultadoProceso(base, d.id, { resultado: d.resultado, monto_adjudicado: d.monto_adjudicado, nota: d.nota, fuente: 'MANUAL' }, u, hoyLima());
     refrescar();
@@ -133,7 +133,7 @@ export async function corregirCronograma(form: FormData): Promise<Resultado> {
 export async function agregarCandidato(form: FormData): Promise<Resultado> {
   return accion(async () => {
     const u = await usuario();
-    const d = z.object({ proceso: PRO, empresa: z.string().regex(/^EMP-\d{4,}$/, 'Elija una empresa'), pct: monto }).parse(Object.fromEntries(form));
+    const d = z.object({ proceso: PRO, empresa: z.string().regex(/^EMP-\d{4,}$/, 'Falta elegir una empresa'), pct: monto }).parse(Object.fromEntries(form));
     guardarCandidato(db(), d.proceso, d.empresa, d.pct, 'POR_CONFIRMAR', u);
     registrarCambioPostor(db(), d.proceso, d.empresa, `propuesta como postor${d.pct != null ? ` (${d.pct} %)` : ''}`, u);
     refrescar();

@@ -6,11 +6,11 @@ import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { diasHabiles, hoyLima } from '@/core/cartera/engine/deadlines';
 import { veredictoDe, type ClaveFaltante } from '@/core/cartera/faltantes';
 import { estadoRevision, FECHAS_CRONOGRAMA } from '@/core/cartera/cronograma';
-import { estadoDe, faltaResultado, motivoCierre, NOMBRE_ESTADO, NOMBRE_RESULTADO, RESULTADOS, TONO_ESTADO } from '@/core/cartera/estado';
+import { estadoDe, faltaResultado, motivoCierre, NOMBRE_ESTADO, NOMBRE_RESULTADO, RESULTADOS, TONO_ESTADO, type EstadoCartera } from '@/core/cartera/estado';
 import { procesosElevados } from '@/core/cartera/acciones_seace';
 import { tituloConvocatoria } from '@/core/postulaciones/engine/titulo';
 import { postulacionDe } from '@/core/postulaciones/db/repo';
-import { vencidaSinGbo } from '@/core/cartera/decision';
+import { vencidaSinGbo, type DecisionPersona } from '@/core/cartera/decision';
 import { listarEmpresas, resumenPostor } from '@/core/repositorio/repo';
 import { filas as filasDelPlantel, plantelDe } from '@/core/plantel/repo';
 import { ListaTareas } from '@/components/postulaciones/ListaTareas';
@@ -31,22 +31,36 @@ import { anotarResultado, corregirCronograma, decidir, fichaConfirmada } from '@
  * cronograma, con quién se presenta y el plantel.
  *
  * El estado es uno solo (`estado.ts`) y el panel lo dice siempre, también cuando está cerrada: antes
- * la decisión se escondía al decir GO y una cerrada no se veía como tal.
+ * los botones se escondían al tomarla y una cerrada no se veía como tal.
  */
 
-const EXPLICACION: Record<string, string> = {
+const EXPLICACION: Record<Exclude<EstadoCartera, 'CERRADA'>, string> = {
   POR_REVISAR:
-    'Nadie la tomó todavía y nadie está obligado a evaluarla. GO la pasa a preparación con su lista de tareas; REVISAR avisa que alguien la está mirando. Si GBO no la toma, pasa sola a Cerradas una semana después de la presentación.',
-  EVALUANDO: 'Alguien la está mirando. GO la pasa a preparación con su lista de tareas; NO GO la saca a Cerradas.',
-  PREPARANDO: 'GBO prepara la propuesta. El día después de la presentación pasa sola a Presentada.',
-  PRESENTADA: 'Se dio por presentada el día después de la fecha de presentación. Si GBO no llegó a presentarla, márquela NO GO.',
+    'Nadie tomó todavía esta convocatoria y nadie está obligado a evaluarla. «Preparar propuesta» la pasa a preparación con la lista de tareas; «Descartar» la manda al histórico. Si GBO no la toma, la convocatoria pasa sola al histórico una semana después de la presentación.',
+  PREPARANDO: 'GBO prepara la propuesta. El día después de la presentación, la convocatoria pasa sola a Presentada.',
+  PRESENTADA: 'La convocatoria se dio por presentada el día después de la fecha de presentación. Si GBO no llegó a presentarla, hay que descartarla con «No se presentó: descartar».',
 };
 
-const DECISIONES = [
-  ['PARTICIPAR', 'GO'],
-  ['EVALUANDO', 'REVISAR'],
-  ['DESCARTADO', 'NO GO'],
-] as const;
+/** Cada botón lleva el nombre de lo que hace, y el de «Volver a evaluar» el del estado al que vuelve. */
+const TEXTO_DECISION: Record<DecisionPersona, string> = {
+  PARTICIPAR: 'Preparar propuesta',
+  POR_REVISAR: 'Volver a evaluar',
+  DESCARTADO: 'Descartar',
+};
+
+/**
+ * Qué botones se ofrecen. El del estado vigente no se muestra: un botón que no hace nada sólo
+ * confunde. Una presentada sólo se corrige a descartada (`decidirProceso` rechaza lo demás), y una
+ * cerrada que ya terminó no vuelve a Por evaluar porque la pasada de 15 minutos la cerraría otra
+ * vez; «Preparar propuesta» sí, porque dice que GBO la presentó.
+ */
+function accionesDe(estado: EstadoCartera, presentada: boolean, terminada: boolean): DecisionPersona[] {
+  if (presentada) return ['DESCARTADO'];
+  if (estado === 'POR_REVISAR') return ['PARTICIPAR', 'DESCARTADO'];
+  if (estado === 'PREPARANDO') return ['POR_REVISAR', 'DESCARTADO'];
+  if (estado === 'CERRADA') return terminada ? ['PARTICIPAR'] : ['PARTICIPAR', 'POR_REVISAR'];
+  return [];
+}
 
 export default async function ConvocatoriaPagina({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -74,24 +88,24 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
   const elevada = procesosElevados(base).has(id);
   const falta = faltaResultado({ decision: p.decision, resultado: post?.resultado ?? null, buenaPro: hitos.get('BUENA_PRO') ?? null, cerradoEn: p.cerrado_en }, hoy);
   const presentada = p.decision === 'PRESENTADO';
-  // Una cerrada que ya terminó en el registro o por fecha no se reabre con REVISAR: la pasada de 15
-  // minutos la volvería a cerrar. Sólo GO, que dice que GBO la presentó.
   const terminada = estado === 'CERRADA' && !presentada && vencidaSinGbo(base, id, hoy);
+  // Con resultado ya no hay nada que decidir: `decidirProceso` lo rechazaría.
+  const acciones = post?.resultado ? [] : accionesDe(estado, presentada, terminada);
   const explicacion =
     estado === 'CERRADA'
       ? presentada
         ? post?.resultado
-          ? 'Se presentó y el proceso terminó.'
-          : 'El proceso terminó en el registro. Falta anotar el resultado; si GBO no llegó a presentarla, márquela NO GO.'
+          ? 'La propuesta se presentó y el proceso terminó.'
+          : 'El proceso terminó en el registro. Falta anotar el resultado; si GBO no llegó a presentar la propuesta, hay que descartar la convocatoria con «No se presentó: descartar».'
         : terminada
-          ? 'Ya terminó en el registro o por fecha. Si GBO la presentó, GO la reabre y pasa sola a Presentada.'
-          : 'GO o REVISAR la reabren.'
+          ? 'El proceso ya terminó en el registro o por fecha. Si GBO presentó la propuesta, «Preparar propuesta» reabre la convocatoria, que después pasa sola a Presentada.'
+          : 'La convocatoria está en el histórico. «Preparar propuesta» o «Volver a evaluar» la devuelven a la cartera abierta.'
       : estado === 'PREPARANDO' && elevada
-        ? 'GBO prepara la propuesta. Está elevada al OECE: no pasa a Presentada hasta que haya pronunciamiento y una fecha nueva.'
+        ? 'GBO prepara la propuesta. La convocatoria está elevada al OECE: no pasa a Presentada hasta que haya pronunciamiento y una fecha nueva.'
         : EXPLICACION[estado];
 
   // Dónde lleva el botón principal del veredicto.
-  const donde: Record<ClaveFaltante, string> = { DECIDIR: '#decidir', EXPEDIENTE: '#tareas' };
+  const donde: Record<ClaveFaltante, string> = { EXPEDIENTE: '#tareas' };
 
   return (
     <div className="space-y-6">
@@ -126,7 +140,7 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
       {v.texto && v.siguiente && (
         <section className="panel flex flex-wrap items-center gap-x-6 gap-y-3 border-l-[3px] border-l-[var(--ambar)] px-6 py-5">
           <div className="min-w-0 flex-1">
-            <p className="text-sm text-[var(--suave)]">Le falta</p>
+            <p className="text-sm text-[var(--suave)]">Pendiente</p>
             <p className="mt-1 max-w-[60ch] text-[17px] leading-relaxed text-[var(--marino)]">{v.texto}</p>
           </div>
           <Link href={donde[v.siguiente.clave]} className={claseBoton('primario')}>
@@ -143,22 +157,15 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
               {estado === 'CERRADA' && <span className="text-sm font-normal text-[var(--suave)]">· {motivoCierre(p.decision, post?.resultado ?? null, p.etapa)}</span>}
             </h2>
             <p className="max-w-[70ch] text-sm text-[var(--suave)]">{explicacion}</p>
-            {/* Presentada no se elige: la pone el sistema. Una presentada sólo puede corregirse a NO GO;
-                una cerrada por su resultado ya no tiene decisión que tomar. */}
-            {!(presentada && post?.resultado) && (
+            {/* Presentada no se elige: la pone el sistema el día después de la presentación. */}
+            {acciones.length > 0 && (
               <FormAccion accion={decidir} className="flex flex-wrap gap-2 pt-1">
                 <input type="hidden" name="id" value={id} />
-                {DECISIONES.filter(([valor]) => (!presentada || valor === 'DESCARTADO') && !(terminada && valor === 'EVALUANDO')).map(([valor, texto]) =>
-                  p.decision === valor && estado !== 'CERRADA' ? (
-                    <span key={valor} className={claseBoton('secundario', 'normal', 'pointer-events-none text-[var(--suave)]')}>
-                      {texto} ✓
-                    </span>
-                  ) : (
-                    <BotonEnvio key={valor} name="decision" value={valor} enCurso="Guardando…" className={claseBoton(valor === 'PARTICIPAR' ? 'primario' : 'secundario')}>
-                      {presentada ? 'No se presentó: NO GO' : texto}
-                    </BotonEnvio>
-                  ),
-                )}
+                {acciones.map((valor) => (
+                  <BotonEnvio key={valor} name="decision" value={valor} enCurso="Guardando…" className={claseBoton(valor === 'PARTICIPAR' ? 'primario' : 'secundario')}>
+                    {presentada ? 'No se presentó: descartar' : TEXTO_DECISION[valor]}
+                  </BotonEnvio>
+                ))}
               </FormAccion>
             )}
           </section>
@@ -168,10 +175,10 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
               <h2 className="font-semibold text-[var(--marino)]">Resultado</h2>
               <p className="text-sm text-[var(--suave)]">
                 {post?.resultado
-                  ? `${NOMBRE_RESULTADO[post.resultado as keyof typeof NOMBRE_RESULTADO] ?? post.resultado}${post.monto_adjudicado ? ` por ${soles(post.monto_adjudicado, p.moneda)}` : ''}${post.resultado_fuente === 'SEACE' ? ', leído del SEACE' : ''}. Si está mal, anote el correcto: el historial guarda los dos.`
+                  ? `${NOMBRE_RESULTADO[post.resultado as keyof typeof NOMBRE_RESULTADO] ?? post.resultado}${post.monto_adjudicado ? ` por ${soles(post.monto_adjudicado, p.moneda)}` : ''}${post.resultado_fuente === 'SEACE' ? ', leído del SEACE' : ''}. Si está mal, se anota el correcto encima: el historial guarda los dos.`
                   : falta
                     ? 'La buena pro ya pasó y nadie anotó en qué terminó. Anotarlo cierra la convocatoria.'
-                    : 'Todavía no hay buena pro. Cuando salga, anote en qué terminó.'}
+                    : 'Todavía no hay buena pro. Cuando salga, se anota aquí en qué terminó.'}
               </p>
               <FormAccion accion={anotarResultado} confirmacion="Resultado anotado." className="space-y-3">
                 <input type="hidden" name="id" value={id} />
@@ -187,7 +194,7 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
                 </div>
                 <div className="grid gap-3 sm:grid-cols-[12rem_minmax(0,1fr)]">
                   <label className="space-y-1">
-                    <span className="text-xs text-[var(--suave)]">Monto adjudicado, si ganó</span>
+                    <span className="text-xs text-[var(--suave)]">Monto adjudicado, si GBO ganó</span>
                     <CampoMonto name="monto_adjudicado" defaultValue={post?.monto_adjudicado} className="w-full rounded-lg border border-[var(--borde)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--acento)]" />
                   </label>
                   <label className="space-y-1">
@@ -202,7 +209,7 @@ export default async function ConvocatoriaPagina({ params }: { params: Promise<{
             </section>
           )}
 
-          {/* Sólo con GO o presentada: el flujo anterior abrió propuestas para procesos que hoy están
+          {/* Sólo en preparación o presentada: el flujo anterior abrió propuestas para procesos que hoy están
               «Por evaluar», y esas filas no deben aparecer como una lista vacía. */}
           {(p.decision === 'PARTICIPAR' || presentada) && (
             <div id="tareas" className="scroll-mt-20">

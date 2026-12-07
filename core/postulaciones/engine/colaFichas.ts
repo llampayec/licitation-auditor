@@ -91,6 +91,8 @@ export function colaDeFichas(db: DB, hoy: string): Cola {
        FROM procesos p
        LEFT JOIN hitos pr ON pr.proceso_id = p.id AND pr.tipo = 'PRESENTACION'
        WHERE p.cerrado_en IS NULL AND p.origen = 'SEACE' AND p.nomenclatura IS NOT NULL
+         -- EVALUANDO es el REVISAR retirado: la migración 050 lo pasó a Por evaluar, pero una fila que
+         -- quedara así se muestra como Por evaluar (estadoDe) y su ficha también hay que leerla.
          AND p.decision IN ('POR_REVISAR', 'EVALUANDO', 'PARTICIPAR')
          AND (pr.fecha IS NULL OR substr(pr.fecha, 1, 10) >= ?)`,
     )

@@ -79,7 +79,7 @@ describe('al decidir postular', () => {
     const proceso = db.transaction(() =>
       crearProceso(db, { nomenclatura: 'CP-2-2026', origen: 'SEACE', linea: 'COLEGIOS', objeto: 'MEJORAMIENTO' }, U),
     )();
-    // Ni siquiera la propuesta: sin GO no hay nada que preparar.
+    // Ni siquiera la propuesta: sin «Preparar propuesta» no hay nada que preparar.
     expect(sincronizarPostulacion(db, proceso, { autor: U })).toBeUndefined();
     expect(db.prepare('SELECT COUNT(*) c FROM actividades').get()).toEqual({ c: 0 });
   });

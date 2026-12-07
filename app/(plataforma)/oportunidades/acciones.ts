@@ -13,7 +13,7 @@ import { accion, errorDeUso, SESION_VENCIDA, type Resultado } from '@/core/resul
 /**
  * Lo único que se hace desde el registro del barrido: traer a la cartera algo que quedó fuera del
  * radar principal (complementario, sin monto, menor). Entra «Por evaluar», como lo que entra solo;
- * la decisión —GO, REVISAR o NO GO— se toma en la cartera, no acá.
+ * preparar la propuesta o descartarla se decide en la cartera, no acá.
  */
 export async function llevarACartera(form: FormData): Promise<Resultado> {
   return accion(async () => {
