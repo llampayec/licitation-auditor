@@ -197,9 +197,8 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   const det = detectadas(base, hoy);
   const avisos = notificaciones(base, sesion.user.id, hoy);
   const ultima = ultimaBusqueda(base);
-  // Las fichas ya leídas a las que les toca volver, para saber si la fecha sigue en pie; las nunca
-  // leídas no cuentan como atraso (Willy, 7/12).
-  const sinActualizar = colaDeFichas(base, hoy).porActualizar.length;
+  // Los que hay que abrir hoy en el SEACE para saber si la fecha sigue en pie (Willy, 7/12).
+  const sinActualizar = colaDeFichas(base, hoy).hoy.length;
 
   const hoyMismo = p.filas.filter((f) => f.dias <= 0).length;
   const nombreRango = RANGOS.find((r) => r.dias === rango)!.nombre;
@@ -348,7 +347,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             <footer className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--borde)] px-5 py-3 text-[11px] text-[var(--suave)]">
               <span className="font-medium">Procesos sin fecha de presentación, fuera del gráfico y de la tabla:</span>
               {p.sinFecha.seace > 0 && (
-                <Link href="/convocatorias/sin-actualizar?nunca=1#nunca-leidas" className="text-[var(--acento)] hover:underline">
+                <Link href="/convocatorias/sin-actualizar" className="text-[var(--acento)] hover:underline">
                   {p.sinFecha.seace} del SEACE: la fecha se sabe al leer la ficha
                 </Link>
               )}

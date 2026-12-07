@@ -63,34 +63,11 @@ function Fila({ f }: { f: FichaPorLeer }) {
   );
 }
 
-function Grupos({ cola }: { cola: FichaPorLeer[] }) {
-  return (
-    <>
-      {[
-        ['Consultoría', cola.filter((f) => f.rol === 'CONSULTORIA')],
-        ['Obra', cola.filter((f) => f.rol !== 'CONSULTORIA')],
-      ].map(([titulo, filas]) =>
-        (filas as FichaPorLeer[]).length === 0 ? null : (
-          <section key={titulo as string} className="space-y-2">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-[var(--suave)]">
-              {titulo as string} <span className="font-normal">· {(filas as FichaPorLeer[]).length}</span>
-            </h3>
-            <ul className="space-y-2">
-              {(filas as FichaPorLeer[]).map((f) => (
-                <Fila key={f.id} f={f} />
-              ))}
-            </ul>
-          </section>
-        ),
-      )}
-    </>
-  );
-}
-
-export default async function ProcesosSinActualizar({ searchParams }: { searchParams: Promise<{ nunca?: string }> }) {
-  const sp = await searchParams;
+export default function ProcesosSinActualizar() {
   const hoy = hoyLima();
-  const { porActualizar, nuncaLeidas, alDia } = colaDeFichas(db(), hoy);
+  const { hoy: cola, alDia } = colaDeFichas(db(), hoy);
+  const consultoria = cola.filter((f) => f.rol === 'CONSULTORIA');
+  const obra = cola.filter((f) => f.rol !== 'CONSULTORIA');
 
   return (
     <div className="space-y-6">
@@ -100,36 +77,31 @@ export default async function ProcesosSinActualizar({ searchParams }: { searchPa
         </Link>
         <h1 className="mt-1 text-2xl font-semibold text-[var(--marino)]">Procesos sin actualizar</h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
-          Convocatorias del SEACE abiertas en la cartera, todavía sin presentar, cuya ficha ya se leyó y toca volver a leer: las entidades
-          prorrogan. Se relee cada día si la presentación es en 3 días o menos, cada 3 días si es en 7 o menos, y cada 7 en los demás casos.
-          Para cada una se pulsa «Revisar en el SEACE», se busca y se abre la ficha, y la extensión la lee y actualiza las fechas.{' '}
-          {porActualizar.length} sin actualizar{alDia > 0 && `, ${alDia} al día (leídas hace poco)`}.
+          Convocatorias del SEACE abiertas en la cartera, todavía sin presentar, cuya ficha no se leyó o toca volver a leer: las entidades
+          prorrogan. La fecha de presentación sólo está en la ficha del SEACE: para cada una se pulsa «Revisar en el SEACE», se busca y se
+          abre la ficha, y la extensión la lee y actualiza las fechas. {cola.length} sin actualizar
+          {alDia > 0 && `, ${alDia} al día (leídas hace poco)`}.
         </p>
       </div>
 
-      {porActualizar.length === 0 ? (
-        <p className="panel px-6 py-14 text-center text-sm text-[var(--suave)]">No hay procesos sin actualizar hoy.</p>
-      ) : (
-        <Grupos cola={porActualizar} />
-      )}
+      {cola.length === 0 && <p className="panel px-6 py-14 text-center text-sm text-[var(--suave)]">No hay procesos sin actualizar hoy.</p>}
 
-      {/* Las nunca leídas no son procesos sin actualizar y no cuentan en el Centro (Willy, 7/12), pero
-          su ficha sigue siendo la única fuente de la fecha: quedan acá, cerradas, en el mismo orden. */}
-      {nuncaLeidas.length > 0 && (
-        <details id="nunca-leidas" open={!!sp.nunca} className="scroll-mt-24 space-y-3">
-          <summary className="cursor-pointer text-sm font-semibold text-[var(--marino)]">
-            {nuncaLeidas.length} {nuncaLeidas.length === 1 ? 'convocatoria con la ficha nunca leída' : 'convocatorias con la ficha nunca leída'}
-            <span className="ml-2 font-normal text-[var(--suave)]">
-              {(() => {
-                const conFecha = nuncaLeidas.filter((f) => f.presentacion).length;
-                return conFecha > 0 ? `${conFecha} con fecha de presentación todavía sin confirmar en la ficha; las demás, sin fecha conocida` : 'sin fecha de presentación conocida';
-              })()}
-            </span>
-          </summary>
-          <div className="mt-3 space-y-6">
-            <Grupos cola={nuncaLeidas} />
-          </div>
-        </details>
+      {[
+        ['Consultoría', consultoria],
+        ['Obra', obra],
+      ].map(([titulo, filas]) =>
+        (filas as FichaPorLeer[]).length === 0 ? null : (
+          <section key={titulo as string} className="space-y-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--suave)]">
+              {titulo as string} <span className="font-normal">· {(filas as FichaPorLeer[]).length}</span>
+            </h2>
+            <ul className="space-y-2">
+              {(filas as FichaPorLeer[]).map((f) => (
+                <Fila key={f.id} f={f} />
+              ))}
+            </ul>
+          </section>
+        ),
       )}
     </div>
   );
