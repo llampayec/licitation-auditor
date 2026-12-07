@@ -96,7 +96,7 @@ core/postulaciones/engine/clasificacion.ts clasificar(): tramo, rol, sector, vig
 core/postulaciones/engine/reclasificacion.ts señales de cierre de a poco y reclasificación diaria
 core/postulaciones/engine/radar.ts         qué es el radar y su orden (primero el monto): registro del barrido y entrada a la cartera
 core/postulaciones/engine/incorporacion.ts pasada de 15 min: el radar principal entra a la cartera, lo que cierra sin GBO sale, la vencida en preparación pasa a Presentada
-core/postulaciones/engine/colaFichas.ts    fichas del SEACE por leer hoy, sacadas de la cartera (pantalla /oportunidades/fichas)
+core/postulaciones/engine/colaFichas.ts    procesos sin actualizar: fichas del SEACE por leer hoy, sacadas de la cartera (pantalla /convocatorias/sin-actualizar)
 core/postulaciones/engine/fichaOportunidad.ts la ficha leída aplicada a una oportunidad detectada
 core/postulaciones/engine/cierre.ts        señal de cierre en el registro OCDS
 core/postulaciones/engine/ubicacion.ts     departamento desde /record

@@ -6,11 +6,9 @@ import { hoyLima, sumarDias } from '@/core/cartera/engine/deadlines';
 import { dia } from '@/core/formato/fecha';
 import { NOMBRE_ESTADO, TONO_ESTADO, filasCartera, filtrarCartera, procesosDetectados, type EstadoCartera, type FilaCartera } from '@/core/cartera/vista';
 import { NOMBRE_SECTOR } from '@/core/cartera/clasificacion';
-import { PestanasConvocatorias } from '@/components/centro/PestanasConvocatorias';
 import { DETECTADAS, esDetectada } from '@/core/postulaciones/db/consultas';
 import { millones } from '@/components/repositorio/ui';
 import { BotonEnvio } from '@/components/BotonEnvio';
-import { SelectAuto } from '@/components/postulaciones/SelectAuto';
 import { subirExcelCartera } from './acciones';
 import { FormAccion } from '@/components/FormAccion';
 import { claseBoton } from '@/components/ui/estilos';
@@ -36,11 +34,16 @@ const VISTAS = [
 ] as const;
 
 /**
- * El filtro de estado son los cuatro estados, con el mismo nombre y color que la pastilla de la
- * tabla: «Abiertas», «Todas», «Histórico» o «Falta el resultado» no eran estados y confundían
- * (Willy, 2026-12-06). Cada uno se prende o se apaga, y la lista se abre con los tres abiertos: lo
- * descartado y lo terminado queda en Cerrada, apagado.
+ * El filtro de estado son los cuatro estados, con el mismo nombre que la pastilla de la tabla:
+ * «Abiertas», «Todas», «Histórico» o «Falta el resultado» no eran estados y confundían (Willy,
+ * 2026-12-06). Cada uno se marca o se desmarca, y la lista se abre con los tres abiertos: lo
+ * descartado y lo terminado queda en Cerrada, sin marcar. Estado y sector viven en «Más filtros»
+ * (Willy, 2026-12-07); afuera queda una pastilla por cada uno que no esté en lo de siempre, para
+ * que se vea por qué la lista muestra menos.
  */
+/** Los botones rápidos de presentación: esta semana, 2 semanas y 30 días. */
+const RAPIDOS = [7, 14, 30] as const;
+
 const ESTADOS_ORDEN: readonly EstadoCartera[] = ['POR_REVISAR', 'PREPARANDO', 'PRESENTADA', 'CERRADA'];
 const ABIERTOS: readonly EstadoCartera[] = ['POR_REVISAR', 'PREPARANDO', 'PRESENTADA'];
 const ID_ESTADO: Record<EstadoCartera, string> = { POR_REVISAR: 'porevaluar', PREPARANDO: 'preparacion', PRESENTADA: 'presentada', CERRADA: 'cerrada' };
@@ -60,10 +63,11 @@ const FILTRO_ANTERIOR: Record<string, readonly EstadoCartera[]> = {
   resultado: ['CERRADA'],
 };
 
-function estadosDe(e?: string): readonly EstadoCartera[] {
+/** Desde «Más filtros» llega una casilla por estado (`e=a&e=b`); desde un enlace, separados por coma. */
+function estadosDe(e?: string | string[]): readonly EstadoCartera[] {
   if (!e) return ABIERTOS;
   const elegidos = new Set<EstadoCartera>();
-  for (const parte of e.split(',')) {
+  for (const parte of (Array.isArray(e) ? e : [e]).flatMap((x) => x.split(','))) {
     if (Object.hasOwn(FILTRO_ANTERIOR, parte)) FILTRO_ANTERIOR[parte]!.forEach((x) => elegidos.add(x));
     const x = ESTADOS_ORDEN.find((k) => ID_ESTADO[k] === parte);
     if (x) elegidos.add(x);
@@ -75,7 +79,7 @@ function estadosDe(e?: string): readonly EstadoCartera[] {
 const idsDe = (es: readonly EstadoCartera[]) =>
   es.length === ABIERTOS.length && ABIERTOS.every((x) => es.includes(x)) ? '' : ESTADOS_ORDEN.filter((k) => es.includes(k)).map((k) => ID_ESTADO[k]).join(',');
 
-export default async function Convocatorias({ searchParams }: { searchParams: Promise<{ v?: string; q?: string; ficha?: string; id?: string; d?: string; importado?: string; l?: string; fd?: string; fh?: string; mmin?: string; mmax?: string; o?: string; e?: string; s?: string }> }) {
+export default async function Convocatorias({ searchParams }: { searchParams: Promise<{ v?: string; q?: string; ficha?: string; id?: string; d?: string; importado?: string; l?: string; fd?: string; fh?: string; mmin?: string; mmax?: string; o?: string; e?: string | string[]; s?: string }> }) {
   const sp = await searchParams;
   // El cajón lateral de una convocatoria quedó atrás: ahora tiene página propia. Los enlaces viejos
   // —?id=, que todavía usa el plantel, y ?ficha=— siguen funcionando, pero llevan ahí.
@@ -107,17 +111,24 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     hoy,
   };
   const elegidos = estadosDe(sp.e);
+  // El valor de `e` ya normalizado: vacío si son los tres abiertos de siempre.
+  const eIds = idsDe(elegidos);
   const incluyeEstado = (f: FilaCartera) => elegidos.includes(f.estado);
   const sector = sp.s ?? '';
-  const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q || sp.e || sector || detectada);
-  // Los filtros finos se abren solos cuando hay alguno puesto: si no, el operador no sabría por qué ve menos filas.
-  const avanzado = !!(sp.l || sp.mmin || sp.mmax);
-  const filas = filtrarCartera(
-    todas.filter(
-      (f) => vista.incluye(f.estado, f) && incluyeEstado(f) && (!detectadas || detectadas.has(f.id)) && (!sector || f.sector === sector) && (!sp.l || f.linea === sp.l) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q))),
-    ),
-    filtro,
-  );
+  const conFiltro = !!(filtro.desde || filtro.hasta || filtro.min != null || filtro.max != null || sp.l || q || eIds || sector || detectada);
+  // Cuántos filtros de «Más filtros» están puestos: la cifra en el botón dice que hay algo escondido.
+  // Las fechas cuentan sólo si no son uno de los botones rápidos, que ya se ven marcados afuera; el
+  // monto, sólo si se entendió (un «abc» no filtra y no se cuenta).
+  const rangoPropio = !!(filtro.desde || filtro.hasta) && !RAPIDOS.some((n) => filtro.desde === hoy && filtro.hasta === sumarDias(hoy, n));
+  const puestos = [eIds, sector, sp.l, filtro.min != null || filtro.max != null, rangoPropio].filter(Boolean).length;
+  // Todo filtro menos la pestaña. La cifra de cada pestaña usa los mismos, para que diga cuántas
+  // filas se ven al abrirla: con estado y sector dentro de «Más filtros», una cifra que no los
+  // contara no coincidiría con la lista (Willy, 7/12).
+  const pasaSinEstado = (f: FilaCartera) =>
+    (!detectadas || detectadas.has(f.id)) && (!sector || f.sector === sector) && (!sp.l || f.linea === sp.l) && (!q || [f.titulo, f.entidad, f.nomenclatura, f.clientePostor, ...(f.postor?.candidatos.map((c) => c.empresa) ?? [])].some((t) => t?.toLowerCase().includes(q)));
+  const pasa = (f: FilaCartera) => incluyeEstado(f) && pasaSinEstado(f);
+  const enVista = (v: (typeof VISTAS)[number]) => filtrarCartera(todas.filter((f) => v.incluye(f.estado, f) && pasa(f)), filtro);
+  const filas = enVista(vista);
   const lineas = [...new Set(todas.map((f) => f.linea).filter(Boolean) as string[])].sort();
   // Los sectores que esta pestaña tiene de verdad: ofrecer «Hospitales» en una familia sin hospitales
   // es un filtro que siempre devuelve cero.
@@ -128,7 +139,8 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
     if (sp.v) p.set('v', sp.v);
     if (sp.q) p.set('q', sp.q);
     if (sp.l) p.set('l', sp.l);
-    for (const k of ['fd', 'fh', 'mmin', 'mmax', 'o', 'e', 's', 'd'] as const) if (sp[k]) p.set(k, sp[k]!);
+    for (const k of ['fd', 'fh', 'mmin', 'mmax', 'o', 's', 'd'] as const) if (sp[k]) p.set(k, sp[k]!);
+    if (eIds) p.set('e', eIds);
     for (const [k, v] of Object.entries(extra)) if (v) p.set(k, v);
     for (const [k, v] of Object.entries(extra)) if (v === '') p.delete(k);
     const s = p.toString();
@@ -138,7 +150,6 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-4">
-      <PestanasConvocatorias />
       <header className="flex flex-wrap items-baseline justify-between gap-3">
         <h1 className="text-2xl font-semibold text-[var(--marino)]">Cartera de convocatorias</h1>
         <div className="flex flex-wrap items-center gap-2">
@@ -185,9 +196,9 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
           </div>
         );
       })()}
-      <nav aria-label="Filtrar por estado" className="-mx-4 flex gap-1 overflow-x-auto border-b border-[var(--borde)] px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:px-0">
+      <nav aria-label="Tipo de trabajo" className="-mx-4 flex gap-1 overflow-x-auto border-b border-[var(--borde)] px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:px-0">
         {VISTAS.map((v) => {
-          const n = todas.filter((f) => v.incluye(f.estado, f) && incluyeEstado(f)).length;
+          const n = v.id === vista.id ? filas.length : enVista(v).length;
           const activa = v.id === vista.id;
           return (
             <Link
@@ -202,75 +213,35 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
         })}
       </nav>
 
-      {/* Estado y sector salen del cajón de «Más filtros»: son los dos cortes que se usan todo el
-          día y esconderlos detrás de un clic los volvía invisibles. */}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-          <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 text-xs text-[var(--suave)]">Estado</span>
-            {ESTADOS_ORDEN.map((k) => {
-              const activo = elegidos.includes(k);
-              const n = todas.filter((f) => vista.incluye(f.estado, f) && f.estado === k).length;
-              // Apagar el último que queda dejaría la lista vacía: ése no se ofrece.
-              const destino = activo ? elegidos.filter((x) => x !== k) : [...elegidos, k];
-              const clase = `inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1 text-[13px] ${
-                activo ? `border-transparent font-semibold ${TONO_ESTADO[k]}` : 'border-dashed border-[var(--borde)] bg-white text-[var(--gris)] opacity-75 hover:text-[var(--marino)] hover:opacity-100'
-              }`;
-              // La marca distingue prendido de apagado también en los dos estados grises.
-              const contenido = (
-                <>
-                  <span aria-hidden className={activo ? '' : 'invisible'}>✓</span>
-                  {NOMBRE_ESTADO[k]} <span className="text-xs font-normal tabular-nums opacity-80">{n}</span>
-                </>
-              );
-              return destino.length === 0 ? (
-                <span key={k} className={clase} aria-current="true">
-                  {contenido}
-                </span>
-              ) : (
-                <Link key={k} href={href({ e: idsDe(destino) })} aria-current={activo ? 'true' : undefined} title={activo ? `Ocultar ${NOMBRE_ESTADO[k]}` : `Mostrar ${NOMBRE_ESTADO[k]}`} className={clase}>
-                  {contenido}
-                </Link>
-              );
-            })}
-          </div>
-
+      {/* Lo que está puesto en «Más filtros» fuera de lo de siempre, a la vista y con su ✕: si no, no se
+          sabría por qué la lista muestra menos. «Detectadas» llega desde el Centro. */}
+      {(eIds || sector || detectada) && (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          {eIds && (
+            <Link href={href({ e: '' })} className="whitespace-nowrap rounded-full bg-[var(--acento-suave)] px-3 py-1 text-[var(--acento)] hover:opacity-80" title="Volver a los tres estados abiertos">
+              {elegidos.length === ESTADOS_ORDEN.length ? 'Todos los estados' : elegidos.map((k) => NOMBRE_ESTADO[k]).join(', ')} ✕
+            </Link>
+          )}
+          {sector && (
+            <Link href={href({ s: '' })} className="whitespace-nowrap rounded-full bg-[var(--acento-suave)] px-3 py-1 text-[var(--acento)] hover:opacity-80" title="Quitar este filtro">
+              {NOMBRE_SECTOR[sector] ?? sector} ✕
+            </Link>
+          )}
           {detectada && (
-            <Link
-              href={href({ d: '' })}
-              className="whitespace-nowrap rounded-full bg-[var(--acento-suave)] px-3 py-1 text-[var(--acento)] hover:opacity-80"
-              title="Quitar este filtro"
-            >
+            <Link href={href({ d: '' })} className="whitespace-nowrap rounded-full bg-[var(--acento-suave)] px-3 py-1 text-[var(--acento)] hover:opacity-80" title="Quitar este filtro">
               {DETECTADAS.find((x) => x.clave === detectada)?.nombre} ✕
             </Link>
           )}
-
-          {sectores.length > 1 && (
-            <div className="flex flex-wrap items-center gap-1">
-              <span className="mr-1 text-xs text-[var(--suave)]">Sector</span>
-              {[['', 'Todos'] as const, ...sectores.map((x) => [x, NOMBRE_SECTOR[x] ?? x] as const)].map(([id, texto]) => {
-                const activo = id === sector;
-                return (
-                  <Link
-                    key={id || 'todos'}
-                    href={href({ s: id })}
-                    aria-current={activo ? 'true' : undefined}
-                    className={`whitespace-nowrap rounded-full px-3 py-1 ${activo ? 'bg-[var(--marino)] font-medium text-white' : 'text-[var(--suave)] hover:bg-[var(--fondo)]'}`}
-                  >
-                    {texto}
-                  </Link>
-                );
-              })}
-            </div>
-          )}
-      </div>
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <div className="flex shrink-0 rounded-lg border border-[var(--borde)] bg-white p-0.5 text-sm" role="group" aria-label="Presentación">
           {[
             ['Todas', 0],
-            ['Esta semana', 7],
-            ['2 semanas', 14],
-            ['30 días', 30],
+            ['Esta semana', RAPIDOS[0]],
+            ['2 semanas', RAPIDOS[1]],
+            ['30 días', RAPIDOS[2]],
           ].map(([t, n]) => {
             const dias = n as number;
             const fh = dias ? sumarDias(hoy, dias) : '';
@@ -307,9 +278,18 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
         </div>
 
         <form action="/convocatorias" className="flex min-w-56 flex-1 items-center gap-2 text-sm">
+          {/* Buscar no borra lo puesto en «Más filtros»: con estado y sector escondidos ahí, perderlos
+              en silencio al buscar cambiaría la lista sin que se note. */}
           {sp.v && <input type="hidden" name="v" value={sp.v} />}
           {filtro.desde && <input type="hidden" name="fd" value={filtro.desde} />}
           {filtro.hasta && <input type="hidden" name="fh" value={filtro.hasta} />}
+          {eIds && <input type="hidden" name="e" value={eIds} />}
+          {sector && <input type="hidden" name="s" value={sector} />}
+          {sp.l && <input type="hidden" name="l" value={sp.l} />}
+          {sp.mmin && <input type="hidden" name="mmin" value={sp.mmin} />}
+          {sp.mmax && <input type="hidden" name="mmax" value={sp.mmax} />}
+          {filtro.orden === 'monto' && <input type="hidden" name="o" value="monto" />}
+          {detectada && <input type="hidden" name="d" value={detectada} />}
           <input
             name="q"
             defaultValue={sp.q}
@@ -322,18 +302,45 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
 
         <details className="relative">
           <summary className="cursor-pointer list-none rounded-lg border border-[var(--borde)] bg-white px-3 py-1.5 text-sm text-[var(--marino)] marker:hidden hover:bg-[var(--fondo)]">
-            Más filtros{avanzado && <span className="ml-1.5 rounded-full bg-[var(--marino)] px-1.5 text-xs font-semibold text-white">{[sp.l, sp.mmin || sp.mmax].filter(Boolean).length}</span>}
+            Más filtros{puestos > 0 && <span className="ml-1.5 rounded-full bg-[var(--marino)] px-1.5 text-xs font-semibold text-white">{puestos}</span>}
           </summary>
-          <form action="/convocatorias" className="absolute right-0 z-20 mt-2 w-80 space-y-3 rounded-xl border border-[var(--borde)] bg-white p-4 text-sm shadow-lg">
+          <form action="/convocatorias" className="absolute right-0 z-20 mt-2 w-96 max-w-[calc(100vw-2rem)] space-y-3 rounded-xl border border-[var(--borde)] bg-white p-4 text-sm shadow-lg">
             {sp.v && <input type="hidden" name="v" value={sp.v} />}
             {sp.q && <input type="hidden" name="q" value={sp.q} />}
+            {detectada && <input type="hidden" name="d" value={detectada} />}
             {filtro.orden === 'monto' && <input type="hidden" name="o" value="monto" />}
+            <fieldset>
+              <legend className="mb-1 text-xs text-[var(--suave)]">Estado</legend>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                {ESTADOS_ORDEN.map((k) => (
+                  <label key={k} className="flex items-center gap-2">
+                    <input type="checkbox" name="e" value={ID_ESTADO[k]} defaultChecked={elegidos.includes(k)} className="accent-[var(--marino)]" />
+                    <span className="text-[var(--texto)]">{NOMBRE_ESTADO[k]}</span>
+                    <span className="text-xs tabular-nums text-[var(--suave)]">{filtrarCartera(todas.filter((f) => vista.incluye(f.estado, f) && f.estado === k && pasaSinEstado(f)), filtro).length}</span>
+                  </label>
+                ))}
+              </div>
+              <p className="mt-1 text-[11px] text-[var(--suave)]">Sin ninguno marcado, se muestran los tres abiertos.</p>
+            </fieldset>
+            {(sectores.length > 1 || sector) && (
+              <label className="block">
+                <span className="mb-1 block text-xs text-[var(--suave)]">Sector</span>
+                <select name="s" defaultValue={sector} aria-label="Sector" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
+                  <option value="">Todos</option>
+                  {[...new Set([...sectores, ...(sector ? [sector] : [])])].sort().map((x) => (
+                    <option key={x} value={x}>
+                      {NOMBRE_SECTOR[x] ?? x}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <fieldset>
               <legend className="mb-1 text-xs text-[var(--suave)]">Presentación entre</legend>
               <div className="flex items-center gap-2">
-                <input type="date" name="fd" defaultValue={filtro.desde ?? ''} aria-label="Desde" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-[var(--texto)]" />
+                <input type="date" name="fd" defaultValue={filtro.desde ?? ''} aria-label="Desde" className="w-full min-w-0 rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-[var(--texto)]" />
                 <span className="text-xs text-[var(--suave)]">y</span>
-                <input type="date" name="fh" defaultValue={filtro.hasta ?? ''} aria-label="Hasta" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-[var(--texto)]" />
+                <input type="date" name="fh" defaultValue={filtro.hasta ?? ''} aria-label="Hasta" className="w-full min-w-0 rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5 text-[var(--texto)]" />
               </div>
             </fieldset>
             <fieldset>
@@ -346,12 +353,13 @@ export default async function Convocatorias({ searchParams }: { searchParams: Pr
             </fieldset>
             <label className="block">
               <span className="mb-1 block text-xs text-[var(--suave)]">Línea</span>
-              <SelectAuto name="l" defaultValue={sp.l ?? ''} label="Línea de negocio" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
+              {/* Sin guardar al elegir: con estado y sector en el mismo cajón, «Aplicar» lo manda todo junto. */}
+              <select name="l" defaultValue={sp.l ?? ''} aria-label="Línea de negocio" className="w-full rounded-lg border border-[var(--borde)] bg-white px-2 py-1.5">
                 <option value="">Todas</option>
                 {lineas.map((l) => (
                   <option key={l}>{l}</option>
                 ))}
-              </SelectAuto>
+              </select>
             </label>
             <div className="flex items-center justify-between">
               <button className="rounded-lg bg-[var(--marino)] px-4 py-1.5 font-medium text-white hover:bg-[var(--marino-2)]">Aplicar</button>

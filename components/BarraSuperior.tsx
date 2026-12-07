@@ -67,7 +67,8 @@ export function BarraSuperior({ enlaces, config, nombre, salir }: Props) {
               aria-label="Configuración"
               title="Configuración"
               className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors duration-150 ${
-                ruta.startsWith(config)
+                // El registro del barrido se entra desde Configuración (Willy, 7/12): ahí se marca.
+                ruta.startsWith(config) || ruta === '/oportunidades' || ruta.startsWith('/oportunidades/')
                   ? 'bg-white/15 text-white'
                   : 'text-white/70 hover:bg-white/10 hover:text-white'
               }`}

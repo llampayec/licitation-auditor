@@ -10,7 +10,7 @@ import { requerirSesion, signOut } from '@/auth';
 // Lo que toca hoy, todas las convocatorias, el control de calidad y el repositorio que alimenta las propuestas.
 const enlaces = [
   { href: '/', texto: 'Centro de control' },
-  { href: '/convocatorias', texto: 'Convocatorias', prefijos: ['/oportunidades', '/cartera', '/plantel'] },
+  { href: '/convocatorias', texto: 'Convocatorias', prefijos: ['/cartera', '/plantel'] },
   { href: '/control-calidad', texto: 'Control de calidad' },
   { href: '/repositorio', texto: 'Repositorio' },
 ];
@@ -19,7 +19,8 @@ export default async function Plataforma({ children }: { children: React.ReactNo
   const sesion = await requerirSesion();
   if (!sesion) redirect('/login');
 
-  const config = sesion.user.rol === 'ADMIN' ? '/admin/configuracion' : undefined;
+  // Para todos: sin ser administrador, Configuración muestra sólo el registro del barrido.
+  const config = '/admin/configuracion';
 
   // Las notificaciones nuevas, resumidas delante de cualquier pantalla; la lista está en el Centro.
   const aviso = resumenAviso(db(), sesion.user.id, hoyLima());

@@ -19,6 +19,7 @@ import {
   type Notificacion,
 } from '@/core/centro/inicio';
 import { ultimaBusqueda } from '@/core/postulaciones/engine/diaria';
+import { colaDeFichas } from '@/core/postulaciones/engine/colaFichas';
 import { enlaceSeace } from '@/components/cartera/ui';
 import { AlVolver } from '@/components/centro/AlVolver';
 import { GraficoPresentaciones } from '@/components/centro/GraficoPresentaciones';
@@ -196,6 +197,8 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
   const det = detectadas(base, hoy);
   const avisos = notificaciones(base, sesion.user.id, hoy);
   const ultima = ultimaBusqueda(base);
+  // Los que hay que abrir hoy en el SEACE para saber si la fecha sigue en pie (Willy, 7/12).
+  const sinActualizar = colaDeFichas(base, hoy).hoy.length;
 
   const hoyMismo = p.filas.filter((f) => f.dias <= 0).length;
   const nombreRango = RANGOS.find((r) => r.dias === rango)!.nombre;
@@ -238,6 +241,18 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
           // Sin desglose por estado: repetía la cifra de «En preparación» con otro número, porque aquí
           // sólo cuenta lo que vence dentro del rango (Willy, 6/12).
           detalle={hoyMismo > 0 ? <b className="font-medium text-[var(--rojo)]">{plural(hoyMismo, 'vence hoy', 'vencen hoy')}.</b> : undefined}
+          // Debajo, los procesos sin actualizar: una fecha de presentación vale lo que la última
+          // lectura de su ficha, así que su cuenta va junto a la de lo que vence (Willy, 7/12).
+          pie={
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="text-xs text-[var(--suave)]">
+                <b className="text-sm font-semibold tabular-nums text-[var(--marino)]">{sinActualizar}</b> {sinActualizar === 1 ? 'proceso sin actualizar' : 'procesos sin actualizar'}
+              </span>
+              <Link href="/convocatorias/sin-actualizar" className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-[var(--acento)] hover:underline">
+                Ver lista <I.Flecha className="h-3 w-3" />
+              </Link>
+            </div>
+          }
         />
         <Cifra
           etiqueta="En preparación"
@@ -332,7 +347,7 @@ export default async function CentroDeControl({ searchParams }: { searchParams: 
             <footer className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--borde)] px-5 py-3 text-[11px] text-[var(--suave)]">
               <span className="font-medium">Procesos sin fecha de presentación, fuera del gráfico y de la tabla:</span>
               {p.sinFecha.seace > 0 && (
-                <Link href="/oportunidades/fichas" className="text-[var(--acento)] hover:underline">
+                <Link href="/convocatorias/sin-actualizar" className="text-[var(--acento)] hover:underline">
                   {p.sinFecha.seace} del SEACE: la fecha se sabe al leer la ficha
                 </Link>
               )}

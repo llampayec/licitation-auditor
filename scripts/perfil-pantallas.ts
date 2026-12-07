@@ -9,7 +9,7 @@
  *
  * Para medir el servidor entero, con la plataforma encendida (sin sesión responde 307, pero
  * renderiza igual y el tiempo es real):
- *   for r in / /oportunidades /oportunidades/fichas /convocatorias; do \
+ *   for r in / /oportunidades /convocatorias/sin-actualizar /convocatorias; do \
  *     curl -s -o /dev/null -w "$r %{time_total}s %{size_download} bytes\n" "http://localhost:3000$r"; done
  *
  *   DATABASE_PATH=data/licitation-auditor.db npx tsx scripts/perfil-pantallas.ts
@@ -67,7 +67,7 @@ const filas = medir('bandejaOportunidades', () => bandejaOportunidades(base));
 medir('contarBandeja', () => contarBandeja(base));
 console.log(`  filas=${filas.length}`);
 
-console.log('\n— Fichas por leer (/oportunidades/fichas) —');
+console.log('\n— Procesos sin actualizar (/convocatorias/sin-actualizar) —');
 medir('colaDeFichas', () => colaDeFichas(base, hoy));
 
 console.log('\n— Captura de ficha (extensión) —');

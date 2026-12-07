@@ -86,14 +86,15 @@ plantel— existen y funcionan; no se tocan salvo pedido explícito.
   sin GBO» en el historial; lo que está en preparación o presentado no se toca. Corre al encender
   la plataforma, cada 15 minutos y después de la búsqueda diaria. La tabla `oportunidades` queda
   como «Registro del barrido»: lo que el barrido vio y quedó fuera (complementario, sin monto,
-  menores), con un solo botón, «Llevar a la cartera». La cola de fichas por leer sale de la
+  menores), con un solo botón, «Llevar a la cartera». Desde el 7/12 se entra desde Configuración. La cola de fichas por leer sale de la
   cartera. La nomenclatura dejó de ser única por sí sola (la comparten entidades distintas): es
   única con la entidad, y la extensión 1.9.0 manda la entidad de la fila del buscador para
   desempatar. Al 6/12, sobre una copia: 289 procesos nuevos, 12 detecciones enlazadas a procesos
   que ya existían, 50 filas del Excel vencidas pasan al histórico; quedan 347 abiertos, 326 por
   evaluar (evidencia §17).
 - **Centro de control según el boceto de Willy** (2026-12-06; `core/centro/inicio.ts`). Arriba
-  tres cifras: presentaciones próximas a vencer (sigue al filtro), propuestas en preparación con
+  tres cifras: presentaciones próximas a vencer (sigue al filtro), con los procesos sin actualizar
+  debajo y su «Ver lista», propuestas en preparación con
   la suma de sus montos, y convocatorias que el radar trajo hoy a la cartera, con «Ver lista» que
   abre la cartera filtrada por día de detección (hoy, ayer, 7 días). En el medio, las
   presentaciones por fecha con el filtro 7 días / 14 días / 1 mes (14 por omisión), que manda
@@ -241,7 +242,8 @@ construye sin su visto bueno.
    829 filas abiertas de los tramos seguidos: fin de consultas en 815, absolución en 341,
    integración en 395 (evidencia §12).
 4. **Hecho el 6/12 (decidido por Willy): la extensión también para lo detectado.** Pantalla
-   «Fichas por leer» (pestaña de Convocatorias): radar principal sin decidir y sin señal de
+   «Fichas por leer» (desde el 7/12, «Procesos sin actualizar», en `/convocatorias/sin-actualizar`
+   y con su cuenta en el Centro, debajo de lo próximo a vencer): radar principal sin decidir y sin señal de
    cierre, consultoría primero y, dentro, la urgencia del prompt —URGENTE hasta 3 días, PRÓXIMO de
    4 a 7, después lo nunca leído, PLANIFICAR más de 7—. «Revisar en el SEACE» abre el buscador con
    la nomenclatura; la persona busca y abre la ficha y la extensión la manda. La captura ya acepta
@@ -534,6 +536,16 @@ fuentes. Siguen en el historial de git y en GitHub; lo vigente de cada uno está
 ---
 
 ## Registro de cambios de este documento
+
+- **2026-12-07 (navegación).** Willy pidió simplificar Convocatorias. Salen las pestañas Cartera /
+  Registro del barrido / Fichas por leer. El registro del barrido se entra desde Configuración.
+  «Fichas por leer» pasa a llamarse «Procesos sin actualizar» (`/convocatorias/sin-actualizar`; la
+  dirección vieja lleva ahí), y el Centro muestra su cuenta debajo de los próximos a vencer, con
+  «Ver lista». En la cartera, Estado y Sector pasan a «Más filtros»; afuera queda una pastilla con
+  ✕ por cada uno puesto fuera de lo de siempre, y la cifra de cada pestaña cuenta con todos los
+  filtros, para que coincida con la lista. Buscar ya no borra lo puesto en «Más filtros».
+  Configuración se abre para todos: sin ser administrador muestra sólo el registro del barrido,
+  porque Mónica y Johvany van a tener cuentas de usuario y necesitan «Llevar a la cartera».
 
 - **2026-12-06 (sin deslizador).** Willy pidió quitar el deslizador «Monto desde» de la tabla de
   procesos del Centro; queda el orden por fecha o por monto.

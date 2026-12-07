@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requerirSesion } from '@/auth';
 import { db } from '@/lib/db';
@@ -16,7 +17,32 @@ const texto = (json: string) => (JSON.parse(json) as string[]).join('\n');
 export default async function Configuracion() {
   const sesion = await requerirSesion();
   if (!sesion) redirect('/login');
-  if (sesion.user.rol !== 'ADMIN') redirect('/');
+  // El registro dejó de ser una pestaña de Convocatorias (Willy, 7/12) y se entra desde acá: se
+  // consulta de vez en cuando, para ver qué dejaron fuera los criterios de la búsqueda. Sin ser
+  // administrador se ve sólo el registro: quien no cambia los criterios igual tiene que poder llevar
+  // a la cartera algo que el radar dejó fuera.
+  const registro = (
+    <section id="registro" className="panel scroll-mt-24 flex flex-wrap items-center gap-4 p-5">
+      <div className="min-w-64 flex-1">
+        <h2 className="font-semibold">Registro del barrido</h2>
+        <p className="max-w-3xl text-xs text-[var(--suave)]">
+          Todo lo que el barrido del SEACE vio. El radar principal entra solo a la cartera; en el registro queda lo demás (complementario, sin monto o sin
+          lugar, menores, cerradas), y desde ahí se lleva a la cartera lo que le interese a GBO.
+        </p>
+      </div>
+      <Link href="/oportunidades" className={boton}>
+        Ver el registro
+      </Link>
+    </section>
+  );
+  if (sesion.user.rol !== 'ADMIN') {
+    return (
+      <div className="space-y-6">
+        <h1 className="text-2xl font-semibold text-[var(--marino)]">Configuración</h1>
+        {registro}
+      </div>
+    );
+  }
   const base = db();
   const lista = criterios(base);
   const tipos = await tiposDisponibles();
@@ -27,13 +53,18 @@ export default async function Configuracion() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold text-[var(--marino)]">Configuración</h1>
-        <p className="mt-1 text-sm text-[var(--suave)]">Búsqueda de convocatorias y lectura de las acciones del SEACE.</p>
+        <p className="mt-1 text-sm text-[var(--suave)]">Búsqueda de convocatorias, registro del barrido y lectura de las acciones del SEACE.</p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start">
         {/* La página mide dos pantallas: el índice evita recorrerla entera para cambiar una cosa. */}
         <nav aria-label="Secciones" className="hidden text-sm lg:block lg:sticky lg:top-24">
           <ul className="space-y-0.5">
+              <li>
+                <a href="#registro" className="block rounded-lg px-3 py-1.5 text-[var(--suave)] hover:bg-white hover:text-[var(--marino)]">
+                  Registro del barrido
+                </a>
+              </li>
               <li>
                 <a href="#criterios" className="block rounded-lg px-3 py-1.5 text-[var(--suave)] hover:bg-white hover:text-[var(--marino)]">
                   Criterios de la búsqueda diaria
@@ -48,6 +79,8 @@ export default async function Configuracion() {
         </nav>
 
         <div className="space-y-6">
+
+      {registro}
 
       <section id="criterios" className="panel scroll-mt-24 p-5">
         <h2 className="font-semibold">Criterios de la búsqueda diaria</h2>

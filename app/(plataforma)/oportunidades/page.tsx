@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { claseBoton } from '@/components/ui/estilos';
-import { PestanasConvocatorias } from '@/components/centro/PestanasConvocatorias';
 import { db } from '@/lib/db';
 import { leerConfiguracion } from '@/core/cartera/db/configuracion';
 import { diasHabiles, hoyLima } from '@/core/cartera/engine/deadlines';
@@ -53,10 +52,13 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-6">
-      <PestanasConvocatorias />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-[var(--marino)]">Registro del barrido</h1>
+          {/* Se entra desde Configuración: dejó de ser una pestaña de Convocatorias (Willy, 7/12). */}
+          <Link href="/admin/configuracion" className="text-xs text-[var(--acento)] hover:underline">
+            ← Configuración
+          </Link>
+          <h1 className="mt-1 text-2xl font-semibold text-[var(--marino)]">Registro del barrido</h1>
           <p className="mt-1 max-w-3xl text-sm text-[var(--suave)]">
             Todo lo que el barrido del SEACE vio. El radar principal entra solo a la{' '}
             <Link href="/convocatorias?v=todas&e=porevaluar" className="text-[var(--acento)] hover:underline">
